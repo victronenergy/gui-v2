@@ -51,6 +51,11 @@ Run with the `--headless` option to perform image comparisons without showing th
 
 In headless mode, you can also set `--output` with a file path, where the comparison results will be written in JSON format.
 
+Headless mode exits with code 1 if any image comparison failed, or if an image was missing from
+either the baseline or the candidate set. It exits with code 2 if there were no images to compare,
+or if the `--output` file could not be written. This allows the tool to be used from a script or a
+CI job.
+
 
 ## TODO
 
