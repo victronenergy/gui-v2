@@ -4,7 +4,6 @@
 */
 
 #include <QCommandLineParser>
-#include <QFile>
 #include <QFileInfo>
 #include <QGuiApplication>
 #include <QJsonArray>
@@ -13,6 +12,7 @@
 #include <QQmlApplicationEngine>
 #include <QQmlComponent>
 #include <QQuickWindow>
+#include <QSaveFile>
 #include "applicationsettings.h"
 #include "imagecomparator.h"
 #include "imageprovider.h"
@@ -24,10 +24,15 @@
 #define APP_INITIAL_WIDTH 800
 #define APP_INITIAL_HEIGHT 600
 
+// Headless exit code when the comparison could not be done or reported, as opposed to finding
+// differences (exit code 1).
+static constexpr int HeadlessErrorExitCode = 2;
+
 static int runHeadless(QCoreApplication *app, const QString &outputPath, qreal errorTolerance)
 {
 	QJsonArray results;
 	ImageComparator *comparator = ImageComparator::instance();
+	bool outputWriteFailed = false;
 
 	struct Totals {
 		int passCount = 0;
@@ -108,20 +113,39 @@ static int runHeadless(QCoreApplication *app, const QString &outputPath, qreal e
 			jsonRoot["summary"] = summary;
 
 			QJsonDocument doc(jsonRoot);
-			QFile file(outputPath);
-			if (file.open(QIODevice::WriteOnly)) {
-				file.write(doc.toJson(QJsonDocument::Indented));
-				file.close();
-				qDebug() << "Results written to" << QFileInfo(file).absoluteFilePath();
+			// QSaveFile reports a failed flush too, which QFile::close() does not.
+			QSaveFile file(outputPath);
+			if (file.open(QIODevice::WriteOnly)
+					&& file.write(doc.toJson(QJsonDocument::Indented)) >= 0
+					&& file.commit()) {
+				qDebug() << "Results written to" << QFileInfo(outputPath).absoluteFilePath();
 			} else {
-				qWarning() << "Failed to write results to output file:" << QFileInfo(file).absoluteFilePath();
+				qWarning() << "Failed to write results to output file:" << QFileInfo(outputPath).absoluteFilePath();
+				outputWriteFailed = true;
 			}
 		}
 		qApp->quit();
 	});
 
 	ImageComparator::instance()->start();
-	return app->exec();
+	const int exitCode = app->exec();
+	if (exitCode != 0) {
+		return exitCode;
+	}
+
+	// No images at all means the captures were never made, so it is not a match.
+	if (comparator->fileCount() == 0) {
+		qWarning() << "No images were found in either image set";
+		return HeadlessErrorExitCode;
+	}
+	// A caller that asked for the results file relies on it, so a missing file is an error.
+	if (outputWriteFailed) {
+		return HeadlessErrorExitCode;
+	}
+
+	// Report a non-zero exit code if any image differed or was missing from either set, so that
+	// the caller (e.g. a CI job) can detect that the two image sets are not equivalent.
+	return totals.failCount + totals.noBaselineCount + totals.noCandidateCount > 0 ? 1 : 0;
 }
 
 static int runGui(QGuiApplication *app, qreal errorTolerance)
