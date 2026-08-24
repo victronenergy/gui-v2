@@ -347,6 +347,16 @@ bool UiTestCase::grabImage(const QString &imageName)
 		return false;
 	}
 
+	// Headless mode saves no images, so only check that the window can be grabbed.
+	if (UiTest::create()->isHeadless()) {
+		if (m_window->grabWindow().isNull()) {
+			qCWarning(venusGuiTest) << "grabImage(): grabWindow() returned a null image";
+			return false;
+		}
+		qCInfo(venusGuiTest) << "grabImage(): headless mode, not saving" << imageName;
+		return true;
+	}
+
 	const QString captureFileName = CaptureAndCompareStep::absoluteImagePath(
 			imageName + QStringLiteral(".png"));
 	if (captureFileName.isEmpty()) {
