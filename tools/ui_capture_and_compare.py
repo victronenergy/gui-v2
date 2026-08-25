@@ -59,16 +59,27 @@ The script exits with the exit code of UI Compare. In headless mode (--headless)
 with 1 if any image differed or was missing from either image set, and with 2 if it could not
 compare them at all, so this script does the same.
 
-If venus-gui-v2 reports failed test steps, the script warns and carries on, since the sweep still
-finished. If venus-gui-v2 ends any other way with a non-zero code (e.g. it crashes or is killed),
-the script stops with exit code 2 instead of comparing an incomplete image set.
+If a venus-gui-v2 UI test run reports failed test steps, the script stops with exit code 2 by
+default, because a failed step skips the screens after it. Pass --allow-failed-steps to warn and
+compare the incomplete image set anyway. A finished UI test run that exits with code 1 but reports
+no failed steps only warns. If venus-gui-v2 does not finish the UI test run (e.g. it crashes, is
+killed or quits early), the script stops with exit code 2 instead of comparing an incomplete image
+set. With --headless, a UI test run that has not ended after 40 minutes is taken to have stalled:
+it is killed, and the script stops the same way.
+
+For a baseline that never prints "All tests finished", --no-finish-check accepts an exit code of 0
+or 1 with only a warning. The failed-step count is then unknown, so such a UI test run may be
+incomplete.
 '''
 
+import json
 import os
+import re
 import sys
 import shutil
 import platform
 import tempfile
+import threading
 import subprocess
 import argparse
 
@@ -81,8 +92,20 @@ DRY_RUN = False
 # venus-gui-v2 exits with this code when a UI test finished with failed steps or QML errors.
 UI_TEST_FAILED_EXIT_CODE = 1
 
-# This script exits with this code when a venus-gui-v2 sweep did not finish.
-SWEEP_DID_NOT_FINISH_EXIT_CODE = 2
+# This script exits with this code when a venus-gui-v2 UI test run did not finish.
+UI_TEST_RUN_DID_NOT_FINISH_EXIT_CODE = 2
+
+# An offscreen UI test run still going after this long has stalled; a full run takes a few
+# minutes. CI's run_ui_test.sh uses the same limit.
+OFFSCREEN_UI_TEST_RUN_TIMEOUT_SECONDS = 40 * 60
+
+# How long to wait for the rest of a UI test run's output after it exits.
+OUTPUT_DRAIN_SECONDS = 10
+
+# Only a finished UI test run prints this line, as a log message in older builds and on stdout
+# in newer.
+UI_TEST_RUN_FINISHED_PATTERN = re.compile(r'All tests finished: [0-9]+ steps passed')
+UI_TEST_RUN_FAILED_STEPS_PATTERN = re.compile(r'All tests finished: [0-9]+ steps passed, ([0-9]+) steps failed')
 
 # --- Utility functions ---
 
@@ -198,8 +221,27 @@ def cmake_build(source_dir, build_dir, qt_dir, extra_cmake_args=None, jobs=None)
 
 # --- Image generation ---
 
-def generate_images(build_dir, ui_test, mock_conf=None, offscreen=False):
-    '''Run venus-gui-v2 with the specified UI test to generate image captures.'''
+def check_exits_when_finished(source_dir, ui_test, offscreen):
+    '''Stop if an offscreen UI test run would never exit: without "ExitWhenFinished", gui-v2
+    keeps running after the last step. With a window, the user can close it, so only warn.'''
+    conf = os.path.join(source_dir, 'tests', 'ui', ui_test, os.path.basename(ui_test) + '.json')
+    try:
+        with open(conf) as f:
+            exits = json.load(f).get('ExitWhenFinished') is True
+    except (OSError, ValueError) as error:
+        sys.exit(f'Error: cannot read the UI test configuration {conf}: {error}')
+    if not exits:
+        message = f'{conf} does not set "ExitWhenFinished": true, so gui-v2 will not exit after the test'
+        if offscreen:
+            sys.exit(f'Error: {message}.')
+        print(f'Warning: {message}; close its window when it is done.', file=sys.stderr)
+
+
+def generate_images(build_dir, ui_test, mock_conf=None, offscreen=False, check_finished=True,
+                    allow_failed_steps=False, timeout=OFFSCREEN_UI_TEST_RUN_TIMEOUT_SECONDS):
+    '''Run venus-gui-v2 with the specified UI test to generate image captures.
+    An offscreen UI test run is killed after timeout seconds; one with a window can be closed by
+    hand.'''
     binary = find_binary(build_dir, 'venus-gui-v2')
     if not DRY_RUN and not os.path.exists(binary):
         sys.exit(f'Error: binary not found at {binary}')
@@ -210,26 +252,98 @@ def generate_images(build_dir, ui_test, mock_conf=None, offscreen=False):
         cmd.append(f'--mock-conf={mock_conf}')
     env = {**os.environ, 'QT_QPA_PLATFORM': 'offscreen'} if offscreen else None
 
-    result = run_command(cmd, cwd=build_dir, check=False, env=env)
-    if result is None or result.returncode == 0:
+    print(f'\n> {" ".join(cmd)}\n  (in {build_dir})')
+    if DRY_RUN:
         return
 
-    # Exit code 1 means test steps failed or QML errors occurred, but the sweep still finished, so
-    # its images are worth comparing.
+    # Echo the output while keeping it, to look for the line only a finished UI test run prints.
+    # Read it on a thread, so that a stalled UI test run cannot block the deadline below.
+    # The summary is replaced as a whole, so the two values always come from the same line.
+    seen = {'summary': (False, 0), 'error': None}
+    def read_output(stream):
+        try:
+            for line in stream:
+                if UI_TEST_RUN_FINISHED_PATTERN.search(line):
+                    match = UI_TEST_RUN_FAILED_STEPS_PATTERN.search(line)
+                    seen['summary'] = (True, int(match.group(1)) if match else 0)
+                print(line, end='')
+        except Exception as error:
+            seen['error'] = error
+    process = subprocess.Popen(cmd, cwd=build_dir, env=env, text=True, errors='replace',
+                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    reader = threading.Thread(target=read_output, args=(process.stdout,), daemon=True)
+    reader.start()
+
+    # Kill a stalled offscreen UI test run, as nobody can close it. One with a window is closed
+    # by hand.
+    try:
+        returncode = process.wait(timeout=timeout if offscreen else None)
+    except subprocess.TimeoutExpired:
+        process.kill()
+        process.wait()
+        print(f'Error: {binary} was still running after {timeout} seconds and was killed, so its '
+              'image set is incomplete.', file=sys.stderr)
+        sys.exit(UI_TEST_RUN_DID_NOT_FINISH_EXIT_CODE)
+
+    # Let the reader take the last lines. A child process left holding the output open must not
+    # block this, so wait only briefly, and stop if the output could not all be read.
+    reader.join(OUTPUT_DRAIN_SECONDS)
+    if reader.is_alive() or seen['error']:
+        reason = seen['error'] or f'it was still open {OUTPUT_DRAIN_SECONDS} seconds after the exit'
+        print(f'Error: could not read all of the output of {binary} ({reason}), so the UI test '
+              'run\'s result is unknown.', file=sys.stderr)
+        sys.exit(UI_TEST_RUN_DID_NOT_FINISH_EXIT_CODE)
+    finished, failed_steps = seen['summary']
+    result = subprocess.CompletedProcess(cmd, returncode)
+
+    # Exit code 0 or 1 alone does not prove the UI test run finished: an early quit also exits 0.
+    if result.returncode in (0, UI_TEST_FAILED_EXIT_CODE) and not finished:
+        if not check_finished:
+            print(f'Warning: {binary} did not print "All tests finished", so the UI test run '
+                  'may be incomplete (--no-finish-check)', file=sys.stderr)
+        else:
+            print(f'Error: {binary} exited without finishing the UI test (exit code {result.returncode}), '
+                  'so its image set is incomplete. Revisions before 4a36e445 never print '
+                  '"All tests finished", and older ones print it only at the "info" logging level; '
+                  'use --no-finish-check for such a baseline.', file=sys.stderr)
+            sys.exit(UI_TEST_RUN_DID_NOT_FINISH_EXIT_CODE)
+
+    # A failed step abandons the rest of a recursive page capture, so later screens are missing.
+    # Check the count whatever the exit code, as a UI test run closed by hand exits 0 even after
+    # failures.
+    if result.returncode in (0, UI_TEST_FAILED_EXIT_CODE) and failed_steps:
+        if not allow_failed_steps:
+            print(f'Error: {failed_steps} steps failed, so screens after them were not captured. '
+                  'Use --allow-failed-steps to compare the incomplete image set anyway.',
+                  file=sys.stderr)
+            sys.exit(UI_TEST_RUN_DID_NOT_FINISH_EXIT_CODE)
+        print(f'Warning: {failed_steps} steps failed; comparing the incomplete image set '
+              '(--allow-failed-steps)', file=sys.stderr)
+        return
+    if result.returncode == 0:
+        return
+
+    # Exit code 1 with no failed steps: the UI test run finished, so its image set is complete.
+    # Runtime QML errors would explain it, but they are counted only in target-page mode, which this
+    # script never runs. Without the finish line (--no-finish-check) the cause and failed-step count
+    # are unknown.
     if result.returncode == UI_TEST_FAILED_EXIT_CODE:
-        print(f'Warning: {binary} reported test failures (exit code {result.returncode})',
-              file=sys.stderr)
+        if finished:
+            detail = 'but reported no failed steps'
+        else:
+            detail = 'without a summary, so the cause and failed-step count are unknown'
+        print(f'Warning: {binary} exited with code {result.returncode} {detail}', file=sys.stderr)
         return
 
-    # Any other code means the sweep died part way, e.g. a crash or a kill. Stop, because comparing
-    # its truncated image set would report every missing screen as a difference.
+    # Any other code means the UI test run died part way, e.g. a crash or a kill. Stop, because
+    # comparing its truncated image set would report every missing screen as a difference.
     if result.returncode < 0:
         reason = f'killed by signal {-result.returncode}'
     else:
         reason = f'exit code {result.returncode}'
     print(f'Error: {binary} did not finish the UI test ({reason}), so its image set is incomplete.',
           file=sys.stderr)
-    sys.exit(SWEEP_DID_NOT_FINISH_EXIT_CODE)
+    sys.exit(UI_TEST_RUN_DID_NOT_FINISH_EXIT_CODE)
 
 
 def copy_images_to_uicompare(baseline_dir, candidate_dir, uicompare_dir):
@@ -283,6 +397,10 @@ if __name__ == '__main__':
     parser.add_argument('-e', '--error-tolerance', help='UI Compare argument: MSE error tolerance threshold for image comparisons')
     parser.add_argument('-o', '--output', help='UI Compare argument: output file for JSON comparison results (only in headless mode)')
     parser.add_argument('-j', '--jobs', type=int, default=(os.cpu_count() or 16)/2, help='Number of parallel build jobs')
+    parser.add_argument('--no-finish-check', action='store_true', default=False,
+                        help='Accept a baseline UI test run that exits 0 or 1 without printing "All tests finished", for a baseline revision that does not print it. The candidate is always checked')
+    parser.add_argument('--allow-failed-steps', action='store_true', default=False,
+                        help='Compare a UI test run whose steps failed. A failed step skips the rest of a recursive page capture, so those screens are reported as missing')
     parser.add_argument('-n', '--dry-run', action='store_true', help='Run the script without actually triggering any actions')
     args = parser.parse_args()
 
@@ -318,7 +436,10 @@ if __name__ == '__main__':
             print(f'\n=== Generate images for baseline "{baseline_ref}" in {args.baseline_dir} ===')
             git_checkout(baseline_ref)
             cmake_build(source_dir, args.baseline_dir, qt_dir, jobs=args.jobs)
-            generate_images(args.baseline_dir, args.ui_test, mock_conf=args.mock_conf, offscreen=args.headless)
+            check_exits_when_finished(source_dir, args.ui_test, args.headless)
+            generate_images(args.baseline_dir, args.ui_test, mock_conf=args.mock_conf, offscreen=args.headless,
+                            check_finished=not args.no_finish_check,
+                            allow_failed_steps=args.allow_failed_steps)
 
         if args.skip_candidate:
             print('Skipping candidate build and image generation...')
@@ -326,7 +447,9 @@ if __name__ == '__main__':
             print(f'\n=== Generate images for candidate "{candidate_ref}" in {args.candidate_dir} ===')
             git_checkout(candidate_ref)
             cmake_build(source_dir, args.candidate_dir, qt_dir, jobs=args.jobs)
-            generate_images(args.candidate_dir, args.ui_test, mock_conf=args.mock_conf, offscreen=args.headless)
+            check_exits_when_finished(source_dir, args.ui_test, args.headless)
+            generate_images(args.candidate_dir, args.ui_test, mock_conf=args.mock_conf, offscreen=args.headless,
+                            allow_failed_steps=args.allow_failed_steps)
 
         if git_current_branch_or_sha1() != original_ref:
             print('\n=== Restore original branch ===')

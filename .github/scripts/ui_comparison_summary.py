@@ -6,10 +6,10 @@
 '''
 Summarize the JSON results written by "uicompare --headless --output <file>".
 
-A raw difference count means nothing on its own, because two sweeps of the *same* build do not
-produce identical images. Pass --control-results with the comparison of two same-build sweeps and
-the summary reports that noise floor next to the result, and marks any screen whose difference is
-within the noise as not distinguishable from it.
+A raw difference count means nothing on its own, because two UI test runs of the *same* build do
+not produce identical images. Pass --control-results with the comparison of two same-build UI test
+runs and the summary reports that noise floor next to the result, and marks any screen whose
+difference is within the noise as not distinguishable from it.
 
 A Markdown summary is written to stdout, which the UI test workflow appends to the GitHub job
 summary. If --differences-dir is given, the baseline and candidate images of the screens that
@@ -21,6 +21,7 @@ left out are reported in the summary.
 import os
 import json
 import shutil
+import sys
 import argparse
 
 try:
@@ -60,9 +61,10 @@ def noise_floor(control):
     '''Return (differing screen count, total, worst MSE) for a same-build control comparison.'''
     results = control.get('results', [])
     differing = [r for r in results if r.get('status') != 'passed']
-    # Only real rendering differences count. A missing image or a size mismatch carries UI Compare's
-    # maximum error, which would make every real difference look like noise.
-    worst = max((r.get('mse', 0) for r in differing if not is_structural(r)), default=0.0)
+    # Take the worst over every comparable screen, including ones within the tolerance, so that
+    # variation below it still shows. A missing image or a size mismatch carries UI Compare's
+    # maximum error, which would make every real difference look like noise, so skip those.
+    worst = max((r.get('mse', 0) for r in results if not is_structural(r)), default=0.0)
     return len(differing), len(results), worst
 
 
@@ -75,9 +77,9 @@ def is_structural(result):
 def significant_names(report, control):
     '''Return the names of the differing screens that stand out from the same-build noise.
 
-    A screen is only worth a reviewer's time if it differs by more than two sweeps of one
-    unchanged build do. A screen that could not be compared (see is_structural()) counts unless
-    the control had the same problem with it, which would make that structural too.
+    A screen is reviewed first if it differs by more than two UI test runs of one unchanged build
+    do. A screen that could not be compared (see is_structural()) counts unless the control had the
+    same problem with it, which would make that structural too.
 
     With no control comparison there is nothing to calibrate against, so every difference counts.
     '''
@@ -85,7 +87,9 @@ def significant_names(report, control):
     if control is None:
         return {r['file_name'] for r in differing}
 
-    floor = noise_floor(control)[2]
+    # Each screen is judged against its own run-to-run variation, not the worst of any screen.
+    control_mse = {r['file_name']: r.get('mse', 0) for r in control.get('results', [])
+                   if not is_structural(r)}
     # Match on the status and error too, so that a different problem with the same screen is not
     # excused.
     control_structural = {
@@ -97,7 +101,7 @@ def significant_names(report, control):
         if is_structural(r):
             if (r['file_name'], r.get('status'), r.get('error', '')) not in control_structural:
                 names.add(r['file_name'])
-        elif r.get('mse', 0) > floor:
+        elif r.get('mse', 0) > control_mse.get(r['file_name'], 0.0):
             names.add(r['file_name'])
     return names
 
@@ -124,40 +128,96 @@ LABEL_HEIGHT = 18
 PANEL_GAP = 6
 
 
-def write_composite(baseline_path, candidate_path, destination):
-    '''Write a single "baseline | candidate | difference" image, so that a reviewer can see what
-    changed without opening and flicking between two files.
+def placeholder_panel(size, text):
+    '''Return a grey panel of the given size with text on it, for a panel that cannot be drawn.'''
+    panel = Image.new('RGB', size, (200, 200, 200))
+    ImageDraw.Draw(panel).text((8, 8), text, fill=(0, 0, 0))
+    return panel
 
-    The difference panel shows the candidate dimmed, with every differing pixel painted red.
-    Returns True if the composite was written.
-    '''
+
+def load_image(source):
+    '''Return (image, None), (None, None) if the file does not exist, or (None, reason) if it
+    cannot be decoded. The source is a path or a file object.'''
+    if isinstance(source, str) and not os.path.isfile(source):
+        return None, None
+    try:
+        # Close the file once decoded; a UI test run can have hundreds of differing screens.
+        with Image.open(source) as image:
+            # Keep alpha: UI Compare counts it in the error.
+            return image.convert('RGBA'), None
+    except (OSError, ValueError) as error:
+        return None, str(error)[:60]
+
+
+def write_composite(baseline_path, candidate_path, destination):
+    '''Write the composite_image() of two capture files. Returns True if it was written.'''
     if Image is None:
         return False
-    if not (os.path.isfile(baseline_path) and os.path.isfile(candidate_path)):
+    composite = composite_image(load_image(baseline_path), load_image(candidate_path))
+    if composite is None:
         return False
+    composite.save(destination)
+    return True
 
-    baseline = Image.open(baseline_path).convert('RGB')
-    candidate = Image.open(candidate_path).convert('RGB')
-    if baseline.size != candidate.size:
-        return False
 
-    # Paint the differing pixels red over a dimmed copy of the candidate.
-    difference = Image.eval(candidate.copy(), lambda v: 60 + v // 4)
-    mask = ImageChops.difference(baseline, candidate).convert('L').point(lambda v: 255 if v else 0)
-    difference.paste(Image.new('RGB', candidate.size, (255, 0, 0)), (0, 0), mask)
+def composite_image(baseline_result, candidate_result):
+    '''Return a single "baseline | candidate | difference" image, so that a reviewer can see what
+    changed without opening and flicking between two files. Each argument is a load_image() result.
 
-    panels = (baseline, candidate, difference)
+    The difference panel shows the candidate dimmed, with every differing pixel painted red. A
+    screen that is missing on one side, or whose two images differ in size, gets a grey panel
+    saying so in place of what cannot be drawn.
+    Returns None if neither image exists.
+    '''
+    baseline, baseline_error = baseline_result
+    candidate, candidate_error = candidate_result
+    if baseline is None and candidate is None and not (baseline_error or candidate_error):
+        return None
+
+    # Size the placeholders like the image that could be read, or a fixed size if neither could.
+    size = (baseline or candidate).size if (baseline or candidate) else (480, 272)
+    if baseline_error or candidate_error:
+        # Show what could be read; a broken image must not stop the other screens' composites.
+        if baseline is None:
+            baseline = placeholder_panel(size, f'unreadable:\n{baseline_error or "missing"}')
+        if candidate is None:
+            candidate = placeholder_panel(size, f'unreadable:\n{candidate_error or "missing"}')
+        difference = placeholder_panel(size, 'no difference:\nan image could not be read')
+    elif baseline is None:
+        baseline = placeholder_panel(size, 'missing:\nonly in the candidate')
+        difference = placeholder_panel(size, 'no difference:\nonly in the candidate')
+    elif candidate is None:
+        candidate = placeholder_panel(size, 'missing:\nonly in the baseline')
+        difference = placeholder_panel(size, 'no difference:\nonly in the baseline')
+    elif baseline.size != candidate.size:
+        difference = placeholder_panel(
+            candidate.size,
+            f'no difference:\nsize changed from\n{baseline.width}x{baseline.height} '
+            f'to {candidate.width}x{candidate.height}')
+    else:
+        # Paint the differing pixels red over a dimmed copy of the candidate.
+        difference = Image.eval(candidate.convert('RGB'), lambda v: 60 + v // 4)
+        # Mark a pixel if any channel differs, alpha included, as UI Compare does. Converting to
+        # luminance first would round small red or blue differences down to zero.
+        bands = ImageChops.difference(baseline.convert('RGBA'), candidate.convert('RGBA')).split()
+        mask = bands[0]
+        for band in bands[1:]:
+            mask = ImageChops.lighter(mask, band)
+        mask = mask.point(lambda v: 255 if v else 0)
+        difference.paste(Image.new('RGB', candidate.size, (255, 0, 0)), (0, 0), mask)
+
+    # The panels are shown without alpha.
+    panels = tuple(panel.convert('RGB') for panel in (baseline, candidate, difference))
     width = sum(p.width for p in panels) + PANEL_GAP * (len(panels) - 1)
-    composite = Image.new('RGB', (width, baseline.height + LABEL_HEIGHT), (255, 255, 255))
+    height = max(p.height for p in panels)
+    composite = Image.new('RGB', (width, height + LABEL_HEIGHT), (255, 255, 255))
     draw = ImageDraw.Draw(composite)
     x = 0
     for panel, label in zip(panels, COMPOSITE_LABELS):
         composite.paste(panel, (x, LABEL_HEIGHT))
         draw.text((x + 4, 4), label, fill=(0, 0, 0))
         x += panel.width + PANEL_GAP
-
-    composite.save(destination)
-    return True
+    return composite
 
 
 def copy_difference_images(results, baseline_dir, candidate_dir, differences_dir):
@@ -195,11 +255,10 @@ def markdown_summary(report, baseline_label, candidate_label, copied_count=None,
     if control is not None:
         control_count, control_total, control_worst = noise_floor(control)
         lines.append(
-            f'**Noise floor:** two sweeps of the baseline build, with no code change between them, '
-            f'differed on **{control_count} of {control_total}** screens '
-            f'(worst MSE {control_worst:.2f}). Image captures are not perfectly reproducible, so '
-            'treat that as the measurement error of the numbers below: a result of the same order '
-            'is not evidence of a UI change.'
+            f'**Noise floor:** two UI test runs of the baseline build, with no code change between '
+            f'them, differed on **{control_count} of {control_total}** screens '
+            f'(worst MSE {control_worst:.2f}). Each screen below is compared with its own '
+            'difference in those two UI test runs; a screen that did not vary there counts as changed.'
         )
         lines.append('')
     lines.append('| Result | Screens |')
@@ -221,21 +280,37 @@ def markdown_summary(report, baseline_label, candidate_label, copied_count=None,
     if control is not None:
         lines.append(
             f'**{len(significant)} of {len(differences)}** differing screens are larger than the '
-            'noise floor. Those are the ones worth reviewing; the rest cannot be told apart from '
-            'the run-to-run variation.'
+            'noise floor. Review those first; the rest are no larger than the variation one control '
+            'UI test run showed, which is a guide rather than a bound.'
         )
         lines.append('')
-    lines.append(
-        'Two artifacts hold the images, each screen as a `<screen>-compare.png` showing '
-        '**baseline | candidate | difference** side by side with the changed pixels in red, plus '
-        'the two originals:'
-    )
+    # Promise composites only when Pillow could build them.
+    if Image is not None:
+        lines.append(
+            'The images are in the artifacts listed below, each screen as a `<screen>-compare.png` '
+            'showing **baseline | candidate | difference** side by side with the changed pixels in '
+            'red, plus the originals. A screen that is missing on one side, or changed size, shows a '
+            'grey panel saying so where an image or the difference cannot be drawn:'
+        )
+    else:
+        lines.append('The images are in the artifacts listed below, as the baseline and candidate '
+                     'originals of each screen:')
     lines.append('')
-    lines.append(
-        '* `ui-image-differences-above-noise` - only the screens that stand out from the noise. '
-        'Start here.'
-    )
-    lines.append('* `ui-image-differences` - every differing screen, including the ones within the noise.')
+    # Name the above-noise artifact only when it holds something; the workflow skips it otherwise.
+    # Without a control UI test run there is no noise floor, so every differing screen counts.
+    if control is None:
+        lines.append('* `ui-image-differences` - every differing screen. There was no control UI '
+                     'test run, so there is no noise floor to filter them by.')
+    else:
+        if significant:
+            lines.append(
+                '* `ui-image-differences-above-noise` - only the screens that stand out from the '
+                'noise. Start here.'
+            )
+        else:
+            lines.append('* No screen stands out from the noise, so there is no above-noise artifact.')
+        lines.append('* `ui-image-differences` - every differing screen, including the ones within '
+                     'the noise.')
     lines.append('')
     lines.append(
         'GitHub does not render images embedded in a job summary, so they cannot be shown inline '
@@ -251,7 +326,6 @@ def markdown_summary(report, baseline_label, candidate_label, copied_count=None,
             'The artifacts hold the baseline and candidate images only.'
         )
         lines.append('')
-    control_worst = noise_floor(control)[2] if control is not None else None
     lines.append('| Screen | Status | Mean squared error |')
     lines.append('| --- | --- | ---: |')
     for result in differences[:MAX_LISTED_DIFFERENCES]:
@@ -262,9 +336,9 @@ def markdown_summary(report, baseline_label, candidate_label, copied_count=None,
             error = result.get('error') or '-'
         else:
             error = f'{mse:.2f}'
-        # A difference no larger than the worst same-build difference cannot be told apart from
-        # the noise, so say so rather than presenting it as a change.
-        if control_worst is not None and result['file_name'] not in significant:
+        # A difference no larger than this screen's own same-build difference cannot be told apart
+        # from the noise, so say so rather than presenting it as a change.
+        if control is not None and result['file_name'] not in significant:
             error += ' (within noise)'
         lines.append(f'| {result["file_name"]} | {STATUS_LABELS.get(status, status)} | {error} |')
     if len(differences) > MAX_LISTED_DIFFERENCES:
@@ -295,7 +369,7 @@ if __name__ == '__main__':
     parser.add_argument('--above-noise-dir',
                         help='If set, copy the images of only the screens that exceed the noise floor into this directory')
     parser.add_argument('--control-results',
-                        help='The JSON results of comparing two same-build sweeps, used to report the noise floor')
+                        help='The JSON results of comparing two same-build UI test runs, used to report the noise floor')
     parser.add_argument('--max-differences', type=int, default=DEFAULT_MAX_COPIED_DIFFERENCES,
                         help=f'The maximum number of screens to copy into --differences-dir. Default: {DEFAULT_MAX_COPIED_DIFFERENCES}')
     args = parser.parse_args()
@@ -304,7 +378,9 @@ if __name__ == '__main__':
         report = json.load(results_file)
 
     control = None
-    if args.control_results and os.path.isfile(args.control_results):
+    if args.control_results and not os.path.isfile(args.control_results):
+        sys.exit(f'Error: the control results file {args.control_results} does not exist')
+    if args.control_results:
         with open(args.control_results, encoding='utf-8') as control_file:
             control = json.load(control_file)
 

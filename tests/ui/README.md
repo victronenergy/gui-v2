@@ -125,7 +125,7 @@ Offscreen is also the more reproducible of the two: two offscreen runs of the sa
 
 Two things follow when reading a failed run:
 
-* If a run ends after far fewer steps than usual, suspect this before suspecting the change under test. Offscreen, a healthy run of `smoke/generic-capture` on the `maximal` mock configuration completes 4148 steps with 0 failures, and `smoke/mock-maximal` 6198. Repeated runs of an unchanged configuration have scored anywhere between 7 and a full sweep purely from this. Re-run before concluding anything, and re-run each arm at least twice when bisecting - this noise is easily mistaken for a real result, and has already produced one confident but wrong bisect.
+* If a run ends after far fewer steps than usual, suspect this before suspecting the change under test. Offscreen, a healthy run of `smoke/generic-capture` on the `maximal` mock configuration completes 4148 steps with 0 failures, and `smoke/mock-maximal` 6198. Repeated runs of an unchanged configuration have scored anywhere between 7 and a full run purely from this. Re-run before concluding anything, and re-run each arm at least twice when bisecting - this noise is easily mistaken for a real result, and has already produced one confident but wrong bisect.
 * A single `Step timed out!` is normally followed by a cascade of `Callable returned false!` and `mouseClick(): invalid item!` failures. That is one stall poisoning the rest of the test case, not several distinct problems. Note also that `cleanup()` runs between test functions but not between test *files*, so a stall in one test file can fail the file that follows it; check a test on its own before blaming it.
 
 
@@ -182,7 +182,7 @@ finishes, the result is printed to stdout (or stderr, if any step failed) regard
 configured logging level:
 
 ```
-UI test 'smoke/mock-maximal' PASSED: All tests finished: 1170 steps passed, 0 steps failed, in 5m 12s
+UI test 'smoke/mock-maximal' PASSED: All tests finished: 1170 steps passed, 0 steps failed, 0 runtime QML errors, in 5m 12s
 ```
 
 This makes the UI test usable as a quick smoke test of the UI, for example from a CI job.
@@ -195,6 +195,8 @@ machine without a display, with or without `--ui-test-headless`.
 
 If the test configuration sets `ExitWhenFinished`, gui-v2 exits when the tests are finished, with a
 non-zero exit code if any test step failed. This applies whether or not `--ui-test-headless` is set.
+Runtime QML errors also give a non-zero exit code, but are counted only in target-page mode; a
+configured test such as `smoke/mock-maximal` always reports 0 of them.
 
 
 ## Continuous integration
@@ -204,22 +206,26 @@ The `.github/workflows/run-ui-tests.yml` workflow runs these tests on every pull
 * the `UI smoke test` job runs `smoke/mock-maximal` with `--ui-test-headless`, and fails if any
   test step failed.
 * the `UI image comparison` job captures the images of the pull request and of the commit it is
-  based on, and compares the two image sets with `tools/uicompare` in headless mode. Differences do
-  not fail the job - a pull request may change the UI on purpose - but they are reported in the job
-  summary, and the images that differ are uploaded as a workflow artifact for review. The job is
-  skipped while the pull request is a draft, and runs when it is marked ready for review.
+  based on, and compares the two image sets with `tools/uicompare` in headless mode. A UI test run
+  that does not finish, or has a failed step, fails the job: a failed step skips the rest of a
+  recursive page capture, so the image set would be incomplete. Differences do not fail the job -
+  a pull request may change the UI on purpose - but they are reported in the job summary, and the
+  images that differ are uploaded as a workflow artifact for review. The job is skipped while
+  the pull request is a draft, and runs when it is marked ready for review.
 
-  Two image artifacts are produced: `ui-image-differences-above-noise` holds only the screens that
-  differ by more than the noise floor (usually a handful), and `ui-image-differences` holds every
-  differing screen. Each screen appears as a `<screen>-compare.png` showing baseline, candidate and
-  the highlighted difference side by side, plus the two originals. GitHub strips images embedded in
+  Up to two image artifacts are produced: `ui-image-differences` holds every differing screen, and
+  `ui-image-differences-above-noise` holds only the screens that differ by more than the noise
+  floor (usually a handful), so it is absent when none do. Each screen appears as a `<screen>-compare.png` showing baseline, candidate and
+  the highlighted difference side by side, plus the originals; a missing or resized screen shows a
+  grey panel saying so in place of what cannot be drawn. At most 200 screens are copied, and an
+  artifact with nothing in it is not uploaded. GitHub strips images embedded in
   a job summary, so they cannot be shown inline in the summary itself.
 
-  The job also sweeps the baseline build a second time and compares the two baseline sweeps with
-  each other. Image captures are not perfectly reproducible, so that same-build comparison is the
-  measurement error of the real one; the job summary reports it as a noise floor, and marks any
-  screen whose difference is no larger than it. A difference count on its own cannot be told apart
-  from noise, so do not read one without the noise floor beside it.
+  The job also runs the UI test on the baseline build a second time and compares the two baseline
+  UI test runs with each other. Image captures are not perfectly reproducible, so that same-build
+  comparison is the measurement error of the real one; the job summary reports it as a noise floor,
+  and marks any screen whose difference is no larger than it. A difference count on its own cannot
+  be told apart from noise, so do not read one without the noise floor beside it.
 
 To do the same comparison locally, use `tools/ui_capture_and_compare.py`, which builds two
 revisions and shows the differences in the UI Compare tool.
@@ -342,7 +348,7 @@ Component {
 }
 ```
 
-Those pages *are* captured by the sweep - only the url bookkeeping cannot see them. In a `smoke/generic-capture` run against `maximal`, 345 of the 848 capture steps logged no url, 337 of them nested pages pushed this way (the rest are the main view's own screens, which are not on the page stack at all). So an empty `comm` output means "every page that is pushed by url was reached", which is a much weaker statement than "every page in the UI was reached". Read the missing entries it does report, but do not treat the empty case as proof of full coverage.
+Those pages *are* captured by the UI test run - only the url bookkeeping cannot see them. In a `smoke/generic-capture` run against `maximal`, 345 of the 848 capture steps logged no url, 337 of them nested pages pushed this way (the rest are the main view's own screens, which are not on the page stack at all). So an empty `comm` output means "every page that is pushed by url was reached", which is a much weaker statement than "every page in the UI was reached". Read the missing entries it does report, but do not treat the empty case as proof of full coverage.
 
 See also the `--mock-coverage` option, described in `data/mock/conf/README.md`, which reports the individual values that the UI asked for but that the mock configuration does not provide.
 

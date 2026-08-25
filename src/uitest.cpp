@@ -201,7 +201,7 @@ void UiTest::loadConfiguration(const UiTestConfiguration &conf)
 		if (!mockConfiguration.isEmpty() && !mockManager->loadConfiguration(mockConfiguration)) {
 			// Nothing else will load a configuration: main() skips the default because this test
 			// names one. Without this the test would run against an empty mock backend, and a
-			// capture sweep would happily photograph a thousand blank screens and report no
+			// UI test run would happily photograph a thousand blank screens and report no
 			// failures.
 			qCFatal(venusGuiTest) << "UI test" << conf.dirName()
 					<< "specifies a mock configuration that could not be loaded:" << mockConfiguration;
@@ -245,6 +245,15 @@ bool UiTest::isHeadless() const
 	return m_headless;
 }
 
+bool UiTest::addCaptureName(const QString &name)
+{
+	if (m_captureNames.contains(name)) {
+		return false;
+	}
+	m_captureNames.insert(name);
+	return true;
+}
+
 void UiTest::start()
 {
 	if (m_status != Ready) {
@@ -258,6 +267,7 @@ void UiTest::start()
 
 	qCInfo(venusGuiTest) << "Starting UI tests...";
 	setTargetPageWarningMonitoringEnabled(isTargetPageMode());
+	m_captureNames.clear();
 
 	if (m_headless) {
 		// No images are saved, so there is no image directory to prepare.
@@ -367,16 +377,14 @@ void UiTest::startNextTestCase()
 		setTargetPageWarningMonitoringEnabled(false);
 
 		const int exitCode = UiTestUtils::exitCodeForFailures(m_failCount, m_runtimeQmlErrorCount);
-		if (m_headless) {
-			// Report the result on stdout/stderr as well, so that it is visible regardless of the
-			// logging configuration, e.g. when this is run as a smoke test from a CI pipeline.
-			const QString summaryText = QStringLiteral("UI test '%1' %2: %3")
-					.arg(m_relativeTestDir)
-					.arg(exitCode != 0 ? QStringLiteral("FAILED") : QStringLiteral("PASSED"))
-					.arg(resultText);
-			std::ostream &stream = exitCode != 0 ? std::cerr : std::cout;
-			stream << qPrintable(summaryText) << std::endl;
-		}
+		// Print the result whatever the logging setting.
+		// CI looks for this line to know that a UI test run ran to the end.
+		const QString summaryText = QStringLiteral("UI test '%1' %2: %3")
+				.arg(m_relativeTestDir)
+				.arg(exitCode != 0 ? QStringLiteral("FAILED") : QStringLiteral("PASSED"))
+				.arg(resultText);
+		std::ostream &stream = exitCode != 0 ? std::cerr : std::cout;
+		stream << qPrintable(summaryText) << std::endl;
 
 		setStatus(Finished);
 		if (exitWhenFinished()) {

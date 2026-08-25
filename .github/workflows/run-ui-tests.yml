@@ -12,14 +12,14 @@
 #   images that differ are uploaded as an artifact for review. It is skipped while the pull request
 #   is a draft, and runs when the pull request is marked ready for review.
 #
-#   The baseline is swept twice, and the two baseline sweeps are compared with each other. Image
-#   captures are not perfectly reproducible, so that same-build comparison is the measurement error
-#   of the real one, and the job summary reports it alongside the result. Without it a difference
-#   count cannot be told apart from noise.
+#   The baseline is run twice, and the two baseline UI test runs are compared with each other.
+#   Image captures are not perfectly reproducible, so that same-build comparison is the measurement
+#   error of the real one, and the job summary reports it alongside the result. Without it a
+#   difference count cannot be told apart from noise.
 #
-# "ui-image-comparison" builds gui-v2 twice and sweeps it three times, so it is by far the more
-# expensive of the two. To run it only on request instead of on every pull request, add a label condition to the
-# job, e.g. replace its "if" with:
+# "ui-image-comparison" builds gui-v2 twice and runs the UI test three times, so it is by far the
+# more expensive of the two. To run it only on request instead of on every pull request, add a label
+# condition to the job, e.g. replace its "if" with:
 #   if: contains(github.event.pull_request.labels.*.name, 'ui-comparison')
 # and add "labeled" to the pull_request types below, so that adding the label starts it.
 #
@@ -55,13 +55,13 @@ env:
   BUILD_TYPE: Release
   # The UI test to run, as a directory relative to "tests/ui".
   UI_TEST: ${{ inputs.ui_test || 'smoke/mock-maximal' }}
-  # The MSE error tolerance used when comparing two captured images. Measured on this sweep, from
+  # The MSE error tolerance used when comparing two captured images. Measured on this UI test, from
   # two runs of one unchanged build: 1153 of 1171 screens are pixel-identical, and the largest
-  # purely-cosmetic difference is 0.34 (antialiasing on rounded card edges). Real UI changes measure
-  # 26-120. 0.5 sits well clear of both.
+  # purely-cosmetic difference is 0.34 (antialiasing on rounded card edges). A one-letter label change
+  # measured 2.11, so 0.5 sits between the two.
   # A handful of screens vary for reasons that are not rendering at all - the "Start page" setting
   # resolves to a different value between runs - and no tolerance fixes those; that is what the
-  # control sweep below is for, and the job summary marks them as within the noise.
+  # control UI test run below is for, and the job summary marks them as within the noise.
   ERROR_TOLERANCE: "0.5"
 
 jobs:
@@ -85,13 +85,38 @@ jobs:
           ${{ steps.qt.outputs.qtdir }}/bin/qt-cmake -G Ninja -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}} -S . -B build
           cmake --build build --target venus-gui-v2 --parallel $(nproc)
 
+      - name: Check the UI test exits when finished
+        # A test that does not set "ExitWhenFinished" keeps gui-v2 running after the last step, so
+        # this job would only stop at its timeout. Reject it now instead.
+        run: |
+          conf="tests/ui/$UI_TEST/$(basename "$UI_TEST").json"
+          if [ ! -f "$conf" ]; then
+            echo "::error::No UI test configuration at $conf."
+            exit 1
+          fi
+          if ! jq -e '.ExitWhenFinished == true' "$conf" > /dev/null; then
+            echo "::error::$conf does not set \"ExitWhenFinished\": true, so gui-v2 would not exit after the test."
+            exit 1
+          fi
+
       - name: Run the UI smoke test
         working-directory: build
         # 'QT_QPA_PLATFORM=offscreen' is needed to run on the headless CI server.
         # '--mock' selects mock data even when the test names no MockConfiguration.
         # '--ui-test-headless' skips saving and comparing the captured images. gui-v2 exits with a
-        # non-zero code if any test step failed.
-        run: QT_QPA_PLATFORM=offscreen ./bin/venus-gui-v2 --mock --ui-test "${{env.UI_TEST}}" --ui-test-headless
+        # non-zero code if any test step failed. Runtime QML errors count only in target-page mode
+        # (--ui-test=<page>), not in a configured UI test run such as this one.
+        # UI_TEST is read from the environment, not pasted into the script, because it can come
+        # from the workflow_dispatch input.
+        # Exit code 0 alone does not prove the test finished, as an early quit also exits 0, so also
+        # require the line only a finished run prints.
+        run: |
+          set -o pipefail
+          QT_QPA_PLATFORM=offscreen ./bin/venus-gui-v2 --mock --ui-test "$UI_TEST" --ui-test-headless 2>&1 | tee ../smoke.log
+          if ! grep -Eq "All tests finished: [0-9]+ steps passed" ../smoke.log; then
+            echo "::error::The UI smoke test exited without finishing; not every screen was opened."
+            exit 1
+          fi
 
   ui-image-comparison:
     name: UI image comparison
@@ -114,6 +139,9 @@ jobs:
           submodules: recursive
           path: baseline
 
+      # Installs the Qt version from the pull request's "scripts/.env", which also builds the
+      # baseline. A pull request that changes the Qt version therefore compares both sides with the
+      # new Qt, so the comparison does not show what the Qt change itself does to the UI.
       - name: Set up Qt
         id: qt
         uses: ./.github/actions/setup-qt
@@ -125,20 +153,19 @@ jobs:
 
       - name: Capture UI images (baseline)
         working-directory: build-baseline
-        # A failing test step is reported by the "ui-smoke-test" job, so do not fail here; the
-        # images that were captured before the failure are still worth comparing.
+        # The script fails the job if the UI test run does not finish or a step fails, as either
+        # leaves a truncated image set that would turn every missing screen into a reported
+        # difference.
         run: |
-          QT_QPA_PLATFORM=offscreen ./bin/venus-gui-v2 --mock --ui-test "${{env.UI_TEST}}" \
-            || echo "::warning::The baseline UI test reported failures, so its image set may be incomplete."
+          "$GITHUB_WORKSPACE/.github/scripts/run_ui_test.sh" baseline ../ui-test-baseline.log "$GITHUB_WORKSPACE/baseline"
 
-      - name: Capture UI images again (baseline control sweep)
+      - name: Capture UI images again (baseline control UI test run)
         working-directory: build-baseline
-        # A second sweep of the same build. Comparing it against the first measures how much the
-        # captures vary from run to run, with no code change involved.
+        # A second UI test run of the same build. Comparing it against the first measures how much
+        # the captures vary from run to run, with no code change involved.
         run: |
           mv image-captures ../image-captures-control
-          QT_QPA_PLATFORM=offscreen ./bin/venus-gui-v2 --mock --ui-test "${{env.UI_TEST}}" \
-            || echo "::warning::The baseline control sweep reported failures, so the noise floor may be understated."
+          "$GITHUB_WORKSPACE/.github/scripts/run_ui_test.sh" "baseline control" ../ui-test-control.log "$GITHUB_WORKSPACE/baseline"
 
       - name: Build gui-v2 (candidate)
         run: |
@@ -148,8 +175,7 @@ jobs:
       - name: Capture UI images (candidate)
         working-directory: build-candidate
         run: |
-          QT_QPA_PLATFORM=offscreen ./bin/venus-gui-v2 --mock --ui-test "${{env.UI_TEST}}" \
-            || echo "::warning::The candidate UI test reported failures, so its image set may be incomplete."
+          "$GITHUB_WORKSPACE/.github/scripts/run_ui_test.sh" candidate ../ui-test-candidate.log "$GITHUB_WORKSPACE"
 
       - name: Build UI Compare
         run: |
@@ -163,9 +189,24 @@ jobs:
         # directory. It exits with a non-zero code if the image sets are not equivalent, which is
         # recorded here rather than failing the job.
         run: |
-          # First the control: the two sweeps of the unchanged baseline build.
+          # First the control: the two UI test runs of the unchanged baseline build.
           mv ../image-captures-control image-captures-baseline
           mv ../build-baseline/image-captures image-captures-candidate
+
+          # Every UI test run is known to have finished (see run_ui_test.sh), so the counts only need
+          # to be non-zero. A pull request may add or remove screens, so a count difference only
+          # warns.
+          baseline_count=$(find image-captures-baseline -name '*.png' | wc -l)
+          control_count=$(find image-captures-candidate -name '*.png' | wc -l)
+          candidate_count=$(find ../build-candidate/image-captures -name '*.png' | wc -l)
+          echo "Captured screens: baseline=$baseline_count control=$control_count candidate=$candidate_count"
+          if [ "$baseline_count" -eq 0 ] || [ "$control_count" -eq 0 ] || [ "$candidate_count" -eq 0 ]; then
+            echo "::error::A UI test run captured no screens, so there is nothing to compare."
+            exit 1
+          fi
+          if [ "$candidate_count" -ne "$baseline_count" ]; then
+            echo "::warning::The candidate captured $candidate_count screens against $baseline_count in the baseline. Check the screens listed as only in one set."
+          fi
           set +e
           ./bin/uicompare --headless \
               --error-tolerance "${{env.ERROR_TOLERANCE}}" \
@@ -194,6 +235,10 @@ jobs:
 
       - name: Report the comparison results
         working-directory: build-uicompare
+        # The candidate is the merge commit that was checked out (GITHUB_SHA), not the branch head.
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         # Pillow is used to build the "baseline | candidate | difference" composites. Install it
         # with pip, into whichever interpreter "python3" resolves to: earlier steps put a Python
         # from the hosted toolcache ahead of the system one, so an apt-installed python3-pil is
@@ -202,10 +247,12 @@ jobs:
         run: |
           python3 -m pip install --quiet --disable-pip-version-check pillow
           python3 -c "import PIL; print('Pillow', PIL.__version__)"
+          # Fail the step if the summary script fails, not only if tee does.
+          set -o pipefail
           python3 "$GITHUB_WORKSPACE/.github/scripts/ui_comparison_summary.py" \
               ui-comparison-results.json \
-              --baseline-label "${{ github.event.pull_request.base.sha }}" \
-              --candidate-label "${{ github.sha }}" \
+              --baseline-label "$BASE_SHA" \
+              --candidate-label "$GITHUB_SHA (merge of $HEAD_SHA)" \
               --control-results ui-control-results.json \
               --differences-dir image-differences \
               --above-noise-dir image-differences-above-noise \
@@ -224,11 +271,11 @@ jobs:
             build-uicompare/ui-control-results.json
           if-no-files-found: warn
 
-      # The screens worth a reviewer's time: those that differ by more than two sweeps of the
+      # The screens worth a reviewer's time: those that differ by more than two UI test runs of the
       # unchanged baseline do. Usually a handful of files rather than hundreds.
       - name: Upload the images that differ by more than the noise
         uses: actions/upload-artifact@v4
-        if: steps.compare.outputs.differences == 'true'
+        if: ${{ !cancelled() && steps.compare.outputs.differences == 'true' }}
         with:
           name: ui-image-differences-above-noise
           path: build-uicompare/image-differences-above-noise
@@ -237,7 +284,7 @@ jobs:
 
       - name: Upload every image that differs
         uses: actions/upload-artifact@v4
-        if: steps.compare.outputs.differences == 'true'
+        if: ${{ !cancelled() && steps.compare.outputs.differences == 'true' }}
         with:
           name: ui-image-differences
           path: build-uicompare/image-differences
