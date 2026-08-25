@@ -302,8 +302,13 @@ void CaptureAndCompareStep::finalize()
 
 	if (UiTest::create()->isHeadless()) {
 		// In headless mode the capture is not saved or compared, so only check that it worked.
+		// Also fail a reused capture name, as a real UI test run does, so the smoke test catches it.
 		if (m_lastCapture.isNull()) {
 			finish(false, QStringLiteral("grabWindow() returned a null image"));
+		} else if (m_filePrefix.isEmpty()) {
+			finish(false, QStringLiteral("Cannot determine capture image name"));
+		} else if (!UiTest::create()->addCaptureName(m_filePrefix)) {
+			finish(false, QStringLiteral("Another file has already been captured with this name: '%1'").arg(m_filePrefix));
 		} else {
 			finish(true);
 		}
@@ -318,12 +323,10 @@ void CaptureAndCompareStep::finalize()
 		return;
 	}
 
-	static QSet<QString> capturedFileNames;
-	if (capturedFileNames.contains(captureFileName)) {
+	if (!UiTest::create()->addCaptureName(captureFileName)) {
 		finish(false, QStringLiteral("Another file has already been captured with this name: '%1'").arg(captureFileName));
 		return;
 	}
-	capturedFileNames.insert(captureFileName);
 
 	if (QFile::exists(captureFileName)) {
 		// There is a previous capture for this image.

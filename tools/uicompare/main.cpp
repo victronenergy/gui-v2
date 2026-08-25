@@ -115,8 +115,9 @@ static int runHeadless(QCoreApplication *app, const QString &outputPath, qreal e
 			QJsonDocument doc(jsonRoot);
 			// QSaveFile reports a failed flush too, which QFile::close() does not.
 			QSaveFile file(outputPath);
+			const QByteArray json = doc.toJson(QJsonDocument::Indented);
 			if (file.open(QIODevice::WriteOnly)
-					&& file.write(doc.toJson(QJsonDocument::Indented)) >= 0
+					&& file.write(json) == json.size()
 					&& file.commit()) {
 				qDebug() << "Results written to" << QFileInfo(outputPath).absoluteFilePath();
 			} else {

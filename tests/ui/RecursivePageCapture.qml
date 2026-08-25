@@ -23,7 +23,7 @@ QtObject {
 	// engine: at 255 redundant internal-class transitions QV4 rebuilds the class but reuses the
 	// property index it computed before the rebuild, and writes through a null memberData
 	// (QTBUG-147153, fixed upstream by qtdeclarative 624e90bb5, not in any released 6.8/6.9/6.10).
-	// A sweep churns these keys hundreds of times per run, which segfaulted roughly one run in
+	// A UI test run churns these keys hundreds of times, which segfaulted roughly one run in
 	// four. A Map keys on object identity and never takes that path.
 	property var lastClickedViewItems: new Map()
 

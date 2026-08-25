@@ -36,12 +36,20 @@ jobs:
         id: qt
         uses: ./.github/actions/setup-qt
 
+      # tst_uicomparisonsummary needs Pillow for its composite image tests, and skips them without
+      # it. Install it into the "python3" on the PATH, and point CMake at that same interpreter.
+      - name: Install Pillow
+        run: |
+          python3 -m pip install --quiet --disable-pip-version-check pillow
+          python3 -c "import PIL; print('Pillow', PIL.__version__)"
+
       - name: Configure CMake
         # Configure CMake in a 'build' subdirectory. `CMAKE_BUILD_TYPE` is only required if you are using a single-configuration generator such as make.
         # See https://cmake.org/cmake/help/latest/variable/CMAKE_BUILD_TYPE.html?highlight=cmake_build_type
         run: |
           mkdir build && cd build
-          ${{ steps.qt.outputs.qtdir }}/bin/qt-cmake -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}} -DGUI_V2_BUILD=OFF ..
+          ${{ steps.qt.outputs.qtdir }}/bin/qt-cmake -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}} -DGUI_V2_BUILD=OFF \
+              -DPython3_EXECUTABLE="$(command -v python3)" ..
 
       - name: Build unit tests
         run: |
@@ -51,5 +59,6 @@ jobs:
       - name: Run unit test
         run: |
           cd build
-          # The following line needs 'QT_QPA_PLATFORM=offscreen' in order to run on the headless CI server
-          QT_DEBUG_PLUGINS=1 QT_QPA_PLATFORM=offscreen ctest --rerun-failed --output-on-failure
+          # The following line needs 'QT_QPA_PLATFORM=offscreen' in order to run on the headless CI server.
+          # Run every test, so the job never depends on an earlier run's failure list.
+          QT_DEBUG_PLUGINS=1 QT_QPA_PLATFORM=offscreen ctest --output-on-failure

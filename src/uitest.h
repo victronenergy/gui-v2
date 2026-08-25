@@ -93,9 +93,13 @@ public:
 
 	// In headless mode, captured images are not saved or compared; the test steps are run as a
 	// quick smoke test, and the results are printed to stdout/stderr.
-	// This must be set before loadConfiguration() is called.
+	// This must be set before start() is called.
 	void setHeadless(bool headless);
 	bool isHeadless() const;
+
+	// Records a capture name for this run. Returns false if it was already used, so a step can
+	// fail rather than overwrite another screen's capture.
+	bool addCaptureName(const QString &name);
 
 	Status status() const;
 	int testCaseCount() const;
@@ -130,6 +134,7 @@ private:
 	QSet<QString> m_recordedQmlWarnings;
 	QMetaObject::Connection m_qmlWarningsConnection;
 	bool m_headless = false;
+	QSet<QString> m_captureNames;
 };
 
 }

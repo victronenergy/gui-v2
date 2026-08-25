@@ -79,7 +79,7 @@ The tool provides a side-by-side visual interface showing differences, with pass
 Run it with `--headless` to compare the image sets without showing the UI. In that mode it prints a summary, optionally writes the per-image results to a JSON file with `--output`, and exits with a non-zero code if the two image sets are not equivalent:
 
 ```bash
-./bin/uicompare --headless --error-tolerance 10.0 --output ui-comparison-results.json
+./bin/uicompare --headless --error-tolerance 0.5 --output ui-comparison-results.json
 ```
 
 `tools/ui_capture_and_compare.py` automates the whole sequence: it builds a baseline and a candidate revision, captures an image set with each, and then runs the comparison tool.
@@ -134,9 +134,9 @@ When the test configuration sets `ExitWhenFinished`, gui-v2 exits with a non-zer
 
 For changes that intentionally modify the UI appearance, update the baseline images after confirming the new captures are correct.
 
-`.github/workflows/run-ui-tests.yml` runs both halves of this on every pull request: a headless smoke test that fails if any test step failed, and an image comparison of the pull request against the commit it is based on. The image comparison is skipped while the pull request is a draft, and runs when it is marked ready for review. Image differences do not fail the workflow; they are reported in the job summary, and the images that differ are uploaded as a workflow artifact.
+`.github/workflows/run-ui-tests.yml` runs both halves of this on every pull request: a headless smoke test that fails if any test step failed, and an image comparison of the pull request against the commit it is based on. The image comparison is skipped while the pull request is a draft, and runs when it is marked ready for review. A UI test run that does not finish, or has a failed step, fails it, because its image set would be incomplete. Image differences do not fail the workflow; they are reported in the job summary, and the images that differ are uploaded as a workflow artifact.
 
-Captures are not perfectly reproducible, so the workflow also sweeps the baseline build twice and compares those two sweeps with each other. That same-build result is the measurement error of the real comparison, and the job summary reports it as a noise floor. Do the same locally before concluding that a difference is real: capture a control set from the unchanged code and compare it, rather than comparing a single pair of runs.
+Captures are not perfectly reproducible, so the workflow also runs the UI test on the baseline build twice and compares those two UI test runs with each other. That same-build result is the measurement error of the real comparison, and the job summary reports it as a noise floor. Do the same locally before concluding that a difference is real: capture a control set from the unchanged code and compare it, rather than comparing a single pair of runs.
 
 ## Test configuration
 

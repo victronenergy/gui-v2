@@ -88,6 +88,10 @@ if (Python3_Interpreter_FOUND)
         COMMAND ${Python3_EXECUTABLE} -B -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/moduledependencies -p "test_*.py")
     add_test(NAME tst_themepruner
         COMMAND ${Python3_EXECUTABLE} -B -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/themepruner -p "test_*.py")
+    add_test(NAME tst_uicomparisonsummary
+        COMMAND ${Python3_EXECUTABLE} -B -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/uicomparisonsummary -p "test_*.py")
+    add_test(NAME tst_uicaptureandcompare
+        COMMAND ${Python3_EXECUTABLE} -B -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/uicaptureandcompare -p "test_*.py")
     # Lets tst_plugincompiler run qmllint on the example custom branding plugins, against the
     # Victron.Branding module in the build directory.
     if (TARGET Qt6::qmllint)
