@@ -201,7 +201,7 @@ UiTestCase {
 		return findClickableParent(item) || findClickableChild(item)
 	}
 
-	// Find a clickable item matching any route-step candidate value.
+	// Side-effect-free: do not scroll or forceLayout. Used from WaitUntil.
 	function _findClickTarget(parent, step) {
 		const candidates = (step.values && step.values.length > 0) ? step.values : []
 		for (let i = 0; i < candidates.length; ++i) {
@@ -211,6 +211,47 @@ UiTestCase {
 			}
 		}
 		return null
+	}
+
+	function _currentPageListView() {
+		const page = Global.mainView ? Global.mainView.currentPage : null
+		return page ? findObject(page, {}, "BaseListView") : null
+	}
+
+	function _currentPageListViewHasDelegate() {
+		const listView = _currentPageListView()
+		return !!(listView && listView.count > 0 && listView.itemAtIndex(0))
+	}
+
+	// Off-screen ListItemComponentModel rows are not built until they have been in view.
+	// Only the current page's BaseListView is scrolled, and only when clicking, not while waiting.
+	// Search each instantiated row recursively: some delegates are a SettingsColumn (or
+	// similar) whose clickable rows are descendants, not the top-level item.
+	function _findClickTargetInCurrentPageListView(step) {
+		const listView = _currentPageListView()
+		if (!listView)
+			return null
+		for (let i = 0; i < listView.count; ++i) {
+			let item = listView.itemAtIndex(i)
+			if (!item) {
+				listView.positionViewAtIndex(i, ListView.Contain)
+				if (listView.forceLayout)
+					listView.forceLayout()
+				item = listView.itemAtIndex(i)
+			}
+			if (!item)
+				continue
+			const found = _findClickTarget(item, step)
+			if (found)
+				return found
+		}
+		return null
+	}
+
+	function _resolveClickTarget(step) {
+		return _findClickTarget(Global.mainView.currentPage, step)
+			|| _findClickTargetInCurrentPageListView(step)
+			|| _findClickTarget(Global.mainView, step)
 	}
 
 	// Recursively find an item whose icon.source matches the given value.
@@ -378,6 +419,27 @@ UiTestCase {
 		}
 
 		const step = routeSteps[index]
+		const candidates = (step.values && step.values.length > 0)
+			? step.values.join(" | ")
+			: "<none>"
+
+		// ListItemComponent rows are created on ListView polish, after !animating. Do not scroll here:
+		// WaitUntil polls every 16ms and must not mutate other pages' lists.
+		// If the page does not have a list view, then we don't need to wait for it to settle.
+		addStep(UiTestStep.WaitUntil, {
+			callable: ()=> !!_findClickTarget(Global.mainView.currentPage, step)
+				|| _currentPageListViewHasDelegate()
+				|| !_currentPageListView(),
+			message: "Waiting for route click target: %1 (type: %2)".arg(candidates).arg(step.type),
+		})
+		runSteps(_clickResolvedTarget, [index])
+	}
+
+	function _clickResolvedTarget(index) {
+		const step = routeSteps[index]
+		const candidates = (step.values && step.values.length > 0)
+			? step.values.join(" | ")
+			: "<none>"
 		const isLastStep = index === routeSteps.length - 1
 		const stackStep = step.verify !== "type"
 			&& !!step.expectedPage
@@ -390,57 +452,41 @@ UiTestCase {
 		// visible. That passed a route whose activation control was dead.
 		// Portrait BriefSidePanel has no click step. An already-selected
 		// Levels tab still has a label, so the click runs.
-		const target = _findClickTarget(Global.mainView.currentPage, step)
+		const target = _resolveClickTarget(step)
 		if (!target) {
-			// Fall back to searching the full mainView (for StatusBar buttons, etc.)
-			const fallbackTarget = _findClickTarget(Global.mainView, step)
-			if (!fallbackTarget) {
-				const candidates = (step.values && step.values.length > 0)
-					? step.values.join(" | ")
-					: "<none>"
-				if (step.verify === "type" && step.expectedPage && _targetIsShown(step.expectedPage)) {
-					addStep(UiTestStep.Abort, {
-						passed: false,
-						message: "ShownType '%1' is already visible, but its click target is missing (%2, screenSize: %3)"
-							.arg(step.expectedPage)
-							.arg(candidates)
-							.arg(_screenSizeName()),
-					})
-					runSteps()
-					return
-				}
-				if (step.verify === "type") {
-					_skipRouteStep(index, "action not available in this orientation")
-					return
-				}
+			if (step.verify === "type" && step.expectedPage && _targetIsShown(step.expectedPage)) {
 				addStep(UiTestStep.Abort, {
 					passed: false,
-					message: "Unable to find route click target: %1 (type: %2, screenSize: %3)"
-						.arg(candidates).arg(step.type).arg(_screenSizeName()),
+					message: "ShownType '%1' is already visible, but its click target is missing (%2, screenSize: %3)"
+						.arg(step.expectedPage)
+						.arg(candidates)
+						.arg(_screenSizeName()),
 				})
 				runSteps()
 				return
 			}
-			addStep(UiTestStep.Invoke, {
-				callable: ()=> {
-					if (isLastStep && stackStep) {
-						root._capturingLastPush = true
-					}
-					return mouseClick(fallbackTarget.clickable)
-				},
-				message: "Click %1: %2".arg(step.type).arg(fallbackTarget.matchedValue),
+			if (step.verify === "type") {
+				_skipRouteStep(index, "action not available in this orientation")
+				return
+			}
+			addStep(UiTestStep.Abort, {
+				passed: false,
+				message: "Unable to find route click target: %1 (type: %2, screenSize: %3)"
+					.arg(candidates).arg(step.type).arg(_screenSizeName()),
 			})
-		} else {
-			addStep(UiTestStep.Invoke, {
-				callable: ()=> {
-					if (isLastStep && stackStep) {
-						root._capturingLastPush = true
-					}
-					return mouseClick(target.clickable)
-				},
-				message: "Click %1: %2".arg(step.type).arg(target.matchedValue),
-			})
+			runSteps()
+			return
 		}
+
+		addStep(UiTestStep.Invoke, {
+			callable: ()=> {
+				if (isLastStep && stackStep) {
+					root._capturingLastPush = true
+				}
+				return mouseClick(target.clickable)
+			},
+			message: "Click %1: %2".arg(step.type).arg(target.matchedValue),
+		})
 		addStep(UiTestStep.WaitUntil, {
 			callable: ()=> stackStep
 				? _settledAndPresented(step.expectedPage)

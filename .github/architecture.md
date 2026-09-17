@@ -391,14 +391,22 @@ Page {
     title: "My Settings"
 
     GradientListView {
-        model: VisibleItemModel {
-            ListNavigation { text: "Sub-page"; onClicked: Global.pageManager.pushPage(subPageComponent) }
-            ListSwitch { text: "Enable feature"; dataItem.uid: settingsUid + "/Path/To/Setting" }
-            ListSpinBox { text: "Max value"; dataItem.uid: settingsUid + "/Path/To/Value" }
+        model: ListItemComponentModel {
+            ListItemComponent {
+                ListNavigation { text: "Sub-page"; onClicked: Global.pageManager.pushPage(subPageComponent) }
+            }
+            ListItemComponent {
+                ListSwitch { text: "Enable feature"; dataItem.uid: settingsUid + "/Path/To/Setting" }
+            }
+            ListItemComponent {
+                ListSpinBox { text: "Max value"; dataItem.uid: settingsUid + "/Path/To/Value" }
+            }
         }
     }
 }
 ```
+
+Access-level hiding of a ListItemComponent row is `ListItemComponent.showAccessLevel` (the model filters `ListItemComponent.effectiveVisible`). Set it on the `ListItemComponent`, not only on the list item. Non-ListItemComponent `ListSetting` rows (`listItemComponent` unset) still use their own `showAccessLevel`; see [Device Settings](.github/device-settings.md).
 
 ### Conditional UI based on backend data
 

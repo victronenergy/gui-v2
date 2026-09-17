@@ -48,7 +48,11 @@ ListItem {
 
 	property string text
 
-	property int showAccessLevel: VenusOS.User_AccessType_User
+	// By default, copy the showAccessLevel from the ListItemComponent so that an access level
+	// indicator is shown in the background item.
+	property int showAccessLevel: root.listItemComponent
+			? root.listItemComponent.showAccessLevel
+			: VenusOS.User_AccessType_User
 	property int writeAccessLevel: VenusOS.User_AccessType_Installer
 	readonly property bool userHasWriteAccess: Services.settings.canAccess(writeAccessLevel)
 	readonly property bool userHasReadAccess: Services.settings.canAccess(showAccessLevel)
@@ -114,7 +118,6 @@ ListItem {
 		root._toastConnected = false
 	}
 
-	// Hide the item when it should not be visible according to preferredVisible and read access.
 	effectiveVisible: preferredVisible && userHasReadAccess
 
 	background: ListSettingBackground {

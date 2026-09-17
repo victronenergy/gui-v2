@@ -94,11 +94,12 @@ QtObject {
 
 		// Then, find all clickable list items within this view, and click to open those pages and
 		// capture them as well.
-		let nextClickableItem
+		let searchParams = {}
 		const listView = canCapturePage ? testCase.findObject(Global.mainView.currentPage, {}, "BaseListView") : null
 		if (listView) {
-			nextClickableItem = _yieldNextClickableItem(listView)
+			searchParams = _yieldNextClickableItem(listView)
 		}
+		const nextClickableItem = searchParams.nextClickableItem
 
 		if (nextClickableItem) {
 			// There's a clickable in the list, so click it and call _captureNext() again.
@@ -108,8 +109,22 @@ QtObject {
 			// If the submenu item does not have a 'text' property, it may be a Loader, so look for
 			// the loaded item's text instead.
 			const subMenuText = nextClickableItem?.text ?? nextClickableItem.item?.text ?? ""
+			const clickableItemView = searchParams.nextClickableItemView
+			const clickableItemIndex = searchParams.nextClickableItemIndex
 			testCase.addStep(UiTestStep.Invoke, {
-				callable: ()=> { return testCase.mouseClick(testCase.findClickableChild(nextClickableItem)) },
+				callable: ()=> {
+					// In case the view was scrolled and the desired item is no longer in view,
+					// scroll to that index again.
+					if (clickableItemView.positionViewAtIndex !== undefined) {
+						clickableItemView.positionViewAtIndex(clickableItemIndex, ListView.Contain)
+						clickableItemView.forceLayout()
+					}
+					const navHelper = clickableItemView.__keyNavHelper ?? clickableItemView.item?.__keyNavHelper
+					if (!navHelper) {
+						return false
+					}
+					return testCase.mouseClick(testCase.findClickableChild(navHelper.itemAtIndex(clickableItemIndex)))
+				},
 				message: "Click menu: %1".arg(subMenuText),
 			})
 			testCase.addStep(UiTestStep.WaitUntil, { callable: ()=> { return !Global.mainView.animating && Global.mainView.currentPage !== listView.parent } })
@@ -242,7 +257,7 @@ QtObject {
 		}
 
 		lastClickedViewItems.set(listView, searchParams.nextClickableItem)
-		return searchParams.nextClickableItem
+		return searchParams
 	}
 
 	/*
@@ -292,6 +307,7 @@ QtObject {
 				// Success - found the next item.
 				searchParams.nextClickableItem = item
 				searchParams.nextClickableItemView = view
+				searchParams.nextClickableItemIndex = i
 				return searchParams
 			}
 			if (item.__keyNavHelper || item.item?.__keyNavHelper) {
