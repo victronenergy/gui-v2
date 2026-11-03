@@ -7,8 +7,9 @@ import QtQuick
 import Victron.VenusOS
 import Victron.UiTest
 
-// Loads probe pages through GuiPluginLoader.pluginsJson. The page URLs are in
-// this module, and the resource is a dummy rcc, so the test writes nothing.
+// Loads probe pages as navigation pages, through GuiPluginLoader.pluginsJson, and as quick
+// access panes. The page URLs are in this module, and the resource is a dummy rcc, so the
+// test writes nothing.
 UiTestCase {
 	id: root
 
@@ -20,11 +21,15 @@ UiTestCase {
 		return Global.allPagesLoaded && !UiConfig.splashScreenVisible
 	}
 
+	function probeUrl(fileName) {
+		return "qrc:/qt/qml/Victron/UiTest/tests/ui/plugins/" + fileName
+	}
+
 	// A navigation plugin named "guiv2tests.<name>". Without a title, its bar title defaults to <name>.
 	function probePlugin(name, fileName, title) {
 		const integration = {
 			type: GuiPluginLoader.NavigationPage,
-			url: "qrc:/qt/qml/Victron/UiTest/tests/ui/plugins/" + fileName,
+			url: root.probeUrl(fileName),
 			icon: "qrc:/images/levels.svg"
 		}
 		if (title !== undefined) {
@@ -182,6 +187,109 @@ UiTestCase {
 			console.warn("PROBE titles", root.probeNavPage().title, brokenTitle)
 			return qsTrId(titleId) !== titleId && brokenTitle === "ProbeBroken"
 		}})
+		runSteps()
+	}
+
+	function showPane(fileName, pluginName) {
+		Global.mainView.cardsLoader.show(pluginName ?? "guiv2tests.ProbeQuick", root.probeUrl(fileName))
+		return true
+	}
+
+	function hidePane() {
+		Global.mainView.cardsLoader.hide()
+		return true
+	}
+
+	function paneShowsFailure() {
+		return root.hasVisibleText(Global.mainView.cardsLoader.item, qsTrId("quick_access_pane_failed"))
+	}
+
+	function hasVisibleText(item, text) {
+		if (!item || !item.visible) {
+			return false
+		}
+		if (item.text === text) {
+			return true
+		}
+		const children = item.children ?? []
+		for (let i = 0; i < children.length; ++i) {
+			if (root.hasVisibleText(children[i], text)) {
+				return true
+			}
+		}
+		return false
+	}
+
+	function test_broken_quick_access_pane_shows_failure() {
+		addStep(UiTestStep.WaitUntil, { callable: root.ready, timeout: 90000 })
+		addStep(UiTestStep.Invoke, { callable: () => root.showPane("ProbeBroken_Page.qml") })
+		addStep(UiTestStep.WaitUntil, { callable: root.paneShowsFailure, timeout: 5000 })
+		addStep(UiTestStep.Invoke, { callable: root.hidePane })
+		runSteps()
+	}
+
+	function test_quick_access_pane_must_be_plugin_page() {
+		addStep(UiTestStep.WaitUntil, { callable: root.ready, timeout: 90000 })
+		addStep(UiTestStep.Invoke, { callable: () => root.showPane("ProbeNotPluginPage_Pane.qml") })
+		addStep(UiTestStep.WaitUntil, { callable: root.paneShowsFailure, timeout: 5000 })
+		addStep(UiTestStep.Invoke, { callable: root.hidePane })
+		runSteps()
+	}
+
+	function test_quick_access_pane_title() {
+		addStep(UiTestStep.WaitUntil, { callable: root.ready, timeout: 90000 })
+		addStep(UiTestStep.Invoke, { callable: () => {
+			root.reloadProbes()
+			return true
+		}})
+		addStep(UiTestStep.WaitUntil, {
+			callable: () => root.ready() && root.navHas("ProbeNav_Page.qml"),
+			timeout: 90000
+		})
+		addStep(UiTestStep.Invoke, { callable: () => root.showPane("ProbeNav_Page.qml", "guiv2tests.ProbeNav") })
+		// ProbeNav_Page.qml has no title, so the pane shows the plugin title.
+		addStep(UiTestStep.WaitUntil, {
+			callable: () => Global.mainView.cardsActive && root.readTicks(Global.mainView.cardsLoader.item) > 0
+					&& Global.mainView.cardsLoader.item.title === "ProbeNav",
+			timeout: 5000
+		})
+		addStep(UiTestStep.Invoke, { callable: () => {
+			root.findObject(Global.mainView.cardsLoader.item, { __is_plugin_page__: true }).title = "Probe pane"
+			return true
+		}})
+		addStep(UiTestStep.WaitUntil, {
+			callable: () => Global.mainView.cardsLoader.item.title === "Probe pane",
+			timeout: 5000
+		})
+		addStep(UiTestStep.Invoke, { callable: root.hidePane })
+		runSteps()
+	}
+
+	function test_page_opened_from_quick_access_pane_closes_it() {
+		addStep(UiTestStep.WaitUntil, { callable: root.ready, timeout: 90000 })
+		addStep(UiTestStep.Invoke, { callable: () => root.showPane("ProbeNav_Page.qml") })
+		addStep(UiTestStep.WaitUntil, {
+			callable: () => Global.mainView.cardsActive && root.readTicks(Global.mainView.cardsLoader.item) > 0,
+			timeout: 5000
+		})
+		addStep(UiTestStep.Invoke, { callable: () => !root.paneShowsFailure() })
+		addStep(UiTestStep.Invoke, { callable: () => {
+			Global.pageManager.pushPluginPage(root.probeUrl("ProbeNav_Page.qml"), {}, "ProbeNav")
+			return true
+		}})
+		addStep(UiTestStep.WaitUntil, {
+			callable: () => !Global.mainView.cardsActive && Global.mainView._pageStack.depth === 1,
+			timeout: 5000
+		})
+		// Back returns to the main page, not to the pane.
+		addStep(UiTestStep.Invoke, { callable: () => {
+			Global.pageManager.popAllPages()
+			return true
+		}})
+		addStep(UiTestStep.WaitUntil, {
+			callable: () => Global.mainView._pageStack.depth === 0 && !Global.mainView.cardsActive,
+			timeout: 5000
+		})
 		runSteps()
 	}
 

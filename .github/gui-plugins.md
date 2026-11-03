@@ -5,9 +5,8 @@ A GUI plugin adds pages to gui-v2, without changing gui-v2. A plugin can add a:
 - **plugin settings page**, opened from the page of the plugin's app, under Settings -> Integrations -> Manage apps
 - **device sub-page**, opened from the page of a device in the Devices list
 - **navigation page**, added to the main navigation bar at a named location
+- **quick access pane**, opened from a status-bar icon, in the same overlay as Controls and Switches
 - **card in the Controls or Switches pane**, shown after gui-v2's own cards
-
-A quick access pane (integration type 4) is not yet part of the plugin API. Plugin pages and cards are written with the types of the `Victron.GuiPlugins` module, which gui-v2 keeps stable for plugins.
 
 This document is for OEM and third-party developers, and for AI agents that write or check a plugin. It is complete on its own: you do not need to read gui-v2's internals. Custom branding plugins, which change the GUI's colors, fonts and logos, are a separate kind of plugin and are not covered here.
 
@@ -44,6 +43,8 @@ gui-v2 loads the examples only in a Debug build, or when it runs a UI test (`--u
    For a device sub-page, give the product id, the page file and the list item text instead: `--devicelist 0x106 PluginNameDevice.qml "Cell Voltages"`. The list item text can be a translation id instead, as for a navigation page below. `examples/guiv2examples.DeviceListExample` passes the id of its page's `title`.
 
    For a navigation page, give the page, the icon and the bar title: `--navigation PluginNamePage.qml icon.svg "Title"`. The bar title is also shown in the status bar in portrait layout. To translate it, give the id of a `qsTrId()` in your plugin's QML instead, usually the id of the page's `title`, as `examples/guiv2examples.NavigationExample` does. Other text is shown as written. If you leave the bar title out, the bar shows the plugin title. The location, if given, must be the last argument and one of `BeforeBoat`, `BeforeBrief`, `BeforeOverview`, `BeforeLevels`, `BeforeNotifications`, `BeforeSettings` or `AfterSettings`. An integer is an error. If you omit the location, the page is inserted at `BeforeNotifications`. Boat and Levels are not always shown. A page at `BeforeBoat` stays first when Boat is hidden. A page at `BeforeLevels` sits after Overview when Levels is hidden. The compiler rejects a page named `BoatPage.qml`, `BriefPage.qml`, `OverviewPage.qml`, `LevelsPage.qml`, `NotificationsPage.qml` or `SettingsPage.qml`, and the GUI ignores that integration. gui-v2 sometimes selects a navigation page by file name, and then shows the first page with that name. Do not use the same file name for two navigation pages in one plugin: both pages would have the same URL. Another plugin may use the same file name. The page and the icons must be in the plugin directory, not in a subdirectory.
+
+   For a quick access pane, give the pane file, the status-bar icon, and an optional icon shown while the pane is open: `--quickaccess PluginNamePane.qml icon.svg icon_active.svg`.
 
    For a card, give the card file and the pane, `1` for Controls or `2` for Switches: `--card PluginNameCard.qml 1`.
 
@@ -109,6 +110,16 @@ PluginPage {
 	}
 }
 ```
+
+## Quick access pane
+
+A quick access pane adds a status-bar icon. A press opens the pane in the same overlay as Controls and Switches. The pane fills the overlay. In portrait layout, the status bar shows the pane's `title`, or the plugin title if the pane's `title` is empty. Compile it with `--quickaccess`, as in the [quick start](#quick-start). The third file, if given, is the icon shown while the pane is open.
+
+The pane's base type is `PluginPage`. Put a `PluginItemListView` or a `PluginModelListView` in it, with the same list item types as a plugin settings page. Those types draw the text.
+
+To show devices, such as tanks or solar chargers, use a `PluginDeviceModel`. See [Devices](#devices).
+
+If the pane's file has an error, or its base type is not `PluginPage`, the overlay says that the pane could not be shown, and gui-v2 logs why. Opening a page from the pane, for example with a `PluginListNavigation`, closes the pane. Back then returns to the main page, not to the pane.
 
 ## Backend data values
 
@@ -570,7 +581,7 @@ All of these are in `Victron.GuiPlugins`.
 
 ### Pages
 
-- **`PluginPage`**: the base type of a plugin page. `title` is shown in the status bar. If it is empty, the list item that opened the page supplies the title, until the page sets one. A navigation page shows its bar title in the status bar instead, so give the bar title the id of the page's `title` (see [Quick start](#quick-start)). The GUI provides the back button, and sizes the page.
+- **`PluginPage`**: the base type of a plugin page. `title` is shown in the status bar. While it is empty, the status bar shows the text of the list item that opened the page, or the plugin title for a quick access pane. A navigation page shows its bar title in the status bar instead, so give the bar title the id of the page's `title` (see [Quick start](#quick-start)). The GUI provides the back button, and sizes the page.
 - **`PluginDevicePage`**: a `PluginPage` for a device sub-page. The GUI sets `serviceUid` (the start of the device's uids), `productId` and `deviceName` when it opens the page.
 - **`PluginItemListView`**: a scrolling list of the list items declared inside it, which fills its parent.
 - **`PluginModelListView`**: a scrolling list with one list item for each entry in a model, which fills its parent. See [Lists from a model](#lists-from-a-model).

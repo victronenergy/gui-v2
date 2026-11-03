@@ -472,6 +472,11 @@ FocusScope {
 				pluginName = name
 				source = url
 				viewActive = true
+			} else {
+				pluginUrl = url
+				pluginName = name
+				sourceComponent = pluginPaneComponent
+				viewActive = true
 			}
 		}
 
@@ -502,13 +507,66 @@ FocusScope {
 
 		KeyNavigation.up: statusBar
 
-		// The buttons of the QuickAccessView: the built-in Controls and Switches buttons.
+		// The buttons of the status bar's QuickAccessView.
 		readonly property CombinedListModel quickAccessModel: CombinedListModel {
 			firstModel: ListModel {
 				ListElement { buttonId: "control"; url: "ControlCardsPage.qml"; icon: "qrc:/images/icon_controls_off_32.svg"; iconActive: "qrc:/images/icon_controls_on_32.svg" }
 				ListElement { buttonId: "aux"; url: "AuxCardsPage.qml"; icon: "qrc:/images/icon_smartswitch_off_32.svg"; iconActive: "qrc:/images/icon_smartswitch_on_32.svg" }
 			}
-			secondModel: null
+			secondModel: GuiPluginIntegrationModel {
+				type: GuiPluginLoader.QuickAccessPane
+			}
+		}
+
+		// A page opened from a pane would be under the pane, so close the pane.
+		Connections {
+			target: pageStack
+			function onDepthChanged() {
+				if (pageStack.depth > 0 && cardsLoader.viewActive) {
+					cardsLoader.hide()
+				}
+			}
+		}
+
+		Component {
+			id: pluginPaneComponent
+
+			Page {
+				id: pluginPane
+
+				property string rejectedUrl
+
+				title: pluginPaneLoader.item?.title || qsTrId(GuiPluginLoader.plugin(cardsLoader.pluginName).pluginTitle)
+
+				Loader {
+					id: pluginPaneLoader
+					anchors.fill: parent
+					focus: true
+					active: String(cardsLoader.pluginUrl).length > 0
+							&& String(cardsLoader.pluginUrl) !== pluginPane.rejectedUrl
+					source: cardsLoader.pluginUrl
+					asynchronous: true
+					onLoaded: {
+						if (item.__is_plugin_page__ !== true) {
+							console.warn("Aborted attempt to show a quick access pane whose base type is not a PluginPage: "
+									+ source + ". The base type of a quick access pane must be a PluginPage from Victron.GuiPlugins.")
+							pluginPane.rejectedUrl = String(cardsLoader.pluginUrl)
+						}
+					}
+				}
+
+				Label {
+					anchors.centerIn: parent
+					width: parent.width - 2 * Theme.geometry_page_content_horizontalMargin
+					horizontalAlignment: Text.AlignHCenter
+					wrapMode: Text.Wrap
+					color: Theme.color_critical
+					visible: pluginPaneLoader.status === Loader.Error
+							|| String(cardsLoader.pluginUrl) === pluginPane.rejectedUrl
+					//% "This pane could not be shown."
+					text: qsTrId("quick_access_pane_failed")
+				}
+			}
 		}
 	}
 

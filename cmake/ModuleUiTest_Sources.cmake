@@ -4,6 +4,7 @@ set(VictronUiTest_QML_MODULE_SOURCES
     tests/ui/benchmark/pages/tst_benchmark_pages.qml
     tests/ui/plugins/ProbeBroken_Page.qml
     tests/ui/plugins/ProbeNav_Page.qml
+    tests/ui/plugins/ProbeNotPluginPage_Pane.qml
     tests/ui/plugins/tst_plugins.qml
     tests/ui/smoke/generic-capture/tst_all.qml
     tests/ui/smoke/key-navigation/tst_focus_highlight.qml
