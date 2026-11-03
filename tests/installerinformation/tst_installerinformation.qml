@@ -59,7 +59,9 @@ TestCase {
 					ListElement { buttonId: "control"; url: "ControlCardsPage.qml"; icon: "qrc:/images/icon_controls_off_32.svg"; iconActive: "qrc:/images/icon_controls_on_32.svg" }
 					ListElement { buttonId: "aux"; url: "AuxCardsPage.qml"; icon: "qrc:/images/icon_smartswitch_off_32.svg"; iconActive: "qrc:/images/icon_smartswitch_on_32.svg" }
 				}
-				secondModel: null
+				secondModel: GuiPluginIntegrationModel {
+					type: GuiPluginLoader.QuickAccessPane
+				}
 			}
 
 			function show(name, url) {

@@ -473,6 +473,11 @@ FocusScope {
 				pluginName = name
 				source = url
 				viewActive = true
+			} else {
+				pluginUrl = url
+				pluginName = name
+				sourceComponent = pluginPaneComponent
+				viewActive = true
 			}
 		}
 
@@ -503,13 +508,32 @@ FocusScope {
 
 		KeyNavigation.up: statusBar
 
-		// The buttons of the QuickAccessView: the built-in Controls and Switches buttons.
+		// The buttons of the QuickAccessView: the built-in Controls and Switches buttons,
+		// followed by a button for each QuickAccessPane plugin integration.
 		readonly property CombinedListModel quickAccessModel: CombinedListModel {
 			firstModel: ListModel {
 				ListElement { buttonId: "control"; url: "ControlCardsPage.qml"; icon: "qrc:/images/icon_controls_off_32.svg"; iconActive: "qrc:/images/icon_controls_on_32.svg" }
 				ListElement { buttonId: "aux"; url: "AuxCardsPage.qml"; icon: "qrc:/images/icon_smartswitch_off_32.svg"; iconActive: "qrc:/images/icon_smartswitch_on_32.svg" }
 			}
-			secondModel: null
+			secondModel: GuiPluginIntegrationModel {
+				type: GuiPluginLoader.QuickAccessPane
+			}
+		}
+
+		Component {
+			id: pluginPaneComponent
+
+			Page {
+				title: cardsLoader.pluginName
+
+				Loader {
+					id: pluginPaneLoader
+					anchors.fill: parent
+					active: String(cardsLoader.pluginUrl).length > 0
+					source: cardsLoader.pluginUrl
+					asynchronous: true
+				}
+			}
 		}
 	}
 
