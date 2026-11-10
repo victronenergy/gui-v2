@@ -1129,6 +1129,66 @@ def install_on_gx(name, host, key_path, json_path=''):
     if result.stderr:
         print("    ssh stderr:", result.stderr.decode('utf-8', 'replace'))
 
+# Options that an --options file cannot set.
+_NOT_IN_OPTIONS = ('help', 'options', 'rcc')
+
+
+def _is_arguments(value):
+    """Whether value is one use of an option that takes several arguments, such as ["a", "b"]."""
+    return (isinstance(value, list) and len(value) > 0
+            and all(isinstance(arg, (str, int)) and not isinstance(arg, bool) for arg in value))
+
+
+def read_options(path, parser):
+    """Reads compiler options from the JSON object in path, keyed by their long names without "--".
+
+    An option that takes one value is a string, and a flag is true or false. An option that can be
+    given more than once is a list of its arguments when it is given once, or a list with one list
+    of arguments for each time. Returns the values by argparse dest. Stops the compiler if the file
+    or a value is invalid."""
+    try:
+        with open(path, encoding='utf-8') as file:
+            options = json.load(file)
+    except (OSError, ValueError) as e:
+        print("\n\nERROR: cannot read --options %s: %s" % (path, e))
+        sys.exit(1)
+    if not isinstance(options, dict):
+        print("\n\nERROR: --options %s must hold a JSON object" % path)
+        sys.exit(1)
+
+    actions = {}
+    for action in parser._actions:
+        longNames = [o[2:] for o in action.option_strings if o.startswith('--')]
+        if longNames and longNames[0] not in _NOT_IN_OPTIONS:
+            actions[longNames[0]] = action
+
+    values = {}
+    for key, value in options.items():
+        action = actions.get(key)
+        if action is None:
+            print("\n\nERROR: --options %s: unknown option %r. Valid options: %s"
+                  % (path, key, ", ".join(sorted(actions))))
+            sys.exit(1)
+        if action.nargs == 0:
+            valid = isinstance(value, bool)
+            expected = 'true or false'
+        elif isinstance(action, argparse._AppendAction):
+            if _is_arguments(value):
+                value = [value]
+            valid = isinstance(value, list) and len(value) > 0 and all(_is_arguments(args) for args in value)
+            expected = 'a list of arguments, such as ["a", "b"], or a list of argument lists, such as [["a", "b"], ["c", "d"]]'
+            if valid:
+                value = [[str(arg) for arg in args] for args in value]
+        else:
+            valid = isinstance(value, str)
+            expected = 'a string'
+        if not valid:
+            print("\n\nERROR: --options %s: %r must be %s" % (path, key, expected))
+            sys.exit(1)
+        values[action.dest] = value
+    return values
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(
         prog='gui-v2-plugin-compiler',
@@ -1163,8 +1223,16 @@ if __name__ == '__main__':
                              'HOST is the device address, or root@HOST')
     parser.add_argument('--ssh-key', metavar='FILE', default='',
                         help='Private key for --install. Required with --install')
+    parser.add_argument('--options', metavar='FILE', default='',
+                        help='A JSON file of options, keyed by their long names without "--", for example '
+                             '{"settings": "Page.qml", "devicelist": ["0x106", "Device.qml", "Title"]}. '
+                             'An option given on the command line replaces the one in the file')
 
     args = parser.parse_args()
+    if args.options:
+        for dest, value in read_options(args.options, parser).items():
+            if getattr(args, dest) == parser.get_default(dest):
+                setattr(args, dest, value)
     if bool(args.install) != bool(args.ssh_key):
         print("\n\nERROR: --install and --ssh-key must be given together")
         sys.exit(1)
@@ -1175,6 +1243,9 @@ if __name__ == '__main__':
         sys.exit(1)
     if args.name != os.path.basename(os.getcwd()):
         print("\n\nERROR: plugin name does not match working directory name!")
+        sys.exit(1)
+    if args.options and os.path.abspath(args.options) == os.path.abspath(args.name + '.json'):
+        print("\n\nERROR: the --options file cannot be %s.json, which the compiler writes" % args.name)
         sys.exit(1)
 
     # The custom branding check runs first, so that a rejected Branding file never produces an RCC.

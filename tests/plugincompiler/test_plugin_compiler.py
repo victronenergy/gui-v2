@@ -17,6 +17,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from unittest import mock
@@ -471,6 +472,115 @@ class WriteQrcTest(unittest.TestCase):
         contents = ''.join(call.args[0] for call in opened().write.call_args_list)
         files = [element.text for element in ET.fromstring(contents).iter('file')]
         self.assertEqual(files, ['A&B.qml', '<Card>.qml', 'Plugin_en.qm', 'logo.svg'])
+
+
+@unittest.skipIf(sys.platform == 'win32', 'uses shell scripts in place of lupdate and lrelease')
+class OptionsFileTest(unittest.TestCase):
+    """Runs the compiler with an --options file and checks the plugin it writes.
+
+    lupdate and lrelease are replaced with scripts that do nothing, and --rcc skips rcc: the
+    resource is read from an .rcc file written beforehand."""
+
+    SETTINGS = 'import Victron.GuiPlugins\nPluginPage {}\n'
+
+    def compile(self, files, args, options=None):
+        result, work = self.run_compiler(files, args, options)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        return work
+
+    def run_compiler(self, files, args, options=None):
+        """Runs the compiler in a plugin directory holding files. options, if given, is written to an
+        --options file outside that directory."""
+        tmpDir = tempfile.TemporaryDirectory()
+        self.addCleanup(tmpDir.cleanup)
+        tmp = tmpDir.name
+        tools = os.path.join(tmp, 'bin')
+        os.mkdir(tools)
+        for tool in ('lupdate', 'lrelease'):
+            path = os.path.join(tools, tool)
+            with open(path, 'w') as script:
+                script.write('#!/bin/sh\nexit 0\n')
+            os.chmod(path, 0o755)
+        work = os.path.join(tmp, 'OemName')
+        os.mkdir(work)
+        for name, contents in files.items():
+            with open(os.path.join(work, name), 'w' if isinstance(contents, str) else 'wb') as file:
+                file.write(contents)
+        if options is not None:
+            optionsPath = os.path.join(tmp, 'options.json')
+            with open(optionsPath, 'w', encoding='utf-8') as file:
+                file.write(options if isinstance(options, str) else json.dumps(options))
+            args = args + ['--options', optionsPath]
+        env = dict(os.environ, PATH=tools + os.pathsep + os.environ.get('PATH', ''))
+        result = subprocess.run([sys.executable, '-B', os.path.join(TOOLS_DIR, 'gui-v2-plugin-compiler.py'),
+                                 '--rcc', 'skip', '--qml-import-path', tmp] + args,
+                                cwd=work, env=env, capture_output=True, text=True)
+        return result, work
+
+    def read(self, work, name):
+        with open(os.path.join(work, name), encoding='utf-8') as file:
+            return json.load(file)
+
+    def test_options_from_an_options_file(self):
+        work = self.compile(
+            {'Settings.qml': self.SETTINGS, 'Device.qml': self.SETTINGS, 'OemName.rcc': b'plugin'},
+            [], {'version': '2.1', 'settings': 'Settings.qml', 'devicelist': [['0x106', 'Device.qml', 'Cells']],
+                 'filter-empty-sources': True})
+        plugin = self.read(work, 'OemName.json')
+        self.assertEqual(plugin['version'], '2.1')
+        self.assertEqual([(i['type'], i.get('productId')) for i in plugin['integrations']],
+                         [(1, None), (2, '0x106')])
+
+    def test_an_option_given_once_is_a_list_of_its_arguments(self):
+        for devicelist in (['0x106', 'Device.qml', 'Cells'], [['0x106', 'Device.qml', 'Cells']]):
+            with self.subTest(devicelist=devicelist):
+                work = self.compile({'Device.qml': self.SETTINGS, 'OemName.rcc': b'plugin'},
+                                    [], {'devicelist': devicelist})
+                plugin = self.read(work, 'OemName.json')
+                self.assertEqual([(i['type'], i['productId'], i['title']) for i in plugin['integrations']],
+                                 [(2, '0x106', 'Cells')])
+
+    def test_an_option_given_more_than_once_is_a_list_of_argument_lists(self):
+        work = self.compile({'Device.qml': self.SETTINGS, 'Other.qml': self.SETTINGS, 'OemName.rcc': b'plugin'},
+                            [], {'devicelist': [['0x106', 'Device.qml', 'Cells'], ['0x107', 'Other.qml', 'Other']]})
+        plugin = self.read(work, 'OemName.json')
+        self.assertEqual([i['productId'] for i in plugin['integrations']], ['0x106', '0x107'])
+
+    def test_command_line_replaces_the_options_file(self):
+        work = self.compile({'Settings.qml': self.SETTINGS, 'Other.qml': self.SETTINGS, 'OemName.rcc': b'plugin'},
+                            ['--settings', 'Other.qml', '--version', '3.0'],
+                            {'version': '2.1', 'settings': 'Settings.qml'})
+        plugin = self.read(work, 'OemName.json')
+        self.assertEqual(plugin['version'], '3.0')
+        self.assertEqual(plugin['integrations'], [{'type': 1, 'url': 'qrc:/OemName/Other.qml'}])
+
+    def test_options_file_cannot_be_the_plugin_file(self):
+        options = json.dumps({'settings': 'Settings.qml'})
+        result, work = self.run_compiler({'Settings.qml': self.SETTINGS, 'OemName.rcc': b'plugin',
+                                          'OemName.json': options}, ['--options', 'OemName.json'])
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('the --options file cannot be OemName.json', result.stdout)
+        with open(os.path.join(work, 'OemName.json'), encoding='utf-8') as file:
+            self.assertEqual(file.read(), options)
+
+    def test_options_file_errors(self):
+        for options, message in (
+                ('{"settings": ', 'cannot read --options'),
+                ('["settings"]', 'must hold a JSON object'),
+                ({'setings': 'Settings.qml'}, "unknown option 'setings'"),
+                ({'options': 'other.json'}, "unknown option 'options'"),
+                ({'settings': ['Settings.qml']}, "'settings' must be a string"),
+                ({'version': 2.1}, "'version' must be a string"),
+                ({'filter-empty-sources': 'yes'}, "'filter-empty-sources' must be true or false"),
+                ({'devicelist': []}, "'devicelist' must be a list of arguments"),
+                ({'devicelist': [['0x106', 'Settings.qml', 'Cells'], 'Other.qml']},
+                 "'devicelist' must be a list of arguments"),
+                ({'card': [['Card.qml', True]]}, "'card' must be a list of arguments")):
+            with self.subTest(options=options):
+                result, work = self.run_compiler({'Settings.qml': self.SETTINGS}, [], options)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(message, result.stdout)
+                self.assertEqual([name for name in os.listdir(work) if name.endswith('.json')], [])
 
 
 with open(os.path.join(TOOLS_DIR, 'branding-properties.json'), encoding='utf-8') as propertiesFile:
