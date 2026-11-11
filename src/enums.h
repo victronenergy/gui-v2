@@ -1198,6 +1198,13 @@ public:
 	};
 	Q_ENUM(FileExchange_State)
 
+	// com.victronenergy.appmanager /GxApps/<name>/Components
+	enum GxApp_Component {
+		GxApp_Component_Gui = 0x1,
+		GxApp_Component_Branding = 0x2
+	};
+	Q_ENUM(GxApp_Component)
+
 	Q_INVOKABLE QString statusText_off() const;
 	Q_INVOKABLE QString statusText_unknown() const;
 

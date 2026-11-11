@@ -314,7 +314,75 @@ Page {
 			}
 
 			ListItemComponent {
-				preferredVisible: GuiPluginLoader.plugins.length > 0
+				id: appsSection
+
+				// Only while venus-app-manager is running.
+				dataItem: VeQuickItem { uid: BackendConnection.serviceUidForType("appmanager") + "/Mgmt/ProcessName" }
+				preferredVisible: dataItem.valid
+
+				SettingsColumn {
+					width: parent ? parent.width : 0
+
+					SettingsListHeader {
+						id: appsHeader
+
+						//% "Apps"
+						text: qsTrId("pagesettingsintegrations_apps")
+					}
+
+					ListNavigation {
+						id: manageApps
+
+						// The apps in use, other than branding, which is never listed as an app.
+						property int enabledCount: 0
+
+						function recount() {
+							let enabled = 0
+							for (let i = 0; i < appInstantiator.count; ++i) {
+								const app = appInstantiator.objectAt(i)
+								if (app && app.enabled) {
+									++enabled
+								}
+							}
+							enabledCount = enabled
+						}
+
+						//% "Manage apps"
+						text: qsTrId("pagesettingsintegrations_manage_apps")
+						//: %1 = the number of apps that are enabled
+						//% "%1 enabled"
+						secondaryText: qsTrId("pagesettingsintegrations_apps_enabled").arg(enabledCount)
+						onClicked: Global.pageManager.pushPage("/pages/settings/PageSettingsGxApps.qml", {
+							"title": appsHeader.text
+						})
+
+						Instantiator {
+							id: appInstantiator
+
+							model: VeQItemTableModel {
+								uids: [ BackendConnection.serviceUidForType("appmanager") + "/GxApps" ]
+								flags: VeQItemTableModel.AddChildren | VeQItemTableModel.AddNonLeaves | VeQItemTableModel.DontAddItem
+							}
+							delegate: QtObject {
+								id: app
+
+								required property string uid
+								readonly property VeQuickItem enableItem: VeQuickItem { uid: app.uid + "/Enable" }
+								readonly property VeQuickItem componentsItem: VeQuickItem { uid: app.uid + "/Components" }
+								readonly property bool enabled: app.enableItem.value === 1
+										&& !((app.componentsItem.value ?? 0) & VenusOS.GxApp_Component_Branding)
+								onEnabledChanged: Qt.callLater(manageApps.recount)
+							}
+							onObjectAdded: Qt.callLater(manageApps.recount)
+							onObjectRemoved: Qt.callLater(manageApps.recount)
+						}
+					}
+				}
+			}
+
+			ListItemComponent {
+				// With venus-app-manager, each app's plugins are reached from its page in Apps.
+				preferredVisible: GuiPluginLoader.plugins.length > 0 && !appsSection.preferredVisible
 
 				SettingsColumn {
 					width: parent ? parent.width : 0

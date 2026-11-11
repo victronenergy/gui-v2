@@ -483,6 +483,8 @@ set (VictronVenusOS_QML_MODULE_SOURCES
     pages/settings/PageSettingsGeneral.qml
     pages/settings/PageSettingsGenerator.qml
     pages/settings/PageSettingsGsm.qml
+    pages/settings/PageSettingsGxApp.qml
+    pages/settings/PageSettingsGxApps.qml
     pages/settings/PageSettingsHub4.qml
     pages/settings/PageSettingsHub4Feedin.qml
     pages/settings/PageSettingsHub4Peakshaving.qml

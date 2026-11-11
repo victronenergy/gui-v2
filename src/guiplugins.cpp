@@ -1758,7 +1758,20 @@ QColor GuiPluginLoader::determineColor(const QString &pluginName, const QVector<
 		return ret;
 	};
 
-	const quint32 hash = sdbmHash(pluginName);
+	// A colour is the app's, not the plugin's: the plugins of one app, named <AppId>.<Name>,
+	// share it, so what an app adds can be told apart from the stock GUI and from other apps.
+	auto appKey = [] (const QString &name) -> QString {
+		const qsizetype dot = name.indexOf(QLatin1Char('.'));
+		return dot > 0 ? name.left(dot) : name;
+	};
+	const QString key = appKey(pluginName);
+	for (const GuiPlugin &p : otherPlugins) {
+		if (appKey(p.name()) == key) {
+			return p.color();
+		}
+	}
+
+	const quint32 hash = sdbmHash(key);
 	const qsizetype idx = hash % colors[0].size();
 
 	for (qsizetype i = 0; i < colors.size(); ++i) {
