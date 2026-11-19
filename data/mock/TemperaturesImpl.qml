@@ -10,7 +10,7 @@ Item {
 	id: root
 
 	function settingsValue(path) {
-		return MockManager.value("com.victronenergy.settings" + path)
+		return MockManager.value(Services.settings.serviceUid + path)
 	}
 
 	// Finds all services with /Dc/<0-9>/Temperature values, and:
@@ -137,16 +137,12 @@ Item {
 
 			// Sensors with a sequence number (e.g. Ruuvi) increment it on each new measurement.
 			// The air quality card shows the sensor as offline when it stops changing.
-			Timer {
-				running: MockManager.timersActive && seqNo.valid && Global.mainView && Global.mainView.mainViewVisible
-				repeat: true
+			// Services without a /SeqNo value are left unchanged.
+			MockDataStepper {
+				active: Global.mainView && Global.mainView.mainViewVisible
+				stepSize: 1
 				interval: 10000
-				onTriggered: seqNo.setValue((seqNo.value + 1) % 65536)
-			}
-
-			VeQuickItem {
-				id: seqNo
-				uid: temperature.uid + "/SeqNo"
+				VeQuickItem { uid: temperature.uid + "/SeqNo" }
 			}
 
 			// Air quality sensors (e.g. Ruuvi Air) cycle through PM2.5/CO2 values that give each

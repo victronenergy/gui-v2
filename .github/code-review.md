@@ -186,6 +186,8 @@ For every function or property setter:
 
 2.g.vii. **Changes in a page or dialog that cause its parent list item to disappear**: A `ListItemComponentModel` destroys a list item when it becomes hidden. A page or dialog that the list item opened (for example the option page of a `ListRadioButtonGroup`, or the page pushed by a `ListNavigation`) can still be showing at that time. If that page or dialog component was declared inside the list item, its bindings, signal handlers and `setValue` calls that refer to the list item stop working, and the page may no longer pop back. Verify that no action in such a page or dialog can hide the list item that opened it, for example by changing a value that the list item's `preferredVisible` depends on. If this cannot be avoided, use an `ObjectModel` instead of `ListItemComponentModel` for that page, so that its list items are never destroyed.
 
+2.g.viii. **Singleton destruction order**: When a `QQmlEngine` is destroyed, it deletes every singleton it created, in no fixed order. That includes a C++ `QML_SINGLETON` whose `create()` returns a static pointer, unless `QJSEngine::setObjectOwnership()` has given that object `CppOwnership`. Objects that a QML singleton holds (for example, everything that `Services` loads) can therefore be destroyed after a C++ singleton has been deleted, and that singleton's `create()` then returns a pointer to freed memory. Verify that no destructor calls a C++ singleton's `create()`, unless that `create()` gives the object `CppOwnership`, as `MockManager::create()` does.
+
 ### 2.h. Enable/disable and reconfiguration cycles
 
 2.h.i. **Disable must clear all side effects**: When a component is deactivated (`active = false`, timer stopped, config cleared), ALL outputs and registrations produced while active must be cleaned up. Stale values left in caches, models, or backend paths after deactivation are bugs.
@@ -305,6 +307,8 @@ See [Device Settings](.github/device-settings.md) for the access level system.
 2.q.ii. **Mock data matches code paths**: When mock JSON files are modified (paths added, removed, renamed, or restructured), verify that all QML and C++ code constructing those paths is updated to match. Stale mock paths silently produce `undefined` values.
 
 2.q.iii. **Mock value ranges**: Mock data should include representative edge-case values (zero, negative, maximum, NaN/null where applicable) so that UI tests exercise boundary conditions. If a new feature handles a range of values, verify the mock data covers that range — not just a single happy-path value.
+
+2.q.iv. **Mock animation and calculation**: In `data/mock/*Impl.qml`, flag a new QML `Timer` that changes a mock value periodically, or a new change handler that calculates a mock value from animated values, when a mock animator type, an animator's derived-value properties, or a mock calculator could do the same job. Also flag an animator whose `active` includes `MockManager.timersActive`, and a periodic QML `Timer` whose `running` does not. A `Timer` that runs only after a user action and stops by itself is fine. See [Mock system](architecture.md#mock-system).
 
 ### 2.r. Platform-specific correctness
 
