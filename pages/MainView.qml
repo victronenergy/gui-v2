@@ -463,9 +463,16 @@ FocusScope {
 	CardViewLoader {
 		id: cardsLoader
 
-		function show(viewComponent) {
-			sourceComponent = viewComponent
-			viewActive = true
+		property url pluginUrl
+		property string pluginName
+
+		function show(name, url) {
+			if (name === "control" || name === "aux") {
+				pluginUrl = ""
+				pluginName = name
+				source = url
+				viewActive = true
+			}
 		}
 
 		function hide() {
@@ -495,14 +502,13 @@ FocusScope {
 
 		KeyNavigation.up: statusBar
 
-		Component {
-			id: controlCardsComponent
-			ControlCardsPage {}
-		}
-
-		Component {
-			id: auxCardsComponent
-			AuxCardsPage {}
+		// The buttons of the QuickAccessView: the built-in Controls and Switches buttons.
+		readonly property CombinedListModel quickAccessModel: CombinedListModel {
+			firstModel: ListModel {
+				ListElement { buttonId: "control"; url: "ControlCardsPage.qml"; icon: "qrc:/images/icon_controls_off_32.svg"; iconActive: "qrc:/images/icon_controls_on_32.svg" }
+				ListElement { buttonId: "aux"; url: "AuxCardsPage.qml"; icon: "qrc:/images/icon_smartswitch_off_32.svg"; iconActive: "qrc:/images/icon_smartswitch_on_32.svg" }
+			}
+			secondModel: null
 		}
 	}
 
@@ -514,9 +520,6 @@ FocusScope {
 		opacity: 0.0
 		pageStack: root._pageStack
 
-		onControlCardsActivated: cardsLoader.show(controlCardsComponent)
-		onAuxCardsActivated: cardsLoader.show(auxCardsComponent)
-		onCardsDeactivated: cardsLoader.hide()
 		onSidePanelToggled: root.currentPage.toggleSidePanel()
 
 		Component.onCompleted: if (!UiConfig.showSplashAnimation || !Global.animationEnabled) { statusBar.opacity = 1.0 }
