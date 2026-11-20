@@ -16,6 +16,8 @@ TestCase {
 
 	property var initialMain
 	property var initialMainView
+	property var initialPageManager
+	property bool initialAllPagesLoaded
 	property var initialDialogLayer
 	property int initialScreenSize
 	property int initialColorScheme
@@ -38,7 +40,7 @@ TestCase {
 
 	// Stands in for MainView: the properties that the status bars and pages use. The page that is
 	// shown is the main page in the swipe view, and is Brief unless a test sets another URL. It has
-	// a title, and the Controls button in the status bar.
+	// a title. The status bars show the Controls button from the cards loader's quick access model.
 	QtObject {
 		id: mockMainView
 
@@ -49,6 +51,33 @@ TestCase {
 		readonly property QtObject swipeView: QtObject {
 			readonly property QtObject currentItem: mockPage
 		}
+
+		// Stands in for MainView.cardsLoader, with the same quick access model.
+		readonly property QtObject cardsLoader: QtObject {
+			readonly property CombinedListModel quickAccessModel: CombinedListModel {
+				firstModel: ListModel {
+					ListElement { buttonId: "control"; url: "ControlCardsPage.qml"; icon: "qrc:/images/icon_controls_off_32.svg"; iconActive: "qrc:/images/icon_controls_on_32.svg" }
+					ListElement { buttonId: "aux"; url: "AuxCardsPage.qml"; icon: "qrc:/images/icon_smartswitch_off_32.svg"; iconActive: "qrc:/images/icon_smartswitch_on_32.svg" }
+				}
+				secondModel: null
+			}
+
+			function show(name, url) {
+				mockMainView.cardsActive = true
+			}
+
+			function hide() {
+				mockMainView.cardsActive = false
+			}
+		}
+	}
+
+	// Stands in for PageManager. The quick access buttons are only enabled while the UI is
+	// interactive.
+	QtObject {
+		id: mockPageManager
+
+		property int interactivity: VenusOS.PageManager_InteractionMode_Interactive
 	}
 
 	QtObject {
@@ -56,7 +85,6 @@ TestCase {
 
 		property string url: root.briefPageUrl
 		readonly property string title: "Page title"
-		readonly property int topLeftButton: VenusOS.StatusBar_LeftButton_ControlsInactive
 	}
 
 	Component {
@@ -132,12 +160,17 @@ TestCase {
 		Theme.addBranding(victronBranding)
 		root.initialMain = Global.main
 		root.initialMainView = Global.mainView
+		root.initialPageManager = Global.pageManager
+		root.initialAllPagesLoaded = Global.allPagesLoaded
 		root.initialDialogLayer = Global.dialogLayer
 		root.initialScreenSize = Theme.screenSize
 		root.initialColorScheme = Theme.colorScheme
 		// The test's window stands in for the application window.
 		Global.main = root.Window.window
 		Global.mainView = mockMainView
+		Global.pageManager = mockPageManager
+		// The quick access buttons are only shown once the pages are loaded.
+		Global.allPagesLoaded = true
 		root.dialogLayer = dialogLayerComponent.createObject(root)
 		Global.dialogLayer = root.dialogLayer
 
@@ -153,6 +186,8 @@ TestCase {
 	function cleanupTestCase() {
 		Global.main = root.initialMain
 		Global.mainView = root.initialMainView
+		Global.pageManager = root.initialPageManager
+		Global.allPagesLoaded = root.initialAllPagesLoaded
 		Global.dialogLayer = root.initialDialogLayer
 		Theme.screenSize = root.initialScreenSize
 		Theme.colorScheme = root.initialColorScheme
@@ -212,6 +247,12 @@ TestCase {
 		return findItem(item, child => child.objectName === objectName)
 	}
 
+	// The x of the item in the status bar's coordinates. The Controls button is in the row of quick
+	// access buttons, so its own x is relative to that row.
+	function barX(item, installer) {
+		return item.mapToItem(installer.parent, 0, 0).x
+	}
+
 	// Returns the page stack, the installer's button, the Controls button and, in portrait, the page's title.
 	function createStatusBar(layout) {
 		const holder = createTemporaryObject(layout === "portrait" ? portraitComponent : landscapeComponent, root)
@@ -266,9 +307,9 @@ TestCase {
 		} else {
 			compare(controls.leftInset, Theme.geometry_statusBar_horizontalMargin)
 		}
-		// A RowLayout places its items on its next polish.
+		// A Row places its items on its next polish.
 		verify(waitForPolish(controls.parent))
-		const controlsX = controls.x
+		const controlsX = barX(controls, installer)
 
 		setValidInstallerInformation({})
 		tryVerify(function() { return installer.visible })
@@ -278,9 +319,9 @@ TestCase {
 		compare(installer.leftInset, Theme.geometry_statusBar_horizontalMargin)
 		if (portrait) {
 			verify(!bar.title.visible)
-			compare(controls.x, controlsX)
+			compare(barX(controls, installer), controlsX)
 		} else {
-			compare(controls.x, installer.x + installer.width)
+			compare(barX(controls, installer), installer.x + installer.width)
 			compare(controls.leftInset, 0)
 		}
 
