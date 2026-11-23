@@ -32,6 +32,7 @@ tests/
 ├── installerinformation/       — the status bar's installer button and logo, and the installer's details dialog
 ├── extensionmanager/           — ExtensionManager: the apps, the file exchange session and its review
 ├── appplugins/                 — that the plugins of an app share a color
+├── quickaccesspane/            — status bar quick access buttons, plugin panes and the overflow popup
 ├── quickaccesspanecards/       — built-in and plugin cards in the Controls and Switches panes
 ├── plugincompiler/             — Python tests for tools/gui-v2-plugin-compiler.py (not a QML test)
 ├── themepruner/                — Python tests for tools/themepruner.py (not a QML test)
