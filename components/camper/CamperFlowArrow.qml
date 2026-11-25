@@ -8,6 +8,10 @@ import QtQuick
 Item {
 	id: root
 
+	required property CamperTheme theme
+	// Screen px per design px, as in the other camper components.
+	required property real designScale
+
 	property real startX: NaN
 	property real startY: NaN
 	property real endX: NaN
@@ -15,14 +19,12 @@ Item {
 	property real turnX: NaN
 	property real turnY: NaN
 	property bool horizontalFirst: true
-	property color strokeColor: lightColor
-	property real strokeWidth: 2
-	property real headLength: 6
-	property real headWidth: 12
-	property real cornerRadius: 12
 
-	readonly property color darkColor: "#66B0FF"
-	readonly property color lightColor: "#005FBE"
+	property color strokeColor: theme.colors.flow
+	property real strokeWidth: theme.arrowStrokeWidth * designScale
+	property real headLength: theme.arrowHeadLength * designScale
+	property real headWidth: theme.arrowHeadWidth * designScale
+	property real cornerRadius: theme.arrowCornerRadius * designScale
 
 	function _isFiniteNumber(value) {
 		return typeof value === "number" && isFinite(value)
@@ -57,10 +59,44 @@ Item {
 		return compact
 	}
 
+	// Returns each corner's radius, in path order. A segment between two corners gives each at most
+	// half its length, so that the two curves can't overlap and draw the line backwards.
+	function _cornerRadii(points) {
+		const radii = []
+		for (let i = 1; i < points.length - 1; ++i) {
+			const len1 = Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y)
+			const len2 = Math.hypot(points[i + 1].x - points[i].x, points[i + 1].y - points[i].y)
+			const share1 = i > 1 ? 0.5 : 0.75
+			const share2 = i < points.length - 2 ? 0.5 : 0.75
+			radii.push(Math.min(root.cornerRadius, len1 * share1, len2 * share2))
+		}
+		return radii
+	}
+
 	readonly property bool _validGeometry: _isFiniteNumber(startX)
 			&& _isFiniteNumber(startY)
 			&& _isFiniteNumber(endX)
 			&& _isFiniteNumber(endY)
+
+	// The canvas covers only the arrow's path, padded for the stroke and head, so it doesn't
+	// allocate and repaint an image the size of the scene.
+	readonly property var _points: _validGeometry ? _pathPoints() : []
+	readonly property real _padding: Math.ceil(Math.max(headLength, headWidth * 0.5) + strokeWidth + 2)
+	readonly property rect _bounds: {
+		if (_points.length < 2) {
+			return Qt.rect(0, 0, 0, 0)
+		}
+		let minX = _points[0].x, maxX = minX, minY = _points[0].y, maxY = minY
+		for (const point of _points) {
+			minX = Math.min(minX, point.x)
+			maxX = Math.max(maxX, point.x)
+			minY = Math.min(minY, point.y)
+			maxY = Math.max(maxY, point.y)
+		}
+		const left = Math.floor(minX - _padding)
+		const top = Math.floor(minY - _padding)
+		return Qt.rect(left, top, Math.ceil(maxX + _padding) - left, Math.ceil(maxY + _padding) - top)
+	}
 
 	onStartXChanged: canvas.requestPaint()
 	onStartYChanged: canvas.requestPaint()
@@ -73,12 +109,16 @@ Item {
 	onStrokeWidthChanged: canvas.requestPaint()
 	onHeadLengthChanged: canvas.requestPaint()
 	onHeadWidthChanged: canvas.requestPaint()
+	onCornerRadiusChanged: canvas.requestPaint()
 	onVisibleChanged: canvas.requestPaint()
 
 	Canvas {
 		id: canvas
 
-		anchors.fill: parent
+		x: root._bounds.x
+		y: root._bounds.y
+		width: root._bounds.width
+		height: root._bounds.height
 		antialiasing: true
 
 		onPaint: {
@@ -88,11 +128,14 @@ Item {
 				return
 			}
 
-			const points = root._pathPoints()
+			const points = root._points
 			if (points.length < 2) {
 				return
 			}
 
+			// The points are in the arrow's coordinates; the canvas starts at its bounds.
+			context.save()
+			context.translate(-x, -y)
 			context.beginPath()
 			context.lineWidth = root.strokeWidth
 			context.strokeStyle = root.strokeColor
@@ -100,6 +143,7 @@ Item {
 			context.lineJoin = "round"
 			context.moveTo(points[0].x, points[0].y)
 
+			const radii = root._cornerRadii(points)
 			for (let i = 1; i < points.length - 1; ++i) {
 				const previous = points[i - 1]
 				const current = points[i]
@@ -116,7 +160,7 @@ Item {
 					continue
 				}
 
-				const radius = Math.min(root.cornerRadius, len1 * 0.75, len2 * 0.75)
+				const radius = radii[i - 1]
 				const beforeX = current.x - (dx1 / len1) * radius
 				const beforeY = current.y - (dy1 / len1) * radius
 				const afterX = current.x + (dx2 / len2) * radius
@@ -143,8 +187,11 @@ Item {
 			context.moveTo(tip.x, tip.y)
 			context.lineTo(rightX, rightY)
 			context.stroke()
+			context.restore()
 		}
 
+		onXChanged: requestPaint()
+		onYChanged: requestPaint()
 		onWidthChanged: requestPaint()
 		onHeightChanged: requestPaint()
 		Component.onCompleted: requestPaint()

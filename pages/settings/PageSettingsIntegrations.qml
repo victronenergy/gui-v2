@@ -102,14 +102,6 @@ Page {
 			}
 
 			ListItemComponent {
-				ListNavigation {
-					//% "Camper"
-					text: qsTrId("pagesettingsintegrations_camper")
-					onClicked: Global.pageManager.pushPage("/pages/settings/PageSettingsCamper.qml", {"title": text})
-				}
-			}
-
-			ListItemComponent {
 				preferredVisible: !!hasBluetoothSupport.value
 
 				ListNavigation {

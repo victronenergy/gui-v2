@@ -18,7 +18,8 @@ QtObject {
 
 	readonly property var options: [
 		{
-			display: CommonWords.boat_page,
+			// The RV page takes the Boat page's place when the RV illustration is selected.
+			display: _customIllustration.value === 1 ? qsTrId("nav_rv") : CommonWords.boat_page,
 			value: _jsonStringForType(VenusOS.StartPage_Type_Boat),
 		},
 		{
@@ -138,6 +139,7 @@ QtObject {
 	function _findStartPageTypeForView(mainPageName, mainPage, topStackPageUrl) {
 		switch (mainPageName) {
 		case "BoatPage.qml":
+		case "CamperPage.qml": // The RV page takes the Boat page's place.
 			return VenusOS.StartPage_Type_Boat
 		case "BriefPage.qml":
 			if (!topStackPageUrl) {
@@ -182,6 +184,11 @@ QtObject {
 	// Whether the start page is enabled. 0 = disabled (i.e. auto-select), 1 = enabled (do not auto-select)
 	readonly property VeQuickItem _startPageMode: VeQuickItem {
 		uid: root.systemSettingsUid + "/Settings/Gui2/StartPage"
+	}
+
+	// 1 when the RV illustration is selected, whose page takes the Boat page's place.
+	readonly property VeQuickItem _customIllustration: VeQuickItem {
+		uid: root.systemSettingsUid + "/Settings/Gui/CustomIllustration"
 	}
 
 	// JSON string containing the start page configuration.
