@@ -38,6 +38,8 @@ LevelsTab {
 
 		sourceComponent: hasAirQuality ? twoPanelsComponent : singlePanelComponent
 		KeyNavigationHighlight.active: activeFocus
+		Keys.enabled: Global.keyNavigationEnabled
+		Keys.onSpacePressed: Global.openDevicePage(device.serviceUid)
 
 		Component {
 			id: singlePanelComponent
@@ -68,6 +70,12 @@ LevelsTab {
 						easing.type: Easing.InOutQuad
 					}
 				}
+
+				PressArea {
+					anchors.fill: parent
+					radius: Theme.geometry_levelsPage_panel_radius
+					onClicked: Global.openDevicePage(device.serviceUid)
+				}
 			}
 		}
 
@@ -93,6 +101,12 @@ LevelsTab {
 					width: root.orientation === ListView.Vertical ? root.width : root.twoGaugeWidth
 					height: root.orientation === ListView.Vertical ? implicitHeight : parent.height
 					device: panelLoader.device
+
+					PressArea {
+						anchors.fill: parent
+						radius: Theme.geometry_levelsPage_panel_radius
+						onClicked: Global.openDevicePage(device.serviceUid)
+					}
 				}
 
 				EnvironmentGaugePanel {
@@ -111,6 +125,12 @@ LevelsTab {
 					stepSize: root._gaugeParameters(temperatureType.value).step
 					temperatureGaugeGradient: temperatureGradient
 					humidityGaugeGradient: humidityGradient
+
+					PressArea {
+						anchors.fill: parent
+						radius: Theme.geometry_levelsPage_panel_radius
+						onClicked: Global.openDevicePage(device.serviceUid)
+					}
 				}
 			}
 		}
