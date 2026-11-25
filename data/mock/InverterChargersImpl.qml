@@ -36,7 +36,7 @@ Item {
 		function updateTotal() {
 			let totalPower = NaN
 			for (let i = 0; i < count; ++i) {
-				totalPower = Units.sumRealNumbers(totalPower, objectAt(i)?.power ?? 0)
+				totalPower = Units.sumRealNumbers(totalPower, objectAt(i)?.value ?? NaN)
 			}
 			root.setSystemValue("/Dc/InverterCharger/Power", totalPower)
 		}

@@ -157,6 +157,7 @@ namespace {
 		static const QStringList reservedNames = {
 			QStringLiteral("BoatPage.qml"),
 			QStringLiteral("BriefPage.qml"),
+			QStringLiteral("CamperPage.qml"),
 			QStringLiteral("OverviewPage.qml"),
 			QStringLiteral("LevelsPage.qml"),
 			QStringLiteral("NotificationsPage.qml"),
