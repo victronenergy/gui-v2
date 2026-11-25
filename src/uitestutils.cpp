@@ -260,6 +260,8 @@ const QHash<QString, QStringList> &openDevicePageServiceTypes()
 		{ QStringLiteral("PvInverterPage.qml"), { QStringLiteral("pvinverter") } },
 		{ QStringLiteral("SolarDevicePage.qml"), { QStringLiteral("solarcharger"), QStringLiteral("multi"), QStringLiteral("inverter") } },
 		{ QStringLiteral("PageRsSystemDevices.qml"), { QStringLiteral("multi") } },
+		{ QStringLiteral("TanksTab.qml"), { QStringLiteral("tank") } },
+		{ QStringLiteral("EnvironmentTab.qml"), { QStringLiteral("temperature") } },
 	};
 	return types;
 }

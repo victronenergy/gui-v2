@@ -45,22 +45,15 @@ LevelsTab {
 		KeyNavigationHighlight.leftMargin: leftInset
 		KeyNavigationHighlight.rightMargin: rightInset
 		Keys.enabled: Global.keyNavigationEnabled
-		Keys.onSpacePressed: (event) => {
-			if (pressArea.enabled) {
-				pressArea.clicked(null)
-			} else {
-				event.accepted = false
-			}
-		}
+		Keys.onSpacePressed: (event) => pressArea.enabled ? pressArea.clicked(null) : (event.accepted = false)
 
 		PressArea {
 			id: pressArea
 			anchors.fill: parent
 			radius: Theme.geometry_levelsPage_panel_radius
-			enabled: parent.isGroup
-			onClicked: {
-				Global.dialogLayer.open(expandedTanksComponent, { tankModel: tankModel })
-			}
+			enabled: parent.isGroup || !!parent.tank
+			onClicked: parent.isGroup ? Global.dialogLayer.open(expandedTanksComponent, { tankModel: tankModel })
+									  : Global.openDevicePage(parent.tank.serviceUid)
 		}
 	}
 
@@ -81,6 +74,7 @@ LevelsTab {
 			rightMargin: 0
 			topPadding: Theme.geometry_tankGaugeDialog_topPadding
 			bottomPadding: Theme.geometry_tankGaugeDialog_bottomPadding
+			focus: Global.keyNavigationEnabled
 
 			background: DialogShadow {
 				implicitWidth: Theme.geometry_screen_width
@@ -92,11 +86,10 @@ LevelsTab {
 				}
 			}
 
-			contentItem: Item {
-				focus: true
-
-				Keys.onPressed: expandedDialog.accept()
-				Keys.enabled: Global.keyNavigationEnabled
+			contentItem: ModalDialog.FocusableContentItem {
+				// Don't use the default modal dialog content size; the dialog fills the screen.
+				implicitWidth: 0
+				implicitHeight: 0
 
 				CP.ColorImage {
 					id: closeIcon
@@ -109,6 +102,15 @@ LevelsTab {
 					}
 					color: Theme.color_brand
 					source: "qrc:/images/icon_close_32.svg"
+
+					Item {
+						anchors.fill: parent
+
+						KeyNavigation.down: expandedTanksView
+						KeyNavigationHighlight.active: activeFocus
+						Keys.onSpacePressed: expandedDialog.accept()
+						Keys.enabled: Global.keyNavigationEnabled
+					}
 				}
 
 				ExpandedTanksView {
@@ -130,10 +132,11 @@ LevelsTab {
 								 : 0
 					model: expandedDialog.tankModel
 					animationEnabled: root.animationEnabled
+					focus: Global.keyNavigationEnabled
 
-					MouseArea {
-						anchors.fill: parent
-						onClicked: expandedDialog.accept()
+					onTankClicked: (tank) => {
+						expandedDialog.accept()
+						Global.openDevicePage(tank.serviceUid)
 					}
 				}
 			}
