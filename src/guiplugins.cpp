@@ -388,6 +388,7 @@ void GuiPluginLoader::watchMqttPluginPaths()
 {
 	BackendConnection *backend = BackendConnection::create();
 	if (backend->state() != BackendConnection::Ready) {
+		abandonMqttFetches();
 		return;
 	}
 
@@ -398,6 +399,7 @@ void GuiPluginLoader::watchMqttPluginPaths()
 		// only load gui plugins from MQTT, not DBus (on CerboGX we load directly from filesystem).
 		// immediately initPlugins() to transition to busy=false.
 		qCInfo(venusGui) << "backend not connected to MQTT.";
+		abandonMqttFetches();
 		initPlugins();
 		return;
 	}
@@ -407,14 +409,16 @@ void GuiPluginLoader::watchMqttPluginPaths()
 			: nullptr;
 	if (!guiCustomizations) {
 		qCInfo(venusGui) << "No gui plugins metadata available from MQTT.";
-		initPlugins(); // no plugins to init, but transition to busy=false state.
+		abandonMqttFetches();
+		initMqttPlugins({}); // no plugins to init, but transition to busy=false state.
 		return;
 	}
 
 	VeQItem *enabledCustomisationsItem = guiCustomizations->itemChildren().value(QStringLiteral("Applist"));
 	if (!enabledCustomisationsItem) {
 		qCInfo(venusGui) << "No gui plugins list available from MQTT.";
-		initPlugins(); // no plugins to init, but transition to busy=false state.
+		abandonMqttFetches();
+		initMqttPlugins({}); // no plugins to init, but transition to busy=false state.
 		return;
 	}
 
@@ -423,88 +427,58 @@ void GuiPluginLoader::watchMqttPluginPaths()
 	connect(enabledCustomisationsItem, &VeQItem::stateChanged, this, &GuiPluginLoader::onEnabledCustomisationsSynchronized, static_cast<Qt::ConnectionType>(Qt::UniqueConnection | Qt::QueuedConnection));
 	enabledCustomisationsItem->getValue(true);
 	if (enabledCustomisationsItem->getState() != VeQItem::Synchronized) {
+		abandonMqttFetches();
 		return; // onEnabledCustomisationsSynchronized -> triggerWatchMqttPluginPaths will retry
 	}
 
 	disconnect(enabledCustomisationsItem, &VeQItem::stateChanged, this, &GuiPluginLoader::onEnabledCustomisationsSynchronized);
-	bool oldApplistBehaviour = false;
-	QMap<QString, QString> enabledCustomisations;
-	const QVariantList applistValue = enabledCustomisationsItem->getValue().toList();
-	for (const QVariant &v : applistValue) {
-		if (v.typeId() == QMetaType::QString) {
-			// the old behaviour: the applist value is a list of names
-			oldApplistBehaviour = true;
-			enabledCustomisations.insert(v.toString(), QString()); // we don't know the sha256 yet.
-		} else {
-			// the new behaviour: the applist value is a list of string pairs (name + sha256)
-			const QVariantMap map = v.toMap();
-			const QString name = map.value(QStringLiteral("name")).toString();
-			const QString sha256 = map.value(QStringLiteral("sha256")).toString();
-			if (!name.isEmpty()) {
-				enabledCustomisations.insert(name, sha256);
-			}
-		}
-	}
-
+	const QMap<QString, QString> enabledCustomisations = enabledCustomisationsFrom(enabledCustomisationsItem);
 	if (enabledCustomisations.isEmpty()) {
 		qCInfo(venusGui) << "No enabled gui plugins available from MQTT.";
-		initPlugins(); // no plugins to init, but transition to busy=false state.
+		abandonMqttFetches();
+		initMqttPlugins({}); // no plugins to init, but transition to busy=false state.
 		return;
 	}
 
 	VeQItem *apps = guiCustomizations->itemChildren().value(QStringLiteral("Apps"));
 	if (!apps) {
 		qCInfo(venusGui) << "No enabled gui plugin data available from MQTT.";
-		initPlugins(); // no plugins to init, but transition to busy=false state.
+		abandonMqttFetches();
+		initMqttPlugins({}); // no plugins to init, but transition to busy=false state.
 		return;
 	}
 
-	// fetch each individual plugin.
-	qDeleteAll(m_mqttFetchers);
-	m_mqttFetchers.clear();
-	m_pluginDirData.clear();
-	for (const QString &name : enabledCustomisations.keys()) {
+	// Fetch only the plugins that are new, or whose sha256 has changed. A plugin that was
+	// disabled stays fetched, so that enabling it again with the same sha256 needs no fetch.
+	abandonMqttFetches();
+	for (auto it = m_mqttPlugins.begin(); it != m_mqttPlugins.end();) {
+		const auto listed = enabledCustomisations.constFind(it.key());
+		if (listed != enabledCustomisations.cend() && *listed != it->sha256) {
+			it = m_mqttPlugins.erase(it);
+		} else {
+			++it;
+		}
+	}
+	const QStringList enabled = enabledCustomisations.keys();
+	for (const QString &name : enabled) {
+		if (m_mqttPlugins.contains(name)) {
+			continue;
+		}
 		VeQItem *currCustomisation = apps->itemChildren().value(name);
 		VeQItem *currInfo = currCustomisation ? currCustomisation->itemChildren().value(QStringLiteral("info")) : nullptr;
 		if (!currInfo) {
 			continue; // we could retry after some time, but for now just ignore the broken plugin tree.
 		}
 
-		if (oldApplistBehaviour) {
-			// if the dbus-flashmq is old, it does not emit changes to the applist value,
-			// and instead will emit changes to the specific plugin info path
-			// (and only when explicitly prompted via a read request).
-			connect(currInfo, &VeQItem::valueChanged, this, &GuiPluginLoader::triggerWatchMqttPluginPaths, static_cast<Qt::ConnectionType>(Qt::UniqueConnection | Qt::QueuedConnection));
-		}
-
 		qCInfo(venusGui) << "Loading gui plugin:" << name << "from MQTT";
 		GuiPluginMqttFetcher *currFetcher = new GuiPluginMqttFetcher(name, enabledCustomisations.value(name), currCustomisation, currInfo, this);
 		m_mqttFetchers.append(currFetcher);
-		connect(currFetcher, &GuiPluginMqttFetcher::failed,
-				this, [this, currFetcher] {
-					qCWarning(venusGui) << "Failed to load plugin: " << currFetcher->name() << " from MQTT";
-					m_mqttFetchers.removeOne(currFetcher);
-					if (m_mqttFetchers.isEmpty()) {
-						qCInfo(venusGui) << "All other plugin data loaded, attempting to initialise...";
-						initPlugins();
-					} else {
-						m_mqttFetchers.first()->start();
-					}
-					currFetcher->deleteLater();
-				});
-		connect(currFetcher, &GuiPluginMqttFetcher::succeeded,
-				this, [this, currFetcher] {
-					m_mqttFetchers.removeOne(currFetcher);
-					const QByteArray pluginData = currFetcher->data();
-					m_pluginDirData.insert(currFetcher->pluginPath(), QStringList() << QString::fromUtf8(pluginData));
-					if (m_mqttFetchers.isEmpty()) {
-						qCInfo(venusGui) << "All plugin data loaded, attempting to initialise...";
-						initPlugins();
-					} else {
-						m_mqttFetchers.first()->start();
-					}
-					currFetcher->deleteLater();
-				});
+		connect(currFetcher, &GuiPluginMqttFetcher::failed, this, [this, currFetcher] {
+			mqttFetcherFinished(currFetcher, false);
+		});
+		connect(currFetcher, &GuiPluginMqttFetcher::succeeded, this, [this, currFetcher] {
+			mqttFetcherFinished(currFetcher, true);
+		});
 	}
 
 	if (m_mqttFetchers.size() > 0) {
@@ -517,9 +491,96 @@ void GuiPluginLoader::watchMqttPluginPaths()
 		// so, we start the fetcher now, after populating that array.
 		m_mqttFetchers.first()->start();
 	} else {
-		qCInfo(venusGui) << "No gui plugins available from MQTT.";
-		initPlugins(); // all plugins ignored; immediately transition to busy=false etc.
+		// Nothing new or changed to fetch: the plugins are those already fetched, if any.
+		initMqttPlugins(enabled);
 	}
+}
+
+void GuiPluginLoader::initMqttPlugins(const QStringList &enabled)
+{
+	m_pluginDirData.clear();
+	for (const QString &name : enabled) {
+		const auto plugin = m_mqttPlugins.constFind(name);
+		if (plugin != m_mqttPlugins.cend()) {
+			m_pluginDirData.insert(plugin->path, QStringList() << plugin->json);
+		}
+	}
+	// populatePlugins() follows only if the plugins' JSON changed.
+	initPlugins();
+}
+
+void GuiPluginLoader::abandonMqttFetches()
+{
+	qDeleteAll(m_mqttFetchers);
+	m_mqttFetchers.clear();
+}
+
+QMap<QString, QString> GuiPluginLoader::enabledCustomisationsFrom(VeQItem *applistItem) const
+{
+	QMap<QString, QString> enabledCustomisations;
+	if (!applistItem) {
+		return enabledCustomisations;
+	}
+	const QVariantList applistValue = applistItem->getValue().toList();
+	for (const QVariant &v : applistValue) {
+		const QVariantMap map = v.toMap();
+		const QString name = map.value(QStringLiteral("name")).toString();
+		const QString sha256 = map.value(QStringLiteral("sha256")).toString();
+		if (name.isEmpty() || sha256.isEmpty()) {
+			qCWarning(venusGui) << "Ignoring gui plugin list entry without a name and sha256:" << v;
+			continue;
+		}
+		enabledCustomisations.insert(name, sha256);
+	}
+	return enabledCustomisations;
+}
+
+void GuiPluginLoader::mqttFetcherFinished(GuiPluginMqttFetcher *fetcher, bool succeeded)
+{
+	m_mqttFetchers.removeOne(fetcher);
+	if (succeeded) {
+		m_mqttPlugins.insert(fetcher->name(), { fetcher->sha256(), fetcher->pluginPath(),
+				QString::fromUtf8(fetcher->data()) });
+	} else {
+		qCWarning(venusGui) << "Failed to load plugin: " << fetcher->name() << " from MQTT";
+	}
+	fetcher->deleteLater();
+	if (!m_mqttFetchers.isEmpty()) {
+		m_mqttFetchers.first()->start();
+		return;
+	}
+	if (succeeded) {
+		qCInfo(venusGui) << "All plugin data loaded, attempting to initialise...";
+	} else {
+		qCInfo(venusGui) << "All other plugin data loaded, attempting to initialise...";
+	}
+	applyFetchedMqttPlugins();
+}
+
+void GuiPluginLoader::applyFetchedMqttPlugins()
+{
+	BackendConnection *backend = BackendConnection::create();
+	if (backend->state() != BackendConnection::Ready
+			|| backend->type() != BackendConnection::MqttSource) {
+		return;
+	}
+	VeQItem *guiCustomizations = backend->producer() && backend->producer()->services()
+			? backend->producer()->services()->itemChildren().value(QStringLiteral("GuiCustomizations"))
+			: nullptr;
+	VeQItem *applistItem = guiCustomizations
+			? guiCustomizations->itemChildren().value(QStringLiteral("Applist"))
+			: nullptr;
+	if (!guiCustomizations || !applistItem) {
+		initMqttPlugins({});
+		return;
+	}
+	if (applistItem->getState() != VeQItem::Synchronized) {
+		// The Applist is not synchronized, so leave the loaded plugins unchanged.
+		return;
+	}
+	// The enabled list may have changed since this fetch started. Do not start another
+	// fetch from here, because its failure would call this function again.
+	initMqttPlugins(enabledCustomisationsFrom(applistItem).keys());
 }
 
 GuiPluginMqttFetcher::GuiPluginMqttFetcher(const QString &name, const QString &sha256, VeQItem *pluginBaseItem, VeQItem *pluginInfoItem, QObject *parent)
@@ -542,14 +603,9 @@ void GuiPluginMqttFetcher::start()
 	}
 
 	const QVariantMap values = m_pluginInfoItem->getValue().toMap();
-	if (m_sha256.isEmpty()) {
-		m_sha256 = values.value(QStringLiteral("sha256")).toString();
-	}
 	m_chunkCount = values.value(QStringLiteral("chunk_count")).toInt();
-	if (m_sha256.isEmpty() || m_chunkCount <= 0) {
-		qCWarning(venusGui) << "Plugin" << m_name << "info item is missing required fields:"
-			<< "sha256:" << (m_sha256.isEmpty() ? QStringLiteral("<missing>") : m_sha256)
-			<< "chunk_count:" << m_chunkCount;
+	if (m_chunkCount <= 0) {
+		qCWarning(venusGui) << "Plugin" << m_name << "info item has no chunk_count";
 		m_timeout.stop();
 		m_finished = true;
 		Q_EMIT failed();
@@ -560,6 +616,9 @@ void GuiPluginMqttFetcher::start()
 	VeQItem *chunksItem = m_pluginBaseItem->itemGetOrCreate(QStringLiteral("Chunks"));
 	for (int i = 0; i < m_chunkCount; ++i) {
 		VeQItem *chunkItem = chunksItem->itemGetOrCreate(QStringLiteral("%1").arg(i));
+		// The item may still hold a chunk of an earlier version of the plugin. Clear it, so that
+		// only the reply to the request below is used.
+		chunkItem->produceValue(QVariant(), VeQItem::Requested);
 		m_chunkItems.insert(i, qMakePair(chunkItem, QByteArray())); // clear all chunks.
 	}
 
@@ -1009,6 +1068,11 @@ QVector<GuiPlugin> GuiPluginLoader::pluginsFromJson(const QString &pluginsJson)
 		p.m_maxRequiredVersion = plugin.value(QStringLiteral("maxRequiredVersion")).toString();
 		p.m_resource = pluginDecodedResource;
 		p.m_integrations = integrations;
+		// The resource is compared as it is decoded, so only the rest of the plugin is hashed.
+		QJsonObject pluginWithoutResource = plugin;
+		pluginWithoutResource.remove(QStringLiteral("resource"));
+		p.m_sourceHash = QCryptographicHash::hash(QJsonDocument(pluginWithoutResource).toJson(QJsonDocument::Compact),
+				QCryptographicHash::Sha256);
 
 		const QJsonArray pluginTranslations = plugin.value(QStringLiteral("translations")).toArray();
 		for (qsizetype t = 0; t < pluginTranslations.size(); ++t) {
@@ -1038,17 +1102,54 @@ void GuiPluginLoader::populatePlugins()
 		Q_EMIT busyChanged();
 	}
 
-	// first, unload any resources and translation catalogues
-	// associated with the old data.
-	unloadPluginData(!firstTimeInit);
+	// A plugin whose JSON hasn't changed stays loaded: it keeps its registered resource and its
+	// translation catalogues. Only the plugins that were removed or changed are unloaded, and only
+	// the new or changed ones are loaded.
+	QVector<GuiPlugin> removed;
+	QVector<GuiPlugin> unchanged;
+	for (const GuiPlugin &old : std::as_const(m_plugins)) {
+		const auto same = std::find_if(data.cbegin(), data.cend(), [&old](const GuiPlugin &p) {
+			return p.m_name == old.m_name && p.m_sourceHash == old.m_sourceHash && p.m_resource == old.m_resource;
+		});
+		if (same != data.cend()) {
+			unchanged.append(old);
+		} else {
+			removed.append(old);
+		}
+	}
+	for (const GuiPlugin &plugin : std::as_const(removed)) {
+		unloadSinglePluginData(plugin);
+	}
+	// The branding is created again below, from whichever plugin provides it now. Without this,
+	// every reload would leak a font registration.
+	for (int fontId : std::as_const(m_brandingFontIds)) {
+		QFontDatabase::removeApplicationFont(fontId);
+	}
+	m_brandingFontIds.clear();
+	m_branding.clear();
+	// The QML engine keeps a removed or changed plugin's compiled components under its qrc://
+	// URLs, so it must forget them; a plugin that was only added needs no such clearing.
+	if (!removed.isEmpty() && !firstTimeInit) {
+		if (m_qmlEngine) {
+			qCInfo(venusGui) << "Clearing QML component cache for plugin reload";
+			m_qmlEngine->clearComponentCache();
+		} else {
+			qCWarning(venusGui) << "Cannot clear QML component cache on plugin reload: engine reference not set";
+		}
+	}
 
 	if (!data.isEmpty()) {
-		// try to load any resources and translation catalogues
-		// associated with the new data.
 		const QVector<GuiPlugin> prospects = data;
 		data.clear();
-		for (const GuiPlugin &p : prospects) {
-			if (loadPluginData(p)) {
+		for (GuiPlugin p : prospects) {
+			const auto old = std::find_if(unchanged.cbegin(), unchanged.cend(), [&p](const GuiPlugin &u) {
+				return u.m_name == p.m_name;
+			});
+			if (old != unchanged.cend()) {
+				// The registered resource is the old one's data.
+				p.m_resource = old->m_resource;
+				data.append(p);
+			} else if (loadPluginData(p)) {
 				qCInfo(venusGui) << "Successfully loaded data for plugin:" << p.name();
 				data.append(p);
 			} else {
@@ -1126,42 +1227,6 @@ bool GuiPluginLoader::loadPluginData(const GuiPlugin &plugin)
 	}
 
 	return true;
-}
-
-void GuiPluginLoader::unloadPluginData(bool clearCache)
-{
-	for (const GuiPlugin &plugin : std::as_const(m_plugins)) {
-		QResource::unregisterResource(reinterpret_cast<const uchar*>(plugin.m_resource.constData()));
-		const QHash<QLocale::Language, QTranslator*> hash(m_pluginTranslators.value(plugin.name()));
-		for (QTranslator *t : hash.values()) {
-			if (t) {
-				QCoreApplication::removeTranslator(t);
-				t->deleteLater();
-			}
-		}
-	}
-
-	m_currentTranslators.clear();
-	m_pluginTranslators.clear();
-
-	// Without this, every reload would leak a font registration.
-	for (int fontId : std::as_const(m_brandingFontIds)) {
-		QFontDatabase::removeApplicationFont(fontId);
-	}
-	m_brandingFontIds.clear();
-	m_branding.clear();
-
-	if (clearCache) {
-		// On a reload the QML engine caches the old compiled component bytecode under
-		// the same qrc:// URLs. Clear it so that delegates recreated after
-		// pluginsChanged() pick up fresh content from the newly registered .rcc.
-		if (m_qmlEngine) {
-			qCInfo(venusGui) << "Clearing QML component cache for plugin reload";
-			m_qmlEngine->clearComponentCache();
-		} else {
-			qCWarning(venusGui) << "Cannot clear QML component cache on plugin reload: engine reference not set";
-		}
-	}
 }
 
 void GuiPluginLoader::unloadSinglePluginData(const GuiPlugin &plugin)
