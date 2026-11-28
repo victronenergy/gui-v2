@@ -183,13 +183,16 @@ private:
 	void triggerWatchMqttPluginPaths();
 	void onEnabledCustomisationsSynchronized(VeQItem::State state);
 	void watchMqttPluginPaths();
+	void abandonMqttFetches();
+	void mqttFetcherFinished(GuiPluginMqttFetcher *fetcher, bool succeeded);
+	void applyFetchedMqttPlugins();
+	QMap<QString, QString> enabledCustomisationsFrom(VeQItem *applistItem) const;
 	void watchPluginDirs(const QString &appsDir);
 	void readFromFilesystem(const QString &path);
 	void initPlugins();
 	void populatePlugins();
 	static QColor determineColor(const QString &pluginName, const QVector<GuiPlugin> &otherPlugins);
 	bool loadPluginData(const GuiPlugin &plugin);
-	void unloadPluginData(bool clearCache);
 	void unloadSinglePluginData(const GuiPlugin &plugin);
 	void loadBrandingAndCards(QVector<GuiPlugin> *plugins);
 	void loadPendingBrandingAndCards();
@@ -205,6 +208,16 @@ private:
 	QFileSystemWatcher *m_guiPluginDirsWatcher = nullptr;
 	QMap<QString, QStringList> m_pluginDirData;
 	QVector<GuiPluginMqttFetcher*> m_mqttFetchers;
+	// Over MQTT: each plugin fetched, by name, with the sha256 it was fetched for, so that only
+	// a new or changed plugin is fetched again. A disabled plugin is kept too.
+	struct MqttPlugin {
+		QString sha256;
+		QString path;
+		QString json;
+	};
+	QHash<QString, MqttPlugin> m_mqttPlugins;
+	// Initialises the plugins from those fetched over MQTT that are enabled.
+	void initMqttPlugins(const QStringList &enabled);
 	QTimer m_invokeOnceTimer;
 	QTimer m_timeoutTimer;
 	bool m_busy = true;
@@ -343,6 +356,9 @@ private:
 	QByteArray m_resource;
 	QVector<QUrl> m_translations;
 	QVector<GuiPluginIntegration> m_integrations;
+	// A hash of the plugin's JSON other than its resource. With the resource, it tells whether a
+	// plugin of the same name has changed.
+	QByteArray m_sourceHash;
 };
 
 class GuiPluginModel : public QAbstractListModel, public QQmlParserStatus
