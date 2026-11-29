@@ -18,24 +18,26 @@ ListNavigation {
 
 	//% "Centre details"
 	text: qsTrId("settings_briefview_center_details")
-	secondaryText: centerService.value ? customServiceDescription : activeBatteryName
+	secondaryText: centerService.value ? customServiceDescription : root._hideTemperature
+
+	//% "Hide temperature"
+	readonly property string _hideTemperature: qsTrId("settings_briefview_center_hide_temperature")
 
 	onClicked: {
 		const deviceModel = Services.environment.model
 		let selectedIndex = centerService.value ? -1 : 0
-		//% "Active battery monitor"
-		let deviceOptionModel = [{ display: activeBatteryName, value: "", section: qsTrId("settings_briefview_center_active_battery_monitor") }]
+		//% "Temperature services"
+		let deviceOptionModel = [{ display: root._hideTemperature, value: "", section: qsTrId("settings_briefview_center_temperature_services") }]
 		for (let i = 0; i < deviceModel.count; ++i) {
 			const device = deviceModel.deviceAt(i)
 			const portableServiceId = BackendConnection.serviceUidToPortableId(device.serviceUid, device.deviceInstance)
 			deviceOptionModel.push({
 				display: root._summaryText(device.name, device.deviceInstance),
 				value: portableServiceId,
-				//% "Temperature services"
 				section: qsTrId("settings_briefview_center_temperature_services")
 			})
 			if (selectedIndex < 0 && portableServiceId === centerService.value) {
-				selectedIndex = i+1 // allow for the prepended active battery option
+				selectedIndex = i+1 // allow for the prepended "Hide temperature" options
 			}
 		}
 		Global.pageManager.pushPage(deviceOptionsComponent, {
@@ -65,6 +67,17 @@ ListNavigation {
 		id: deviceOptionsComponent
 
 		RadioButtonListPage {
+			header: SettingsFlow {
+				width: parent.width
+				SettingsListHeader {
+					//% "Active battery monitor"
+					text: qsTrId("settings_briefview_center_active_battery_monitor")
+				}
+				ListTextStatus {
+					text: activeBatteryName
+				}
+			}
+
 			optionView.section.property: "section"
 			optionView.section.delegate: SettingsListHeader {
 				required property string section
