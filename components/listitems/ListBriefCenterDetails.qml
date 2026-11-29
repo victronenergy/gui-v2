@@ -10,7 +10,18 @@ ListNavigation {
 	id: root
 
 	required property string activeBatteryName
-	property string customServiceDescription
+	readonly property string customServiceDescription: {
+		const idInfo = BackendConnection.portableIdInfo(centerService.value)
+		if (idInfo.type !== "temperature") {
+			return ""
+		}
+		const model = Services.environment.model
+		// deviceForDeviceInstance() is not bindable, so depend on count to re-evaluate
+		// when the device is added to (or removed from) the model. TODO fix with #3380.
+		model.count
+		const device = model.deviceForDeviceInstance(idInfo.instance)
+		return device ? root._summaryText(device.name, device.deviceInstance) : ""
+	}
 
 	function _summaryText(deviceName, deviceInstance) {
 		return deviceName ? `${deviceName} [${deviceInstance}]` : ""
@@ -18,24 +29,28 @@ ListNavigation {
 
 	//% "Centre details"
 	text: qsTrId("settings_briefview_center_details")
-	secondaryText: centerService.value ? customServiceDescription : activeBatteryName
+	secondaryText: centerService.value ? customServiceDescription : root._hideTemperature
+
+	//% "Temperature services"
+	readonly property string _temperatureServices: qsTrId("settings_briefview_center_temperature_services")
+
+	//% "Hide temperature"
+	readonly property string _hideTemperature: qsTrId("settings_briefview_center_hide_temperature")
 
 	onClicked: {
 		const deviceModel = Services.environment.model
 		let selectedIndex = centerService.value ? -1 : 0
-		//% "Active battery monitor"
-		let deviceOptionModel = [{ display: activeBatteryName, value: "", section: qsTrId("settings_briefview_center_active_battery_monitor") }]
+		let deviceOptionModel = [{ display: root._hideTemperature, value: "", section: root._temperatureServices }]
 		for (let i = 0; i < deviceModel.count; ++i) {
 			const device = deviceModel.deviceAt(i)
 			const portableServiceId = BackendConnection.serviceUidToPortableId(device.serviceUid, device.deviceInstance)
 			deviceOptionModel.push({
 				display: root._summaryText(device.name, device.deviceInstance),
 				value: portableServiceId,
-				//% "Temperature services"
-				section: qsTrId("settings_briefview_center_temperature_services")
+				section: root._temperatureServices
 			})
 			if (selectedIndex < 0 && portableServiceId === centerService.value) {
-				selectedIndex = i+1 // allow for the prepended active battery option
+				selectedIndex = i+1 // allow for the prepended "Hide temperature" option
 			}
 		}
 		Global.pageManager.pushPage(deviceOptionsComponent, {
@@ -48,23 +63,23 @@ ListNavigation {
 	VeQuickItem {
 		id: centerService
 		uid: Services.settings.serviceUid + "/Settings/Gui2/BriefView/CenterService"
-		onValueChanged: {
-			const idInfo = BackendConnection.portableIdInfo(value)
-			if (idInfo.type === "temperature") {
-				const device = Services.environment.model.deviceForDeviceInstance(idInfo.instance)
-				if (device) {
-					root.customServiceDescription = root._summaryText(device?.name, device?.deviceInstance)
-				}
-			} else {
-				root.customServiceDescription = ""
-			}
-		}
 	}
 
 	Component {
 		id: deviceOptionsComponent
 
 		RadioButtonListPage {
+			header: SettingsFlow {
+				width: parent?.width ?? 0
+				SettingsListHeader {
+					//% "Active battery monitor"
+					text: qsTrId("settings_briefview_center_active_battery_monitor")
+				}
+				ListText {
+					text: root.activeBatteryName
+				}
+			}
+
 			optionView.section.property: "section"
 			optionView.section.delegate: SettingsListHeader {
 				required property string section
