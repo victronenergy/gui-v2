@@ -12,9 +12,11 @@
 #include <qqmlintegration.h>
 
 namespace Victron {
-namespace GuiPlugins {
+namespace VenusOS {
+class Device;
+}
 
-class DeviceWatcher;
+namespace GuiPlugins {
 
 /*
 	A value on the Venus OS backend, for plugins. It holds a VeQuickItem and exposes only the
@@ -31,9 +33,10 @@ class DeviceWatcher;
 	  is 0. A deviceInstance below 0 does not name a device. The 0 in "/Dc/0/Voltage" is part
 	  of the path, not a device instance. The service uid cannot be built from the service type
 	  and instance: on D-Bus and mock it has a suffix, and on MQTT the instance is part of the
-	  uid. uid stays empty until that device is available, and changes when that device
-	  appears, disappears or its service uid changes. If two devices have the same service type
-	  and instance, the first one in AllDevicesModel is used.
+	  uid, so an internal Device finds the device by its service type and instance. uid stays
+	  empty until that device is available, and changes when that device appears, disappears or
+	  its service uid changes. If two devices have the same service type and instance, the first
+	  one in AllDevicesModel is used.
 	- uid, the full uid, such as serviceUid + "/Dc/0/Voltage" on a PluginDevicePage.
 
 	The "/" at the start of path is optional.
@@ -96,10 +99,11 @@ private:
 
 	class BackendItem;
 	BackendItem *m_item = nullptr;
-	DeviceWatcher *m_watcher = nullptr;
+	VenusOS::Device *m_device = nullptr;
 	QString m_serviceType;
 	QString m_path;
 	int m_deviceInstance = -1;
+	bool m_updatingDevice = false;
 };
 
 } // namespace GuiPlugins

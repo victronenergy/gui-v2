@@ -8,6 +8,7 @@
 
 #include "basedevice.h"
 
+#include <QPointer>
 #include <QStringList>
 #include <qqmlintegration.h>
 
@@ -16,8 +17,20 @@
 namespace Victron {
 namespace VenusOS {
 
+class DeviceWatcher;
+
 /*
 	Provides a Device with property values fetched from the current backend.
+
+	A Device created from QML can be identified in one of two ways:
+
+	- Set serviceUid. The device is bound to that service.
+	- Set serviceType and deviceInstance, and leave serviceUid unset. The device with that type and
+	  instance is found in AllDevicesModel, and serviceUid is set to its uid. If the device is
+	  disconnected, serviceUid is cleared (serviceType and deviceInstance are kept), and it is set
+	  again when the device returns, even if it returns with a different uid.
+
+	Setting serviceUid directly stops the lookup by serviceType and deviceInstance.
 */
 class Device : public BaseDevice
 {
@@ -41,14 +54,24 @@ Q_SIGNALS:
 private:
 	void setServiceItem(VeQItem *serviceItem);
 	void serviceChildAdded(VeQItem *child);
+	void setDeviceInstanceFromService(int deviceInstance);
 	void serviceChildAboutToBeRemoved(VeQItem *child);
+	void clearServiceItem();
 	void refreshName();
 	void initializeFromServiceUid();
+	void updateWatcher();
+	void applyWatchedServiceUid();
+	void stopWatcher();
 
-	VeQItem *m_serviceItem = nullptr;
-	VeQItem *m_customNameItem = nullptr;
-	VeQItem *m_productNameItem = nullptr;
+	QPointer<VeQItem> m_serviceItem;
+	QPointer<VeQItem> m_customNameItem;
+	QPointer<VeQItem> m_productNameItem;
+	DeviceWatcher *m_watcher = nullptr;
+	QString m_watchedServiceType;
+	int m_watchedDeviceInstance = -1;
 	int m_fluidType = -1;
+	bool m_serviceUidFromWatcher = false;
+	bool m_updatingFromService = false;
 };
 
 
