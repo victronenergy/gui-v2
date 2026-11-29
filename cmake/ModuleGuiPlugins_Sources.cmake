@@ -1,6 +1,4 @@
 set(VictronGuiPlugins_CPP_SOURCES
-    guiplugins/devicewatcher.h
-    guiplugins/devicewatcher.cpp
     guiplugins/pluginaccesslevel.h
     guiplugins/pluginaccesslevel.cpp
     guiplugins/plugindataitem.h
