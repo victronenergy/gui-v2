@@ -187,7 +187,12 @@ private:
 	void mqttFetcherFinished(GuiPluginMqttFetcher *fetcher, bool succeeded);
 	void applyFetchedMqttPlugins();
 	QMap<QString, QString> enabledCustomisationsFrom(VeQItem *applistItem) const;
-	void watchPluginDirs(const QString &appsDir);
+	void watchGxApps();
+	void watchGxApp(VeQItem *appItem);
+	QStringList enabledGxApps() const;
+	void updateEnabledGxApps();
+	void readGxAppPlugin(const QString &app);
+	void watchPluginDirs();
 	void readFromFilesystem(const QString &path);
 	void initPlugins();
 	void populatePlugins();
@@ -204,7 +209,9 @@ private:
 	QList<int> m_brandingFontIds;
 	QHash<QString, QHash<QLocale::Language, QTranslator*> > m_pluginTranslators;
 	QHash<QString, QPointer<QTranslator> > m_currentTranslators;
-	QFileSystemWatcher *m_enabledAppsDirWatcher = nullptr;
+	// The apps whose /GxApps/<name>/Enable is 1, by name, sorted.
+	QPointer<VeQItem> m_gxAppsItem;
+	QStringList m_enabledGxApps;
 	QFileSystemWatcher *m_guiPluginDirsWatcher = nullptr;
 	QMap<QString, QStringList> m_pluginDirData;
 	QVector<GuiPluginMqttFetcher*> m_mqttFetchers;
