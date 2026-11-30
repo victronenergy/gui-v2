@@ -10,10 +10,10 @@ import QtTest
 
 TestCase {
 	id: root
-	name: "delegateComponentModelTest"
+	name: "listItemComponentModelTest"
 	when: windowShown
 
-	component ViewportRow: DelegateComponent {
+	component ViewportRow: ListItemComponent {
 		id: viewportRow
 		property string rowName
 		delegate: Component {
@@ -41,17 +41,17 @@ TestCase {
 			ListView {
 				id: viewA
 				anchors.fill: parent
-				model: DelegateComponentModel {
+				model: ListItemComponentModel {
 					id: modelA
-					DelegateComponent {
+					ListItemComponent {
 						id: entryA1
 						delegate: Component { Rectangle { width: 800; height: 20; color: "red" } }
 					}
-					DelegateComponent {
+					ListItemComponent {
 						id: entryA2
 						delegate: Component { Rectangle { width: 800; height: 20; color: "green" } }
 					}
-					DelegateComponent {
+					ListItemComponent {
 						id: entryA3
 						delegate: Component { Rectangle { width: 800; height: 20; color: "blue" } }
 					}
@@ -62,28 +62,28 @@ TestCase {
 			ListView {
 				id: viewB
 				anchors.fill: parent
-				model: DelegateComponentModel {
+				model: ListItemComponentModel {
 					id: modelB
-					DelegateComponent {
+					ListItemComponent {
 						id: entryB1
 						property bool shouldBeVisible
 						preferredVisible: shouldBeVisible
 						delegate: Component { Rectangle { width: 800; height: 20; objectName: "B1" } }
 					}
-					DelegateComponent {
+					ListItemComponent {
 						id: entryB2
 						delegate: Component { Rectangle { width: 800; height: 20; objectName: "B2" } }
 					}
-					DelegateComponent {
+					ListItemComponent {
 						id: entryB3
 						delegate: Component { Rectangle { width: 800; height: 20; objectName: "B3" } }
 					}
-					DelegateComponent {
+					ListItemComponent {
 						id: entryB4
 						preferredVisible: false
 						delegate: Component { Rectangle { width: 800; height: 20; objectName: "B4" } }
 					}
-					DelegateComponent {
+					ListItemComponent {
 						id: entryB5
 						delegate: Component { Rectangle { width: 800; height: 20; objectName: "B5" } }
 					}
@@ -94,31 +94,31 @@ TestCase {
 			ListView {
 				id: viewC
 				anchors.fill: parent
-				DelegateComponentModel {
+				ListItemComponentModel {
 					id: modelC1
-					DelegateComponent {
+					ListItemComponent {
 						delegate: Component { Rectangle { width: 800; height: 20 } }
 					}
-					DelegateComponent {
+					ListItemComponent {
 						delegate: Component { Rectangle { width: 800; height: 20 } }
 					}
 				}
-				DelegateComponentModel {
+				ListItemComponentModel {
 					id: modelC2
-					DelegateComponent {
+					ListItemComponent {
 						delegate: Component { Rectangle { width: 800; height: 20 } }
 					}
 				}
 			}
 
-			// --- Test D: preferredVisible from DC-owned model count ---
+			// --- Test D: preferredVisible from ListItemComponent-owned model count ---
 			ListView {
 				id: viewD
 				anchors.fill: parent
-				model: DelegateComponentModel {
+				model: ListItemComponentModel {
 					id: modelD
-					DelegateComponent {
-						id: modelCountDrivenDC
+					ListItemComponent {
+						id: modelCountDrivenComp
 						property ListModel sourceModel: ListModel {}
 						readonly property int rowCount: sourceModel.count
 						preferredVisible: rowCount > 0
@@ -127,14 +127,14 @@ TestCase {
 				}
 			}
 
-			// --- Test E: preferredVisible from DC-owned state objects ---
+			// --- Test E: preferredVisible from ListItemComponent-owned state objects ---
 			ListView {
 				id: viewE
 				anchors.fill: parent
-				model: DelegateComponentModel {
+				model: ListItemComponentModel {
 					id: modelE
-					DelegateComponent {
-						id: errorStateDC
+					ListItemComponent {
+						id: errorStateComp
 						property bool commValid: false
 						property int commValue: 0
 						property bool voltageValid: false
@@ -145,14 +145,14 @@ TestCase {
 				}
 			}
 
-			// --- Test F: nested component uses DC-owned state ---
+			// --- Test F: nested component uses ListItemComponent-owned state ---
 			ListView {
 				id: viewF
 				anchors.fill: parent
-				model: DelegateComponentModel {
+				model: ListItemComponentModel {
 					id: modelF
-					DelegateComponent {
-						id: nestedStateDC
+					ListItemComponent {
+						id: nestedStateComp
 						property bool rowVisible: true
 						property int sharedValue: 0
 						property Component subPageComponent: Component {
@@ -180,10 +180,10 @@ TestCase {
 			ListView {
 				id: viewG
 				anchors.fill: parent
-				model: DelegateComponentModel {
+				model: ListItemComponentModel {
 					id: modelG
-					DelegateComponent {
-						id: builtDC
+					ListItemComponent {
+						id: builtComp
 						property bool rowVisible: false
 						preferredVisible: rowVisible
 						delegate: Component {
@@ -203,10 +203,10 @@ TestCase {
 			ListView {
 				id: viewH
 				anchors.fill: parent
-				model: DelegateComponentModel {
+				model: ListItemComponentModel {
 					id: modelH
-					DelegateComponent {
-						id: userLevelDC
+					ListItemComponent {
+						id: userLevelComp
 						delegate: Component {
 							Rectangle {
 								width: 800
@@ -216,8 +216,8 @@ TestCase {
 							}
 						}
 					}
-					DelegateComponent {
-						id: serviceLevelDC
+					ListItemComponent {
+						id: serviceLevelComp
 						showAccessLevel: VenusOS.User_AccessType_Service
 						delegate: Component {
 							Rectangle {
@@ -235,10 +235,10 @@ TestCase {
 			ListView {
 				id: viewI
 				anchors.fill: parent
-				model: DelegateComponentModel {
+				model: ListItemComponentModel {
 					id: modelI
-					DelegateComponent {
-						id: overriddenDC
+					ListItemComponent {
+						id: overriddenComp
 						preferredVisible: true
 						effectiveVisible: overrideVisible
 						property bool overrideVisible: false
@@ -257,9 +257,9 @@ TestCase {
 			ListView {
 				id: viewJ
 				anchors.fill: parent
-				model: DelegateComponentModel {
+				model: ListItemComponentModel {
 					id: modelJ
-					DelegateComponent {
+					ListItemComponent {
 						delegate: Component {
 							Rectangle {
 								width: 800
@@ -268,8 +268,8 @@ TestCase {
 							}
 						}
 					}
-					DelegateComponent {
-						id: selfHidingDC
+					ListItemComponent {
+						id: selfHidingComp
 						delegate: Component {
 							Rectangle {
 								width: 800
@@ -277,7 +277,7 @@ TestCase {
 								objectName: "JHide"
 								Component.onCompleted: {
 									root.selfHideBuilt++
-									selfHidingDC.preferredVisible = false
+									selfHidingComp.preferredVisible = false
 								}
 								Component.onDestruction: root.selfHideDestroyed++
 							}
@@ -303,7 +303,7 @@ TestCase {
 				// Default currentIndex 0 keeps that delegate alive after it
 				// scrolls out of view, which would hide a missing release().
 				currentIndex: -1
-				model: DelegateComponentModel {
+				model: ListItemComponentModel {
 					id: modelK
 					ViewportRow { rowName: "K0" }
 					ViewportRow { rowName: "K1" }
@@ -329,7 +329,7 @@ TestCase {
 	property int viewportDelegatesBuilt: 0
 	property int viewportDelegatesDestroyed: 0
 
-	// DCM delegates are visual children of the content item; they are not
+	// ListItemComponent delegates are visual children of the content item; they are not
 	// always QObject children of the ListView, so TestCase.findChild can miss
 	// them. Search the item tree instead.
 	function listDelegate(view, name) {
@@ -414,59 +414,59 @@ TestCase {
 		compare(viewA.count, 3)
 	}
 
-	function test_preferredVisibleFromDcOwnedModelCount() {
-		compare(modelCountDrivenDC.rowCount, 0)
+	function test_preferredVisibleFromListItemComponentOwnedModelCount() {
+		compare(modelCountDrivenComp.rowCount, 0)
 		compare(modelD.count, 0)
 		compare(viewD.count, 0)
 
-		modelCountDrivenDC.sourceModel.append({ value: 1 })
-		compare(modelCountDrivenDC.rowCount, 1)
+		modelCountDrivenComp.sourceModel.append({ value: 1 })
+		compare(modelCountDrivenComp.rowCount, 1)
 		tryCompare(modelD, "count", 1)
 		tryCompare(viewD, "count", 1)
 
-		modelCountDrivenDC.sourceModel.clear()
-		compare(modelCountDrivenDC.rowCount, 0)
+		modelCountDrivenComp.sourceModel.clear()
+		compare(modelCountDrivenComp.rowCount, 0)
 		tryCompare(modelD, "count", 0)
 		tryCompare(viewD, "count", 0)
 	}
 
-	function test_preferredVisibleFromDcOwnedStateObjects() {
+	function test_preferredVisibleFromListItemComponentOwnedStateObjects() {
 		compare(modelE.count, 0)
 		compare(viewE.count, 0)
 
-		errorStateDC.commValid = true
-		errorStateDC.commValue = 1
+		errorStateComp.commValid = true
+		errorStateComp.commValue = 1
 		tryCompare(modelE, "count", 1)
 		tryCompare(viewE, "count", 1)
 
-		errorStateDC.commValid = false
-		errorStateDC.voltageValid = true
-		errorStateDC.voltageValue = 1
+		errorStateComp.commValid = false
+		errorStateComp.voltageValid = true
+		errorStateComp.voltageValue = 1
 		tryCompare(modelE, "count", 1)
 		tryCompare(viewE, "count", 1)
 
-		errorStateDC.voltageValid = false
+		errorStateComp.voltageValid = false
 		tryCompare(modelE, "count", 0)
 		tryCompare(viewE, "count", 0)
 	}
 
-	function test_nestedComponentUsesDcOwnedState() {
+	function test_nestedComponentUsesListItemComponentOwnedState() {
 		tryCompare(modelF, "count", 1)
 		tryCompare(viewF, "count", 1)
-		compare(nestedStateDC.sharedValue, 0)
+		compare(nestedStateComp.sharedValue, 0)
 
-		const subPage = nestedStateDC.subPageComponent.createObject(win, { stateOwner: nestedStateDC })
+		const subPage = nestedStateComp.subPageComponent.createObject(win, { stateOwner: nestedStateComp })
 		verify(subPage !== null)
 
 		subPage.toggle()
-		compare(nestedStateDC.sharedValue, 1)
+		compare(nestedStateComp.sharedValue, 1)
 
-		nestedStateDC.rowVisible = false
+		nestedStateComp.rowVisible = false
 		tryCompare(modelF, "count", 0)
 		tryCompare(viewF, "count", 0)
 
 		subPage.toggle()
-		compare(nestedStateDC.sharedValue, 0)
+		compare(nestedStateComp.sharedValue, 0)
 
 		subPage.destroy()
 	}
@@ -474,11 +474,11 @@ TestCase {
 	// A hidden entry must not construct its delegate — that is the whole point of the
 	// model, and nothing else in this file checks it.
 	function test_hiddenEntryNeverConstructsItsDelegate() {
-		compare(builtDC.rowVisible, false)
+		compare(builtComp.rowVisible, false)
 		tryCompare(modelG, "count", 0)
 		compare(root.delegatesBuilt, 0)
 
-		builtDC.rowVisible = true
+		builtComp.rowVisible = true
 		tryCompare(modelG, "count", 1)
 		tryCompare(root, "delegatesBuilt", 1)
 		verify(findChild(viewG, "G1") !== null)
@@ -488,12 +488,12 @@ TestCase {
 	// it. release() returning Destroyed is what makes the delegate's own lifetime
 	// observable, so the destruction has to be asserted, not assumed.
 	function test_hidingAnEntryDestroysItsDelegate() {
-		builtDC.rowVisible = true
+		builtComp.rowVisible = true
 		tryCompare(modelG, "count", 1)
 		tryCompare(root, "delegatesBuilt", 1)
 
 		const destroyedBefore = root.delegatesDestroyed
-		builtDC.rowVisible = false
+		builtComp.rowVisible = false
 		tryCompare(modelG, "count", 0)
 		tryCompare(root, "delegatesDestroyed", destroyedBefore + 1)
 		verify(findChild(viewG, "G1") === null)
@@ -511,22 +511,22 @@ TestCase {
 	// A Service-only row must be omitted without constructing its delegate when the
 	// current access level is unknown or only User.
 	function test_serviceAccessLevelRowIsOmittedWithoutConstructing() {
-		compare(serviceLevelDC.effectiveVisible, false)
+		compare(serviceLevelComp.effectiveVisible, false)
 		compare(modelH.count, 1)
 		compare(root.serviceDelegatesBuilt, 0)
 		verify(findChild(viewH, "HService") === null)
 	}
 
 	function test_explicitEffectiveVisibleBindingReplacesTheDefault() {
-		compare(overriddenDC.preferredVisible, true)
-		compare(overriddenDC.effectiveVisible, false)
+		compare(overriddenComp.preferredVisible, true)
+		compare(overriddenComp.effectiveVisible, false)
 		compare(modelI.count, 0)
 
-		overriddenDC.overrideVisible = true
+		overriddenComp.overrideVisible = true
 		tryCompare(modelI, "count", 1)
 		tryVerify(function() { return findChild(viewI, "I1") !== null })
 
-		overriddenDC.overrideVisible = false
+		overriddenComp.overrideVisible = false
 		tryCompare(modelI, "count", 0)
 		tryVerify(function() { return findChild(viewI, "I1") === null })
 	}

@@ -48,8 +48,8 @@ ListItem {
 
 	property string text
 
-	property int showAccessLevel: root.delegateComponent
-			? root.delegateComponent.showAccessLevel
+	property int showAccessLevel: root.listItemComponent
+			? root.listItemComponent.showAccessLevel
 			: VenusOS.User_AccessType_User
 	property int writeAccessLevel: VenusOS.User_AccessType_Installer
 	readonly property bool userHasWriteAccess: Services.settings.canAccess(writeAccessLevel)
@@ -116,11 +116,11 @@ ListItem {
 		root._toastConnected = false
 	}
 
-	// With a DelegateComponent, the model already applied access-level membership. Still honour
-	// this item's preferredVisible. Without a DelegateComponent (SettingsColumn, headers, etc.),
+	// With a ListItemComponent, the model already applied access-level membership. Still honour
+	// this item's preferredVisible. Without a ListItemComponent (SettingsColumn, headers, etc.),
 	// keep the VisibleItemModel formula.
-	effectiveVisible: root.delegateComponent
-		? root.delegateComponent.effectiveVisible && preferredVisible
+	effectiveVisible: root.listItemComponent
+		? root.listItemComponent.effectiveVisible && preferredVisible
 		: (preferredVisible && userHasReadAccess)
 
 	background: ListSettingBackground {

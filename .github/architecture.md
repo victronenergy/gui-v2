@@ -391,14 +391,14 @@ Page {
     title: "My Settings"
 
     GradientListView {
-        model: DelegateComponentModel {
-            DelegateComponent {
+        model: ListItemComponentModel {
+            ListItemComponent {
                 ListNavigation { text: "Sub-page"; onClicked: Global.pageManager.pushPage(subPageComponent) }
             }
-            DelegateComponent {
+            ListItemComponent {
                 ListSwitch { text: "Enable feature"; dataItem.uid: settingsUid + "/Path/To/Setting" }
             }
-            DelegateComponent {
+            ListItemComponent {
                 ListSpinBox { text: "Max value"; dataItem.uid: settingsUid + "/Path/To/Value" }
             }
         }
@@ -406,7 +406,7 @@ Page {
 }
 ```
 
-Access-level hiding of a DCM row is `DelegateComponent.showAccessLevel` (the model filters `DelegateComponent.effectiveVisible`). Set it on the `DelegateComponent`, not only on the list item. Non-DCM `ListSetting` rows (`delegateComponent` unset) still use their own `showAccessLevel`; see [Device Settings](.github/device-settings.md).
+Access-level hiding of a ListItemComponent row is `ListItemComponent.showAccessLevel` (the model filters `ListItemComponent.effectiveVisible`). Set it on the `ListItemComponent`, not only on the list item. Non-ListItemComponent `ListSetting` rows (`listItemComponent` unset) still use their own `showAccessLevel`; see [Device Settings](.github/device-settings.md).
 
 ### Conditional UI based on backend data
 

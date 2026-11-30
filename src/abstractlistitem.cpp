@@ -1,5 +1,5 @@
 #include "abstractlistitem.h"
-#include "delegatecomponentmodel.h"
+#include "listitemcomponentmodel.h"
 
 AbstractListItem::AbstractListItem(QQuickItem *parent)
 	: QQuickControl(parent)
@@ -33,15 +33,15 @@ void AbstractListItem::setEffectiveVisible(bool effectiveVisible)
 	}
 }
 
-Victron::VenusOS::DelegateComponent *AbstractListItem::delegateComponent() const
+Victron::VenusOS::ListItemComponent *AbstractListItem::listItemComponent() const
 {
-	return m_delegateComponent;
+	return m_listItemComponent;
 }
 
-void AbstractListItem::setDelegateComponent(Victron::VenusOS::DelegateComponent *delegateComponent)
+void AbstractListItem::setListItemComponent(Victron::VenusOS::ListItemComponent *listItemComponent)
 {
-	if (m_delegateComponent != delegateComponent) {
-		m_delegateComponent = delegateComponent;
-		Q_EMIT delegateComponentChanged();
+	if (m_listItemComponent != listItemComponent) {
+		m_listItemComponent = listItemComponent;
+		Q_EMIT listItemComponentChanged();
 	}
 }

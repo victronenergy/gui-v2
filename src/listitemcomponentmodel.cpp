@@ -3,7 +3,7 @@
 ** See LICENSE.txt for license information.
 */
 
-#include "delegatecomponentmodel.h"
+#include "listitemcomponentmodel.h"
 #include "abstractlistitem.h"
 #include "backendconnection.h"
 #include "enums.h"
@@ -59,11 +59,11 @@ private:
 
 }
 
-// --- DelegateComponentModelPrivate ---
+// --- ListItemComponentModelPrivate ---
 
-class Victron::VenusOS::DelegateComponentModelPrivate : public QObjectPrivate
+class Victron::VenusOS::ListItemComponentModelPrivate : public QObjectPrivate
 {
-	Q_DECLARE_PUBLIC(DelegateComponentModel)
+	Q_DECLARE_PUBLIC(ListItemComponentModel)
 public:
 	struct ObjectInfo {
 		// A QPointer, not a raw pointer: nothing in the tree currently destroys a
@@ -73,12 +73,12 @@ public:
 		int refCount = 0;
 	};
 
-	int visibleIndexOf(DelegateComponent *entry) const
+	int visibleIndexOf(ListItemComponent *entry) const
 	{
 		return visibleEntries.indexOf(entry);
 	}
 
-	int visibleInsertionIndex(DelegateComponent *entry) const
+	int visibleInsertionIndex(ListItemComponent *entry) const
 	{
 		const int overallIndex = allEntries.indexOf(entry);
 		if (overallIndex < 0) {
@@ -93,7 +93,7 @@ public:
 		return 0;
 	}
 
-	void destroyObject(DelegateComponent *entry, DelegateComponentModel *model)
+	void destroyObject(ListItemComponent *entry, ListItemComponentModel *model)
 	{
 		auto it = objects.find(entry);
 		if (it != objects.end()) {
@@ -111,28 +111,28 @@ public:
 		}
 	}
 
-	QVector<DelegateComponent *> allEntries;
-	QVector<DelegateComponent *> visibleEntries;
-	QHash<DelegateComponent *, ObjectInfo> objects;
+	QVector<ListItemComponent *> allEntries;
+	QVector<ListItemComponent *> visibleEntries;
+	QHash<ListItemComponent *, ObjectInfo> objects;
 };
 
-// --- DelegateComponent ---
+// --- ListItemComponent ---
 
-DelegateComponent::DelegateComponent(QObject *parent)
+ListItemComponent::ListItemComponent(QObject *parent)
 	: QObject(parent)
 	, m_showAccessLevel(static_cast<int>(Enums::User_AccessType_User))
 {
 	AccessLevelMonitor *monitor = AccessLevelMonitor::instance();
-	connect(&monitor->item(), &VeQuickItem::valueChanged, this, &DelegateComponent::accessLevelPossiblyChanged);
-	connect(&monitor->item(), &VeQuickItem::isValidChanged, this, &DelegateComponent::accessLevelPossiblyChanged);
+	connect(&monitor->item(), &VeQuickItem::valueChanged, this, &ListItemComponent::accessLevelPossiblyChanged);
+	connect(&monitor->item(), &VeQuickItem::isValidChanged, this, &ListItemComponent::accessLevelPossiblyChanged);
 }
 
-QQmlComponent *DelegateComponent::delegate() const
+QQmlComponent *ListItemComponent::delegate() const
 {
 	return m_delegate;
 }
 
-void DelegateComponent::setDelegate(QQmlComponent *delegate)
+void ListItemComponent::setDelegate(QQmlComponent *delegate)
 {
 	if (m_delegate != delegate) {
 		m_delegate = delegate;
@@ -140,12 +140,12 @@ void DelegateComponent::setDelegate(QQmlComponent *delegate)
 	}
 }
 
-VeQuickItem *DelegateComponent::dataItem() const
+VeQuickItem *ListItemComponent::dataItem() const
 {
 	return m_dataItem;
 }
 
-void DelegateComponent::setDataItem(VeQuickItem *dataItem)
+void ListItemComponent::setDataItem(VeQuickItem *dataItem)
 {
 	if (m_dataItem != dataItem) {
 		m_dataItem = dataItem;
@@ -153,12 +153,12 @@ void DelegateComponent::setDataItem(VeQuickItem *dataItem)
 	}
 }
 
-bool DelegateComponent::preferredVisible() const
+bool ListItemComponent::preferredVisible() const
 {
 	return m_preferredVisible;
 }
 
-void DelegateComponent::setPreferredVisible(bool visible)
+void ListItemComponent::setPreferredVisible(bool visible)
 {
 	if (m_preferredVisible != visible) {
 		m_preferredVisible = visible;
@@ -169,12 +169,12 @@ void DelegateComponent::setPreferredVisible(bool visible)
 	}
 }
 
-int DelegateComponent::showAccessLevel() const
+int ListItemComponent::showAccessLevel() const
 {
 	return m_showAccessLevel;
 }
 
-void DelegateComponent::setShowAccessLevel(int level)
+void ListItemComponent::setShowAccessLevel(int level)
 {
 	if (m_showAccessLevel != level) {
 		m_showAccessLevel = level;
@@ -185,7 +185,7 @@ void DelegateComponent::setShowAccessLevel(int level)
 	}
 }
 
-bool DelegateComponent::effectiveVisible() const
+bool ListItemComponent::effectiveVisible() const
 {
 	if (m_effectiveVisibleExplicit) {
 		return m_effectiveVisible;
@@ -193,7 +193,7 @@ bool DelegateComponent::effectiveVisible() const
 	return computedEffectiveVisible();
 }
 
-void DelegateComponent::setEffectiveVisible(bool visible)
+void ListItemComponent::setEffectiveVisible(bool visible)
 {
 	const bool oldValue = effectiveVisible();
 	m_effectiveVisibleExplicit = true;
@@ -203,7 +203,7 @@ void DelegateComponent::setEffectiveVisible(bool visible)
 	}
 }
 
-bool DelegateComponent::computedEffectiveVisible() const
+bool ListItemComponent::computedEffectiveVisible() const
 {
 	if (!m_preferredVisible) {
 		return false;
@@ -217,23 +217,23 @@ bool DelegateComponent::computedEffectiveVisible() const
 	return monitor->value() >= m_showAccessLevel;
 }
 
-void DelegateComponent::accessLevelPossiblyChanged()
+void ListItemComponent::accessLevelPossiblyChanged()
 {
 	if (!m_effectiveVisibleExplicit) {
 		emit effectiveVisibleChanged();
 	}
 }
 
-// --- DelegateComponentModel ---
+// --- ListItemComponentModel ---
 
-DelegateComponentModel::DelegateComponentModel(QObject *parent)
-	: QQmlInstanceModel(*(new DelegateComponentModelPrivate), parent)
+ListItemComponentModel::ListItemComponentModel(QObject *parent)
+	: QQmlInstanceModel(*(new ListItemComponentModelPrivate), parent)
 {
 }
 
-DelegateComponentModel::~DelegateComponentModel()
+ListItemComponentModel::~ListItemComponentModel()
 {
-	Q_D(DelegateComponentModel);
+	Q_D(ListItemComponentModel);
 	for (auto it = d->objects.begin(); it != d->objects.end(); ++it) {
 		if (it->object) {
 			it->object->deleteLater();
@@ -243,13 +243,13 @@ DelegateComponentModel::~DelegateComponentModel()
 
 // --- List property operations ---
 
-void DelegateComponentModel::entries_append(QQmlListProperty<DelegateComponent> *prop, DelegateComponent *entry)
+void ListItemComponentModel::entries_append(QQmlListProperty<ListItemComponent> *prop, ListItemComponent *entry)
 {
-	auto *model = static_cast<DelegateComponentModel *>(prop->object);
+	auto *model = static_cast<ListItemComponentModel *>(prop->object);
 	auto *d = model->d_func();
 	d->allEntries.append(entry);
 
-	QObject::connect(entry, &DelegateComponent::effectiveVisibleChanged, model, [model, entry]() {
+	QObject::connect(entry, &ListItemComponent::effectiveVisibleChanged, model, [model, entry]() {
 		model->entryVisibilityChanged(entry);
 	});
 
@@ -265,22 +265,22 @@ void DelegateComponentModel::entries_append(QQmlListProperty<DelegateComponent> 
 	emit model->entriesChanged();
 }
 
-qsizetype DelegateComponentModel::entries_count(QQmlListProperty<DelegateComponent> *prop)
+qsizetype ListItemComponentModel::entries_count(QQmlListProperty<ListItemComponent> *prop)
 {
-	return static_cast<DelegateComponentModel *>(prop->object)->d_func()->allEntries.count();
+	return static_cast<ListItemComponentModel *>(prop->object)->d_func()->allEntries.count();
 }
 
-DelegateComponent *DelegateComponentModel::entries_at(QQmlListProperty<DelegateComponent> *prop, qsizetype index)
+ListItemComponent *ListItemComponentModel::entries_at(QQmlListProperty<ListItemComponent> *prop, qsizetype index)
 {
-	return static_cast<DelegateComponentModel *>(prop->object)->d_func()->allEntries.value(index);
+	return static_cast<ListItemComponentModel *>(prop->object)->d_func()->allEntries.value(index);
 }
 
-void DelegateComponentModel::entries_clear(QQmlListProperty<DelegateComponent> *prop)
+void ListItemComponentModel::entries_clear(QQmlListProperty<ListItemComponent> *prop)
 {
-	auto *model = static_cast<DelegateComponentModel *>(prop->object);
+	auto *model = static_cast<ListItemComponentModel *>(prop->object);
 	auto *d = model->d_func();
 
-	for (DelegateComponent *entry : d->allEntries) {
+	for (ListItemComponent *entry : d->allEntries) {
 		entry->disconnect(model);
 	}
 	d->allEntries.clear();
@@ -314,15 +314,15 @@ void DelegateComponentModel::entries_clear(QQmlListProperty<DelegateComponent> *
 	emit model->entriesChanged();
 }
 
-void DelegateComponentModel::entries_removeLast(QQmlListProperty<DelegateComponent> *prop)
+void ListItemComponentModel::entries_removeLast(QQmlListProperty<ListItemComponent> *prop)
 {
-	auto *model = static_cast<DelegateComponentModel *>(prop->object);
+	auto *model = static_cast<ListItemComponentModel *>(prop->object);
 	auto *d = model->d_func();
 	if (d->allEntries.isEmpty()) {
 		return;
 	}
 
-	DelegateComponent *last = d->allEntries.takeLast();
+	ListItemComponent *last = d->allEntries.takeLast();
 	last->disconnect(model);
 
 	const int visIndex = d->visibleIndexOf(last);
@@ -344,9 +344,9 @@ void DelegateComponentModel::entries_removeLast(QQmlListProperty<DelegateCompone
 	emit model->entriesChanged();
 }
 
-QQmlListProperty<DelegateComponent> DelegateComponentModel::entries()
+QQmlListProperty<ListItemComponent> ListItemComponentModel::entries()
 {
-	return QQmlListProperty<DelegateComponent>(this, nullptr,
+	return QQmlListProperty<ListItemComponent>(this, nullptr,
 		entries_append,
 		entries_count,
 		entries_at,
@@ -357,25 +357,25 @@ QQmlListProperty<DelegateComponent> DelegateComponentModel::entries()
 
 // --- QQmlInstanceModel implementation ---
 
-int DelegateComponentModel::count() const
+int ListItemComponentModel::count() const
 {
-	Q_D(const DelegateComponentModel);
+	Q_D(const ListItemComponentModel);
 	return d->visibleEntries.count();
 }
 
-bool DelegateComponentModel::isValid() const
+bool ListItemComponentModel::isValid() const
 {
 	return true;
 }
 
-QObject *DelegateComponentModel::object(int index, QQmlIncubator::IncubationMode)
+QObject *ListItemComponentModel::object(int index, QQmlIncubator::IncubationMode)
 {
-	Q_D(DelegateComponentModel);
+	Q_D(ListItemComponentModel);
 	if (index < 0 || index >= d->visibleEntries.count()) {
 		return nullptr;
 	}
 
-	DelegateComponent *entry = d->visibleEntries.at(index);
+	ListItemComponent *entry = d->visibleEntries.at(index);
 	auto it = d->objects.find(entry);
 
 	if (it != d->objects.end() && it->object) {
@@ -385,12 +385,12 @@ QObject *DelegateComponentModel::object(int index, QQmlIncubator::IncubationMode
 
 	QQmlComponent *component = entry->delegate();
 	if (!component) {
-		qmlWarning(this) << "DelegateComponentModel: entry at index" << index << "has no delegate component";
+		qmlWarning(this) << "ListItemComponentModel: entry at index" << index << "has no delegate component";
 		return nullptr;
 	}
 
 	if (component->status() != QQmlComponent::Ready) {
-		qmlWarning(this) << "DelegateComponentModel: delegate component at index" << index
+		qmlWarning(this) << "ListItemComponentModel: delegate component at index" << index
 						 << "is not ready:" << component->errorString();
 		return nullptr;
 	}
@@ -402,20 +402,20 @@ QObject *DelegateComponentModel::object(int index, QQmlIncubator::IncubationMode
 
 	QObject *object = component->beginCreate(context);
 	if (!object) {
-		qmlWarning(this) << "DelegateComponentModel: failed to create object from delegate at index" << index;
+		qmlWarning(this) << "ListItemComponentModel: failed to create object from delegate at index" << index;
 		return nullptr;
 	}
 
 	if (auto *item = qobject_cast<AbstractListItem *>(object)) {
-		item->setDelegateComponent(entry);
+		item->setListItemComponent(entry);
 	} else {
-		object->setProperty("delegateComponent", QVariant::fromValue(entry));
+		object->setProperty("listItemComponent", QVariant::fromValue(entry));
 	}
 
 	QQmlEngine::setObjectOwnership(object, QQmlEngine::CppOwnership);
 
 	// Record the object before completeCreate(), not after. completeCreate() evaluates
-	// bindings and runs Component.onCompleted, which can change a DelegateComponent's
+	// bindings and runs Component.onCompleted, which can change a ListItemComponent's
 	// preferredVisible and reenter entryVisibilityChanged(). If the bookkeeping is not
 	// in place by then, that path cannot see the object it needs to account for.
 	d->objects[entry] = { object, 1 };
@@ -443,9 +443,9 @@ QObject *DelegateComponentModel::object(int index, QQmlIncubator::IncubationMode
 	return object;
 }
 
-QQmlInstanceModel::ReleaseFlags DelegateComponentModel::release(QObject *object, ReusableFlag)
+QQmlInstanceModel::ReleaseFlags ListItemComponentModel::release(QObject *object, ReusableFlag)
 {
-	Q_D(DelegateComponentModel);
+	Q_D(ListItemComponentModel);
 	for (auto it = d->objects.begin(); it != d->objects.end(); ++it) {
 		if (it->object == object) {
 			if (--it->refCount > 0) {
@@ -464,9 +464,9 @@ QQmlInstanceModel::ReleaseFlags DelegateComponentModel::release(QObject *object,
 	return {};
 }
 
-QVariant DelegateComponentModel::variantValue(int index, const QString &role)
+QVariant ListItemComponentModel::variantValue(int index, const QString &role)
 {
-	Q_D(const DelegateComponentModel);
+	Q_D(const ListItemComponentModel);
 	if (index < 0 || index >= d->visibleEntries.count()) {
 		return {};
 	}
@@ -478,14 +478,14 @@ QVariant DelegateComponentModel::variantValue(int index, const QString &role)
 	return it->object->property(role.toUtf8().constData());
 }
 
-QQmlIncubator::Status DelegateComponentModel::incubationStatus(int)
+QQmlIncubator::Status ListItemComponentModel::incubationStatus(int)
 {
 	return QQmlIncubator::Ready;
 }
 
-int DelegateComponentModel::indexOf(QObject *object, QObject *) const
+int ListItemComponentModel::indexOf(QObject *object, QObject *) const
 {
-	Q_D(const DelegateComponentModel);
+	Q_D(const ListItemComponentModel);
 	for (auto it = d->objects.constBegin(); it != d->objects.constEnd(); ++it) {
 		if (it->object == object) {
 			return d->visibleEntries.indexOf(it.key());
@@ -496,9 +496,9 @@ int DelegateComponentModel::indexOf(QObject *object, QObject *) const
 
 // --- Visibility filtering ---
 
-void DelegateComponentModel::entryVisibilityChanged(DelegateComponent *entry)
+void ListItemComponentModel::entryVisibilityChanged(ListItemComponent *entry)
 {
-	Q_D(DelegateComponentModel);
+	Q_D(ListItemComponentModel);
 	if (entry->effectiveVisible()) {
 		if (d->visibleIndexOf(entry) >= 0) {
 			return;

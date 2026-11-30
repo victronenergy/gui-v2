@@ -66,10 +66,10 @@ Each `ListSetting` item has two access-level properties:
 
 Where `showAccessLevel` is set depends on the model:
 
-**`DelegateComponentModel` rows:** set `showAccessLevel` on the `DelegateComponent`. The model includes a row only when that entry's `DelegateComponent.effectiveVisible` is true. By default that is `preferredVisible` combined with `canAccess(showAccessLevel)` on the `DelegateComponent` (the same rule as `SystemSettings.canAccess`). `DelegateComponentModel` does not read the inner list item. `ListSetting` copies `showAccessLevel` from the injected `delegateComponent` for the SuperUser stripe; do not set it again on the list item. An inner-only `showAccessLevel` does not filter the row and does not hide it.
+**`ListItemComponentModel` rows:** set `showAccessLevel` on the `ListItemComponent`. The model includes a row only when that entry's `ListItemComponent.effectiveVisible` is true. By default that is `preferredVisible` combined with `canAccess(showAccessLevel)` on the `ListItemComponent` (the same rule as `SystemSettings.canAccess`). `ListItemComponentModel` does not read the inner list item. `ListSetting` copies `showAccessLevel` from the injected `listItemComponent` for the SuperUser stripe; do not set it again on the list item. An inner-only `showAccessLevel` does not filter the row and does not hide it.
 
 ```qml
-DelegateComponent {
+ListItemComponent {
     showAccessLevel: VenusOS.User_AccessType_SuperUser
     ListText {
         text: "Serial number"
@@ -78,9 +78,9 @@ DelegateComponent {
 }
 ```
 
-A page may bind `DelegateComponent.effectiveVisible` to a different expression when the default access formula is not enough.
+A page may bind `ListItemComponent.effectiveVisible` to a different expression when the default access formula is not enough.
 
-**Non-DCM rows** (`SettingsColumn`, list headers, `RadioButtonListPage`, and other views where `delegateComponent` is unset): set `showAccessLevel` on the `ListSetting`. `effectiveVisible` is `preferredVisible && userHasReadAccess`, so the constructed row collapses for users below that level.
+**Non-ListItemComponent rows** (`SettingsColumn`, list headers, `RadioButtonListPage`, and other views where `listItemComponent` is unset): set `showAccessLevel` on the `ListSetting`. `effectiveVisible` is `preferredVisible && userHasReadAccess`, so the constructed row collapses for users below that level.
 
 ### Visual indicator
 
@@ -182,29 +182,29 @@ These demonstrate the pattern: combine a core list item type with domain-specifi
 
 ## Typical settings page structure
 
-The typical settings page is a Page which contains a GradientListView whose item model is a `DelegateComponentModel`. Each entry is a `DelegateComponent` which wraps a single list item in a component scope — delegates are only instantiated on demand when they scroll into the viewport, significantly improving page load performance. The model includes a row only when `DelegateComponent.effectiveVisible` is true (`preferredVisible` plus access level by default).
+The typical settings page is a Page which contains a GradientListView whose item model is a `ListItemComponentModel`. Each entry is a `ListItemComponent` which wraps a single list item in a component scope — delegates are only instantiated on demand when they scroll into the viewport, significantly improving page load performance. The model includes a row only when `ListItemComponent.effectiveVisible` is true (`preferredVisible` plus access level by default).
 
 ```qml
 Page {
     title: "Device Settings"
 
     GradientListView {
-        model: DelegateComponentModel {
-            DelegateComponent {
+        model: ListItemComponentModel {
+            ListItemComponent {
                 ListNavigation {
                     text: "General"
                     onClicked: Global.pageManager.pushPage("/path/to/GeneralSettingsPage.qml")
                 }
             }
 
-            DelegateComponent {
+            ListItemComponent {
                 ListSwitch {
                     text: "Enable monitoring"
                     dataItem.uid: device.serviceUid + "/Settings/MonitoringEnabled"
                 }
             }
 
-            DelegateComponent {
+            ListItemComponent {
                 ListSpinBox {
                     text: "Update interval"
                     suffix: "s"
@@ -212,7 +212,7 @@ Page {
                 }
             }
 
-            DelegateComponent {
+            ListItemComponent {
                 ListRadioButtonGroup {
                     text: "Mode"
                     dataItem.uid: device.serviceUid + "/Mode"
@@ -224,7 +224,7 @@ Page {
                 }
             }
 
-            DelegateComponent {
+            ListItemComponent {
                 showAccessLevel: VenusOS.User_AccessType_SuperUser
                 ListText {
                     text: "Serial number"
@@ -240,13 +240,13 @@ Page {
 
 - Always use `ListSetting`-derived types from `components/listitems/core/` — do not create ad-hoc settings rows
 - Bind `dataItem.uid` to connect UI to backend data — avoid manual value management where possible
-- Set `writeAccessLevel` on the list item. Set `showAccessLevel` on the `DelegateComponent` to omit the row at the current access level; `ListSetting` copies it for the SuperUser stripe. Do not rely on inner `showAccessLevel` alone to filter the model.
+- Set `writeAccessLevel` on the list item. Set `showAccessLevel` on the `ListItemComponent` to omit the row at the current access level; `ListSetting` copies it for the SuperUser stripe. Do not rely on inner `showAccessLevel` alone to filter the model.
 - Check `dataItem.valid` / use the default `interactive` binding to handle disconnected states gracefully
-- Use `GradientListView` (a `BaseListView` subclass) with a `DelegateComponentModel` for settings page content — wrap each item in a `DelegateComponent`
+- Use `GradientListView` (a `BaseListView` subclass) with a `ListItemComponentModel` for settings page content — wrap each item in a `ListItemComponent`
 - Respect the interaction rules: never disable the item itself, always call `checkWriteAccessLevel()` before writes
 - Items that only display data (no user writes) should use `ListText` or `ListQuantity`
 - Items that navigate to sub-pages should use `ListNavigation` — it does not require write access to click
-- Bind `DelegateComponent.preferredVisible` to data that outlives the incubated row. Use `DelegateComponent.dataItem` (or another property on the `DelegateComponent` / page) for `VeQuickItem` paths that drive filtering. Do not declare a sibling `VeQuickItem {}` as a default-property child of `DelegateComponent`: that object becomes part of the uninstantiated delegate and cannot be used from `preferredVisible`.
+- Bind `ListItemComponent.preferredVisible` to data that outlives the incubated row. Use `ListItemComponent.dataItem` (or another property on the `ListItemComponent` / page) for `VeQuickItem` paths that drive filtering. Do not declare a sibling `VeQuickItem {}` as a default-property child of `ListItemComponent`: that object becomes part of the uninstantiated delegate and cannot be used from `preferredVisible`.
 - List item types expose `dataItem` as a readonly alias (`dataItem.uid: ...`). Do not expect `ListText { dataItem: someOtherItem }` to work.
 - Declare `Component` objects for pushed pages and dialogs at page (or model) scope, not inside the incubated list item. Hiding or releasing that row destroys the delegate and would freeze an already-open page/dialog.
-- Do not reference `id`s declared inside a `DelegateComponent` delegate from outside it. The object does not exist until the row is instantiated.
+- Do not reference `id`s declared inside a `ListItemComponent` delegate from outside it. The object does not exist until the row is instantiated.

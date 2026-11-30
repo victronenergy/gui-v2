@@ -5,4 +5,4 @@
 
 #include "testutils.h"
 
-VENUS_QUICK_TEST_MAIN(delegatecomponentmodel)
+VENUS_QUICK_TEST_MAIN(listitemcomponentmodel)

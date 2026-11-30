@@ -3,8 +3,8 @@
 ** See LICENSE.txt for license information.
 */
 
-#ifndef VICTRON_GUIV2_DELEGATECOMPONENTMODEL_H
-#define VICTRON_GUIV2_DELEGATECOMPONENTMODEL_H
+#ifndef VICTRON_GUIV2_LISTITEMCOMPONENTMODEL_H
+#define VICTRON_GUIV2_LISTITEMCOMPONENTMODEL_H
 
 #include <private/qqmlobjectmodel_p.h>
 #include <qqmlintegration.h>
@@ -15,10 +15,10 @@
 namespace Victron {
 namespace VenusOS {
 
-class DelegateComponentModelPrivate;
+class ListItemComponentModelPrivate;
 
 /*
-	A lightweight entry in a DelegateComponentModel.
+	A lightweight entry in a ListItemComponentModel.
 
 	Each entry holds a QQmlComponent that will only be instantiated when the
 	ListView needs the item (i.e. when it scrolls into or near the viewport).
@@ -32,22 +32,22 @@ class DelegateComponentModelPrivate;
 	expression; that binding then replaces the default.
 
 	The model never inspects the incubated delegate. Put access membership on
-	the DelegateComponent, not only on the list item:
+	the ListItemComponent, not only on the list item:
 
-		DelegateComponent {
+		ListItemComponent {
 			showAccessLevel: VenusOS.User_AccessType_SuperUser
 			dataItem: VeQuickItem { uid: root.bindPrefix + "/Foo" }
 			preferredVisible: dataItem.valid
 			ListText { dataItem.uid: root.bindPrefix + "/Foo" }
 		}
 
-	When the list item is constructed, DelegateComponentModel sets
-	delegateComponent on AbstractListItem so ListSetting can copy
+	When the list item is constructed, ListItemComponentModel sets
+	listItemComponent on AbstractListItem so ListSetting can copy
 	showAccessLevel (SuperUser stripe) without a per-call-site binding.
 
 	The optional dataItem property provides a VeQuickItem that lives on the
-	DelegateComponent, not in the incubated delegate. preferredVisible (and
-	other DC bindings) must use objects that exist while the row is off-screen
+	ListItemComponent, not in the incubated delegate. preferredVisible (and
+	other bindings) must use objects that exist while the row is off-screen
 	or not yet built.
 
 	The default property is the delegate QQmlComponent, so a sibling
@@ -59,7 +59,7 @@ class DelegateComponentModelPrivate;
 	name; dataItem is the standard name so preferredVisible: dataItem.valid
 	does not require document-scoped ids.
 
-		DelegateComponent {
+		ListItemComponent {
 			dataItem: VeQuickItem { uid: root.bindPrefix + "/Foo" }
 			preferredVisible: dataItem.valid
 			ListText { dataItem.uid: root.bindPrefix + "/Foo" }
@@ -71,11 +71,11 @@ class DelegateComponentModelPrivate;
 	is just a lightweight QObject wrapper with negligible overhead. List
 	item types expose dataItem as a readonly alias to an inner VeQuickItem,
 	so ListText { dataItem: someOtherItem } is not supported. Making that
-	alias writable so it could point at the DelegateComponent instance would
+	alias writable so it could point at the ListItemComponent instance would
 	be highly invasive, error-prone, and save only a single QObject per
 	visible delegate.
 */
-class DelegateComponent : public QObject
+class ListItemComponent : public QObject
 {
 	Q_OBJECT
 	QML_ELEMENT
@@ -88,7 +88,7 @@ class DelegateComponent : public QObject
 	Q_CLASSINFO("DefaultProperty", "delegate")
 
 public:
-	explicit DelegateComponent(QObject *parent = nullptr);
+	explicit ListItemComponent(QObject *parent = nullptr);
 
 	QQmlComponent *delegate() const;
 	void setDelegate(QQmlComponent *delegate);
@@ -128,7 +128,7 @@ private:
 	A virtualized replacement for VisibleItemModel.
 
 	Where VisibleItemModel eagerly constructs every child item at declaration
-	time, DelegateComponentModel holds only lightweight DelegateComponent objects.
+	time, ListItemComponentModel holds only lightweight ListItemComponent objects.
 	The actual delegate component for each entry is instantiated on demand by
 	the ListView (when the entry scrolls into or near the viewport) and
 	destroyed when the ListView releases it (when it scrolls out).
@@ -136,11 +136,11 @@ private:
 	Usage:
 
 		GradientListView {
-			model: DelegateComponentModel {
-				DelegateComponent {
+			model: ListItemComponentModel {
+				ListItemComponent {
 					ListSwitch { text: "Enable X" }
 				}
-				DelegateComponent {
+				ListItemComponent {
 					preferredVisible: someCondition
 					showAccessLevel: VenusOS.User_AccessType_SuperUser
 					ListNavigation { text: "Advanced" }
@@ -152,17 +152,17 @@ private:
 	no row, no delegate, no object. The incubated list item's effectiveVisible
 	is not consulted.
 */
-class DelegateComponentModel : public QQmlInstanceModel
+class ListItemComponentModel : public QQmlInstanceModel
 {
 	Q_OBJECT
 	QML_ELEMENT
 
-	Q_PROPERTY(QQmlListProperty<Victron::VenusOS::DelegateComponent> entries READ entries NOTIFY entriesChanged FINAL)
+	Q_PROPERTY(QQmlListProperty<Victron::VenusOS::ListItemComponent> entries READ entries NOTIFY entriesChanged FINAL)
 	Q_CLASSINFO("DefaultProperty", "entries")
 
 public:
-	explicit DelegateComponentModel(QObject *parent = nullptr);
-	~DelegateComponentModel() override;
+	explicit ListItemComponentModel(QObject *parent = nullptr);
+	~ListItemComponentModel() override;
 
 	int count() const override;
 	bool isValid() const override;
@@ -173,24 +173,24 @@ public:
 	QQmlIncubator::Status incubationStatus(int index) override;
 	int indexOf(QObject *object, QObject *context) const override;
 
-	QQmlListProperty<DelegateComponent> entries();
+	QQmlListProperty<ListItemComponent> entries();
 
 Q_SIGNALS:
 	void entriesChanged();
 
 private:
-	static void entries_append(QQmlListProperty<DelegateComponent> *prop, DelegateComponent *entry);
-	static qsizetype entries_count(QQmlListProperty<DelegateComponent> *prop);
-	static DelegateComponent *entries_at(QQmlListProperty<DelegateComponent> *prop, qsizetype index);
-	static void entries_clear(QQmlListProperty<DelegateComponent> *prop);
-	static void entries_removeLast(QQmlListProperty<DelegateComponent> *prop);
+	static void entries_append(QQmlListProperty<ListItemComponent> *prop, ListItemComponent *entry);
+	static qsizetype entries_count(QQmlListProperty<ListItemComponent> *prop);
+	static ListItemComponent *entries_at(QQmlListProperty<ListItemComponent> *prop, qsizetype index);
+	static void entries_clear(QQmlListProperty<ListItemComponent> *prop);
+	static void entries_removeLast(QQmlListProperty<ListItemComponent> *prop);
 
-	void entryVisibilityChanged(DelegateComponent *entry);
+	void entryVisibilityChanged(ListItemComponent *entry);
 
-	Q_DECLARE_PRIVATE(DelegateComponentModel)
+	Q_DECLARE_PRIVATE(ListItemComponentModel)
 };
 
 } /* VenusOS */
 } /* Victron */
 
-#endif // VICTRON_GUIV2_DELEGATECOMPONENTMODEL_H
+#endif // VICTRON_GUIV2_LISTITEMCOMPONENTMODEL_H

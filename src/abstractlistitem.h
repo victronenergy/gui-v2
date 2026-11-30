@@ -13,7 +13,7 @@
 
 namespace Victron {
 namespace VenusOS {
-class DelegateComponent;
+class ListItemComponent;
 }
 }
 
@@ -24,10 +24,10 @@ class AbstractListItem : public QQuickControl
 {
 	Q_OBJECT
 	QML_ELEMENT
-	Q_MOC_INCLUDE("delegatecomponentmodel.h")
+	Q_MOC_INCLUDE("listitemcomponentmodel.h")
 	Q_PROPERTY(bool preferredVisible READ preferredVisible WRITE setPreferredVisible NOTIFY preferredVisibleChanged FINAL)
 	Q_PROPERTY(bool effectiveVisible READ effectiveVisible WRITE setEffectiveVisible NOTIFY effectiveVisibleChanged FINAL)
-	Q_PROPERTY(Victron::VenusOS::DelegateComponent *delegateComponent READ delegateComponent NOTIFY delegateComponentChanged FINAL)
+	Q_PROPERTY(Victron::VenusOS::ListItemComponent *listItemComponent READ listItemComponent NOTIFY listItemComponentChanged FINAL)
 
 public:
 	AbstractListItem(QQuickItem *parent = nullptr);
@@ -43,23 +43,23 @@ public:
 	bool effectiveVisible() const;
 	void setEffectiveVisible(bool effectiveVisible);
 
-	// Set by DelegateComponentModel before completeCreate() so ListSetting can copy
+	// Set by ListItemComponentModel before completeCreate() so ListSetting can copy
 	// showAccessLevel from the model entry. Null when the item is not created by that model.
-	// Read-only from QML; the C++ setter is for DelegateComponentModel only.
-	Victron::VenusOS::DelegateComponent *delegateComponent() const;
-	void setDelegateComponent(Victron::VenusOS::DelegateComponent *delegateComponent);
+	// Read-only from QML; the C++ setter is for ListItemComponentModel only.
+	Victron::VenusOS::ListItemComponent *listItemComponent() const;
+	void setListItemComponent(Victron::VenusOS::ListItemComponent *listItemComponent);
 
 Q_SIGNALS:
 	void preferredVisibleChanged();
 	void effectiveVisibleChanged();
-	void delegateComponentChanged();
+	void listItemComponentChanged();
 
 private:
 	bool m_preferredVisible = true;
 	bool m_effectiveVisible = true;
-	// QPointer: DelegateComponentModel only deleteLater()s delegates, while the
-	// inline DelegateComponent children are destroyed immediately with the model.
-	QPointer<Victron::VenusOS::DelegateComponent> m_delegateComponent;
+	// QPointer: ListItemComponentModel only deleteLater()s delegates, while the
+	// inline ListItemComponent children are destroyed immediately with the model.
+	QPointer<Victron::VenusOS::ListItemComponent> m_listItemComponent;
 };
 
 #endif // VICTRON_GUIV2_ABSTRACTLISTITEM_H
