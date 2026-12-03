@@ -12,10 +12,8 @@ import Victron.VenusOS
 	See AbstractListItem for information regarding preferredVisible and effectiveVisible.
 */
 Loader {
-	property var listItemComponent
 	property bool preferredVisible: active
-	readonly property bool effectiveVisible: (listItemComponent ? listItemComponent.effectiveVisible && preferredVisible : preferredVisible)
-			&& status === Loader.Ready
+	readonly property bool effectiveVisible: preferredVisible && status === Loader.Ready
 
 	// Allow item to receive focus within its focus scope.
 	focus: true

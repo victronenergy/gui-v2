@@ -408,8 +408,6 @@ QObject *ListItemComponentModel::object(int index, QQmlIncubator::IncubationMode
 
 	if (auto *item = qobject_cast<AbstractListItem *>(object)) {
 		item->setListItemComponent(entry);
-	} else {
-		object->setProperty("listItemComponent", QVariant::fromValue(entry));
 	}
 
 	QQmlEngine::setObjectOwnership(object, QQmlEngine::CppOwnership);

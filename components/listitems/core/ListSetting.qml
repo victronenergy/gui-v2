@@ -116,12 +116,7 @@ ListItem {
 		root._toastConnected = false
 	}
 
-	// With a ListItemComponent, the model already applied access-level membership. Still honour
-	// this item's preferredVisible. Without a ListItemComponent (SettingsColumn, headers, etc.),
-	// keep the VisibleItemModel formula.
-	effectiveVisible: root.listItemComponent
-		? root.listItemComponent.effectiveVisible && preferredVisible
-		: (preferredVisible && userHasReadAccess)
+	effectiveVisible: preferredVisible && userHasReadAccess
 
 	background: ListSettingBackground {
 		color: root.flat ? "transparent" : Theme.color_listItem_background
