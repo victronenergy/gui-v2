@@ -50,19 +50,13 @@ Page {
 					: qsTrId("settings_relay_function")
 				dataItem.uid: Services.settings.serviceUid + "/Settings/Relay/Function"
 				optionModel: [
-					//% "Disabled"
-					{ display: qsTrId("settings_relay_disabled"), value: VenusOS.SwitchableOutput_Function_Disabled },
-					//% "Alarm relay"
-					{ display: qsTrId("settings_relay_alarm_relay"), value: VenusOS.SwitchableOutput_Function_Alarm },
-					//% "Genset start/stop"
-					{ display: qsTrId("settings_relay_genset_start_stop"), value: VenusOS.SwitchableOutput_Function_GeneratorStartStop },
-					//% "Connected genset helper relay"
-					{ display: qsTrId("settings_relay_genset_helper_relay"), value: VenusOS.SwitchableOutput_Function_GensetHelperRelay },
-					//% "Tank pump"
-					{ display: qsTrId("settings_relay_tank_pump"), value: VenusOS.SwitchableOutput_Function_Tank_Pump },
-					//% "Manual"
-					{ display: qsTrId("settings_relay_manual"), value: VenusOS.SwitchableOutput_Function_Manual },
-					{ display: CommonWords.temperature, value: VenusOS.SwitchableOutput_Function_Temperature },
+					{ display: VenusOS.switchableOutput_functionToText(VenusOS.SwitchableOutput_Function_Disabled), value: VenusOS.SwitchableOutput_Function_Disabled },
+					{ display: VenusOS.switchableOutput_functionToText(VenusOS.SwitchableOutput_Function_Alarm), value: VenusOS.SwitchableOutput_Function_Alarm },
+					{ display: VenusOS.switchableOutput_functionToText(VenusOS.SwitchableOutput_Function_GeneratorStartStop), value: VenusOS.SwitchableOutput_Function_GeneratorStartStop },
+					{ display: VenusOS.switchableOutput_functionToText(VenusOS.SwitchableOutput_Function_GensetHelperRelay), value: VenusOS.SwitchableOutput_Function_GensetHelperRelay },
+					{ display: VenusOS.switchableOutput_functionToText(VenusOS.SwitchableOutput_Function_Tank_Pump), value: VenusOS.SwitchableOutput_Function_Tank_Pump },
+					{ display: VenusOS.switchableOutput_functionToText(VenusOS.SwitchableOutput_Function_Manual), value: VenusOS.SwitchableOutput_Function_Manual },
+					{ display: VenusOS.switchableOutput_functionToText(VenusOS.SwitchableOutput_Function_Temperature), value: VenusOS.SwitchableOutput_Function_Temperature },
 				]
 				onOptionClicked: function(index) {
 					root.notifyRelayFunctionChange(optionModel[index].value)
@@ -94,11 +88,9 @@ Page {
 				dataItem.uid: Services.settings.serviceUid + "/Settings/Relay/1/Function"
 				preferredVisible: relay1State.seen
 				optionModel: [
-					//% "Disabled"
-					{ display: qsTrId("settings_relay_disabled"), value: VenusOS.SwitchableOutput_Function_Disabled },
-					//% "Manual"
-					{ display: qsTrId("settings_relay_manual"), value: VenusOS.SwitchableOutput_Function_Manual },
-					{ display: CommonWords.temperature, value: VenusOS.SwitchableOutput_Function_Temperature },
+					{ display: VenusOS.switchableOutput_functionToText(VenusOS.SwitchableOutput_Function_Disabled), value: VenusOS.SwitchableOutput_Function_Disabled },
+					{ display: VenusOS.switchableOutput_functionToText(VenusOS.SwitchableOutput_Function_Manual), value: VenusOS.SwitchableOutput_Function_Manual },
+					{ display: VenusOS.switchableOutput_functionToText(VenusOS.SwitchableOutput_Function_Temperature), value: VenusOS.SwitchableOutput_Function_Temperature },
 				]
 				onOptionClicked: function(index) {
 					root.notifyRelayFunctionChange(optionModel[index].value)
