@@ -300,7 +300,7 @@ DevicePage {
 
 		ListNavigation {
 			text: CommonWords.alarms
-			preferredVisible: !root.isParallelBms
+			preferredVisible: !root.isParallelBms && alarmModel.rowCount > 0
 			onClicked: {
 				Global.pageManager.pushPage("/pages/settings/devicelist/battery/PageBatteryAlarms.qml",
 						{ "title": text, "bindPrefix": root.serviceUid })
@@ -471,6 +471,15 @@ DevicePage {
 	VeQuickItem {
 		id: hasSettings
 		uid: root.serviceUid + "/Settings/HasSettings"
+	}
+
+	VeQItemSortTableModel {
+		id: alarmModel
+
+		filterFlags: VeQItemSortTableModel.FilterInvalid
+		model: VeQItemTableModel {
+			uids: [root.serviceUid + "/Alarms"]
+		}
 	}
 
 	VeQItemSortTableModel {
