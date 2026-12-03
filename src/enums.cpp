@@ -610,10 +610,10 @@ QString Enums::switchableOutput_functionToText(SwitchableOutput_Function value) 
 		//% "Disabled"
 		return qtTrId("switchable_output_function_disabled");
 	case SwitchableOutput_Function_Alarm:
-		//% "Alarm"
+		//% "Alarm relay"
 		return qtTrId("switchable_output_function_alarm");
 	case SwitchableOutput_Function_GeneratorStartStop:
-		//% "Generator start/stop"
+		//% "Genset start/stop"
 		return qtTrId("switchable_output_function_generator_startstop");
 	case SwitchableOutput_Function_Manual:
 		//% "Manual"
@@ -625,7 +625,7 @@ QString Enums::switchableOutput_functionToText(SwitchableOutput_Function value) 
 		//% "Temperature"
 		return qtTrId("switchable_output_function_temperature");
 	case SwitchableOutput_Function_GensetHelperRelay:
-		//% "Genset Helper"
+		//% "Connected genset helper relay"
 		return qtTrId("switchable_output_function_genset_helper");
 	case SwitchableOutput_Function_OpportunityLoad:
 		//% "Opportunity load"
