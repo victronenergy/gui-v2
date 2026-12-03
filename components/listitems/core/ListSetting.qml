@@ -48,6 +48,8 @@ ListItem {
 
 	property string text
 
+	// By default, copy the showAccessLevel from the ListItemComponent so that the SuperUser stripe
+	// is shown in the background item.
 	property int showAccessLevel: root.listItemComponent
 			? root.listItemComponent.showAccessLevel
 			: VenusOS.User_AccessType_User

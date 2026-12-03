@@ -231,28 +231,6 @@ TestCase {
 				}
 			}
 
-			// --- Test I: an explicit effectiveVisible binding replaces the default ---
-			ListView {
-				id: viewI
-				anchors.fill: parent
-				model: ListItemComponentModel {
-					id: modelI
-					ListItemComponent {
-						id: overriddenComp
-						preferredVisible: true
-						effectiveVisible: overrideVisible
-						property bool overrideVisible: false
-						delegate: Component {
-							Rectangle {
-								width: 800
-								height: 20
-								objectName: "I1"
-							}
-						}
-					}
-				}
-			}
-
 			// --- Test J: Component.onCompleted hides its own entry ---
 			ListView {
 				id: viewJ
@@ -515,20 +493,6 @@ TestCase {
 		compare(modelH.count, 1)
 		compare(root.serviceDelegatesBuilt, 0)
 		verify(findChild(viewH, "HService") === null)
-	}
-
-	function test_explicitEffectiveVisibleBindingReplacesTheDefault() {
-		compare(overriddenComp.preferredVisible, true)
-		compare(overriddenComp.effectiveVisible, false)
-		compare(modelI.count, 0)
-
-		overriddenComp.overrideVisible = true
-		tryCompare(modelI, "count", 1)
-		tryVerify(function() { return findChild(viewI, "I1") !== null })
-
-		overriddenComp.overrideVisible = false
-		tryCompare(modelI, "count", 0)
-		tryVerify(function() { return findChild(viewI, "I1") === null })
 	}
 
 	// completeCreate() can hide this same entry from Component.onCompleted.

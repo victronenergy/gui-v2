@@ -26,10 +26,10 @@ class ListItemComponentModelPrivate;
 	exist" flag (data valid, feature enabled, and so on). showAccessLevel is
 	the minimum user access level required to include the row (default User).
 
-	effectiveVisible is what the model actually filters on. By default it is
-	preferredVisible combined with the current access level (the same rule as
-	SystemSettings.canAccess). A page may bind effectiveVisible to a different
-	expression; that binding then replaces the default.
+	effectiveVisible is what the model actually filters on; it is
+	preferredVisible combined with the current system access level. If the
+	access level is not known, the entry is only shown if showAccessLevel is
+	'User'.
 
 	The model never inspects the incubated delegate. Put access membership on
 	the ListItemComponent, not only on the list item:
@@ -84,7 +84,7 @@ class ListItemComponent : public QObject
 	Q_PROPERTY(VeQuickItem *dataItem READ dataItem WRITE setDataItem NOTIFY dataItemChanged FINAL)
 	Q_PROPERTY(bool preferredVisible READ preferredVisible WRITE setPreferredVisible NOTIFY preferredVisibleChanged FINAL)
 	Q_PROPERTY(int showAccessLevel READ showAccessLevel WRITE setShowAccessLevel NOTIFY showAccessLevelChanged FINAL)
-	Q_PROPERTY(bool effectiveVisible READ effectiveVisible WRITE setEffectiveVisible NOTIFY effectiveVisibleChanged FINAL)
+	Q_PROPERTY(bool effectiveVisible READ effectiveVisible NOTIFY effectiveVisibleChanged FINAL)
 	Q_CLASSINFO("DefaultProperty", "delegate")
 
 public:
@@ -103,7 +103,6 @@ public:
 	void setShowAccessLevel(int level);
 
 	bool effectiveVisible() const;
-	void setEffectiveVisible(bool visible);
 
 Q_SIGNALS:
 	void delegateChanged();
@@ -121,7 +120,6 @@ private:
 	bool m_preferredVisible = true;
 	int m_showAccessLevel = 0; // Enums::User_AccessType_User
 	bool m_effectiveVisible = true;
-	bool m_effectiveVisibleExplicit = false;
 };
 
 /*

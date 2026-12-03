@@ -125,6 +125,7 @@ ListItemComponent::ListItemComponent(QObject *parent)
 	AccessLevelMonitor *monitor = AccessLevelMonitor::instance();
 	connect(&monitor->item(), &VeQuickItem::valueChanged, this, &ListItemComponent::accessLevelPossiblyChanged);
 	connect(&monitor->item(), &VeQuickItem::isValidChanged, this, &ListItemComponent::accessLevelPossiblyChanged);
+	m_effectiveVisible = computedEffectiveVisible();
 }
 
 QQmlComponent *ListItemComponent::delegate() const
@@ -162,10 +163,16 @@ void ListItemComponent::setPreferredVisible(bool visible)
 {
 	if (m_preferredVisible != visible) {
 		m_preferredVisible = visible;
-		emit preferredVisibleChanged();
-		if (!m_effectiveVisibleExplicit) {
+
+		// Update effectiveVisible if needed; update m_effectiveVisible before emitting any change
+		// signals.
+		const bool prevEffectiveVisible = m_effectiveVisible;
+		m_effectiveVisible = computedEffectiveVisible();
+		if (prevEffectiveVisible != m_effectiveVisible) {
 			emit effectiveVisibleChanged();
 		}
+
+		emit preferredVisibleChanged();
 	}
 }
 
@@ -178,29 +185,22 @@ void ListItemComponent::setShowAccessLevel(int level)
 {
 	if (m_showAccessLevel != level) {
 		m_showAccessLevel = level;
-		emit showAccessLevelChanged();
-		if (!m_effectiveVisibleExplicit) {
+
+		// Update effectiveVisible if needed; update m_effectiveVisible before emitting any change
+		// signals.
+		const bool prevEffectiveVisible = m_effectiveVisible;
+		m_effectiveVisible = computedEffectiveVisible();
+		if (prevEffectiveVisible != m_effectiveVisible) {
 			emit effectiveVisibleChanged();
 		}
+
+		emit showAccessLevelChanged();
 	}
 }
 
 bool ListItemComponent::effectiveVisible() const
 {
-	if (m_effectiveVisibleExplicit) {
-		return m_effectiveVisible;
-	}
-	return computedEffectiveVisible();
-}
-
-void ListItemComponent::setEffectiveVisible(bool visible)
-{
-	const bool oldValue = effectiveVisible();
-	m_effectiveVisibleExplicit = true;
-	m_effectiveVisible = visible;
-	if (oldValue != visible) {
-		emit effectiveVisibleChanged();
-	}
+	return m_effectiveVisible;
 }
 
 bool ListItemComponent::computedEffectiveVisible() const
@@ -219,7 +219,9 @@ bool ListItemComponent::computedEffectiveVisible() const
 
 void ListItemComponent::accessLevelPossiblyChanged()
 {
-	if (!m_effectiveVisibleExplicit) {
+	const bool prevEffectiveVisible = m_effectiveVisible;
+	m_effectiveVisible = computedEffectiveVisible();
+	if (prevEffectiveVisible != m_effectiveVisible) {
 		emit effectiveVisibleChanged();
 	}
 }

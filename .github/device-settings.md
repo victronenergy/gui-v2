@@ -66,7 +66,7 @@ Each `ListSetting` item has two access-level properties:
 
 Where `showAccessLevel` is set depends on the model:
 
-**`ListItemComponentModel` rows:** set `showAccessLevel` on the `ListItemComponent`. The model includes a row only when that entry's `ListItemComponent.effectiveVisible` is true. By default that is `preferredVisible` combined with `canAccess(showAccessLevel)` on the `ListItemComponent` (the same rule as `SystemSettings.canAccess`). `ListItemComponentModel` does not read the inner list item. `ListSetting` copies `showAccessLevel` from the injected `listItemComponent` for the SuperUser stripe; do not set it again on the list item. An inner-only `showAccessLevel` does not filter the row and does not hide it.
+**`ListItemComponentModel` rows:** set `showAccessLevel` on the `ListItemComponent`. The model includes a row only when that entry's `ListItemComponent.effectiveVisible` is true, which is `preferredVisible` combined with `canAccess(showAccessLevel)` on the `ListItemComponent`. `ListItemComponentModel` does not read the inner list item. `ListSetting` copies `showAccessLevel` from the injected `listItemComponent` for the SuperUser stripe; do not set it again on the list item. An inner-only `showAccessLevel` does not filter the row out of the model; it only hides it.
 
 ```qml
 ListItemComponent {
@@ -77,8 +77,6 @@ ListItemComponent {
     }
 }
 ```
-
-A page may bind `ListItemComponent.effectiveVisible` to a different expression when the default access formula is not enough.
 
 **Non-ListItemComponent rows** (`SettingsColumn`, list headers, `RadioButtonListPage`, and other views where `listItemComponent` is unset): set `showAccessLevel` on the `ListSetting`. `effectiveVisible` is `preferredVisible && userHasReadAccess`, so the constructed row collapses for users below that level.
 
@@ -182,7 +180,7 @@ These demonstrate the pattern: combine a core list item type with domain-specifi
 
 ## Typical settings page structure
 
-The typical settings page is a Page which contains a GradientListView whose item model is a `ListItemComponentModel`. Each entry is a `ListItemComponent` which wraps a single list item in a component scope — delegates are only instantiated on demand when they scroll into the viewport, significantly improving page load performance. The model includes a row only when `ListItemComponent.effectiveVisible` is true (`preferredVisible` plus access level by default).
+The typical settings page is a Page which contains a GradientListView whose item model is a `ListItemComponentModel`. Each entry is a `ListItemComponent` which wraps a single list item in a component scope — delegates are only instantiated on demand when they scroll into the viewport, significantly improving page load performance. The model includes a row only when `ListItemComponent.effectiveVisible` is true (`preferredVisible` plus access level).
 
 ```qml
 Page {
