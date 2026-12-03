@@ -1067,6 +1067,25 @@ def plugin_name_error(name):
             'and be at most 64 characters' % name)
 
 
+def branding_integrations_error(args):
+    """Returns an error if args ask for a custom branding together with any other integration,
+    or None. A custom branding plugin can only brand the GUI, so that selecting or dropping a
+    custom branding never adds or removes anything else, and gui-v2 does not load such a plugin."""
+    if not args.branding:
+        return None
+    others = [option for option, given in (
+        ('--settings', args.settings),
+        ('--devicelist', args.devicelist),
+        ('--navigation', args.navigation),
+        ('--quickaccess', args.quickaccess),
+        ('--card', args.card),
+    ) if given]
+    if not others:
+        return None
+    return ('a custom branding plugin can have no other integrations, so --branding cannot be '
+            'used with ' + ', '.join(others) + '. Build the custom branding as a plugin of its own.')
+
+
 def gx_install_command(name, host, key_path):
     """Returns (ssh argv, remote JSON path) for a testing install. Does not run ssh.
 
@@ -1175,6 +1194,10 @@ if __name__ == '__main__':
         sys.exit(1)
     if args.name != os.path.basename(os.getcwd()):
         print("\n\nERROR: plugin name does not match working directory name!")
+        sys.exit(1)
+    brandingError = branding_integrations_error(args)
+    if brandingError:
+        print("\n\nERROR:", brandingError)
         sys.exit(1)
 
     # The custom branding check runs first, so that a rejected Branding file never produces an RCC.
