@@ -135,11 +135,15 @@ public:
 	// A Branding file that cannot be loaded does not count as enabled, so a later
 	// custom branding plugin can still be enabled. A second custom branding integration on the
 	// accepted plugin is not read.
+	// If selectedBranding is set, only the branding plugin of that name can be enabled, and
+	// the other branding plugins are kept, unread, so that selecting one later needs no reload.
+	// An empty selectedBranding enables none.
 	static QVector<GuiPlugin> enableFirstBrandingPlugin(
 			QQmlEngine *engine,
 			QVector<GuiPlugin> *plugins,
 			QList<Victron::BrandingData> *branding,
-			QList<int> *fontIds);
+			QList<int> *fontIds,
+			const std::optional<QString> &selectedBranding = std::nullopt);
 
 	// Logs a warning for each card that it removes. Does not catch a card that compiles but
 	// cannot be created, or check a file that is not local. Removes and returns each plugin
@@ -201,12 +205,19 @@ private:
 	void unloadSinglePluginData(const GuiPlugin &plugin);
 	void loadBrandingAndCards(QVector<GuiPlugin> *plugins);
 	void loadPendingBrandingAndCards();
+	void watchSelectedBranding();
+	std::optional<QString> selectedBranding() const;
+	void clearBranding();
+	void updateBranding();
 	void applyBranding();
 	bool installPluginTranslatorForLanguage(const QString &pluginName, QLocale::Language language);
 	QString m_pluginsJson;
 	QVector<GuiPlugin> m_plugins;
 	QList<Victron::BrandingData> m_branding;
 	QList<int> m_brandingFontIds;
+	// com.victronenergy.appmanager /CustomBranding, followed on a GX and over MQTT.
+	QPointer<VeQItem> m_selectedBrandingItem;
+	bool m_followSelectedBranding = false;
 	QHash<QString, QHash<QLocale::Language, QTranslator*> > m_pluginTranslators;
 	QHash<QString, QPointer<QTranslator> > m_currentTranslators;
 	// The apps whose /GxApps/<name>/Enable is 1, by name, sorted.
@@ -262,8 +273,12 @@ There are currently 6 supported types of integrations:
 		- the url is a Branding.qml file (Victron.Branding module)
 		  whose colors, fonts and splash logos override the
 		  built-in ones. The loader reads it once and destroys it.
-		  Only the first custom branding plugin in load order is enabled.
-		  A later plugin that has a custom branding integration is not enabled.
+		  A plugin that has a custom branding integration may have no
+		  other type of integration.
+		  On a GX device and over MQTT, only the custom branding plugin
+		  named in com.victronenergy.appmanager /CustomBranding is enabled.
+		  Otherwise, only the first custom branding plugin in load order
+		  is enabled, and a later one is not.
 
 ** TODO: actually support 4. **
 Types 1, 2, 3 (navigation page), 5 (quick access pane card) and 6 (custom branding) are supported.

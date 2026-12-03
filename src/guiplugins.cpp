@@ -214,6 +214,20 @@ namespace {
 #endif
 	}
 
+	// Whether a plugin's integrations include a custom branding integration and another type.
+	bool mixesBrandingWithOtherIntegrations(const QJsonArray &integrations) {
+		bool branding = false;
+		bool other = false;
+		for (const QJsonValue &integration : integrations) {
+			if (integration.toObject().value(QStringLiteral("type")).toInt(0) == GuiPluginLoader::Branding) {
+				branding = true;
+			} else {
+				other = true;
+			}
+		}
+		return branding && other;
+	}
+
 	// The Victron.GuiPlugins module version of this build. cmake/ModuleGuiPlugins.cmake sets it.
 	constexpr int GuiPluginsModuleMajorVersion = VICTRON_GUIPLUGINS_VERSION_MAJOR;
 	constexpr int GuiPluginsModuleMinorVersion = VICTRON_GUIPLUGINS_VERSION_MINOR;
@@ -250,6 +264,17 @@ GuiPluginLoader::GuiPluginLoader(QQmlEngine *engine, QObject *parent)
 		BackendConnection::create()->type() == BackendConnection::MqttSource;
 #endif
 	qCInfo(venusGui).noquote() << "Gui plugins will be loaded from" << (loadFromMqtt ? "MQTT" : "filesystem");
+
+	// On a GX device and over MQTT, the custom branding is the one selected in
+	// venus-app-manager. Loaded from the filesystem elsewhere, the first in load order is used.
+#if defined(VENUS_GX_BUILD)
+	m_followSelectedBranding = true;
+#else
+	m_followSelectedBranding = loadFromMqtt;
+#endif
+	if (m_followSelectedBranding) {
+		watchSelectedBranding();
+	}
 
 	// Initialise a single-shot timer for invoke-once behaviour related to plugin loading.
 	// This ensures that even if multiple plugins are changed at the same time, we only
@@ -1116,6 +1141,14 @@ QVector<GuiPlugin> GuiPluginLoader::pluginsFromJson(const QString &pluginsJson)
 			continue;
 		}
 
+		// A custom branding plugin brands the GUI and does nothing else, so that selecting
+		// or dropping a custom branding never adds or removes anything else.
+		if (mixesBrandingWithOtherIntegrations(iva.toArray())) {
+			qCWarning(venusGui) << "Ignoring plugin at index" << i << ":" << pluginName
+				<< "- a plugin with a custom branding integration cannot have other integrations";
+			continue;
+		}
+
 		const QVector<GuiPluginIntegration> integrations = parseIntegrations(plugin, pluginName);
 
 		if (integrations.size() == 0) {
@@ -1183,13 +1216,8 @@ void GuiPluginLoader::populatePlugins()
 	for (const GuiPlugin &plugin : std::as_const(removed)) {
 		unloadSinglePluginData(plugin);
 	}
-	// The branding is created again below, from whichever plugin provides it now. Without this,
-	// every reload would leak a font registration.
-	for (int fontId : std::as_const(m_brandingFontIds)) {
-		QFontDatabase::removeApplicationFont(fontId);
-	}
-	m_brandingFontIds.clear();
-	m_branding.clear();
+	// The branding is created again below, from whichever plugin provides it now.
+	clearBranding();
 	// The QML engine keeps a removed or changed plugin's compiled components under its qrc://
 	// URLs, so it must forget them; a plugin that was only added needs no such clearing.
 	if (!removed.isEmpty() && !firstTimeInit) {
@@ -1309,7 +1337,8 @@ QVector<GuiPlugin> GuiPluginLoader::enableFirstBrandingPlugin(
 		QQmlEngine *engine,
 		QVector<GuiPlugin> *plugins,
 		QList<Victron::BrandingData> *branding,
-		QList<int> *fontIds)
+		QList<int> *fontIds,
+		const std::optional<QString> &selectedBranding)
 {
 	QVector<GuiPlugin> removed;
 	if (!plugins || !branding || !fontIds) {
@@ -1323,6 +1352,10 @@ QVector<GuiPlugin> GuiPluginLoader::enableFirstBrandingPlugin(
 				[](const GuiPluginIntegration &integration) {
 			return integration.type() == Branding;
 		});
+		if (hasBranding && selectedBranding.has_value() && it->name() != *selectedBranding) {
+			++it;
+			continue;
+		}
 		if (brandingEnabled && hasBranding) {
 			qCWarning(venusGui).noquote() << QStringLiteral(
 					"Refusing to enable branding plugin %1 as a prior branding plugin is already enabled")
@@ -1374,7 +1407,7 @@ void GuiPluginLoader::loadBrandingAndCards(QVector<GuiPlugin> *plugins)
 	// loadPluginData() has already registered these plugins. Unload any that are not enabled,
 	// or that are left without integrations.
 	QVector<GuiPlugin> removed = enableFirstBrandingPlugin(
-			m_qmlEngine, plugins, &m_branding, &m_brandingFontIds);
+			m_qmlEngine, plugins, &m_branding, &m_brandingFontIds, selectedBranding());
 	removed += removeCardsThatCannotBeCompiled(m_qmlEngine, plugins);
 	for (const GuiPlugin &plugin : std::as_const(removed)) {
 		unloadSinglePluginData(plugin);
@@ -1394,6 +1427,60 @@ void GuiPluginLoader::loadPendingBrandingAndCards()
 	applyBranding();
 }
 
+void GuiPluginLoader::watchSelectedBranding()
+{
+	BackendConnection *backend = BackendConnection::create();
+	if (backend->type() == BackendConnection::UnknownSource) {
+		return;
+	}
+	// The name of the selected custom branding's app, which is also its plugin's name, or empty for none.
+	m_selectedBrandingItem = VeQItems::getRoot()->itemGetOrCreate(
+			backend->serviceUidForType(QStringLiteral("appmanager")) + QStringLiteral("/CustomBranding"));
+	connect(m_selectedBrandingItem.data(), &VeQItem::valueChanged, this, &GuiPluginLoader::updateBranding);
+	m_selectedBrandingItem->getValue(); // requests it, once the service is there.
+}
+
+std::optional<QString> GuiPluginLoader::selectedBranding() const
+{
+	if (!m_followSelectedBranding) {
+		return std::nullopt;
+	}
+	return m_selectedBrandingItem ? m_selectedBrandingItem->getValue().toString() : QString();
+}
+
+void GuiPluginLoader::clearBranding()
+{
+	// Without this, every change of branding would leak a font registration.
+	for (int fontId : std::as_const(m_brandingFontIds)) {
+		QFontDatabase::removeApplicationFont(fontId);
+	}
+	m_brandingFontIds.clear();
+	m_branding.clear();
+}
+
+void GuiPluginLoader::updateBranding()
+{
+	// Before the plugins are loaded, or the QML engine is known, the branding
+	// is applied later with whichever custom branding is selected then.
+	if (m_busy || m_brandingAndCardsPending || !m_qmlEngine) {
+		return;
+	}
+	// The selected custom branding plugin is already loaded, if it is enabled, so changing the
+	// selection reads only its Branding file. The plugins and the UI are not reloaded.
+	clearBranding();
+	QVector<GuiPlugin> plugins = m_plugins;
+	const QVector<GuiPlugin> removed = enableFirstBrandingPlugin(
+			m_qmlEngine, &plugins, &m_branding, &m_brandingFontIds, selectedBranding());
+	for (const GuiPlugin &plugin : removed) {
+		unloadSinglePluginData(plugin);
+	}
+	if (!removed.isEmpty()) {
+		m_plugins = plugins;
+		Q_EMIT pluginsChanged();
+	}
+	applyBranding();
+}
+
 void GuiPluginLoader::applyBranding()
 {
 	// The Branding files are read once the QML engine is known.
@@ -1403,6 +1490,8 @@ void GuiPluginLoader::applyBranding()
 
 	ThemeSingleton *theme = ThemeSingleton::create();
 	if (!m_branding.isEmpty() || !theme->pluginBranding().isEmpty()) {
+		qCInfo(venusGui) << "Applying custom branding:"
+			<< (m_branding.isEmpty() ? QStringLiteral("none") : m_branding.first().pluginName);
 		theme->setPluginBranding(m_branding);
 	}
 }

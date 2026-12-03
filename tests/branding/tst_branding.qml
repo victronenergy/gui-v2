@@ -190,10 +190,7 @@ TestCase {
 			},
 			{
 				name: "Zebra",
-				integrations: [
-					{ type: pluginSettingsPageType, url: "qrc:/Zebra/SettingsPage.qml" },
-					{ type: brandingIntegrationType, url: BrandingTestHelper.brandingFileUrl("BrandingMinimalExample") },
-				],
+				integrations: [{ type: brandingIntegrationType, url: BrandingTestHelper.brandingFileUrl("BrandingMinimalExample") }],
 			},
 			{
 				name: "After",
@@ -219,19 +216,10 @@ TestCase {
 		ignoreWarning(/Cannot load branding for plugin BrokenOnly : /)
 		ignoreWarning(/Ignoring invalid branding integration in plugin "BrokenOnly"/)
 		ignoreWarning(/Ignoring plugin without valid integrations: "BrokenOnly"/)
-		ignoreWarning(/Cannot load branding for plugin BadWithPages : /)
-		ignoreWarning(/Ignoring invalid branding integration in plugin "BadWithPages"/)
 		const plugins = [
 			{
 				name: "BrokenOnly",
 				integrations: [{ type: brandingIntegrationType, url: BrandingTestHelper.brandingFileUrl("syntax_error") }],
-			},
-			{
-				name: "BadWithPages",
-				integrations: [
-					{ type: pluginSettingsPageType, url: "qrc:/BadWithPages/SettingsPage.qml" },
-					{ type: brandingIntegrationType, url: BrandingTestHelper.brandingFileUrl("syntax_error") },
-				],
 			},
 			{
 				name: "Apple",
@@ -240,11 +228,9 @@ TestCase {
 		]
 		const result = BrandingTestHelper.enableFirstBrandingPlugin(JSON.stringify(plugins))
 		compare(result.removed, ["BrokenOnly"])
-		compare(result.remaining.length, 2)
-		compare(result.remaining[0].name, "BadWithPages")
-		compare(result.remaining[0].types, [pluginSettingsPageType])
-		compare(result.remaining[1].name, "Apple")
-		compare(result.remaining[1].types, [brandingIntegrationType])
+		compare(result.remaining.length, 1)
+		compare(result.remaining[0].name, "Apple")
+		compare(result.remaining[0].types, [brandingIntegrationType])
 		compare(result.branding.length, 1)
 		compare(result.branding[0].pluginName, "Apple")
 		compare(result.branding[0].color_brand.toString(), "#003366")
@@ -260,14 +246,13 @@ TestCase {
 			integrations: [
 				{ type: brandingIntegrationType, url: BrandingTestHelper.brandingFileUrl("syntax_error") },
 				{ type: brandingIntegrationType, url: BrandingTestHelper.brandingFileUrl("valid") },
-				{ type: pluginSettingsPageType, url: "qrc:/Apple/SettingsPage.qml" },
 			],
 		}]
 		const result = BrandingTestHelper.enableFirstBrandingPlugin(JSON.stringify(plugins))
 		compare(result.removed, [])
 		compare(result.branding.length, 1)
 		compare(result.branding[0].color_brand.toString(), "#003366")
-		compare(result.remaining[0].types, [brandingIntegrationType, pluginSettingsPageType])
+		compare(result.remaining[0].types, [brandingIntegrationType])
 		verify(!warningListContains(result.warnings, "Refusing to enable"))
 		verify(!warningListContains(result.warnings, "Ignoring extra branding integration"))
 	}
@@ -280,15 +265,69 @@ TestCase {
 			integrations: [
 				{ type: brandingIntegrationType, url: BrandingTestHelper.brandingFileUrl("valid") },
 				{ type: brandingIntegrationType, url: BrandingTestHelper.brandingFileUrl("BrandingMinimalExample") },
-				{ type: pluginSettingsPageType, url: "qrc:/Apple/SettingsPage.qml" },
 			],
 		}]
 		const result = BrandingTestHelper.enableFirstBrandingPlugin(JSON.stringify(plugins))
 		compare(result.removed, [])
 		compare(result.branding.length, 1)
 		compare(result.branding[0].color_brand.toString(), "#003366")
-		compare(result.remaining[0].types, [brandingIntegrationType, pluginSettingsPageType])
+		compare(result.remaining[0].types, [brandingIntegrationType])
 		compare(result.warnings, [extra])
+	}
+
+	function test_brandingPluginWithOtherIntegrationsIsIgnored() {
+		ignoreWarning(/Ignoring plugin at index 0 : "Mixed" - a plugin with a custom branding integration cannot have other integrations/)
+		const plugins = [
+			{
+				name: "Mixed",
+				integrations: [
+					{ type: pluginSettingsPageType, url: "qrc:/Mixed/SettingsPage.qml" },
+					{ type: brandingIntegrationType, url: BrandingTestHelper.brandingFileUrl("BrandingMinimalExample") },
+				],
+			},
+			{
+				name: "Apple",
+				integrations: [{ type: brandingIntegrationType, url: BrandingTestHelper.brandingFileUrl("valid") }],
+			},
+		]
+		const result = BrandingTestHelper.enableFirstBrandingPlugin(JSON.stringify(plugins))
+		compare(result.remaining.length, 1)
+		compare(result.remaining[0].name, "Apple")
+		compare(result.branding.length, 1)
+		compare(result.branding[0].pluginName, "Apple")
+	}
+
+	function test_selectedBrandingPlugin_data() {
+		return [
+			{ tag: "second in load order", selected: "Zebra", branding: ["Zebra"] },
+			{ tag: "first in load order", selected: "Apple", branding: ["Apple"] },
+			{ tag: "none selected", selected: "", branding: [] },
+			{ tag: "not installed", selected: "Missing", branding: [] },
+			{ tag: "not a branding plugin", selected: "Before", branding: [] },
+		]
+	}
+
+	function test_selectedBrandingPlugin(data) {
+		const plugins = [
+			{
+				name: "Before",
+				integrations: [{ type: pluginSettingsPageType, url: "qrc:/Before/SettingsPage.qml" }],
+			},
+			{
+				name: "Apple",
+				integrations: [{ type: brandingIntegrationType, url: BrandingTestHelper.brandingFileUrl("valid") }],
+			},
+			{
+				name: "Zebra",
+				integrations: [{ type: brandingIntegrationType, url: BrandingTestHelper.brandingFileUrl("BrandingMinimalExample") }],
+			},
+		]
+		const result = BrandingTestHelper.enableSelectedBrandingPlugin(JSON.stringify(plugins), data.selected)
+		compare(result.branding.map(b => b.pluginName), data.branding)
+		// The branding plugins that are not selected stay loaded, so that selecting one needs no reload.
+		compare(result.removed, [])
+		compare(result.remaining.map(p => p.name), ["Before", "Apple", "Zebra"])
+		compare(result.warnings, [])
 	}
 
 	function test_backgroundColors_data() {
