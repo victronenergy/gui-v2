@@ -9,6 +9,18 @@ import Victron.VenusOS
 Page {
 	id: root
 
+	readonly property bool largeImageSupported: Services.platform.isContainer || largeImageSupport.value === 1
+	readonly property string largeFeatureText: Services.platform.isContainer
+		//% "Requires the large container image"
+		? qsTrId("pagesettingsintegrations_container_requires_large_features")
+		//% "Requires the Venus OS Large firmware"
+		: qsTrId("pagesettingsintegrations_venus_os_requires_large_features")
+
+	VeQuickItem {
+		id: largeImageSupport
+		uid: Services.platform.serviceUid + "/Firmware/LargeImageSupport"
+	}
+
 	GradientListView {
 		id: settingsListView
 
@@ -209,15 +221,9 @@ Page {
 
 			SettingsListHeader {
 				id: osLargeFeatures
-				readonly property bool largeEnabled: signalk.preferredVisible || nodeRed.preferredVisible
-				text: largeEnabled
-					//% "Venus OS Large features"
-					? qsTrId("pagesettingsintegrations_venus_os_large_features")
-					: Services.platform.isContainer
-						//% "Pull the large container image to use Node-RED or Signal K"
-						? qsTrId("pagesettingsintegrations_container_enable_large_features")
-						//% "Enable the Venus OS Large firmware to use Node-RED or Signal-K"
-						: qsTrId("pagesettingsintegrations_venus_os_enable_large_features")
+				//% "Venus OS Large features"
+				text: qsTrId("pagesettingsintegrations_venus_os_large_features")
+				preferredVisible: largeImageSupported || signalk.visible || nodeRed.visible
 			}
 
 			ListNavigation {
@@ -233,6 +239,13 @@ Page {
 					id: signalkItem
 					uid: Services.platform.serviceUid + "/Services/SignalK/Enabled"
 				}
+			}
+
+			ListText {
+				//% "Signal K"
+				text: qsTrId("settings_large_signal_k")
+				secondaryText: largeFeatureText
+				preferredVisible: !signalk.visible && largeImageSupported
 			}
 
 			ListNavigation {
@@ -263,18 +276,25 @@ Page {
 				}
 			}
 
+			ListText {
+				//% "Node-RED"
+				text: qsTrId("settings_large_node_red")
+				secondaryText: largeFeatureText
+				preferredVisible: !nodeRed.visible && largeImageSupported
+			}
+
 			ListLink {
 				//% "Venus OS Large documentation"
 				text: qsTrId("settings_venusos_large_documentation")
 				url: "https://ve3.nl/vol"
-				preferredVisible: osLargeFeatures.largeEnabled
+				preferredVisible: largeImageSupported
 			}
 
 			ListLink {
 				//% "Victron Community"
 				text: qsTrId("settings_large_victron_community")
 				url: "https://community.victronenergy.com"
-				preferredVisible: osLargeFeatures.largeEnabled
+				preferredVisible: largeImageSupported
 			}
 
 			SettingsListHeader {
