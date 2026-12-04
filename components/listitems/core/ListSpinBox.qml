@@ -9,12 +9,12 @@ import Victron.VenusOS
 ListButton {
 	id: root
 
-	readonly property alias dataItem: dataItem
+	property VeQuickItem dataItem: VeQuickItem {}
 	property alias value: rangeModel.value
 	property string suffix
 	property int decimals
-	property real from: !isNaN(dataItem.min) ? dataItem.min : 0
-	property real to: !isNaN(dataItem.max) ? dataItem.max : Global.int32Max / Math.pow(10, decimals) // qml int is a signed 32 bit value
+	property real from: dataItem?.min ?? 0
+	property real to: dataItem?.max ?? Global.int32Max / Math.pow(10, decimals) // qml int is a signed 32 bit value
 	property real stepSize: 1
 	property var presets: []
 	property string fromErrorText
@@ -25,7 +25,7 @@ ListButton {
 	signal selectorAccepted(newValue: var)
 
 	secondaryText: value === undefined ? "--" : Units.formatNumber(value, decimals) + root.suffix
-	interactive: (dataItem.uid === "" || dataItem.valid)
+	interactive: !dataItem || dataItem.uid === "" || dataItem.valid
 
 	onClicked: Global.dialogLayer.open(numberSelectorComponent, {value: value})
 
@@ -33,7 +33,7 @@ ListButton {
 		id: rangeModel
 		minimumValue: isNaN(root.from) ? 0 : root.from
 		maximumValue: isNaN(root.to) ? 100 : root.to
-		value: dataItem.valid ? dataItem.value : 0
+		value: !!dataItem && dataItem.valid ? dataItem.value : 0
 	}
 
 	Component {
@@ -52,7 +52,7 @@ ListButton {
 			toErrorText: root.toErrorText
 
 			onAccepted: {
-				if (dataItem.uid.length > 0) {
+				if (dataItem?.uid) {
 					dataItem.setValue(value)
 				} else {
 					root.value = value
@@ -60,9 +60,5 @@ ListButton {
 				root.selectorAccepted(value)
 			}
 		}
-	}
-
-	VeQuickItem {
-		id: dataItem
 	}
 }

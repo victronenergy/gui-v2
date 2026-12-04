@@ -9,7 +9,7 @@ import Victron.VenusOS
 Item {
 	id: root
 
-	readonly property alias dataItem: dataItem
+	property VeQuickItem dataItem: VeQuickItem {}
 	property alias color: centreCircle.color
 	property bool _pulse
 
@@ -58,9 +58,5 @@ Item {
 				onTriggered: root._pulse = !root._pulse
 			}
 		}
-	}
-
-	VeQuickItem {
-		id: dataItem
 	}
 }

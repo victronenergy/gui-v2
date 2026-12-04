@@ -17,10 +17,10 @@ import Victron.VenusOS
 ListSetting {
 	id: root
 
-	readonly property alias dataItem: dataItem
+	property VeQuickItem dataItem: VeQuickItem {}
 	property var optionModel: []
 	property int currentIndex: {
-		if (!optionModel || optionModel.length === undefined || dataItem.uid.length === 0 || !dataItem.valid) {
+		if (!optionModel || optionModel.length === undefined || !dataItem || dataItem.uid.length === 0 || !dataItem.valid) {
 			return defaultIndex
 		}
 		for (let i = 0; i < optionModel.length; ++i) {
@@ -64,7 +64,7 @@ ListSetting {
 		return false
 	}
 
-	interactive: (dataItem.uid === "" || dataItem.valid)
+	interactive: !dataItem || dataItem.uid === "" || dataItem.valid
 	hasSubMenu: clickable
 
 	contentItem: GridLayout {
@@ -109,10 +109,6 @@ ListSetting {
 	Keys.onSpacePressed: click()
 	Keys.onRightPressed: click()
 
-	VeQuickItem {
-		id: dataItem
-	}
-
 	Component {
 		id: optionsPageComponent
 
@@ -128,7 +124,7 @@ ListSetting {
 			validatePassword: root.validatePassword
 
 			onOptionClicked: (index, value) => {
-				if (root.updateDataOnClick && dataItem.uid.length > 0) {
+				if (root.updateDataOnClick && dataItem?.uid) {
 					dataItem.setValue(value)
 				}
 				root.optionClicked(index)

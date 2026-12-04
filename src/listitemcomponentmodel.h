@@ -36,44 +36,52 @@ class ListItemComponentModelPrivate;
 
 		ListItemComponent {
 			showAccessLevel: VenusOS.User_AccessType_SuperUser
-			dataItem: VeQuickItem { uid: root.bindPrefix + "/Foo" }
-			preferredVisible: dataItem.valid
-			ListText { dataItem.uid: root.bindPrefix + "/Foo" }
+			ListText {} // Does not set showAccessLevel.
 		}
 
 	When the list item is constructed, ListItemComponentModel sets
 	listItemComponent on AbstractListItem so ListSetting can copy
-	showAccessLevel (SuperUser stripe) without a per-call-site binding.
+	showAccessLevel (and show a SuperUser stripe) without a per-call-site
+	binding.
 
 	The optional dataItem property provides a VeQuickItem that lives on the
 	ListItemComponent, not in the incubated delegate. preferredVisible (and
 	other bindings) must use objects that exist while the row is off-screen
-	or not yet built.
-
-	The default property is the delegate QQmlComponent, so a sibling
-	VeQuickItem { } child is not a persistent DC helper: it is either a
-	compile error (two default-property objects) or it is swallowed into the
-	delegate and only created when the ListView incubates the row. An id on
-	that inner item is also unusable from preferredVisible. A per-row
-	`property VeQuickItem foo: VeQuickItem { }` works, but needs a unique
-	name; dataItem is the standard name so preferredVisible: dataItem.valid
-	does not require document-scoped ids.
+	or not yet built. An id on the inner ListItem is not usable from its
+	ListItemComponent or anywhere else outside of the ListItem scope.
 
 		ListItemComponent {
 			dataItem: VeQuickItem { uid: root.bindPrefix + "/Foo" }
 			preferredVisible: dataItem.valid
-			ListText { dataItem.uid: root.bindPrefix + "/Foo" }
+
+			ListText {
+				// This id is not accessible from the ListItemComponent or
+				// anywhere else outside of this ListText scope.
+				id: textItem
+
+				// Also, this does not need to set preferredVisible as it
+				// is already set in the ListItemComponent.
+			}
 		}
 
-	Note: the delegate's own dataItem.uid will create a second VeQuickItem
-	bound to the same path. This duplication is intentional and cheap — the
-	backend shares the actual subscription data, so a duplicate VeQuickItem
-	is just a lightweight QObject wrapper with negligible overhead. List
-	item types expose dataItem as a readonly alias to an inner VeQuickItem,
-	so ListText { dataItem: someOtherItem } is not supported. Making that
-	alias writable so it could point at the ListItemComponent instance would
-	be highly invasive, error-prone, and save only a single QObject per
-	visible delegate.
+	The default property is the delegate QQmlComponent, so it cannot have a
+	sibling VeQuickItem { } child; this is a compile error (two default
+	property objects) so create the extra VeQuickItem as a property instead
+	like `property VeQuickItem foo: VeQuickItem { }`.
+
+	The delegate's own dataItem can refer to the same VeQuickItem of its
+	ListItemComponent, by referencing listItemComponent.dataItem. This avoids
+	the need to define the same VeQuickItem uid multiple times, or create
+	multiple VeQuickItem instances for the same path:
+
+		ListItemComponent {
+			dataItem: VeQuickItem { uid: root.bindPrefix + "/Foo" }
+			preferredVisible: dataItem.valid
+
+			// Use the dataItem that has already been defined.
+			ListText { dataItem: listItemComponent.dataItem }
+		}
+
 */
 class ListItemComponent : public QObject
 {

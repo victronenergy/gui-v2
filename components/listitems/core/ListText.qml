@@ -13,8 +13,8 @@ import Victron.VenusOS
 ListSetting {
 	id: root
 
-	readonly property alias dataItem: dataItem
-	property string secondaryText: dataItem.valid ? dataItem.value : ""
+	property VeQuickItem dataItem: VeQuickItem {}
+	property string secondaryText: dataItem?.value ?? ""
 	property color secondaryTextColor: Theme.color_font_secondary
 
 	contentItem: ListItemLabelLayout {
@@ -23,9 +23,5 @@ ListSetting {
 		primaryLabel.textFormat: root.textFormat
 		secondaryText: root.secondaryText
 		secondaryLabel.color: root.secondaryTextColor
-	}
-
-	VeQuickItem {
-		id: dataItem
 	}
 }

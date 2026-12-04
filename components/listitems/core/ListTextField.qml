@@ -10,9 +10,9 @@ import Victron.VenusOS
 ListSetting {
 	id: root
 
-	readonly property alias dataItem: dataItem
+	property VeQuickItem dataItem: VeQuickItem {}
 	property int inputMethodHints: Qt.ImhNone
-	property string secondaryText: dataItem.valid ? dataItem.value : "" // Note: this changes when text is edited
+	property string secondaryText: dataItem?.value ?? "" // Note: this changes when text is edited
 	property string placeholderText
 	property int echoMode: TextInput.Normal
 	property int maximumLength: 32767 // as per TextInput default
@@ -33,7 +33,7 @@ ListSetting {
 	// valid, if the input was previously found to be invalid.
 	property var validateInput
 	property var saveInput: function() {
-		if (dataItem.uid) {
+		if (dataItem?.uid) {
 			dataItem.setValue(secondaryText)
 		}
 	}
@@ -52,7 +52,7 @@ ListSetting {
 	topPadding: topInset
 	bottomPadding: bottomInset
 
-	interactive: (dataItem.uid === "" || dataItem.valid)
+	interactive: !dataItem || dataItem.uid === "" || dataItem.valid
 
 	contentItem: RowLayout {
 		function runValidation(mode) {
@@ -144,9 +144,5 @@ ListSetting {
 		if (root.checkWriteAccessLevel() && root.clickable && !!contentItem?.forceInputFocus) {
 			contentItem.forceInputFocus()
 		}
-	}
-
-	VeQuickItem {
-		id: dataItem
 	}
 }
