@@ -81,46 +81,58 @@ Page {
 	}
 
 	GradientListView {
-		model: VisibleItemModel {
-			ListSwitch {
-				id: enable
-				text: CommonWords.enable
-				dataItem.uid: Services.settings.serviceUid + "/Settings/Services/BleSensors"
+		model: ListItemComponentModel {
+			ListItemComponent {
+				id: bleEnable
+				dataItem: VeQuickItem { uid: Services.settings.serviceUid + "/Settings/Services/BleSensors" }
+
+				ListSwitch {
+					text: CommonWords.enable
+					dataItem: listItemComponent.dataItem
+				}
 			}
 
-			ListNavigation {
-				//% "Advanced"
-				text: qsTrId("settings_ble_advanced")
-				preferredVisible: enable.checked
-				onClicked: Global.pageManager.pushPage(advancedPageComponent, {"title": text})
+			ListItemComponent {
+				preferredVisible: bleEnable.dataItem.value === 1
+
+				ListNavigation {
+					//% "Advanced"
+					text: qsTrId("settings_ble_advanced")
+					onClicked: Global.pageManager.pushPage(advancedPageComponent, {"title": text})
+				}
 			}
 
-			SectionHeader {
-				//% "Sensors"
-				text: qsTrId("settings_ble_sensors")
-				preferredVisible: enable.checked && sensorRepeater.count > 0
-			}
+			ListItemComponent {
+				preferredVisible: bleEnable.dataItem.value === 1 && deviceChildrenNameModel.rowCount > 0
 
-			SettingsColumn {
-				width: parent ? parent.width : 0
-				preferredVisible: enable.checked && sensorRepeater.count > 0
+				SettingsColumn {
+					width: parent ? parent.width : 0
 
-				Repeater {
-					id: sensorRepeater
-					model: deviceChildrenNameModel
-					delegate: BleSensorDelegate {
-						required property VeQItem item
+					SectionHeader {
+						//% "Sensors"
+						text: qsTrId("settings_ble_sensors")
+					}
 
-						devicePrefix: item.itemParent().uid
-						deviceName: item.value || ""
+					Repeater {
+						id: sensorRepeater
+						model: deviceChildrenNameModel
+						delegate: BleSensorDelegate {
+							required property VeQItem item
+
+							devicePrefix: item.itemParent().uid
+							deviceName: item.value || ""
+						}
 					}
 				}
 			}
 
-			ListInfoLabel {
-				//% "Use VictronConnect app over Bluetooth to add encryption keys automatically."
-				text: qsTrId("settings_ble_sensors_add_encryption_keys_via_victronconnect")
-				preferredVisible: enable.checked && devicesNeedingKeys.matchingDeviceCount > 0
+			ListItemComponent {
+				preferredVisible: bleEnable.dataItem.value === 1 && devicesNeedingKeys.matchingDeviceCount > 0
+
+				ListInfoLabel {
+					//% "Use VictronConnect app over Bluetooth to add encryption keys automatically."
+					text: qsTrId("settings_ble_sensors_add_encryption_keys_via_victronconnect")
+				}
 			}
 		}
 	}

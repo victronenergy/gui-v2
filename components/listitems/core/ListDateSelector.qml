@@ -9,13 +9,13 @@ import Victron.VenusOS
 ListButton {
 	id: root
 
-	readonly property alias dataItem: dataItem
+	property VeQuickItem dataItem: VeQuickItem {}
 
 	// data value is assumed to be in seconds
-	property var date: dataItem.valid ? new Date(dataItem.value * 1000) : null
+	property var date: dataItem?.valid ? new Date(dataItem.value * 1000) : null
 
 	secondaryText: date == null ? "--" : Qt.formatDate(date, "yyyy-MM-dd")
-	interactive: (dataItem.uid === "" || dataItem.valid)
+	interactive: !dataItem || dataItem.uid === "" || dataItem.valid
 
 	onClicked: Global.dialogLayer.open(dateSelectorComponent, {
 		year: date ? date.getFullYear() : ClockTime.year,
@@ -29,16 +29,12 @@ ListButton {
 		DateSelectorDialog {
 			onAccepted: {
 				const seconds = ClockTime.otherClockTime(year, month, day, date ? date.getHours() : 0, date ? date.getSeconds() : 0)
-				if (dataItem.uid.length > 0) {
+				if (dataItem?.uid) {
 					dataItem.setValue(seconds)
 				} else {
 					root.date = new Date(seconds * 1000)
 				}
 			}
 		}
-	}
-
-	VeQuickItem {
-		id: dataItem
 	}
 }

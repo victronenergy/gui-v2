@@ -14,60 +14,84 @@ DevicePage {
 
 	title: tankDescription.description
 
-	settingsModel: VisibleItemModel {
-		ListText {
-			text: CommonWords.status
-			dataItem.uid: root.serviceUid + "/Status"
-			secondaryText: Services.tanks.statusToText(dataItem.value)
+	settingsModel: ListItemComponentModel {
+		ListItemComponent {
+			ListText {
+				text: CommonWords.status
+				dataItem.uid: root.serviceUid + "/Status"
+				secondaryText: Services.tanks.statusToText(dataItem.value)
+			}
 		}
 
-		ListQuantity {
-			//% "Level"
-			text: qsTrId("devicelist_tanksensor_level")
-			dataItem.uid: root.serviceUid + "/Level"
-			unit: VenusOS.Units_Percentage
+		ListItemComponent {
+			ListQuantity {
+				//% "Level"
+				text: qsTrId("devicelist_tanksensor_level")
+				dataItem.uid: root.serviceUid + "/Level"
+				unit: VenusOS.Units_Percentage
+			}
 		}
 
-		ListQuantity {
-			//% "Remaining"
-			text: qsTrId("devicelist_tanksensor_remaining")
-			dataItem.uid: root.serviceUid + "/Remaining"
-			dataItem.sourceUnit: Units.unitToVeUnit(VenusOS.Units_Volume_CubicMetre)
-			dataItem.displayUnit: Units.unitToVeUnit(Services.settings.volumeUnit)
-			unit: Services.settings.volumeUnit
+		ListItemComponent {
+			ListQuantity {
+				//% "Remaining"
+				text: qsTrId("devicelist_tanksensor_remaining")
+				dataItem.uid: root.serviceUid + "/Remaining"
+				dataItem.sourceUnit: Units.unitToVeUnit(VenusOS.Units_Volume_CubicMetre)
+				dataItem.displayUnit: Units.unitToVeUnit(Services.settings.volumeUnit)
+				unit: Services.settings.volumeUnit
+			}
 		}
 
-		ListTemperature {
-			text: CommonWords.temperature
-			dataItem.uid: root.serviceUid + "/Temperature"
+		ListItemComponent {
+			dataItem: VeQuickItem { uid: root.serviceUid + "/Temperature" }
 			preferredVisible: dataItem.valid
+
+			ListTemperature {
+				text: CommonWords.temperature
+				dataItem: listItemComponent.dataItem
+			}
 		}
 
-		ListQuantity {
-			//% "Sensor battery"
-			text: qsTrId("devicelist_tanksensor_sensor_battery")
-			dataItem.uid: root.serviceUid + "/BatteryVoltage"
-			unit: VenusOS.Units_Volt_DC
+		ListItemComponent {
+			dataItem: VeQuickItem { uid: root.serviceUid + "/BatteryVoltage" }
 			preferredVisible: dataItem.valid
+
+			ListQuantity {
+				//% "Sensor battery"
+				text: qsTrId("devicelist_tanksensor_sensor_battery")
+				unit: VenusOS.Units_Volt_DC
+				dataItem: listItemComponent.dataItem
+			}
 		}
 
-		ListAlarm {
-			text: CommonWords.low_level_alarm
-			dataItem.uid: root.serviceUid + "/Alarms/Low/State"
+		ListItemComponent {
+			dataItem: VeQuickItem { uid: root.serviceUid + "/Alarms/Low/State" }
 			preferredVisible: dataItem.valid
+
+			ListAlarm {
+				text: CommonWords.low_level_alarm
+				dataItem: listItemComponent.dataItem
+			}
 		}
 
-		ListAlarm {
-			text: CommonWords.high_level_alarm
-			dataItem.uid: root.serviceUid + "/Alarms/High/State"
+		ListItemComponent {
+			dataItem: VeQuickItem { uid: root.serviceUid + "/Alarms/High/State" }
 			preferredVisible: dataItem.valid
+
+			ListAlarm {
+				text: CommonWords.high_level_alarm
+				dataItem: listItemComponent.dataItem
+			}
 		}
 
-		ListNavigation {
-			text: CommonWords.setup
-			onClicked: {
-				Global.pageManager.pushPage("/pages/settings/devicelist/tank/PageTankSetup.qml",
-						{ "title": text, "bindPrefix": root.serviceUid })
+		ListItemComponent {
+			ListNavigation {
+				text: CommonWords.setup
+				onClicked: {
+					Global.pageManager.pushPage("/pages/settings/devicelist/tank/PageTankSetup.qml",
+							{ "title": text, "bindPrefix": root.serviceUid })
+				}
 			}
 		}
 	}

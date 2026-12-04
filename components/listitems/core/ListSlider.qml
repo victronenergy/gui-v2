@@ -23,15 +23,15 @@ import Victron.VenusOS
 ListSetting {
 	id: root
 
-	readonly property alias dataItem: dataItem
+	property VeQuickItem dataItem: VeQuickItem {}
 
 	// Slider properties.
 	// Note that if dataItem.uid is not set, the 'value' binding is overwritten when the handle is
 	// dragged.
-	property real from: dataItem.min !== undefined ? dataItem.min : 0
-	property real to: dataItem.max !== undefined ? dataItem.max : 1
+	property real from: dataItem?.min ?? 0
+	property real to: dataItem?.max ?? 1
 	property real stepSize: (to-from) / Theme.geometry_slider_steps
-	property real value: to > from && dataItem.valid ? dataItem.value : 0
+	property real value: to > from && dataItem?.valid ? dataItem.value : 0
 
 	// Remove padding around the edges, so that the internal Slider can expand its touch area.
 	leftPadding: 0
@@ -39,7 +39,7 @@ ListSetting {
 	topPadding: topInset
 	bottomPadding: bottomInset
 
-	interactive: (dataItem.uid === "" || dataItem.valid)
+	interactive: !dataItem || dataItem.uid === "" || dataItem.valid
 
 	// Landscape layout:
 	// | Primary label | Slider (fill width) |
@@ -93,7 +93,7 @@ ListSetting {
 				focus: true
 
 				onPositionChanged: {
-					if (dataItem.uid.length > 0) {
+					if (dataItem?.uid) {
 						// Break the 'value: dataItem.value' binding after the value is initially set, otherwise
 						// the backend value and the slider value will fight each other.
 						value = value
@@ -186,9 +186,5 @@ ListSetting {
 			break
 		}
 		event.accepted = false
-	}
-
-	VeQuickItem {
-		id: dataItem
 	}
 }

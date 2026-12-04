@@ -189,6 +189,9 @@ QtObject {
 	//% "Devices"
 	readonly property string devices: qsTrId("common_words_devices")
 
+	//% "Diagnostics"
+	readonly property string diagnostics: qsTrId("common_words_diagnostics")
+
 	//% "Disabled"
 	readonly property string disabled: qsTrId("common_words_disabled")
 

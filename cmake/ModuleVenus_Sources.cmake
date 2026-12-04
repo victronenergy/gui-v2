@@ -85,7 +85,6 @@ set (VictronVenusOS_QML_MODULE_SOURCES
     components/NotificationCounter.qml
     components/NotificationDelegate.qml
     components/ObjectAcConnection.qml
-    components/ObjectModelMonitor.qml
     components/OverviewEnergyIndicator.qml
     components/OverviewLayoutConditions.qml
     components/Page.qml
@@ -143,6 +142,7 @@ set (VictronVenusOS_QML_MODULE_SOURCES
     components/ToastNotification.qml
     components/Utils.js
     components/VeBusAcIODisplay.qml
+    components/VeBusAlarmQuantityObjectModel.qml
     components/VeQItemFilteredServiceModel.qml
     components/ViewGradient.qml
     components/WarningIconLabel.qml
@@ -219,7 +219,6 @@ set (VictronVenusOS_QML_MODULE_SOURCES
     components/listitems/ListCaptionAttachment.qml
     components/listitems/ListCanbusIdCheckButton.qml
     components/listitems/ListChargeSchedule.qml
-    components/listitems/ListClearHistoryButton.qml
     components/listitems/ListCurrentLimitButton.qml
     components/listitems/ListDcInputQuantityGroup.qml
     components/listitems/ListDcOutputQuantityGroup.qml
@@ -229,7 +228,7 @@ set (VictronVenusOS_QML_MODULE_SOURCES
     components/listitems/ListEvcsSetCurrentSpinBox.qml
     components/listitems/ListEvcsStartStopButton.qml
     components/listitems/ListFirmwareCheckButton.qml
-    components/listitems/ListFirmwareImageTypeInstalled.qml
+    components/listitems/ListFirmwareImageTypeInstalledComponent.qml
     components/listitems/ListFirmwareVersion.qml
     components/listitems/ListGeneratorError.qml
     components/listitems/ListGeneratorControlStatus.qml
@@ -240,9 +239,11 @@ set (VictronVenusOS_QML_MODULE_SOURCES
     components/listitems/ListIOChannelNameField.qml
     components/listitems/ListIOChannelShowDetails.qml
     components/listitems/ListIOChannelTypeRadioButtonGroup.qml
+    components/listitems/ListItemClearHistoryComponent.qml
     components/listitems/ListItemLabelLayout.qml
     components/listitems/ListItemLoaderLayout.qml
     components/listitems/ListItemQuantitiesLayout.qml
+    components/listitems/ListItemRangeComponent.qml
     components/listitems/ListLink.qml
     components/listitems/ListMotorDriveGear.qml
     components/listitems/ListMqttAccessSwitch.qml
@@ -477,7 +478,6 @@ set (VictronVenusOS_QML_MODULE_SOURCES
     pages/settings/PageSettingsHub4Feedin.qml
     pages/settings/PageSettingsHub4Peakshaving.qml
     pages/settings/PageSettingsIntegrations.qml
-    pages/settings/PageSettingsLarge.qml
     pages/settings/PageSettingsLogger.qml
     pages/settings/PageSettingsModbus.qml
     pages/settings/PageSettingsModbusAddDevice.qml
@@ -564,9 +564,10 @@ set (VictronVenusOS_QML_MODULE_SOURCES
     pages/settings/devicelist/battery/PageLynxIonDiagnostics.qml
     pages/settings/devicelist/battery/PageLynxIonIo.qml
     pages/settings/devicelist/battery/PageLynxIonSystem.qml
-    pages/settings/devicelist/dc-in/DcHistorySettingsColumn.qml
     pages/settings/devicelist/dc-in/ListCycleHistoryItem.qml
+    pages/settings/devicelist/dc-in/ListDcCycleHistoryComponent.qml
     pages/settings/devicelist/dc-in/DcBmsSettingsPage.qml
+    pages/settings/devicelist/dc-in/DcOverallHistoryModel.qml
     pages/settings/devicelist/dc-in/PageAlternatorModel.qml
     pages/settings/devicelist/dc-in/PageDcMeter.qml
     pages/settings/devicelist/dc-in/PageDcMeterModel.qml
@@ -662,7 +663,6 @@ set (VictronVenusOS_QML_MODULE_SOURCES
     pages/vebusdevice/PageVeBusBackupRestore.qml
     pages/vebusdevice/PVCFListQuantityGroup.qml
     pages/vebusdevice/VeBusAcSensorModel.qml
-    pages/vebusdevice/VeBusAlarm.qml
     pages/vebusdevice/VeBusDeviceAlarmSettingsModel.qml
     pages/vebusdevice/VeBusDeviceAlarmStatusModel.qml
     pages/vebusdevice/VeBusDeviceInfoModel.qml
@@ -682,6 +682,8 @@ list(APPEND VictronVenusOS_CPP_SOURCES
     src/aggregatedevicemodel.cpp
     src/aggregatetankmodel.h
     src/aggregatetankmodel.cpp
+    src/listitemcomponentmodel.h
+    src/listitemcomponentmodel.cpp
     src/visibleitemmodel.h
     src/visibleitemmodel.cpp
     src/baseautotoggleswitch.h

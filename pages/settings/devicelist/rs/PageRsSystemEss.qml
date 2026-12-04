@@ -13,86 +13,104 @@ Page {
 
 	readonly property bool isModeOptimized: [
 		VenusOS.Ess_State_OptimizedWithBatteryLife,
-		VenusOS.Ess_State_OptimizedWithoutBatteryLife].includes(essMode.dataItem.value)
+		VenusOS.Ess_State_OptimizedWithoutBatteryLife].includes(essModeItem.value)
 
 	VeQuickItem {
 		id: essMinSocItem
-		uid: bindPrefix + "/Settings/Ess/MinimumSocLimit"
+		uid: root.bindPrefix + "/Settings/Ess/MinimumSocLimit"
+	}
+
+	VeQuickItem {
+		id: essModeItem
+		uid: root.bindPrefix + "/Settings/Ess/Mode"
 	}
 
 	GradientListView {
-		model: VisibleItemModel {
-			ListRadioButtonGroup {
-				id: essMode
-				text: CommonWords.mode
-				optionModel: Services.settings.ess.stateModel
-				dataItem.uid: root.bindPrefix + "/Settings/Ess/Mode"
+		model: ListItemComponentModel {
+			ListItemComponent {
+				ListRadioButtonGroup {
+					text: CommonWords.mode
+					optionModel: Services.settings.ess.stateModel
+					dataItem: essModeItem
+				}
 			}
 
-			ListButton {
-				//% "Minimum SOC (unless grid fails)"
-				text: qsTrId("settings_rs_ess_min_soc")
-				secondaryText: Units.getCombinedDisplayText(VenusOS.Units_Percentage, essMinSocItem.value)
+			ListItemComponent {
 				preferredVisible: root.isModeOptimized
-				onClicked: Global.dialogLayer.open(minSocDialogComponent)
 
-				Component {
-					id: minSocDialogComponent
+				ListButton {
+					//% "Minimum SOC (unless grid fails)"
+					text: qsTrId("settings_rs_ess_min_soc")
+					secondaryText: Units.getCombinedDisplayText(VenusOS.Units_Percentage, essMinSocItem.value)
+					onClicked: Global.dialogLayer.open(minSocDialogComponent)
 
-					ESSMinimumSOCDialog {
-						minimumStateOfCharge: essMinSocItem.value
-						onAccepted: essMinSocItem.setValue(minimumStateOfCharge)
+					Component {
+						id: minSocDialogComponent
+
+						ESSMinimumSOCDialog {
+							minimumStateOfCharge: essMinSocItem.value
+							onAccepted: essMinSocItem.setValue(minimumStateOfCharge)
+						}
 					}
 				}
 			}
 
-			ListQuantity {
-				//% "Active SOC limit"
-				text: qsTrId("settings_rs_active_soc_limit")
-				preferredVisible: essMode.dataItem.value === VenusOS.Ess_State_OptimizedWithBatteryLife
-				dataItem.uid: root.bindPrefix + "/Ess/ActiveSocLimit"
-				unit: VenusOS.Units_Percentage
+			ListItemComponent {
+				preferredVisible: essModeItem.value === VenusOS.Ess_State_OptimizedWithBatteryLife
+
+				ListQuantity {
+					//% "Active SOC limit"
+					text: qsTrId("settings_rs_active_soc_limit")
+					dataItem.uid: root.bindPrefix + "/Ess/ActiveSocLimit"
+					unit: VenusOS.Units_Percentage
+				}
 			}
 
-			ListNavigation {
-				//% "Scheduled charge levels"
-				text: qsTrId("settings_rs_scheduled_charge_levels")
-				secondaryText: scheduleSoc.valid
-						  //% "Active (%1)"
-						? qsTrId("scheduled_charge_active").arg(Units.getCombinedDisplayText(VenusOS.Units_Percentage, scheduleSoc.value))
-						  //% "Inactive"
-						: qsTrId("scheduled_charge_inactive")
+			ListItemComponent {
 				preferredVisible: root.isModeOptimized
-				onClicked: {
-					Global.pageManager.pushPage(scheduledChargeComponent, { title: text })
-				}
 
-				VeQuickItem {
-					id: scheduleSoc
-					uid: Services.system.serviceUid + "/Control/ScheduledSoc"
-				}
+				ListNavigation {
+					//% "Scheduled charge levels"
+					text: qsTrId("settings_rs_scheduled_charge_levels")
+					secondaryText: scheduleSoc.valid
+							  //% "Active (%1)"
+							? qsTrId("scheduled_charge_active").arg(Units.getCombinedDisplayText(VenusOS.Units_Percentage, scheduleSoc.value))
+							  //% "Inactive"
+							: qsTrId("scheduled_charge_inactive")
+					onClicked: {
+						Global.pageManager.pushPage(scheduledChargeComponent, { title: text })
+					}
 
-				Component {
-					id: scheduledChargeComponent
+					VeQuickItem {
+						id: scheduleSoc
+						uid: Services.system.serviceUid + "/Control/ScheduledSoc"
+					}
 
-					Page {
-						GradientListView {
-							model: 5
-							delegate: ListChargeSchedule {
-								scheduleNumber: modelData
+					Component {
+						id: scheduledChargeComponent
+
+						Page {
+							GradientListView {
+								model: 5
+								delegate: ListChargeSchedule {
+									scheduleNumber: modelData
+								}
 							}
 						}
 					}
 				}
 			}
 
-			ListNavigation {
-				//% "Dynamic ESS"
-				text: qsTrId("settings_rs_ess_dess")
+			ListItemComponent {
 				preferredVisible: root.isModeOptimized
-				onClicked: {
-					Global.pageManager.pushPage("/pages/settings/PageSettingsDynamicEss.qml",
-							{ title: text })
+
+				ListNavigation {
+					//% "Dynamic ESS"
+					text: qsTrId("settings_rs_ess_dess")
+					onClicked: {
+						Global.pageManager.pushPage("/pages/settings/PageSettingsDynamicEss.qml",
+								{ title: text })
+					}
 				}
 			}
 		}

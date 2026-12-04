@@ -12,7 +12,9 @@ Page {
 	property string bindPrefix
 
 	GradientListView {
-		model: VisibleItemModel {
+		header: SettingsColumn {
+			width: parent?.width ?? 0
+
 			ListQuantity {
 				//% "Maximum PV voltage"
 				text: qsTrId("inverter_maximum_pv_voltage")
@@ -36,24 +38,14 @@ Page {
 				unit: VenusOS.Units_Volt_DC
 				preferredVisible: dataItem.valid
 			}
+		}
 
-			SettingsColumn {
-				width: parent ? parent.width : 0
-				preferredVisible: errorModel.count > 0
-
-				Repeater {
-					model: SolarHistoryErrorModel {
-						id: errorModel
-						uidPrefix: root.bindPrefix + "/History/Overall"
-					}
-
-					delegate: ListText {
-						text: errorModel.count === 1 ? "" : CommonWords.lastErrorName(model.index)
-						secondaryText: ChargerError.description(model.errorCode)
-					}
-				}
-
-			}
+		model: SolarHistoryErrorModel {
+			uidPrefix: root.bindPrefix + "/History/Overall"
+		}
+		delegate: ListText {
+			text: ListView.view.count === 1 ? "" : CommonWords.lastErrorName(model.index)
+			secondaryText: ChargerError.description(model.errorCode)
 		}
 	}
 }

@@ -24,49 +24,65 @@ Page {
 	}
 
 	GradientListView {
-		model: VisibleItemModel {
-			ListNavigation {
-				//% "Inverters"
-				text: qsTrId("page_settings_fronius_inverters")
-				onClicked: Global.pageManager.pushPage("/pages/settings/PageSettingsFroniusInverters.qml", {"title": text})
+		model: ListItemComponentModel {
+			ListItemComponent {
+				ListNavigation {
+					//% "Inverters"
+					text: qsTrId("page_settings_fronius_inverters")
+					onClicked: Global.pageManager.pushPage("/pages/settings/PageSettingsFroniusInverters.qml", {"title": text})
+				}
 			}
 
-			ListButton {
-				//% "Find PV inverters"
-				text: qsTrId("page_settings_fronius_find_pv_inverters")
-				secondaryText: autoDetectItem.value ? CommonWords.scanning.arg(scanProgressItem.value || 0) : CommonWords.scan_action
-				writeAccessLevel: VenusOS.User_AccessType_User
-				onClicked: autoDetectItem.setValue(autoDetectItem.value === 0 ? 1 : 0)
+			ListItemComponent {
+				ListButton {
+					//% "Find PV inverters"
+					text: qsTrId("page_settings_fronius_find_pv_inverters")
+					secondaryText: autoDetectItem.value ? CommonWords.scanning.arg(scanProgressItem.value || 0) : CommonWords.scan_action
+					writeAccessLevel: VenusOS.User_AccessType_User
+					onClicked: autoDetectItem.setValue(autoDetectItem.value === 0 ? 1 : 0)
+				}
 			}
 
-			ListNavigation {
-				//% "Detected IP addresses"
-				text: qsTrId("page_settings_fronius_detected_ip_addresses")
-				onClicked: Global.pageManager.pushPage("/pages/settings/PageSettingsFroniusShowIpAddresses.qml", {"title": text})
+			ListItemComponent {
+				ListNavigation {
+					//% "Detected IP addresses"
+					text: qsTrId("page_settings_fronius_detected_ip_addresses")
+					onClicked: Global.pageManager.pushPage("/pages/settings/PageSettingsFroniusShowIpAddresses.qml", {"title": text})
+				}
 			}
 
-			ListNavigation {
-				//% "Add IP address manually"
-				text: qsTrId("page_settings_fronius_add_ip_address_manually")
-				onClicked: Global.pageManager.pushPage("/pages/settings/PageSettingsFroniusSetIpAddresses.qml", {"title": text})
+			ListItemComponent {
+				ListNavigation {
+					//% "Add IP address manually"
+					text: qsTrId("page_settings_fronius_add_ip_address_manually")
+					onClicked: Global.pageManager.pushPage("/pages/settings/PageSettingsFroniusSetIpAddresses.qml", {"title": text})
+				}
 			}
 
-			ListPortField {
-				//% "TCP port"
-				text: qsTrId("page_settings_fronius_tcp_port")
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: Services.settings.serviceUid + "/Settings/Fronius/PortNumber" }
 				preferredVisible: dataItem.value !== 80
-				dataItem.uid: Services.settings.serviceUid + "/Settings/Fronius/PortNumber"
+
+				ListPortField {
+					//% "TCP port"
+					text: qsTrId("page_settings_fronius_tcp_port")
+					dataItem: listItemComponent.dataItem
+				}
 			}
 
-			ListSwitch {
-				text: CommonWords.automatic_scanning
-				dataItem.uid: Services.settings.serviceUid + "/Settings/Fronius/AutoScan"
+			ListItemComponent {
+				ListSwitch {
+					text: CommonWords.automatic_scanning
+					dataItem.uid: Services.settings.serviceUid + "/Settings/Fronius/AutoScan"
+				}
 			}
 
-			ListNavigation {
-				//% "Modbus port and unit ID settings"
-				text: qsTrId("page_settings_fronius_modbus_settings")
-				onClicked: Global.pageManager.pushPage("/pages/settings/PageSettingsFroniusModbus.qml", {"title": text})
+			ListItemComponent {
+				ListNavigation {
+					//% "Modbus port and unit ID settings"
+					text: qsTrId("page_settings_fronius_modbus_settings")
+					onClicked: Global.pageManager.pushPage("/pages/settings/PageSettingsFroniusModbus.qml", {"title": text})
+				}
 			}
 		}
 	}

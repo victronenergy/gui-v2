@@ -101,215 +101,239 @@ Page {
 		id: nodeRedItem
 		uid: Services.platform.serviceUid + "/Services/NodeRed/Mode"
 	}
+	VeQuickItem {
+		id: fsModifiedStateItem
+		uid: Services.platform.serviceUid + "/ModificationChecks/FsModifiedState"
+	}
+	VeQuickItem {
+		id: systemHooksStateItem
+		uid: Services.platform.serviceUid + "/ModificationChecks/SystemHooksState"
+	}
 
 	GradientListView {
-		model: VisibleItemModel {
-			SettingsListHeader {
-				//% "System"
-				text: qsTrId("pagesettingsgeneral_system")
-			}
-
-			ListNavigation {
-				//% "Firmware"
-				text: qsTrId("pagesettingsgeneral_firmware")
-				secondaryText: FirmwareVersion.versionText(firmwareVersion.value, "venus")
-				onClicked: Global.pageManager.pushPage("/pages/settings/PageSettingsFirmware.qml", {"title": text})
-
-				VeQuickItem {
-					id: firmwareVersion
-					uid: Services.platform.serviceUid + "/Firmware/Installed/Version"
+		model: ListItemComponentModel {
+			ListItemComponent {
+				SettingsListHeader {
+					//% "System"
+					text: qsTrId("pagesettingsgeneral_system")
 				}
 			}
 
-			ListNavigation {
-				//% "Access & Security"
-				text: qsTrId("pagesettingsgeneral_access_and_security")
-				onClicked: Global.pageManager.pushPage("/pages/settings/PageSettingsAccessAndSecurity.qml", {"title": text})
-			}
+			ListItemComponent {
+				ListNavigation {
+					//% "Firmware"
+					text: qsTrId("pagesettingsgeneral_firmware")
+					secondaryText: FirmwareVersion.versionText(firmwareVersion.value, "venus")
+					onClicked: Global.pageManager.pushPage("/pages/settings/PageSettingsFirmware.qml", {"title": text})
 
-			SettingsListHeader {
-				//% "Preferences"
-				text: qsTrId("pagesettingsgeneral_preferences")
-			}
-
-			ListNavigation {
-				//% "Display & Appearance"
-				text: qsTrId("pagesettingsgeneral_display_and_appearance")
-				onClicked: Global.pageManager.pushPage("/pages/settings/PageSettingsDisplayAndAppearance.qml", {"title": text})
-			}
-
-			ListNavigation {
-				//% "Alarms & Feedback"
-				text: qsTrId("pagesettingsgeneral_alarms_and_feedback")
-				onClicked: Global.pageManager.pushPage("/pages/settings/PageSettingsAlarmsAndFeedback.qml", {"title": text})
-			}
-
-			ListRadioButtonGroup {
-				topInset: Theme.geometry_listItem_itemSeparator_height
-				//% "Language"
-				text: qsTrId("settings_language")
-				writeAccessLevel: VenusOS.User_AccessType_User
-				optionModel: languageModel
-				currentIndex: optionModel.currentIndex
-				secondaryText: optionModel.currentDisplayText
-				popDestination: undefined // don't pop page automatically.
-				updateCurrentIndexOnClick: false // don't update the radio button selection automatically.
-
-				onOptionClicked: function(index) {
-					// The SystemSettings data point listener will set the Language.
-					// It may take a few seconds for the backend to deliver the value
-					// change to that other data point. So, display a message to the user.
-					Global.dialogLayer.open(changingLanguageDialog)
-					languageDataItem.setValue(Language.toCode(optionModel.languageAt(index)))
+					VeQuickItem {
+						id: firmwareVersion
+						uid: Services.platform.serviceUid + "/Firmware/Installed/Version"
+					}
 				}
+			}
 
-				LanguageModel {
-					id: languageModel
+			ListItemComponent {
+				ListNavigation {
+					//% "Access & Security"
+					text: qsTrId("pagesettingsgeneral_access_and_security")
+					onClicked: Global.pageManager.pushPage("/pages/settings/PageSettingsAccessAndSecurity.qml", {"title": text})
 				}
+			}
 
-				Instantiator {
-					model: languageModel
-					delegate: FontLoader {
-						source: model.fontFileUrl
-						onStatusChanged: {
-							if (status === FontLoader.Ready) {
-								languageModel.setFontFamily(source, name)
+			ListItemComponent {
+				SettingsListHeader {
+					//% "Preferences"
+					text: qsTrId("pagesettingsgeneral_preferences")
+				}
+			}
+
+			ListItemComponent {
+				ListNavigation {
+					//% "Display & Appearance"
+					text: qsTrId("pagesettingsgeneral_display_and_appearance")
+					onClicked: Global.pageManager.pushPage("/pages/settings/PageSettingsDisplayAndAppearance.qml", {"title": text})
+				}
+			}
+
+			ListItemComponent {
+				ListNavigation {
+					//% "Alarms & Feedback"
+					text: qsTrId("pagesettingsgeneral_alarms_and_feedback")
+					onClicked: Global.pageManager.pushPage("/pages/settings/PageSettingsAlarmsAndFeedback.qml", {"title": text})
+				}
+			}
+
+			ListItemComponent {
+				ListRadioButtonGroup {
+					topInset: Theme.geometry_listItem_itemSeparator_height
+					//% "Language"
+					text: qsTrId("settings_language")
+					writeAccessLevel: VenusOS.User_AccessType_User
+					optionModel: languageModel
+					currentIndex: optionModel.currentIndex
+					secondaryText: optionModel.currentDisplayText
+					popDestination: undefined // don't pop page automatically.
+					updateCurrentIndexOnClick: false // don't update the radio button selection automatically.
+
+					onOptionClicked: function(index) {
+						// The SystemSettings data point listener will set the Language.
+						// It may take a few seconds for the backend to deliver the value
+						// change to that other data point. So, display a message to the user.
+						Global.dialogLayer.open(changingLanguageDialog)
+						languageDataItem.setValue(Language.toCode(optionModel.languageAt(index)))
+					}
+
+					LanguageModel {
+						id: languageModel
+					}
+
+					Instantiator {
+						model: languageModel
+						delegate: FontLoader {
+							source: model.fontFileUrl
+							onStatusChanged: {
+								if (status === FontLoader.Ready) {
+									languageModel.setFontFamily(source, name)
+								}
+							}
+						}
+					}
+
+					VeQuickItem {
+						id: languageDataItem
+						uid: Services.settings.serviceUid + "/Settings/Gui/Language"
+						onValueChanged: {
+							if (value !== undefined) {
+								languageModel.currentLanguage = Language.fromCode(value)
+							}
+						}
+					}
+
+					Component {
+						id: changingLanguageDialog
+
+						ModalWarningDialog {
+							id: dlg
+							property bool languageChangeFailed
+							property bool languageChangeSucceeded
+							dialogDoneOptions: VenusOS.ModalDialog_DoneOptions_OkOnly
+							//% "Changing language"
+							title: qsTrId("settings_language_changing_language")
+							description: dlg.languageChangeFailed
+								//% "Failed to change language!"
+								? qsTrId("settings_language_change_failed")
+								: dlg.languageChangeSucceeded
+								//% "Successfully changed language!"
+								? qsTrId("settings_language_change_succeeded")
+								//% "Please wait while the language is changed."
+								: qsTrId("settings_language_please_wait")
+							Connections {
+								target: Language
+								function onLanguageChangeFailed() { dlg.languageChangeFailed = true; dlg.languageChangeSucceeded = false }
+								function onCurrentLanguageChanged() { if (!dlg.languageChangeFailed) { dlg.languageChangeSucceeded = true } }
 							}
 						}
 					}
 				}
+			}
 
-				VeQuickItem {
-					id: languageDataItem
-					uid: Services.settings.serviceUid + "/Settings/Gui/Language"
-					onValueChanged: {
-						if (value !== undefined) {
-							languageModel.currentLanguage = Language.fromCode(value)
-						}
-					}
-				}
-
-				Component {
-					id: changingLanguageDialog
-
-					ModalWarningDialog {
-						id: dlg
-						property bool languageChangeFailed
-						property bool languageChangeSucceeded
-						dialogDoneOptions: VenusOS.ModalDialog_DoneOptions_OkOnly
-						//% "Changing language"
-						title: qsTrId("settings_language_changing_language")
-						description: dlg.languageChangeFailed
-							//% "Failed to change language!"
-							? qsTrId("settings_language_change_failed")
-							: dlg.languageChangeSucceeded
-							//% "Successfully changed language!"
-							? qsTrId("settings_language_change_succeeded")
-							//% "Please wait while the language is changed."
-							: qsTrId("settings_language_please_wait")
-						Connections {
-							target: Language
-							function onLanguageChangeFailed() { dlg.languageChangeFailed = true; dlg.languageChangeSucceeded = false }
-							function onCurrentLanguageChanged() { if (!dlg.languageChangeFailed) { dlg.languageChangeSucceeded = true } }
-						}
-					}
+			ListItemComponent {
+				ListNavigation {
+					//% "Date & Time"
+					text: qsTrId("pagesettingsgeneral_date_and_time")
+					onClicked: Global.pageManager.pushPage("/pages/settings/PageTzInfo.qml", {"title": text})
 				}
 			}
 
-			ListNavigation {
-				//% "Date & Time"
-				text: qsTrId("pagesettingsgeneral_date_and_time")
-				onClicked: Global.pageManager.pushPage("/pages/settings/PageTzInfo.qml", {"title": text})
+			ListItemComponent {
+				ListRebootButton {
+					topInset: Theme.geometry_listItem_itemSeparator_height
+				}
 			}
 
-			ListRebootButton {
-				topInset: Theme.geometry_listItem_itemSeparator_height
+			ListItemComponent {
+				ListNavigation {
+					topInset: Theme.geometry_listItem_itemSeparator_height
+					//% "Documentation"
+					text: qsTrId("pagesettingsgeneral_documentation")
+					onClicked: Global.pageManager.pushPage("/pages/settings/PageSettingsDocumentation.qml", {"title": text})
+				}
 			}
 
-			ListNavigation {
-				topInset: Theme.geometry_listItem_itemSeparator_height
-				//% "Documentation"
-				text: qsTrId("pagesettingsgeneral_documentation")
-				onClicked: Global.pageManager.pushPage("/pages/settings/PageSettingsDocumentation.qml", {"title": text})
-			}
-
-			ListNavigation {
-				id: supportStatus
-
-				//% "Support status"
-				text: qsTrId("pagesettingsgeneral_support_status")
+			ListItemComponent {
 				preferredVisible: fsModifiedStateItem.valid && systemHooksStateItem.valid
-				contentItem: Item {
-					implicitWidth: Theme.geometry_listItem_width
-					implicitHeight: supportStatusLayout.implicitHeight
 
-					RowLayout {
-						id: supportStatusLayout
-						anchors {
-							left: parent.left
-							right: parent.right
-							verticalCenter: parent.verticalCenter
+				ListNavigation {
+					id: supportStatus
+
+					//% "Support status"
+					text: qsTrId("pagesettingsgeneral_support_status")
+					contentItem: Item {
+						implicitWidth: Theme.geometry_listItem_width
+						implicitHeight: supportStatusLayout.implicitHeight
+
+						RowLayout {
+							id: supportStatusLayout
+							anchors {
+								left: parent.left
+								right: parent.right
+								verticalCenter: parent.verticalCenter
+							}
+							spacing: supportStatus.spacing
+
+							Label {
+								id: supportStatusLabel
+								text: supportStatus.text
+								font: supportStatus.font
+								elide: Text.ElideRight
+								Layout.fillWidth: true
+							}
+
+							SecondaryListLabel {
+								text: root.supportStateText()
+							}
+
+							CP.ColorImage {
+								source: root.supportStateColor() === Theme.color_success ? "qrc:/images/icon_checkmark_32.svg"
+										: root.supportStateColor() === Theme.color_warning ? "qrc:/images/icon_warning_32.svg"
+										: "qrc:/images/icon_alarm_32.svg"
+								color: supportStateColor()
+							}
+
+							ForwardIcon {}
 						}
-						spacing: supportStatus.spacing
-
-						Label {
-							id: supportStatusLabel
-							text: supportStatus.text
-							font: supportStatus.font
-							elide: Text.ElideRight
-							Layout.fillWidth: true
-						}
-
-						SecondaryListLabel {
-							text: root.supportStateText()
-						}
-
-						CP.ColorImage {
-							source: root.supportStateColor() === Theme.color_success ? "qrc:/images/icon_checkmark_32.svg"
-									: root.supportStateColor() === Theme.color_warning ? "qrc:/images/icon_warning_32.svg"
-									: "qrc:/images/icon_alarm_32.svg"
-							color: supportStateColor()
-						}
-
-						ForwardIcon {}
 					}
-				}
 
-				onClicked: Global.pageManager.pushPage("/pages/settings/PageSettingsSupportStatus.qml", {"title": text})
-
-				VeQuickItem {
-					id: fsModifiedStateItem
-					uid: Services.platform.serviceUid + "/ModificationChecks/FsModifiedState"
-				}
-				VeQuickItem {
-					id: systemHooksStateItem
-					uid: Services.platform.serviceUid + "/ModificationChecks/SystemHooksState"
+					onClicked: Global.pageManager.pushPage("/pages/settings/PageSettingsSupportStatus.qml", {"title": text})
 				}
 			}
 
-			ListRadioButtonGroup {
-				topInset: Theme.geometry_listItem_itemSeparator_height
-				//% "Demo mode"
-				text: qsTrId("settings_demo_mode")
-				dataItem.uid: Services.settings.serviceUid + "/Settings/Gui/DemoMode"
-				popDestination: undefined // don't pop page automatically.
-				updateDataOnClick: false // handle option clicked manually.
-				optionModel: [
-					{ display: CommonWords.disabled, value: 0 },
-					//% "ESS demo"
-					{ display: qsTrId("page_settings_demo_ess"), value: 1 },
-					//% "Boat/Motorhome demo 1"
-					{ display: qsTrId("page_settings_demo_1"), value: 2 },
-					//% "Boat/Motorhome demo 2"
-					{ display: qsTrId("page_settings_demo_2"), value: 3 },
-				]
+			ListItemComponent {
+				ListRadioButtonGroup {
+					topInset: Theme.geometry_listItem_itemSeparator_height
+					//% "Demo mode"
+					text: qsTrId("settings_demo_mode")
+					dataItem.uid: Services.settings.serviceUid + "/Settings/Gui/DemoMode"
+					popDestination: undefined // don't pop page automatically.
+					updateDataOnClick: false // handle option clicked manually.
+					optionModel: [
+						{ display: CommonWords.disabled, value: 0 },
+						//% "ESS demo"
+						{ display: qsTrId("page_settings_demo_ess"), value: 1 },
+						//% "Boat/Motorhome demo 1"
+						{ display: qsTrId("page_settings_demo_1"), value: 2 },
+						//% "Boat/Motorhome demo 2"
+						{ display: qsTrId("page_settings_demo_2"), value: 3 },
+					]
 
-				//% "Starting demo mode changes some settings and causes the screen to stop responding for a moment."
-				caption: qsTrId("settings_demo_mode_consequence")
+					//% "Starting demo mode changes some settings and causes the screen to stop responding for a moment."
+					caption: qsTrId("settings_demo_mode_consequence")
 
-				onOptionClicked: function(index) {
-					Qt.callLater(Global.main.rebuildUi)
-					dataItem.setValue(index)
+					onOptionClicked: function(index) {
+						Qt.callLater(Global.main.rebuildUi)
+						dataItem.setValue(index)
+					}
 				}
 			}
 		}

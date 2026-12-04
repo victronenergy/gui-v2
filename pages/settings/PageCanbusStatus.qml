@@ -110,102 +110,109 @@ Page {
 	}
 
 	GradientListView {
-		model: VisibleItemModel {
-			ListItem {
-				id: stateGroup
-
+		model: ListItemComponentModel {
+			ListItemComponent {
 				preferredVisible: root._showStateGroup
-				contentItem: GridLayout {
-					columns: Theme.screenSize === Theme.Portrait ? 1 : 2
-					rowSpacing: Theme.geometry_listItem_content_verticalSpacing
-					columnSpacing: Theme.geometry_listItem_content_spacing
 
-					Label {
-						text: CommonWords.state
-						font: stateGroup.font
+				ListItem {
+					id: stateGroup
 
-						Layout.alignment: Qt.AlignTop
-						Layout.rowSpan: 2
-					}
-					QuantityRow {
-						model: QuantityObjectModel {
-							QuantityObject { object: stateData; key: "state" }
-							QuantityObject { object: stateData; key: "tec" }
-							QuantityObject { object: stateData; key: "rec" }
+					contentItem: GridLayout {
+						columns: Theme.screenSize === Theme.Portrait ? 1 : 2
+						rowSpacing: Theme.geometry_listItem_content_verticalSpacing
+						columnSpacing: Theme.geometry_listItem_content_spacing
+
+						Label {
+							text: CommonWords.state
+							font: stateGroup.font
+
+							Layout.alignment: Qt.AlignTop
+							Layout.rowSpan: 2
 						}
-						Layout.alignment: Qt.AlignRight
-					}
-					QuantityRow {
-						visible: busOffCountersData.hasData
-						model: QuantityObjectModel {
-							QuantityObject { object: busOffCountersData; key: "busOff" }
-							QuantityObject { object: busOffCountersData; key: "errPassive" }
-							QuantityObject { object: busOffCountersData; key: "busWarn" }
+						QuantityRow {
+							model: QuantityObjectModel {
+								QuantityObject { object: stateData; key: "state" }
+								QuantityObject { object: stateData; key: "tec" }
+								QuantityObject { object: stateData; key: "rec" }
+							}
+							Layout.alignment: Qt.AlignRight
 						}
-						Layout.alignment: Qt.AlignRight
+						QuantityRow {
+							visible: busOffCountersData.hasData
+							model: QuantityObjectModel {
+								QuantityObject { object: busOffCountersData; key: "busOff" }
+								QuantityObject { object: busOffCountersData; key: "errPassive" }
+								QuantityObject { object: busOffCountersData; key: "busWarn" }
+							}
+							Layout.alignment: Qt.AlignRight
+						}
 					}
 				}
 			}
 
-			ListQuantityGroup {
-				id: rxGroup
+			ListItemComponent {
+				ListQuantityGroup {
+					id: rxGroup
 
-				contentItem: GridLayout {
-					columns: 2
-					rowSpacing: Theme.geometry_listItem_content_verticalSpacing
-					columnSpacing: Theme.geometry_listItem_content_spacing
+					contentItem: GridLayout {
+						columns: 2
+						rowSpacing: Theme.geometry_listItem_content_verticalSpacing
+						columnSpacing: Theme.geometry_listItem_content_spacing
 
-					Label {
-						text: "RX"
-						font: rxGroup.font
+						Label {
+							text: "RX"
+							font: rxGroup.font
 
-						Layout.alignment: Qt.AlignTop
-						Layout.rowSpan: 2
-					}
-					QuantityRow {
-						model: QuantityObjectModel {
-							QuantityObject { object: rxGroupData; key: "packets" }
-							QuantityObject { object: rxGroupData; key: "dropped" }
+							Layout.alignment: Qt.AlignTop
+							Layout.rowSpan: 2
 						}
-						Layout.alignment: Qt.AlignRight
-					}
-					QuantityRow {
-						model: QuantityObjectModel {
-							QuantityObject { object: rxGroupData; key: "overruns" }
-							QuantityObject { object: rxGroupData; key: "errors" }
+						QuantityRow {
+							model: QuantityObjectModel {
+								QuantityObject { object: rxGroupData; key: "packets" }
+								QuantityObject { object: rxGroupData; key: "dropped" }
+							}
+							Layout.alignment: Qt.AlignRight
 						}
-						Layout.alignment: Qt.AlignRight
+						QuantityRow {
+							model: QuantityObjectModel {
+								QuantityObject { object: rxGroupData; key: "overruns" }
+								QuantityObject { object: rxGroupData; key: "errors" }
+							}
+							Layout.alignment: Qt.AlignRight
+						}
 					}
 				}
 			}
 
-			ListQuantityGroup {
-				id: txGroup
+			ListItemComponent {
+				ListQuantityGroup {
+					id: txGroup
 
-				contentItem: GridLayout {
-					columns: 2
-					rowSpacing: Theme.geometry_listItem_content_verticalSpacing
-					columnSpacing: Theme.geometry_listItem_content_spacing
+					contentItem: GridLayout {
+						columns: 2
+						rowSpacing: Theme.geometry_listItem_content_verticalSpacing
+						columnSpacing: Theme.geometry_listItem_content_spacing
 
-					Label {
-						text: "TX"
-						font: txGroup.font
+						Label {
+							text: "TX"
+							font: txGroup.font
 
-						Layout.alignment: Qt.AlignTop
-						Layout.rowSpan: 2
-					}
-					QuantityRow {
-						model: QuantityObjectModel {
-							QuantityObject { object: txGroupData; key: "packets" }
-							QuantityObject { object: txGroupData; key: "dropped" }
+							Layout.alignment: Qt.AlignTop
+							Layout.rowSpan: 2
 						}
-						Layout.alignment: Qt.AlignRight
-					}
-					QuantityRow {
-						model: QuantityObjectModel {
-							QuantityObject { object: txGroupData; key: "errors" }
+						QuantityRow {
+							model: QuantityObjectModel {
+								QuantityObject { object: txGroupData; key: "packets" }
+								QuantityObject { object: txGroupData; key: "dropped" }
+							}
+							Layout.alignment: Qt.AlignRight
 						}
-						Layout.alignment: Qt.AlignRight
+						QuantityRow {
+							model: QuantityObjectModel {
+								QuantityObject { object: txGroupData; key: "errors" }
+							}
+							Layout.alignment: Qt.AlignRight
+						}
 					}
 				}
 			}

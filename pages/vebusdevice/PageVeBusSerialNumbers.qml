@@ -29,21 +29,11 @@ Page {
 	}
 
 	GradientListView {
-		model: VisibleItemModel {
-
-			SettingsColumn {
-				width: parent ? parent.width : 0
-				preferredVisible: tableModel.rowCount > 0
-
-				Repeater {
-					model: tableModel
-					delegate: ListText {
-						preferredVisible: dataItem.valid
-						text: name(model.id)
-						dataItem.uid: model.uid + "/SerialNumber"
-					}
-				}
-			}
+		model: tableModel
+		delegate: ListText {
+			preferredVisible: dataItem.valid
+			text: root.name(model.id)
+			dataItem.uid: model.uid + "/SerialNumber"
 		}
 	}
 }

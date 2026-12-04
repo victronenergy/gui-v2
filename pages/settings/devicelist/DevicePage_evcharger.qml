@@ -12,7 +12,7 @@ import Victron.VenusOS
 DevicePage {
 	id: root
 
-	readonly property bool energyMeterMode: !chargeMode.dataItem.valid
+	readonly property bool energyMeterMode: !chargeMode.valid
 
 	settingsHeader: ListItem {
 		id: tableListItem
@@ -119,73 +119,92 @@ DevicePage {
 		}
 	}
 
-	settingsModel: VisibleItemModel {
-		ListRadioButtonGroup {
-			id: chargeMode
-			//% "Charge mode"
-			text: qsTrId("evcs_charge_mode")
-			dataItem.uid: evCharger.serviceUid + "/Mode"
-			preferredVisible: dataItem.valid
-			optionModel: Services.evChargers.modeOptionModel
-			writeAccessLevel: VenusOS.User_AccessType_User
-		}
+	settingsModel: ListItemComponentModel {
+		ListItemComponent {
+			preferredVisible: chargeMode.valid
 
-		ListText {
-			//% "Auto mode source"
-			text: qsTrId("evcs_auto_mode_source")
-			readonly property string externalSourceName: (gxAutoModeSource.value ?? "")
-					//% "GX device"
-					|| qsTrId("gx_device")
-			//: %1 = source string from /GxAutoMode/Source, or "GX device" when not available
-			//% "External (%1)"
-			secondaryText: dataItem.value === 1
-						   ? qsTrId("evcs_auto_mode_source_external_with_source").arg(externalSourceName)
-						   //% "Internal (EV Charging Station)"
-						   : qsTrId("evcs_auto_mode_source_evcs_internal")
-			dataItem.uid: evCharger.serviceUid + "/GxAutoMode/Enabled"
-			preferredVisible: dataItem.valid && chargeMode.dataItem.value === VenusOS.Evcs_Mode_Auto
-
-			VeQuickItem {
-				id: gxAutoModeSource
-				uid: evCharger.serviceUid + "/GxAutoMode/Source"
+			ListRadioButtonGroup {
+				//% "Charge mode"
+				text: qsTrId("evcs_charge_mode")
+				dataItem: chargeMode
+				optionModel: Services.evChargers.modeOptionModel
+				writeAccessLevel: VenusOS.User_AccessType_User
 			}
 		}
 
-		ListEvcsSetCurrentSpinBox {
-			serviceUid: evCharger.serviceUid
-			preferredVisible: dataItem.valid && chargeMode.dataItem.value === VenusOS.Evcs_Mode_Manual
-		}
+		ListItemComponent {
+			dataItem: VeQuickItem { uid: evCharger.serviceUid + "/GxAutoMode/Enabled" }
+			preferredVisible: dataItem.valid && chargeMode.value === VenusOS.Evcs_Mode_Auto
 
-		ListEvcsStartStopButton {
-			serviceUid: evCharger.serviceUid
-		}
+			ListText {
+				//% "Auto mode source"
+				text: qsTrId("evcs_auto_mode_source")
+				readonly property string externalSourceName: (gxAutoModeSource.value ?? "")
+						//% "GX device"
+						|| qsTrId("gx_device")
+				//: %1 = source string from /GxAutoMode/Source, or "GX device" when not available
+				//% "External (%1)"
+				secondaryText: dataItem.value === 1
+							   ? qsTrId("evcs_auto_mode_source_external_with_source").arg(externalSourceName)
+							   //% "Internal (EV Charging Station)"
+							   : qsTrId("evcs_auto_mode_source_evcs_internal")
+				dataItem: listItemComponent.dataItem
 
-		PowerGuardConsumptionSettings {
-			bindPrefix: root.serviceUid
-		}
-
-		PowerGuardProductionSettings {
-			bindPrefix: root.serviceUid
-		}
-
-		ListNavigation {
-			text: CommonWords.setup
-			preferredVisible: !root.energyMeterMode || allowedRoles.valid
-			onClicked: {
-				if (root.energyMeterMode) {
-					Global.pageManager.pushPage("/pages/settings/devicelist/ac-in/PageAcInSetup.qml",
-							{ "title": text, "bindPrefix": evCharger.serviceUid, "deviceSettingsPage": root })
-				} else {
-					Global.pageManager.pushPage("/pages/evcs/EvChargerSetupPage.qml",
-							{ "title": text, "bindPrefix": evCharger.serviceUid })
+				VeQuickItem {
+					id: gxAutoModeSource
+					uid: evCharger.serviceUid + "/GxAutoMode/Source"
 				}
 			}
+		}
 
-			VeQuickItem {
-				id: allowedRoles
-				uid: evCharger.serviceUid + "/AllowedRoles"
+		ListItemComponent {
+			preferredVisible: chargeMode.value === VenusOS.Evcs_Mode_Manual
+
+			ListEvcsSetCurrentSpinBox {
+				serviceUid: evCharger.serviceUid
 			}
 		}
+
+		ListItemComponent {
+			ListEvcsStartStopButton {
+				serviceUid: evCharger.serviceUid
+			}
+		}
+
+		ListItemComponent {
+			PowerGuardConsumptionSettings {
+				bindPrefix: root.serviceUid
+			}
+		}
+
+		ListItemComponent {
+			PowerGuardProductionSettings {
+				bindPrefix: root.serviceUid
+			}
+		}
+
+		ListItemComponent {
+			dataItem: VeQuickItem { uid: evCharger.serviceUid + "/AllowedRoles" }
+			preferredVisible: !root.energyMeterMode || dataItem.valid
+
+			ListNavigation {
+				text: CommonWords.setup
+				onClicked: {
+					if (root.energyMeterMode) {
+						Global.pageManager.pushPage("/pages/settings/devicelist/ac-in/PageAcInSetup.qml",
+								{ "title": text, "bindPrefix": evCharger.serviceUid, "deviceSettingsPage": root })
+					} else {
+						Global.pageManager.pushPage("/pages/evcs/EvChargerSetupPage.qml",
+								{ "title": text, "bindPrefix": evCharger.serviceUid })
+					}
+				}
+			}
+		}
+	}
+
+	VeQuickItem {
+		id: chargeMode
+		uid: evCharger.serviceUid + "/Mode"
 	}
 
 	EvCharger {

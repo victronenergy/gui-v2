@@ -13,8 +13,8 @@ import Victron.VenusOS
 ListSetting {
 	id: root
 
-	readonly property alias dataItem: dataItem
-	property string secondaryText: dataItem.valid ? dataItem.value : ""
+	property VeQuickItem dataItem: VeQuickItem {}
+	property string secondaryText: dataItem?.value ?? ""
 	property string caption
 	property int alarmStatus: -1
 
@@ -31,9 +31,5 @@ ListSetting {
 		AlarmIcon {
 			alarmStatus: root.alarmStatus
 		}
-	}
-
-	VeQuickItem {
-		id: dataItem
 	}
 }

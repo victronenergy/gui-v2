@@ -22,74 +22,95 @@ Page {
 	}
 
 	GradientListView {
-		model: VisibleItemModel {
-			ListSwitch {
+		model: ListItemComponentModel {
+			ListItemComponent {
 				id: enableModbusTcp
 
-				//% "Enable Modbus TCP server"
-				text: qsTrId("settings_modbus_enable_modbus_tcp")
-				dataItem.uid: Services.settings.serviceUid + "/Settings/Services/Modbus"
-				updateDataOnClick: false
-				onClicked: {
-					if (checked) {
-						dataItem.setValue(0)
-					} else {
-						// Always start the server in read-only mode, so that write access must be
-						// explicitly re-enabled each time.
-						accessPermissions.dataItem.setValue(0)
-						dataItem.setValue(1)
+				readonly property bool checked: dataItem.value === 1
+				dataItem: VeQuickItem { uid: Services.settings.serviceUid + "/Settings/Services/Modbus" }
+
+				ListSwitch {
+					//% "Enable Modbus TCP server"
+					text: qsTrId("settings_modbus_enable_modbus_tcp")
+					dataItem: listItemComponent.dataItem
+					updateDataOnClick: false
+					onClicked: {
+						if (checked) {
+							dataItem.setValue(0)
+						} else {
+							// Always start the server in read-only mode, so that write access must be
+							// explicitly re-enabled each time.
+							accessPermissions.dataItem.setValue(0)
+							dataItem.setValue(1)
+						}
 					}
 				}
 			}
 
-			ListRadioButtonGroup {
+			ListItemComponent {
 				id: accessPermissions
 
-				//% "Access permissions"
-				text: qsTrId("settings_modbus_access_rights")
+				dataItem: VeQuickItem { uid: Services.settings.serviceUid + "/Settings/ModbusServer/ReadWrite" }
 				preferredVisible: enableModbusTcp.checked
-				dataItem.uid: Services.settings.serviceUid + "/Settings/ModbusServer/ReadWrite"
-				optionModel: [
-					//% "Read only"
-					{ display: qsTrId("settings_modbus_access_readonly"), value: 0 },
-					{
-						//% "Write allowed"
-						display: qsTrId("settings_modbus_access_readwrite"),
-						//% "Only allow write access when the GX device is on a trusted network."
-						caption: qsTrId("settings_modbus_write_access_warning"),
-						value: 1
-					},
-				]
+
+				ListRadioButtonGroup {
+					//% "Access permissions"
+					text: qsTrId("settings_modbus_access_rights")
+					dataItem: listItemComponent.dataItem
+					optionModel: [
+						//% "Read only"
+						{ display: qsTrId("settings_modbus_access_readonly"), value: 0 },
+						{
+							//% "Write allowed"
+							display: qsTrId("settings_modbus_access_readwrite"),
+							//% "Only allow write access when the GX device is on a trusted network."
+							caption: qsTrId("settings_modbus_write_access_warning"),
+							value: 1
+						},
+					]
+				}
 			}
 
-			ListNavigation {
-				//% "Available services"
-				text: qsTrId("settings_modbus_available_services")
+			ListItemComponent {
 				preferredVisible: enableModbusTcp.checked
-				onClicked: Global.pageManager.pushPage("/pages/settings/PageSettingsModbusTcpServices.qml", { title: text })
+
+				ListNavigation {
+					//% "Available services"
+					text: qsTrId("settings_modbus_available_services")
+					onClicked: Global.pageManager.pushPage("/pages/settings/PageSettingsModbusTcpServices.qml", { title: text })
+				}
 			}
 
-			PrimaryListLabel {
-				//% "No errors reported"
-				text: lastError.valid ? lastError.value : qsTrId("settings_modbus_no_errors")
+			ListItemComponent {
 				preferredVisible: enableModbusTcp.checked
-				horizontalAlignment: Text.AlignHCenter
+
+				PrimaryListLabel {
+					//% "No errors reported"
+					text: lastError.valid ? lastError.value : qsTrId("settings_modbus_no_errors")
+					horizontalAlignment: Text.AlignHCenter
+				}
 			}
 
-			ListText {
-				//% "Time of last error"
-				text: qsTrId("settings_modbus_time_of_last_error")
-				secondaryText: timestamp.valid ? Qt.formatDateTime(new Date(timestamp.value * 1000), "yyyy-MM-dd hh:mm:ss") : ""
+			ListItemComponent {
 				preferredVisible: enableModbusTcp.checked && lastError.valid
+
+				ListText {
+					//% "Time of last error"
+					text: qsTrId("settings_modbus_time_of_last_error")
+					secondaryText: timestamp.valid ? Qt.formatDateTime(new Date(timestamp.value * 1000), "yyyy-MM-dd hh:mm:ss") : ""
+				}
 			}
 
-			ListButton {
-				text: CommonWords.clear_error_action
-				secondaryText: CommonWords.clear_action
+			ListItemComponent {
 				preferredVisible: enableModbusTcp.checked && lastError.valid
-				onClicked: {
-					lastError.setValue(undefined)
-					timestamp.setValue(undefined)
+
+				ListButton {
+					text: CommonWords.clear_error_action
+					secondaryText: CommonWords.clear_action
+					onClicked: {
+						lastError.setValue(undefined)
+						timestamp.setValue(undefined)
+					}
 				}
 			}
 		}
