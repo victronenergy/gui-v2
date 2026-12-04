@@ -313,6 +313,11 @@ Page {
 				suffix: "%"
 				dataItem.uid: switchableOutput.uid + "/Settings/OutputLimitMax"
 			}
+
+			ListOpportunityLoadsNavigation {
+				preferredVisible: dataItem.valid
+						&& switchableOutput.function === VenusOS.SwitchableOutput_Function_OpportunityLoad
+			}
 		}
 	}
 

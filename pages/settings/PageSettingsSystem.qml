@@ -52,26 +52,15 @@ Page {
 				dataItem.uid: Services.settings.serviceUid + "/Settings/SystemSetup/SystemName"
 			}
 
-			ListNavigation {
+			ListOpportunityLoadsNavigation {
 				id: oppLoads
 
-				topInset: Theme.geometry_listItem_itemSeparator_height
-				//% "Opportunity Loads"
-				text: qsTrId("pagesettingssystem_opportunity_loads")
-				secondaryText: opportunityLoadsMode.value ? CommonWords.enabled : CommonWords.disabled
-				preferredVisible: opportunityLoadsMode.valid
 				contentItem: ListNavigationCaptionedLayout {
 					primaryText: oppLoads.text
 					primaryLabel.font: oppLoads.font
 					secondaryText: oppLoads.secondaryText
 					//% "Automate controllable devices to maximise solar self-consumption"
 					caption: qsTrId("pagesettingssystem_automate_controllable_devices")
-				}
-				onClicked: Global.pageManager.pushPage("/pages/settings/PageControllableLoads.qml", { title: text })
-
-				VeQuickItem {
-					id: opportunityLoadsMode
-					uid: BackendConnection.serviceUidForType("platform") + "/Services/OpportunityLoads/Mode"
 				}
 			}
 

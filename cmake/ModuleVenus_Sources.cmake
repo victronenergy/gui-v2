@@ -250,6 +250,7 @@ set (VictronVenusOS_QML_MODULE_SOURCES
     components/listitems/ListNavigationCaptionedLayout.qml
     components/listitems/ListPairingModeButton.qml
     components/listitems/ListAcInPositionRadioButtonGroup.qml
+    components/listitems/ListOpportunityLoadsNavigation.qml
     components/listitems/ListOutputBatteryRadioButtonGroup.qml
     components/listitems/ListPvInverterPositionRadioButtonGroup.qml
     components/listitems/ListRebootButton.qml
