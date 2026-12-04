@@ -18,6 +18,7 @@ Page {
 				//% "Lowest cell voltage"
 				text: qsTrId("batterydetails_lowest_cell_voltage")
 				model: QuantityObjectModel {
+					filterType: QuantityObjectModel.HasValue
 					QuantityObject { object: details.minVoltageCellId; decimals: details.minVoltageCellId.decimals }
 					QuantityObject { object: details.minCellVoltage; unit: VenusOS.Units_Volt_DC; decimals: 3 }
 				}
@@ -28,6 +29,7 @@ Page {
 				//% "Highest cell voltage"
 				text: qsTrId("batterydetails_highest_cell_voltage")
 				model: QuantityObjectModel {
+					filterType: QuantityObjectModel.HasValue
 					QuantityObject { object: details.maxVoltageCellId; decimals: details.maxVoltageCellId.decimals }
 					QuantityObject { object: details.maxCellVoltage; unit: VenusOS.Units_Volt_DC; decimals: 3 }
 				}
@@ -38,6 +40,7 @@ Page {
 				//% "Minimum cell temperature"
 				text: qsTrId("batterydetails_minimum_cell_temperature")
 				model: QuantityObjectModel {
+					filterType: QuantityObjectModel.HasValue
 					QuantityObject { object: details.minTemperatureCellId; decimals: details.minTemperatureCellId.decimals }
 					QuantityObject { object: details.minCellTemperature; unit: Services.settings.temperatureUnit }
 				}
@@ -48,6 +51,7 @@ Page {
 				//% "Maximum cell temperature"
 				text: qsTrId("batterydetails_maximum_cell_temperature")
 				model: QuantityObjectModel {
+					filterType: QuantityObjectModel.HasValue
 					QuantityObject { object: details.maxTemperatureCellId; decimals: details.maxTemperatureCellId.decimals }
 					QuantityObject { object: details.maxCellTemperature; unit: Services.settings.temperatureUnit }
 				}
