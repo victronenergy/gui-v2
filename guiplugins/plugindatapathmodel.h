@@ -18,9 +18,11 @@
 class VeQItem;
 
 namespace Victron {
-namespace GuiPlugins {
+namespace VenusOS {
+class Device;
+}
 
-class DeviceWatcher;
+namespace GuiPlugins {
 
 /*
 	The child paths of a uid, for plugins, such as the top-level paths of a device.
@@ -93,7 +95,7 @@ private:
 	void update();
 
 	QPointer<VeQItem> m_root;
-	DeviceWatcher *m_watcher = nullptr;
+	VenusOS::Device *m_device = nullptr;
 	QString m_uid;
 	QString m_rootUid;
 	QString m_serviceType;
@@ -101,6 +103,7 @@ private:
 	QStringList m_names;
 	QTimer m_updateTimer;
 	int m_deviceInstance = -1;
+	bool m_updatingDevice = false;
 };
 
 } // namespace GuiPlugins

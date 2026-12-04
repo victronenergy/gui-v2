@@ -706,6 +706,8 @@ list(APPEND VictronVenusOS_CPP_SOURCES
     src/dcmeterdevicemodel.cpp
     src/device.h
     src/device.cpp
+    src/devicewatcher.h
+    src/devicewatcher.cpp
     src/evchargerdevicemodel.h
     src/evchargerdevicemodel.cpp
     src/evchargerstatusmodel.h

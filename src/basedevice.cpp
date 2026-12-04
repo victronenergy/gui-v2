@@ -25,6 +25,14 @@ QString BaseDevice::serviceType() const
 	return m_serviceType;
 }
 
+void BaseDevice::setServiceType(const QString &serviceType)
+{
+	if (m_serviceType != serviceType) {
+		m_serviceType = serviceType;
+		emit serviceTypeChanged();
+	}
+}
+
 QString BaseDevice::serviceUid() const
 {
 	return m_serviceUid;
@@ -39,14 +47,26 @@ void BaseDevice::setServiceUid(const QString &serviceUid)
 		qmlInfo(this) << "Deprecated behavior! Device serviceUid already set to " << m_serviceUid << ", should not be changed again to " << serviceUid;
 	}
 
-	if (m_serviceUid != serviceUid) {
-		maybeEmitValidChanged([serviceUid, this]() {
-			m_serviceUid = serviceUid;
-			m_serviceType = serviceTypeFromUid(serviceUid);
-			emit serviceUidChanged();
-			emit serviceTypeChanged();
-		});
+	assignServiceUid(serviceUid);
+}
+
+void BaseDevice::assignServiceUid(const QString &serviceUid)
+{
+	if (m_serviceUid == serviceUid) {
+		return;
 	}
+	maybeEmitValidChanged([serviceUid, this]() {
+		// An empty uid has no service type, so keep the current one. A Device that is found by
+		// service type and device instance keeps its type while that device is not available.
+		const QString serviceType = serviceUid.isEmpty() ? m_serviceType : serviceTypeFromUid(serviceUid);
+		const bool serviceTypeChanged = m_serviceType != serviceType;
+		m_serviceUid = serviceUid;
+		m_serviceType = serviceType;
+		emit serviceUidChanged();
+		if (serviceTypeChanged) {
+			emit this->serviceTypeChanged();
+		}
+	});
 }
 
 int BaseDevice::deviceInstance() const
