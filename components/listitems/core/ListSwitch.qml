@@ -27,9 +27,9 @@ import Victron.VenusOS
 ListSetting {
 	id: root
 
-	readonly property alias dataItem: dataItem
-	readonly property bool defaultInteractive: (dataItem.uid === "" || dataItem.valid)
-	property bool checked: invertSourceValue ? dataItem.value === valueFalse : dataItem.value === valueTrue
+	property VeQuickItem dataItem: VeQuickItem {}
+	readonly property bool defaultInteractive: !dataItem || dataItem.uid === "" || dataItem.valid
+	property bool checked: invertSourceValue ? dataItem?.value === valueFalse : dataItem?.value === valueTrue
 	property bool checkable
 	property string secondaryText
 	property string caption
@@ -58,7 +58,7 @@ ListSetting {
 	}
 
 	function toggleDataValue() {
-		if (root.dataItem.uid.length > 0) {
+		if (!!root.dataItem && root.dataItem.uid.length > 0) {
 			// Note: this logic only holds so long as checkable is false so we can use
 			// the current unmodified checked state at the point of onClicked.
 			// (dataItem might not be valid until the first write so we can't simply use
@@ -143,8 +143,4 @@ ListSetting {
 	}
 
 	Keys.onSpacePressed: root.click()
-
-	VeQuickItem {
-		id: dataItem
-	}
 }

@@ -9,7 +9,7 @@ import Victron.VenusOS
 ListButton {
 	id: root
 
-	readonly property alias dataItem: dataItem
+	property VeQuickItem dataItem: VeQuickItem {}
 
 	property bool showMinuteSecondOnly: false
 
@@ -21,12 +21,12 @@ ListButton {
 	property int maximumSecond: 59
 
 	// total value, in seconds (data value is assumed to be in seconds)
-	property real value: !dataItem.valid ? 0 : dataItem.value
+	property real value: dataItem?.value ?? 0
 
 	secondaryText: hour < 0 || minute < 0 ? "--"
 				 : root.showMinuteSecondOnly ? Utils.pad(minute, 2) + ":" + Utils.pad(second, 2)
 				 : ClockTime.formatTime(hour, minute)
-	interactive: (dataItem.uid === "" || dataItem.valid)
+	interactive: !dataItem || dataItem.uid === "" || dataItem.valid
 
 	onClicked: Global.dialogLayer.open(timeSelectorComponent, {hour: hour, minute: minute, second: second})
 
@@ -40,7 +40,7 @@ ListButton {
 			maximumSecond: root.maximumSecond
 
 			onAccepted: {
-				if (dataItem.uid.length > 0) {
+				if (dataItem?.uid) {
 					const total = second + (minute * 60) + (hour * 60 * 60)
 					dataItem.setValue(total)
 				} else {
@@ -50,9 +50,5 @@ ListButton {
 				}
 			}
 		}
-	}
-
-	VeQuickItem {
-		id: dataItem
 	}
 }

@@ -245,6 +245,6 @@ Page {
 - Items that only display data (no user writes) should use `ListText` or `ListQuantity`
 - Items that navigate to sub-pages should use `ListNavigation` — it does not require write access to click
 - Bind `ListItemComponent.preferredVisible` to data that outlives the incubated row. Use `ListItemComponent.dataItem` (or another property on the `ListItemComponent` / page) for `VeQuickItem` paths that drive filtering. Do not declare a sibling `VeQuickItem {}` as a default-property child of `ListItemComponent`: that object becomes part of the uninstantiated delegate and cannot be used from `preferredVisible`.
-- List item types expose `dataItem` as a readonly alias (`dataItem.uid: ...`). Do not expect `ListText { dataItem: someOtherItem }` to work.
+- List item types expose `dataItem` as an overwritable VeQuickItem object, so that code like `ListText { dataItem: someOtherItem }` is possible.
 - Declare `Component` objects for pushed pages and dialogs at page (or model) scope, not inside the incubated list item. Hiding or releasing that row destroys the delegate and would freeze an already-open page/dialog.
 - Do not reference `id`s declared inside a `ListItemComponent` delegate from outside it. The object does not exist until the row is instantiated.

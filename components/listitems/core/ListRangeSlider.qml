@@ -25,27 +25,27 @@ ListSetting {
 
 	property int decimals
 	property string suffix
-	readonly property alias firstDataItem: firstDataItem
-	readonly property alias secondDataItem: secondDataItem
-	readonly property bool dataValid: firstDataItem.valid && secondDataItem.valid
+	property VeQuickItem firstDataItem: VeQuickItem {}
+	property VeQuickItem secondDataItem: VeQuickItem {}
+	readonly property bool dataValid: (firstDataItem?.valid ?? false) && (secondDataItem?.valid ?? false)
 
 	// Slider properties.
 	// Note that if firstDataItem.uid is not set, the 'firstValue' binding is overwritten when the
 	// first handle is dragged; same for secondDataItem and secondValue.
 	property real from: {
-		const v = firstDataItem.valid ? firstDataItem.min || 0 : 0
+		const v = firstDataItem?.valid ? firstDataItem.min || 0 : 0
 		return fromSourceValue !== undefined ? root.fromSourceValue(v) : v
 	}
 	property real to: {
-		const v = secondDataItem.valid ? secondDataItem.max || 100 : 100
+		const v = secondDataItem?.valid ? secondDataItem.max || 100 : 100
 		return root.fromSourceValue !== undefined ? root.fromSourceValue(v) : v
 	}
 	property real firstValue: {
-		const v = isNaN(firstDataItem.value) ? 0 : firstDataItem.value
+		const v = isNaN(firstDataItem?.value) ? 0 : firstDataItem.value
 		return root.fromSourceValue !== undefined ? root.fromSourceValue(v) : v
 	}
 	property real secondValue: {
-		const v = isNaN(secondDataItem.value) ? 0 : secondDataItem.value
+		const v = isNaN(secondDataItem?.value) ? 0 : secondDataItem.value
 		return root.fromSourceValue !== undefined ? root.fromSourceValue(v) : v
 	}
 	property real stepSize: (to-from) / Theme.geometry_slider_steps
@@ -60,8 +60,8 @@ ListSetting {
 	topPadding: 0
 	bottomPadding: 0
 
-	interactive: (firstDataItem.uid === "" || firstDataItem.valid) &&
-				 (secondDataItem.uid === "" || secondDataItem.valid)
+	interactive: (!firstDataItem || firstDataItem.uid === "" || firstDataItem.valid) &&
+				 (!secondDataItem || secondDataItem.uid === "" || secondDataItem.valid)
 
 	// Landscape layout:
 	// | Primary label | Slider (fill width) |
@@ -126,7 +126,7 @@ ListSetting {
 					function onPressedChanged() {
 						if (!sliderItem.first.pressed) {
 							const v = root.toSourceValue !== undefined ? root.toSourceValue(sliderItem.first.value) : sliderItem.first.value
-							if (firstDataItem.uid.length > 0) {
+							if (firstDataItem?.uid) {
 								firstDataItem.setValue(v)
 							} else {
 								root.firstValue = v
@@ -139,7 +139,7 @@ ListSetting {
 					function onPressedChanged() {
 						if (!sliderItem.second.pressed) {
 							const v = root.toSourceValue !== undefined ? root.toSourceValue(sliderItem.second.value) : sliderItem.second.value
-							if (secondDataItem.uid.length > 0) {
+							if (secondDataItem?.uid) {
 								secondDataItem.setValue(v)
 							} else {
 								root.secondValue = v
@@ -200,13 +200,5 @@ ListSetting {
 			break
 		}
 		event.accepted = false
-	}
-
-	VeQuickItem {
-		id: firstDataItem
-	}
-
-	VeQuickItem {
-		id: secondDataItem
 	}
 }
