@@ -3,9 +3,9 @@
 # Copyright (C) 2026 Victron Energy B.V.
 # See LICENSE.txt for license information.
 #
-# Checks and compiles a plugin that has a Branding integration.
-# gui-v2-plugin-compiler.py runs this script when --branding is given. It can also be run
-# directly with the same arguments. Packing the plugin JSON uses the helpers in
+# Checks and compiles a plugin that has a Branding integration, an Installer integration, or both.
+# gui-v2-plugin-compiler.py runs this script when --branding or --installer is given. It can also
+# be run directly with the same arguments. Packing the plugin JSON uses the helpers in
 # gui-v2-plugin-compiler.py. This file does not import that script until a compile needs it, and
 # that script does not import this one.
 
@@ -19,10 +19,15 @@ import argparse
 
 # The Branding property list (name and version), generated from src/branding/branding.h by
 # tools/brandingproperties.py. It is installed next to this script. The compiler uses it to
-# write requiredBrandingVersion. It does not check property values against it.
+# write requiredBrandingVersion. It does not check property values against it. The Installer
+# type's version is a separate entry, so a later Branding property does not raise an
+# installer-only plugin to that property's version.
 BRANDING_PROPERTIES_FILE = 'branding-properties.json'
 BRANDING_IMPORTS = ('Victron.Branding', 'QtQml', 'QtQuick')
 BRANDING_INTEGRATION_TYPE = 6
+INSTALLER_IMPORTS = ('Victron.Branding', 'QtQml', 'QtQuick')
+INSTALLER_INTEGRATION_TYPE = 7
+INSTALLER_IMAGE_EXTENSIONS = ('.svg', '.png')
 # Image, animation and font files packed from the plugin directory. Paths in Branding.qml are not read.
 BRANDING_ASSET_EXTENSIONS = ('.svg', '.png', '.gif', '.ttf', '.otf')
 # A text search, not a complete ban. See .github/branding-plugins.md.
@@ -46,6 +51,9 @@ _IMPORT_LINE_RE = re.compile(
 _FORBIDDEN_RE = re.compile(
     r'\b(?:%s)\b|\bQt\s*\.\s*(?:include|quit|exit)\b' % '|'.join(BRANDING_FORBIDDEN_WORDS)
 )
+_INSTALLER_ASSIGNMENT_RE = re.compile(
+    r'(?m)^[ \t]*(icon|wordmark|logo)[ \t]*:[ \t]*(.*)$')
+_INSTALLER_STRING_RE = re.compile(r'''^(?P<quote>['"])(?P<value>[^'"\\]*)(?P=quote)[ \t]*$''')
 _URL_SCHEME_RE = re.compile(r'[A-Za-z][A-Za-z0-9+.\-]*:')
 _PLUGIN_COMPILER = None
 
@@ -65,17 +73,17 @@ def _exists_with_exact_case(base_dir, path):
     return os.path.isfile(current)
 
 
-def check_branding_path(value, extensions, file_exists):
+def check_branding_path(value, extensions, file_exists, file_name='Branding.qml'):
     """Returns an error message if value is not a relative path to an existing file with
     one of the given extensions, else None. file_exists(path) returns whether a file exists
     at path, which is relative and uses "/" separators."""
     if value == '':
         return 'the path must not be empty.'
     if _URL_SCHEME_RE.match(value):
-        return ('"%s" is a URL. Write a path relative to Branding.qml, for example "%s".'
-                % (value, 'logo' + extensions[0]))
+        return ('"%s" is a URL. Write a path relative to %s, for example "%s".'
+                % (value, file_name, 'logo' + extensions[0]))
     if value.startswith('/'):
-        return '"%s" is absolute. Write a path relative to Branding.qml, without the leading "/".' % value
+        return '"%s" is absolute. Write a path relative to %s, without the leading "/".' % (value, file_name)
     if '\\' in value:
         return '"%s" contains "\\". Use "/" to separate directories.' % value
     if '?' in value or '#' in value:
@@ -86,8 +94,8 @@ def check_branding_path(value, extensions, file_exists):
     if not value.lower().endswith(extensions):
         return '"%s" must be a %s file.' % (value, ' or '.join(extensions))
     if not file_exists('/'.join(part for part in parts if part not in ('', '.'))):
-        return ('"%s" was not found relative to Branding.qml. Paths are case-sensitive on '
-                'the device.' % value)
+        return ('"%s" was not found relative to %s. Paths are case-sensitive on '
+                'the device.' % (value, file_name))
     return None
 
 
@@ -117,54 +125,56 @@ def _property_names(properties):
     return list(properties)
 
 
-def check_branding_imports(text):
+def check_branding_imports(text, allowed_imports=BRANDING_IMPORTS, file_kind='Branding file',
+                           required_import='Victron.Branding', root_name='Branding'):
     """Returns (line, col, message) for import and pragma problems."""
     errors = []
     masked = _mask_comments(text)
     seen = {}
+    allowed = ', '.join(allowed_imports)
     for line_no, line in enumerate(masked.splitlines(), 1):
         if re.match(r'^[ \t]*pragma\b', line):
             errors.append((line_no, line.find('pragma') + 1,
-                           'pragma is not allowed in a Branding file. Remove it.'))
+                           'pragma is not allowed in a %s. Remove it.' % file_kind))
             continue
         if not re.match(r'^[ \t]*import\b', line):
             continue
         match = _IMPORT_LINE_RE.match(line)
         col = line.find('import') + 1
         if not match:
-            errors.append((line_no, col, 'invalid import. Write "import Victron.Branding".'))
+            errors.append((line_no, col, 'invalid import. Write "import %s".' % required_import))
             continue
         module = match.group('module')
         if module.startswith('"') or module.startswith("'"):
-            errors.append((line_no, col, 'importing a file or directory (%s) is not allowed. A Branding file '
-                           'may import only %s.' % (module, ', '.join(BRANDING_IMPORTS))))
+            errors.append((line_no, col, 'importing a file or directory (%s) is not allowed. A %s '
+                           'may import only %s.' % (module, file_kind, allowed)))
             continue
         if match.group('qualifier'):
             errors.append((line_no, col, 'qualified imports ("as") are not allowed. Remove "as" and '
-                           'the qualifier, so that the root object is written as Branding.'))
+                           'the qualifier, so that the root object is written as %s.' % root_name))
             continue
-        if module not in BRANDING_IMPORTS:
-            errors.append((line_no, col, 'importing %s is not allowed. A Branding file may import only %s.'
-                           % (module, ', '.join(BRANDING_IMPORTS))))
+        if module not in allowed_imports:
+            errors.append((line_no, col, 'importing %s is not allowed. A %s may import only %s.'
+                           % (module, file_kind, allowed)))
             continue
         if module in seen:
             errors.append((line_no, col, '%s is imported more than once (first on line %d). Remove the '
                            'repeated import.' % (module, seen[module])))
             continue
         seen[module] = line_no
-    if 'Victron.Branding' not in seen:
-        errors.append((1, 1, 'missing "import Victron.Branding".'))
+    if required_import not in seen:
+        errors.append((1, 1, 'missing "import %s".' % required_import))
     return errors
 
 
-def check_branding_forbidden(text):
+def check_branding_forbidden(text, file_kind='Branding file'):
     """Returns (line, col, message) for a few obvious calls. Comments are ignored."""
     errors = []
     for match in _FORBIDDEN_RE.finditer(_mask_comments(text)):
         line, col = _line_col(text, match.start())
         found = re.sub(r'\s+', '', match.group(0))
-        errors.append((line, col, '"%s" is not allowed in a Branding file. '
-                       'Do not start other objects, load scripts, or do I/O from this file.' % found))
+        errors.append((line, col, '"%s" is not allowed in a %s. '
+                       'Do not start other objects, load scripts, or do I/O from this file.' % (found, file_kind)))
     return errors
 
 
@@ -251,13 +261,32 @@ def _parse_version(text):
     return tuple(int(part) for part in text.split('.'))
 
 
-def required_branding_version(property_list, assigned):
-    """Returns the lowest Victron.Branding version, as "major.minor", that has every property in
-    assigned: the latest version that added one of them. A plugin that requires it also loads on
-    devices with a newer minor version of the same major version."""
+def installer_since(property_list):
+    """The Victron.Branding version that added the Installer type, as "major.minor".
+
+    This is not the module version. A later Branding property must not raise an installer-only
+    plugin to that property's version.
+    """
+    for entry in property_list.get('types', []):
+        if entry.get('name') == 'Installer':
+            return entry['since']
+    print("\n\nERROR: branding-properties.json has no Installer type")
+    sys.exit(1)
+
+
+def required_branding_version(property_list, assigned, has_installer=False):
+    """Returns the lowest Victron.Branding version, as "major.minor", that this plugin needs.
+
+    That is the latest version that added one of the assigned properties. An Installer file also
+    needs the version that added the Installer type. A plugin that requires the result also loads
+    on devices with a newer minor version of the same major version.
+    """
     added_in = {prop['name']: _parse_version(prop['since']) for prop in property_list['properties']}
     module_major = _parse_version(property_list['version'])[0]
-    return '%d.%d' % max([(module_major, 0)] + [added_in[name] for name in assigned])
+    versions = [(module_major, 0)] + [added_in[name] for name in assigned]
+    if has_installer:
+        versions.append(_parse_version(installer_since(property_list)))
+    return '%d.%d' % max(versions)
 
 
 def plugin_compiler():
@@ -291,7 +320,8 @@ def run_qmllint(qml_path, import_path):
 
 def check_branding(branding_path, import_path):
     """Checks the Branding file of a custom branding plugin. Returns image and font files to pack, and the
-    plugin's requiredBrandingVersion."""
+    plugin's requiredBrandingVersion from the properties it sets. An Installer file's version is applied
+    by the caller."""
     if not branding_path.endswith('.qml'):
         print("\n\nERROR: Invalid custom branding file specified, must be a .qml file")
         sys.exit(1)
@@ -313,8 +343,50 @@ def check_branding(branding_path, import_path):
     return branding_packed_paths(branding_path, files), required_branding_version(property_list, assigned)
 
 
+def installer_string_assignments(text):
+    """Same-line string assignments of icon, wordmark and logo.
+
+    Returns (values, errors). values maps a property name to its string. An assignment that is
+    not a same-line string literal is an error, not a value. A later assignment replaces an earlier
+    one. Comments are ignored."""
+    values = {}
+    errors = []
+    for match in _INSTALLER_ASSIGNMENT_RE.finditer(_mask_comments(text)):
+        name = match.group(1)
+        literal = _INSTALLER_STRING_RE.match(match.group(2))
+        if not literal:
+            line, col = _line_col(text, match.start(1))
+            errors.append((line, col, '%s must be a string, for example "square.svg".' % name))
+            continue
+        values[name] = literal.group('value')
+    return values, errors
+
+
+def installer_image_errors(text, file_exists, filename='Installer.qml'):
+    """Returns formatted errors for the image paths in an Installer file.
+
+    icon and logo are required. An empty or absent wordmark is omitted. A set path must
+    be a relative svg or png inside the plugin directory. file_exists(path) is relative to the
+    QML file, with "/" separators."""
+    values, problems = installer_string_assignments(text)
+    errors = [_format_error(filename, line, col, message) for line, col, message in problems]
+    for name in ('icon', 'logo'):
+        if name not in values:
+            errors.append(_format_error(filename, 1, 1, 'missing %s.' % name))
+    images = {}
+    for name, value in values.items():
+        if name == 'wordmark' and value == '':
+            continue
+        path_error = check_branding_path(value, INSTALLER_IMAGE_EXTENSIONS, file_exists, 'Installer.qml')
+        if path_error:
+            errors.append(_format_error(filename, 1, 1, '%s: %s' % (name, path_error)))
+        elif name != 'wordmark' or value != '':
+            images[name] = value
+    return images, errors
+
+
 def other_integration_options(settings, devicelist, navigation, quickaccess, card):
-    """The integration options other than Branding that were passed."""
+    """The integration options other than Branding and Installer that were passed."""
     options = []
     if settings:
         options.append('--settings')
@@ -329,21 +401,74 @@ def other_integration_options(settings, devicelist, navigation, quickaccess, car
     return options
 
 
-def mixed_integration_error(has_branding, other_options):
-    """Returns an error if a Branding plugin also has another integration.
+def mixed_integration_error(has_branding, has_installer, other_options):
+    """Returns an error if a Branding or Installer plugin also has another integration.
 
-    A plugin with a Branding integration may not have any other integration. A plugin without
-    one is not checked.
+    One Branding integration and one Installer integration may be in the same plugin.
+    Either of them rejects every other integration. A plugin with neither is not checked.
     """
-    if not has_branding or not other_options:
+    if not (has_branding or has_installer) or not other_options:
         return None
-    return ('a plugin with a Branding integration may contain only '
-            'one Branding integration, and no other integrations. '
+    return ('a plugin with a Branding or Installer integration may contain only '
+            'one Branding integration and/or one Installer integration, and no other integrations. '
             'Do not pass %s.' % ', '.join(other_options))
 
 
+def installer_integration(plugin_name, qml_path):
+    """The compiled integration for an Installer file. type 7, and the url of the QML file."""
+    return {
+        "type": INSTALLER_INTEGRATION_TYPE,
+        "url": plugin_compiler().resource_url(plugin_name, qml_path),
+    }
+
+
+def check_installer(installer_path, import_path):
+    """Checks an Installer file. Returns paths to pack, relative to the working directory.
+
+    Runs qmllint when the Victron.Branding module is available. Does not write files."""
+    if not installer_path.endswith('.qml'):
+        print("\n\nERROR: Invalid installer file specified, must be a .qml file")
+        sys.exit(1)
+    normalized = os.path.normpath(installer_path).replace('\\', '/')
+    path_error = check_branding_path(normalized, ('.qml',),
+                                     lambda relative_path: _exists_with_exact_case('.', relative_path),
+                                     'Installer.qml')
+    if path_error:
+        print("\n\nERROR: Invalid installer file: " + path_error.replace('Installer.qml', 'the plugin directory'))
+        sys.exit(1)
+    try:
+        with open(installer_path, encoding='utf-8') as file:
+            text = file.read()
+    except UnicodeDecodeError:
+        print("\n\nERROR: %s:1:1: the file is not valid UTF-8." % installer_path)
+        sys.exit(1)
+    import_errors = check_branding_imports(
+        text, INSTALLER_IMPORTS, 'Installer file', 'Victron.Branding', 'Installer')
+    forbidden_errors = check_branding_forbidden(text, 'Installer file')
+    directory = os.path.dirname(installer_path) or '.'
+
+    def file_exists(relative_path):
+        return _exists_with_exact_case(directory, relative_path)
+
+    images, image_errors = installer_image_errors(text, file_exists, installer_path)
+    errors = ([_format_error(installer_path, line, col, message)
+               for line, col, message in sorted(import_errors + forbidden_errors,
+                                                 key=lambda item: (item[0], item[1]))]
+              + image_errors)
+    if errors:
+        print("\n\nERROR: " + installer_path + " failed the installer check:")
+        for error in errors:
+            print(error)
+        sys.exit(1)
+    run_qmllint(installer_path, import_path)
+    packed = [normalized]
+    for relative_path in images.values():
+        packed.append(os.path.normpath(os.path.join(directory, relative_path)).replace('\\', '/'))
+    return packed
+
+
 def compile_branding_plugin(args):
-    """Checks the Branding file, then packs the plugin JSON."""
+    """Checks the Branding and Installer files, then packs the plugin JSON."""
     compiler = plugin_compiler()
     name_error = compiler.plugin_name_error(args.name)
     if name_error:
@@ -354,16 +479,30 @@ def compile_branding_plugin(args):
         sys.exit(1)
 
     mix_error = mixed_integration_error(
-        len(args.branding) > 0,
+        len(args.branding) > 0, len(args.installer) > 0,
         other_integration_options(args.settings, args.devicelist, args.navigation,
                                   args.quickaccess, args.card))
     if mix_error:
         print("\n\nERROR:", mix_error)
         sys.exit(1)
 
-    print("--- checking custom branding")
-    branding_files, required_version = check_branding(args.branding, args.qml_import_path)
-    branding_files.append(os.path.normpath(args.branding).replace('\\', '/'))
+    branding_files = []
+    branding_version = ''
+    if len(args.branding) > 0:
+        print("--- checking custom branding")
+        branding_files, branding_version = check_branding(args.branding, args.qml_import_path)
+        branding_files.append(os.path.normpath(args.branding).replace('\\', '/'))
+
+    installer_files = []
+    if len(args.installer) > 0:
+        print("--- checking installer")
+        installer_files = check_installer(args.installer, args.qml_import_path)
+
+    property_list = load_branding_property_list()
+    required_version = required_branding_version(
+        property_list, [], has_installer=len(args.installer) > 0)
+    if branding_version:
+        required_version = '%d.%d' % max(_parse_version(required_version), _parse_version(branding_version))
 
     image_files = compiler.collect_filenames('.', '.svg')
     image_files += compiler.collect_filenames('.', '.png')
@@ -371,6 +510,11 @@ def compile_branding_plugin(args):
     font_files += compiler.collect_filenames('.', '.otf')
     qml_files = compiler.collect_filenames('.', '.qml')
     ts_files = compiler.collect_filenames('.', '.ts')
+    # collect_filenames only lists the current directory. A file in a subdirectory still has to be
+    # checked for the Victron.GuiPlugins version.
+    for extra in branding_files + installer_files:
+        if extra.endswith('.qml') and extra not in qml_files:
+            qml_files.append(extra)
 
     print("--- checking the Victron.GuiPlugins version")
     required_guiplugins_version = compiler.check_guiplugins_version(qml_files)
@@ -385,7 +529,7 @@ def compile_branding_plugin(args):
     qm_files = compiler.collect_filenames('.', '.qm')
 
     print("--- writing .qrc")
-    compiler.write_qrc(qml_files, qm_files, image_files + font_files + branding_files, args.name)
+    compiler.write_qrc(qml_files, qm_files, image_files + font_files + branding_files + installer_files, args.name)
 
     print("--- running rcc")
     if len(args.rcc) == 0:
@@ -401,10 +545,15 @@ def compile_branding_plugin(args):
     translations = [compiler.resource_url(args.name, qm_file) for qm_file in qm_files]
 
     print("--- building integrations dictionary")
-    integrations = [{
-        "type": BRANDING_INTEGRATION_TYPE,
-        "url": compiler.resource_url(args.name, branding_files[-1]),
-    }]
+    integrations = []
+    if len(args.branding) > 0:
+        integrations.append({
+            "type": BRANDING_INTEGRATION_TYPE,
+            "url": compiler.resource_url(args.name, branding_files[-1]),
+        })
+    if len(args.installer) > 0:
+        integrations.append(installer_integration(
+            args.name, os.path.normpath(args.installer).replace('\\', '/')))
 
     print("--- writing compiled json")
     compiler.write_compiled_json(
@@ -420,7 +569,7 @@ def compile_branding_plugin(args):
 def main(argv=None):
     parser = argparse.ArgumentParser(
         prog='gui-v2-branding-plugin-compiler',
-        description='Compiles a Branding plugin for gui-v2')
+        description='Compiles a Branding and/or Installer plugin for gui-v2')
     parser.add_argument('--rcc', nargs='?', default='')
     parser.add_argument('-n', '--name', default=os.path.basename(os.getcwd()),
                         help='Plugin name: a letter, then letters, digits and underscores, at most 64 characters')
@@ -434,7 +583,10 @@ def main(argv=None):
     parser.add_argument('-c', '--card', required=False, nargs='+', action='append', help=argparse.SUPPRESS)
     parser.add_argument('-b', '--branding', default='',
                         help='The Branding .qml file of a custom branding plugin. '
-                             'A plugin with this option may have no other integrations')
+                             'A plugin with this option may also have --installer, and no other integrations')
+    parser.add_argument('--installer', default='',
+                        help='The Installer .qml file. '
+                             'A plugin with this option may also have --branding, and no other integrations')
     parser.add_argument('--qml-import-path', default=os.path.dirname(os.path.abspath(__file__)),
                         help='The directory containing Victron/Branding/qmldir, used by qmllint '
                              '(default: the directory of this script)')
@@ -448,8 +600,8 @@ def main(argv=None):
     if bool(args.install) != bool(args.ssh_key):
         print("\n\nERROR: --install and --ssh-key must be given together")
         sys.exit(1)
-    if not args.branding:
-        print("\n\nERROR: --branding is required")
+    if not args.branding and not args.installer:
+        print("\n\nERROR: pass --branding, --installer, or both")
         sys.exit(1)
     compile_branding_plugin(args)
     sys.exit(0)

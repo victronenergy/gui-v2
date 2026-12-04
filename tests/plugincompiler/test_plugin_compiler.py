@@ -7,8 +7,8 @@
 # writes for each --navigation option, the quick access integration that it writes for each
 # --quickaccess option, the card integration that it writes for each --card option, and the
 # escaping of file names in the resource URLs and the .qrc file that it writes.
-# The Branding checks live in tools/gui-v2-branding-plugin-compiler.py. A Branding plugin may
-# not also have another integration.
+# The Branding and Installer checks live in tools/gui-v2-branding-plugin-compiler.py. A Branding
+# or Installer plugin may not also have another integration.
 
 import contextlib
 import copy
@@ -166,15 +166,18 @@ class RequiredGuiPluginsVersionTest(unittest.TestCase):
     def test_examples(self):
         """Examples that do not use a newer type still work with the first version.
 
-        FullApiExample shows every type, so it needs the current module version.
+        FullApiExample uses the page types, so it stays at the version of the types it
+        uses. InstallerExample and BrandingInstallerExample do not import Victron.GuiPlugins.
         """
         api = compiler.load_guiplugins_api()
         firstVersion = api['version'].split('.')[0] + '.0'
         expected = {
             'DeviceListExample': firstVersion,
-            'FullApiExample': api['version'],
+            'FullApiExample': firstVersion,
             'SimpleExample': firstVersion,
             'SimpleTrExample': firstVersion,
+            'InstallerExample': '',
+            'BrandingInstallerExample': '',
         }
         for name, version in expected.items():
             with self.subTest(example=name):
@@ -741,37 +744,110 @@ class BrandingCheckTest(unittest.TestCase):
                          ['examples/BrandingExample/logo.svg'])
 
 
+VALID_INSTALLER = '''import QtQml
+import Victron.Branding
+Installer {
+    icon: "square.svg"
+    wordmark: "wordmark.svg"
+    logo: "icons/logo.png"
+    title: "Installer Co"
+}
+'''
+
+
 class BrandingCompilerDelegationTest(unittest.TestCase):
-    def test_plugin_compiler_runs_the_branding_compiler_for_branding(self):
+    def test_plugin_compiler_runs_the_branding_compiler_for_those_options(self):
         script = os.path.join(TOOLS_DIR, 'gui-v2-plugin-compiler.py')
         directory = os.path.join(EXAMPLES_DIR, 'BrandingExample')
-        completed = subprocess.run(
-            [sys.executable, script, '--name', 'BrandingExample', '--branding', 'Branding.qml',
-             '--settings', 'Page.qml'],
-            cwd=directory, capture_output=True, text=True)
-        output = completed.stdout + completed.stderr
-        self.assertNotEqual(completed.returncode, 0, output)
-        self.assertIn('a plugin with a Branding integration may contain only', output)
-        self.assertIn('--settings', output)
+        for extra in (['--branding', 'Branding.qml'], ['--installer', 'Installer.qml']):
+            with self.subTest(extra=extra[0]):
+                completed = subprocess.run(
+                    [sys.executable, script, '--name', 'BrandingExample', *extra, '--settings', 'Page.qml'],
+                    cwd=directory, capture_output=True, text=True)
+                output = completed.stdout + completed.stderr
+                self.assertNotEqual(completed.returncode, 0, output)
+                self.assertIn('a plugin with a Branding or Installer integration may contain only', output)
+                self.assertIn('--settings', output)
 
 
 class MixedIntegrationTest(unittest.TestCase):
-    def test_rejects_other_integrations_with_branding(self):
+    def test_rejects_other_integrations_with_branding_or_installer(self):
         others = ['--settings', '--devicelist', '--navigation', '--quickaccess', '--card']
-        error = branding.mixed_integration_error(True, others)
-        self.assertIsNotNone(error)
-        for option in others:
-            self.assertIn(option, error)
+        for has_branding, has_installer in ((True, False), (False, True), (True, True)):
+            with self.subTest(branding=has_branding, installer=has_installer):
+                error = branding.mixed_integration_error(has_branding, has_installer, others)
+                self.assertIsNotNone(error)
+                for option in others:
+                    self.assertIn(option, error)
 
-    def test_allows_branding_alone_and_other_integrations_without_branding(self):
-        self.assertIsNone(branding.mixed_integration_error(True, []))
-        self.assertIsNone(branding.mixed_integration_error(False, ['--settings', '--card']))
+    def test_allows_branding_and_installer_without_other_integrations(self):
+        self.assertIsNone(branding.mixed_integration_error(True, True, []))
+        self.assertIsNone(branding.mixed_integration_error(True, False, []))
+        self.assertIsNone(branding.mixed_integration_error(False, True, []))
+        self.assertIsNone(branding.mixed_integration_error(False, False, ['--settings', '--card']))
 
     def test_other_integration_options_lists_only_the_ones_passed(self):
         self.assertEqual(branding.other_integration_options('', None, None, None, None), [])
         self.assertEqual(
             branding.other_integration_options('Page.qml', [['0x1']], ['Nav.qml'], ['Pane.qml'], ['Card.qml']),
             ['--settings', '--devicelist', '--navigation', '--quickaccess', '--card'])
+
+
+class InstallerCheckTest(unittest.TestCase):
+    def test_integration_is_type_7(self):
+        self.assertEqual(branding.installer_integration('InstallerExample', 'Installer.qml'), {
+            'type': 7,
+            'url': 'qrc:/InstallerExample/Installer.qml',
+        })
+
+    def test_reads_named_images(self):
+        present = {'square.svg', 'wordmark.svg', 'icons/logo.png'}
+        images, errors = branding.installer_image_errors(
+            VALID_INSTALLER, lambda path: path in present)
+        self.assertEqual(errors, [])
+        self.assertEqual(images, {
+            'icon': 'square.svg',
+            'wordmark': 'wordmark.svg',
+            'logo': 'icons/logo.png',
+        })
+
+    def test_omits_an_empty_wordmark(self):
+        text = VALID_INSTALLER.replace('wordmark: "wordmark.svg"', 'wordmark: ""')
+        present = {'square.svg', 'icons/logo.png'}
+        images, errors = branding.installer_image_errors(text, lambda path: path in present)
+        self.assertEqual(errors, [])
+        self.assertNotIn('wordmark', images)
+
+    def test_missing_required_image_is_an_error(self):
+        text = VALID_INSTALLER.replace('    logo: "icons/logo.png"\n', '')
+        images, errors = branding.installer_image_errors(text, lambda path: True)
+        self.assertFalse(images.get('logo'))
+        self.assertTrue(any('missing logo' in error for error in errors), errors)
+
+    def test_path_that_leaves_the_directory_is_an_error(self):
+        text = VALID_INSTALLER.replace('square.svg', '../square.svg')
+        _images, errors = branding.installer_image_errors(text, lambda path: True)
+        self.assertTrue(any('..' in error for error in errors), errors)
+
+    def test_expression_is_not_a_string(self):
+        text = VALID_INSTALLER.replace('icon: "square.svg"', 'icon: Qt.resolvedUrl("square.svg")')
+        _images, errors = branding.installer_image_errors(text, lambda path: True)
+        self.assertTrue(any('icon must be a string' in error for error in errors), errors)
+
+    def test_other_import_is_an_error(self):
+        errors = branding.check_branding_imports(
+            'import Victron.Branding\nimport Victron.VenusOS\nInstaller {}',
+            branding.INSTALLER_IMPORTS, 'Installer file', 'Victron.Branding', 'Installer')
+        self.assertTrue(any('importing Victron.VenusOS is not allowed' in message for _line, _col, message in errors))
+        self.assertTrue(any('Victron.Branding, QtQml, QtQuick' in message for _line, _col, message in errors))
+
+    def test_installer_requires_the_recorded_branding_version(self):
+        property_list = branding.load_branding_property_list()
+        since = next(entry['since'] for entry in property_list['types'] if entry['name'] == 'Installer')
+        self.assertEqual(since, '1.1')
+        self.assertEqual(branding.required_branding_version(property_list, [], has_installer=True), since)
+        self.assertEqual(branding.required_branding_version(property_list, []),
+                         property_list['version'].split('.')[0] + '.0')
 
 
 class QtToolLookupTest(unittest.TestCase):
@@ -846,6 +922,17 @@ class RequiredBrandingVersionTest(unittest.TestCase):
         ],
     }
 
+    def test_installer_version_is_separate_from_a_later_property(self):
+        property_list = {
+            'module': 'Victron.Branding',
+            'version': '1.2',
+            'types': [{'name': 'Installer', 'since': '1.1'}],
+            'properties': [{'name': 'a', 'type': 'color', 'since': '1.2'}],
+        }
+        self.assertEqual(branding.required_branding_version(property_list, [], has_installer=True), '1.1')
+        self.assertEqual(branding.required_branding_version(property_list, ['a'], has_installer=True), '1.2')
+        self.assertEqual(branding.required_branding_version(property_list, ['a']), '1.2')
+
     def test_lowest_version_that_has_every_assigned_property(self):
         cases = {
             (): '2.0',
@@ -874,6 +961,7 @@ class ExampleBrandingTest(unittest.TestCase):
     EXAMPLES = {
         'BrandingExample': ['logo.svg', 'splash_gauge.gif', 'wordmark.svg'],
         'BrandingMinimalExample': [],
+        'BrandingInstallerExample': ['icon.svg', 'logo.svg'],
     }
 
     def test_branding_check(self):

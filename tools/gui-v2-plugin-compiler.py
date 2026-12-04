@@ -913,7 +913,11 @@ if __name__ == '__main__':
     parser.add_argument('-c', '--card', required=False, nargs='+', action='append', help='Pair of page .qml and card type (1=controls, 2=switches)')
     parser.add_argument('-b', '--branding', default='',
                         help='The Branding .qml file of a custom branding plugin. '
-                             'A plugin with this option may have no other integrations. '
+                             'A plugin with this option may also have --installer, and no other integrations. '
+                             'Compiled by gui-v2-branding-plugin-compiler.py')
+    parser.add_argument('--installer', default='',
+                        help='The Installer .qml file. '
+                             'A plugin with this option may also have --branding, and no other integrations. '
                              'Compiled by gui-v2-branding-plugin-compiler.py')
     parser.add_argument('--qml-import-path', default=os.path.dirname(os.path.abspath(__file__)),
                         help='The directory containing Victron/Branding/qmldir, used by qmllint '
@@ -929,7 +933,7 @@ if __name__ == '__main__':
     if bool(args.install) != bool(args.ssh_key):
         print("\n\nERROR: --install and --ssh-key must be given together")
         sys.exit(1)
-    if args.branding:
+    if args.branding or args.installer:
         script = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                               'gui-v2-branding-plugin-compiler.py')
         completed = subprocess.run([sys.executable, script, *sys.argv[1:]])

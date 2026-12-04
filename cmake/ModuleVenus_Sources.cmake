@@ -197,6 +197,7 @@ set (VictronVenusOS_QML_MODULE_SOURCES
     components/dialogs/GeneratorStartDialog.qml
     components/dialogs/GeneratorStopDialog.qml
     components/dialogs/GeneratorDisableAutoStartDialog.qml
+    components/dialogs/InstallerDialog.qml
     components/dialogs/InverterChargerModeDialog.qml
     components/dialogs/InverterChargerEssModeDialog.qml
     components/dialogs/ModalDialog.qml

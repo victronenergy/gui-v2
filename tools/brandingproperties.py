@@ -4,14 +4,16 @@
 # See LICENSE.txt for license information.
 #
 # Generates two things from the Q_PROPERTY declarations in src/branding/branding.h, the property
-# reference in src/branding/branding.cpp, and the module version in cmake/ModuleBranding.cmake:
-#  - tools/branding-properties.json, the Branding property list that gui-v2-plugin-compiler.py uses
-#    to work out a plugin's requiredBrandingVersion. It is also the
-#    checked-in record of the Victron.Branding API: plugins can only set properties, so the list of
-#    property names, types and versions is the whole API. This script will not remove a property
-#    from it, or change one's type or version, unless the major version goes up (see
-#    --allow-breaking-changes). Once a gui-v2 release tag (vX.Y.Z) contains the list, a property
-#    that tag does not have must belong to a newer module version than the one that was released.
+# reference in src/branding/branding.cpp, the module version in cmake/ModuleBranding.cmake, and
+# the types recorded in BRANDING_TYPES:
+#  - tools/branding-properties.json, the Branding property list that
+#    gui-v2-branding-plugin-compiler.py uses to work out a plugin's requiredBrandingVersion.
+#    It is also the checked-in record of the Victron.Branding API: the property names, types and
+#    versions, and the version that added each type other than Branding. This script will not
+#    remove a property from it, or change one's type or version, unless the major version goes up
+#    (see --allow-breaking-changes). Once a gui-v2 release tag (vX.Y.Z) contains the list, a
+#    property that tag does not have must belong to a newer module version than the one that was
+#    released.
 #  - the property reference in .github/branding-plugins.md, between the BEGIN and END lines below.
 #    Each entry is the matching entry in branding.cpp, plus Victron's value of each Branding color,
 #    read from VictronBranding.qml.
@@ -65,6 +67,13 @@ DOCS_TYPE_NAMES = {
     'int': 'whole number',
     'real': 'number',
 }
+
+# Types in Victron.Branding other than Branding, and the version that added each one.
+# A later Branding property must not raise a plugin that only uses the type to that property's
+# version. Branding itself is the root object of a Branding file, not an entry here.
+BRANDING_TYPES = (
+    {'name': 'Installer', 'since': '1.1'},
+)
 
 PROPERTY_RE = re.compile(r'Q_PROPERTY\(\s*([\w:<>]+)\s+(\w+)\s(.*)\)\s*$')
 REVISION_RE = re.compile(r'\bREVISION\b\s*(\(\s*(\d+)\s*,\s*(\d+)\s*\))?')
@@ -261,9 +270,42 @@ def generate_json(module_version, properties):
     return json.dumps({
         'module': 'Victron.Branding',
         'version': '%d.%d' % module_version,
+        'types': [{'name': entry['name'], 'since': entry['since']} for entry in BRANDING_TYPES],
         'properties': [{'name': prop['name'], 'type': prop['type'], 'since': '%d.%d' % prop['since']}
                        for prop in properties],
     }, indent=4) + '\n'
+
+
+def breaking_type_changes(old_list, module_version):
+    """Returns a message for each recorded type that old_list has and this script drops or reversions.
+
+    A plugin compiled against that type needs the version that added it. A new major version may
+    drop or change one. A list that has no types yet is the list from before types were recorded.
+    """
+    if not old_list or 'types' not in old_list:
+        return []
+    old_version = tuple(int(part) for part in old_list['version'].split('.'))
+    if module_version[0] > old_version[0]:
+        return []
+    messages = []
+    new_types = {entry['name']: entry['since'] for entry in BRANDING_TYPES}
+    for old in old_list['types']:
+        since = new_types.get(old['name'])
+        if since is None:
+            messages.append('type %s was removed or renamed' % old['name'])
+        elif since != old['since']:
+            messages.append('type %s changed version, from %s to %s' % (old['name'], old['since'], since))
+    return messages
+
+
+def new_types_without_current_version(old_list, module_version):
+    """Returns a message for each type this script records that old_list does not have, whose
+    version is not the module version."""
+    old_names = {entry['name'] for entry in old_list.get('types', [])} if old_list else set()
+    expected = '%d.%d' % module_version
+    return ['type %s is new, so its since must be %s: the current module version' % (entry['name'], expected)
+            for entry in BRANDING_TYPES
+            if entry['name'] not in old_names and entry['since'] != expected]
 
 
 def breaking_changes(old_list, module_version, properties):
@@ -447,7 +489,9 @@ def main():
 
     current_list = read_text(args.output)
     old_list = json.loads(current_list) if current_list is not None else None
-    breaking = [] if args.allow_breaking_changes else breaking_changes(old_list, module_version, properties)
+    breaking = [] if args.allow_breaking_changes else (
+        breaking_changes(old_list, module_version, properties)
+        + breaking_type_changes(old_list, module_version))
     if breaking:
         print('%s breaks the Victron.Branding API in %s:' % (args.header, args.output))
         for message in breaking:
@@ -455,7 +499,8 @@ def main():
         print('Plugins built for Victron.Branding %s may set these properties. Keep them as they were, or '
               'increase VICTRON_BRANDING_VERSION_MAJOR in %s. If no released GUI has the property, run '
               'this script with --allow-breaking-changes.' % (old_list['version'], args.cmake_file))
-    unversioned = new_properties_without_revision(old_list, module_version, properties)
+    unversioned = (new_properties_without_revision(old_list, module_version, properties)
+                   + new_types_without_current_version(old_list, module_version))
     for message in unversioned:
         print('%s: %s' % (args.header, message))
     # Not skipped by --allow-breaking-changes: that flag is for a property no released GUI has.

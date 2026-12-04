@@ -52,6 +52,8 @@ Item { // Doesn't need to be a FocusScope, as we don't need key navigation in po
 		}
 
 		Label {
+			id: titleLabel
+
 			leftPadding: Theme.geometry_statusBar_horizontalMargin
 			rightPadding: Theme.geometry_statusBar_spacing
 			verticalAlignment: Text.AlignVCenter
@@ -87,7 +89,10 @@ Item { // Doesn't need to be a FocusScope, as we don't need key navigation in po
 
 			model: Global.mainView?.cardsLoader.quickAccessModel ?? null
 
-			visibleButtonCount: 3 // only show 3 buttons on portrait mode
+			maximumVisibleButtonCount: 3
+			widthForButtons: root.width
+					- (notificationButton.visible ? notificationButton.width : 0)
+					- titleLabel.leftPadding - titleLabel.rightPadding
 			collapseHiddenButtons: true // preserve icon functionality
 
 			// Expand clickable area on right and bottom edges.

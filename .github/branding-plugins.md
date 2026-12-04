@@ -1,11 +1,12 @@
 # Custom branding plugins
 
-A custom branding plugin lets an OEM change the GUI's colors, fonts, and start-up logos, without changing gui-v2. It is a gui-v2 plugin whose integration is one file, `Branding.qml`, which declares a `Branding` object from the `Victron.Branding` module.
+A custom branding plugin lets an OEM change the GUI's colors, fonts, and start-up logos, without changing gui-v2. Its Branding integration is one file, `Branding.qml`, which declares a `Branding` object from the `Victron.Branding` module. That plugin may also have one Installer integration, and no other integrations. The compiler rejects a plugin that also has another integration, and gui-v2 does not enable one.
 
-This document is for OEM developers, and for AI agents that write or check a custom branding plugin for an OEM. It is complete on its own: you do not need to read gui-v2's internals. Two example plugins show the rules in practice:
+This document is for OEM developers, and for AI agents that write or check a custom branding plugin for an OEM. It is complete on its own: you do not need to read gui-v2's internals. These example plugins show the rules in practice:
 
 - `examples/BrandingMinimalExample`: the smallest custom branding plugin, one color.
 - `examples/BrandingExample`: backgrounds, a warning color, a slightly darker success green, the Light scheme's background factor, both logos, and the start-up gauge animation. Its README says what the result looks like on a device.
+- `examples/BrandingInstallerExample`: one Branding integration and one Installer integration, and nothing else.
 
 ## What custom branding changes, and what it does not
 
@@ -42,7 +43,7 @@ Custom branding does not change:
 
 To remove the custom branding, remove the link: `rm /data/apps/enabled/OemName`.
 
-A custom branding plugin must not have any other integration, such as a settings page. The compiler rejects `--branding` together with another integration option. Put other integrations in a separate plugin.
+A plugin with a Branding integration may also have one Installer integration, and no other integrations. Compile that pair with `--branding Branding.qml --installer Installer.qml`. gui-v2 does not enable a plugin that also has another integration. A plugin with neither may still combine the other integration types. The Installer rules are in [GUI plugins](gui-plugins.md#installer).
 
 ## Rules for Branding.qml
 
@@ -62,7 +63,7 @@ The compiler enforces the import rule and that name search. It does not check pr
 4. **Values the GUI accepts.** The compiler does not check these. The GUI does, when it loads the plugin.
    - Colors must be opaque. Write `"#RGB"`, `"#RRGGBB"`, or an SVG color name such as `"orange"`. The GUI ignores, and logs, a color that is not opaque, including `"transparent"`. QML's 8-digit form is `#AARRGGBB`, with the alpha first; CSS's `#RRGGBBAA` is not the same color.
    - File paths are relative to `Branding.qml`. Write `"logo.svg"`, not a `qrc:` or `file:` URL, not a leading `/`, and not `..`. Logos are `.svg` or `.png`. Font files are `.ttf` or `.otf`. Gauge animations are `.gif`. With `--branding`, the compiler packs every such file in the plugin directory and its subdirectories. It does not read the paths out of the file, so a file that is not in that directory is not packed.
-   - `font_family` and `quantity_font_family` must name a family that `font_files` in this same file registers. If not, the GUI ignores this plugin's custom branding and logs why.
+   - `font_family` and `quantity_font_family` must name a family that `font_files` in this same file registers. If not, gui-v2 ignores this plugin's custom branding and logs why. An Installer integration on that plugin still loads.
    - `light_mode_background_factor` must be more than 0 and at most 2. The GUI ignores a value outside that range, and logs it.
 5. **Do not touch gui-v2's own files.** Do not edit gui-v2's theme JSON files, and do not copy files over gui-v2's images. Custom branding is only what `Branding.qml` sets.
 
@@ -100,7 +101,7 @@ The GUI ignores, and logs, a `Branding.qml` that does not load. It also logs a w
 ## Fonts
 
 - List the font files in `font_files`, and name the family in `font_family`, the font for all text except quantities, and `quantity_font_family`, the font for numbers with their units.
-- The family must be one that a font file in this same file registers. Do not name a family that another plugin's file provides, or a font that is only installed on the device. If you do, the GUI ignores this plugin's custom branding and logs why.
+- The family must be one that a font file in this same file registers. Do not name a family that another plugin's file provides, or a font that is only installed on the device. If you do, gui-v2 ignores this plugin's custom branding and logs why. An Installer integration on that plugin still loads.
 - The font must have the letters of every language your product ships. For a language it does not have the letters for, the GUI uses its built-in font (Roboto) instead, and logs it. Languages that have their own font on the device, such as Chinese, Japanese, Arabic, and Thai, always keep it.
 - The quantity font is used for every language, and needs digits of equal width (tabular digits), or values jitter as they change.
 
@@ -118,7 +119,7 @@ Branding {
 
 ## One custom branding plugin
 
-Only one custom branding plugin is used. If more than one is enabled, the GUI uses the first one in the order it loads plugins, and does not enable the others. The GUI logs:
+Only one custom branding plugin is used. If more than one is enabled, gui-v2 uses the first one in the order it loads plugins, and does not enable the others. A later plugin that has a custom branding integration is not enabled, including an Installer integration on that plugin. gui-v2 logs:
 
 `Refusing to enable branding plugin <name> as a prior branding plugin is already enabled`
 
@@ -126,7 +127,7 @@ Plugins are loaded in directory-path order, and by file name within a directory.
 
 A property the active plugin does not set keeps Victron's value. The exceptions are the background factor, `color_background_secondary` and `color_background_page`, which follow `color_background_primary` as described in [Colors](#colors). A font family is not shared: the plugin that names it must also list the font file. Another plugin's file does not count.
 
-If a Branding file cannot be loaded, that plugin is not the active custom branding plugin, and the next custom branding plugin can be used. A plugin should have one custom branding integration. If it has more than one, only the first that loads is used.
+If a Branding file cannot be loaded, that plugin is not the active custom branding plugin. An Installer integration on that plugin still loads, and the next custom branding plugin can be used. A plugin should have one custom branding integration. If it has more than one, only the first that loads is used.
 
 ## Checking your work
 
@@ -148,18 +149,19 @@ This is the loop to follow, by hand or as an agent:
 
 `Victron.Branding` has its own version, `major.minor`, separate from gui-v2's version and from the other plugin modules.
 
-- **Minor versions add properties.** The property reference says which version added each property ("Added in").
-- **The required version.** The compiler writes `requiredBrandingVersion` into the plugin's JSON file: the lowest `Victron.Branding` version that has every property it can see. It sees a property only when that property is written on its own line, as `name: value`, with nothing before the name except spaces or tabs. A plugin that sets only properties from 1.0 needs 1.0, even if the compiler was built for a newer version, so it still runs on older GX devices. A property set in any other way is not counted. If that property is newer than the version written here, an older GUI fails to load the file, instead of logging the version it needs.
-- **What the GUI does with it.** If the GUI's `Victron.Branding` has a different major version, or an older minor version, than `requiredBrandingVersion`, the GUI ignores the plugin's custom branding integration and logs why, for example `Ignoring the branding integration in plugin OemName - it needs Victron.Branding 1.2, but this GUI only has 1.1`. A plugin without `requiredBrandingVersion` is not checked.
+- **Minor versions add properties and types.** The property reference says which version added each property ("Added in"). `Installer` was added in 1.1.
+- **The required version.** The compiler writes `requiredBrandingVersion` into the plugin's JSON file: the lowest `Victron.Branding` version that has every property it can see, and, if the plugin has an Installer file, the version that added `Installer`. It sees a property only when that property is written on its own line, as `name: value`, with nothing before the name except spaces or tabs. A plugin that sets only properties from 1.0, and has no Installer file, needs 1.0, even if the compiler was built for a newer version, so it still runs on older GX devices. An Installer file needs 1.1 even when it sets no Branding property. A property set in any other way is not counted. If that property is newer than the version written here, an older gui-v2 fails to load the file, instead of logging the version it needs.
+- **What gui-v2 does with it.** If gui-v2's `Victron.Branding` has a different major version, or an older minor version, than `requiredBrandingVersion`, gui-v2 ignores that plugin's Branding integration and its Installer integration. It logs why, for example `Ignoring the branding integration in plugin OemName - it needs Victron.Branding 1.2, but this GUI only has 1.1` and `Ignoring the installer integration in plugin OemName - it needs Victron.Branding 1.2, but this GUI only has 1.1`. A plugin left with no integrations is not enabled. A plugin without `requiredBrandingVersion` is not checked.
 - **Deprecation.** A property that is to be removed is first marked as deprecated in the property reference, and from then on the GUI logs a warning, once, when a plugin sets it. It is removed only in the next major version. No property is deprecated yet.
 - **Major versions** remove or change properties. When a new major version is announced, plugin authors must port their plugins to the new API.
 
 ## Changing Victron.Branding (gui-v2 contributors)
 
-- The `Branding` type is `src/branding/branding.h`. The module depends only on Qt: it must not include, import, or link any other Victron module.
+- The `Branding` type is `src/branding/branding.h`. The `Installer` type is `src/branding/Installer.qml`. The module depends only on Qt: it must not include, import, or link any other Victron module.
 - The module version is set in `cmake/ModuleBranding.cmake`.
 - To add a property: declare it in `branding.h`, on one line, with `REVISION(major, minor)` set to the new version, and add its entry to the property reference in `src/branding/branding.cpp` (what it sets, then `If not set:`); raise the minor version in `cmake/ModuleBranding.cmake`; then run `python3 tools/brandingproperties.py`. That regenerates `tools/branding-properties.json`, which the compiler uses, and the property reference below. The `tst_brandingproperties` test fails if either is out of date.
-- `tools/branding-properties.json` is also the checked-in record of the `Victron.Branding` API: plugins can only set properties, so the property names, types and versions are the whole API. `tools/brandingproperties.py` refuses to remove a property from it, or to change a property's type or version, unless the major version has gone up. It also refuses a new property whose `REVISION` is not the current module version. Only for a property that no released GUI has, `--allow-breaking-changes` lets you remove or change it.
+- To add a type: add the QML file to the module, raise the minor version, and record the type and that version in `BRANDING_TYPES` in `tools/brandingproperties.py`. A later Branding property does not raise a plugin that only uses that type.
+- `tools/branding-properties.json` is the checked-in record of the `Victron.Branding` API: the property names, types and versions, and the version that added each type other than `Branding`. `tools/brandingproperties.py` refuses to remove a property or a recorded type, or to change a property's type or version or a type's version, unless the major version has gone up. It also refuses a new property whose `REVISION` is not the current module version, and a new recorded type whose `since` is not that version. Only for an entry that no released GUI has, `--allow-breaking-changes` lets you remove or change it.
 - Once a gui-v2 release tag (`vX.Y.Z`) contains that file, the same script reads the latest such tag merged into HEAD. A property that tag does not have must belong to a newer module version than the one in the tag: raise the minor version and set `REVISION` to it. Until the first release that includes `Victron.Branding`, there is no released list to compare with, so properties added before that release stay at 1.0. The check needs those tags; a shallow clone fails it instead of skipping it. `--allow-breaking-changes` does not bypass it.
 - Removing or changing a property needs a new major version. See [Versioning](#versioning).
 

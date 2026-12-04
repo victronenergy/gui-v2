@@ -13,9 +13,15 @@ deploy instructions.
 | 3    | **NavigationPage**         | Main navigation bar, at a named location (default: `BeforeNotifications`). The location name is the last compiler argument; an integer is an error. | `NavigationExample/`                 |
 | 4    | **QuickAccessPane**        | Status bar icon that opens a full pane overlay       | `QuickAccessExample/`                |
 | 5    | **QuickAccessPaneCard**    | Card injected into the Controls or Switches pane     | `CardExample/`                       |
+| 7    | **Installer**              | Left-most status-bar icon that opens a dialog        | `InstallerExample/`                  |
 
-A single plugin can combine multiple integration types (e.g. a settings
-page and a navigation page in one JSON file).
+A plugin with neither a Branding integration nor an Installer
+integration can combine the other integration types, such as a settings
+page and a navigation page, in one JSON file. A plugin with a Branding
+integration or an Installer integration may contain only one of each
+of those, and no other integrations. The compiler rejects a plugin that
+also passes another integration option, and gui-v2 does not enable a
+plugin that also has another integration type.
 
 ## Building Plugins
 
@@ -89,7 +95,11 @@ the built-in ESS, EVCS, and inverter cards.
 
 ### FullApiExample
 
-Uses every type in `Victron.GuiPlugins`. See its README.txt.
+Uses the page types in `Victron.GuiPlugins`. It does not use `Installer`. See its README.txt.
+
+### InstallerExample (Type 7)
+
+A status-bar icon that opens a dialog with a logo, a company name, contact details and a QR code. See its README.txt.
 
 ### BrandingExample
 
@@ -99,3 +109,7 @@ A custom branding plugin. The rules are in `.github/branding-plugins.md`.
 
 The smallest custom branding plugin. The rules are in
 `.github/branding-plugins.md`.
+
+### BrandingInstallerExample
+
+One Branding integration and one Installer integration, and nothing else. The Branding file sets `color_brand`. The Installer file sets `icon`, `logo` and `title`. See its README.txt.
