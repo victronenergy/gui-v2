@@ -316,163 +316,217 @@ Page {
 	}
 
 	GradientListView {
-		model: VisibleItemModel {
-			ListTextField {
+		model: ListItemComponentModel {
+			ListItemComponent {
 				id: _backupNameInput
-				//% "Backup name"
-				text: qsTrId("backup_name")
 				preferredVisible: _backupRestoreAction.value != VenusOS.VeBusDevice_Backup_Restore_Action_Backup
 						&& !_backupButton.backupFileName
-				interactive: _backupRestoreAction.value == VenusOS.VeBusDevice_Backup_Restore_Action_None
-				//% "Enter backup name"
-				placeholderText: qsTrId("vebus_backup_backup_name")
-				validateInput: function() {
-					if (secondaryText.trim() === "") {
-						//% "File name cannot be empty"
-						return Utils.validationResult(VenusOS.InputValidation_Result_Error, qsTrId("backup_name_empty"))
-					} else if (!secondaryText.match(/^[\w\-\.]+$/)) {
-						// check for invalid characters in the name
-						// [\w\-\.]: allows word characters (a-z, A-Z, 0-9, and _), dash -, and dot .
-						//% "Invalid file name. Avoid using special characters"
-						return Utils.validationResult(VenusOS.InputValidation_Result_Error, qsTrId("backup_name_invalid"))
-					} else {
-						return Utils.validationResult(VenusOS.InputValidation_Result_OK)
+
+				ListTextField {
+					//% "Backup name"
+					text: qsTrId("backup_name")
+					interactive: _backupRestoreAction.value == VenusOS.VeBusDevice_Backup_Restore_Action_None
+					//% "Enter backup name"
+					placeholderText: qsTrId("vebus_backup_backup_name")
+					validateInput: function() {
+						if (secondaryText.trim() === "") {
+							//% "File name cannot be empty"
+							return Utils.validationResult(VenusOS.InputValidation_Result_Error, qsTrId("backup_name_empty"))
+						} else if (!secondaryText.match(/^[\w\-\.]+$/)) {
+							// check for invalid characters in the name
+							// [\w\-\.]: allows word characters (a-z, A-Z, 0-9, and _), dash -, and dot .
+							//% "Invalid file name. Avoid using special characters"
+							return Utils.validationResult(VenusOS.InputValidation_Result_Error, qsTrId("backup_name_invalid"))
+						} else {
+							return Utils.validationResult(VenusOS.InputValidation_Result_OK)
+						}
+					}
+					saveInput: function() {
+						_backupButton.backupFileName = secondaryText
+						secondaryText = ""
 					}
 				}
-				saveInput: function() {
-					_backupButton.backupFileName = secondaryText
-					secondaryText = ""
-				}
 			}
-			ListButton {
+
+			ListItemComponent {
 				id: _backupButton
 				property string backupFileName
-				//% "Backup - %1"
-				text: qsTrId("vebus_backup_with_name").arg(backupFileName || _backupRestoreFile.value || "")
-				secondaryText: (
-					(_backupRestoreAction.value != VenusOS.VeBusDevice_Backup_Restore_Action_Backup) ? CommonWords.start_action
-					//% "Backing up..."
-					: qsTrId("vebus_backup_backing_up") + (_backupRestoreInfo.valid? " " + get_mk2vsc_state(_backupRestoreInfo.value): "")
-				)
-				interactive: _backupRestoreAction.value == VenusOS.VeBusDevice_Backup_Restore_Action_None
-				preferredVisible: !_backupNameInput.visible
-				onClicked: {
-					_backupRestoreFile.setValue(backupFileName)
-					_backupRestoreAction.setValue(VenusOS.VeBusDevice_Backup_Restore_Action_Backup)
-					backupFileName = ""
+				preferredVisible: !_backupNameInput.effectiveVisible
+
+				ListButton {
+					//% "Backup - %1"
+					text: qsTrId("vebus_backup_with_name").arg(_backupButton.backupFileName || _backupRestoreFile.value || "")
+					secondaryText: (
+						(_backupRestoreAction.value != VenusOS.VeBusDevice_Backup_Restore_Action_Backup) ? CommonWords.start_action
+						//% "Backing up..."
+						: qsTrId("vebus_backup_backing_up") + (_backupRestoreInfo.valid? " " + get_mk2vsc_state(_backupRestoreInfo.value): "")
+					)
+					interactive: _backupRestoreAction.value == VenusOS.VeBusDevice_Backup_Restore_Action_None
+					onClicked: {
+						_backupRestoreFile.setValue(_backupButton.backupFileName)
+						_backupRestoreAction.setValue(VenusOS.VeBusDevice_Backup_Restore_Action_Backup)
+						_backupButton.backupFileName = ""
+					}
 				}
 			}
-			ListRadioButtonGroup {
+
+			ListItemComponent {
 				id: _restoreOptionsList
-				//% "Restore"
-				text: qsTrId("vebus_backup_restore")
-				optionModel: _availableBackupsModel
-				//% "Select backup file to restore"
-				secondaryText: qsTrId("vebus_backup_select_backup_file_to_restore")
-				updateDataOnClick: false
-				popDestination: root
 				preferredVisible: _backupRestoreAction.value != VenusOS.VeBusDevice_Backup_Restore_Action_Restore
 						&& !_restoreButton.fileToRestore
-				interactive: _backupRestoreAction.value == VenusOS.VeBusDevice_Backup_Restore_Action_None
-				onOptionClicked: function(index) {
-					_restoreButton.fileNameToRestore = _availableBackupsModel.get(index).display
-					_restoreButton.fileToRestore = _availableBackupsModel.get(index).value
+
+				ListNavigation {
+					//% "Restore"
+					text: qsTrId("vebus_backup_restore")
+					//% "Select backup file to restore"
+					secondaryText: qsTrId("vebus_backup_select_backup_file_to_restore")
+					interactive: _backupRestoreAction.value == VenusOS.VeBusDevice_Backup_Restore_Action_None
+					onClicked: {
+						Global.pageManager.pushPage(restoreListComponent, { title: text })
+					}
 				}
 			}
-			ListButton {
+
+			ListItemComponent {
 				id: _restoreButton
 				property string fileToRestore
 				property string fileNameToRestore
-				//% "Restore - %1"
-				text: qsTrId("vebus_backup_restore_name").arg(fileNameToRestore || _backupRestoreFile.value || "")
-				secondaryText: (
-					(_backupRestoreAction.value != VenusOS.VeBusDevice_Backup_Restore_Action_Restore) ? CommonWords.start_action
-					//% "Restoring..."
-					: qsTrId("vebus_backup_restoring") + (_backupRestoreInfo.valid? " " + get_mk2vsc_state(_backupRestoreInfo.value): "")
-				)
-				interactive: _backupRestoreAction.value == VenusOS.VeBusDevice_Backup_Restore_Action_None
 				preferredVisible: !_restoreOptionsList.preferredVisible
-				onClicked: {
-					_backupRestoreFile.setValue(fileToRestore)
-					_backupRestoreAction.setValue(VenusOS.VeBusDevice_Backup_Restore_Action_Restore)
-					fileToRestore = ""
+
+				ListButton {
+					//% "Restore - %1"
+					text: qsTrId("vebus_backup_restore_name").arg(_restoreButton.fileNameToRestore || _backupRestoreFile.value || "")
+					secondaryText: (
+						(_backupRestoreAction.value != VenusOS.VeBusDevice_Backup_Restore_Action_Restore) ? CommonWords.start_action
+						//% "Restoring..."
+						: qsTrId("vebus_backup_restoring") + (_backupRestoreInfo.valid? " " + get_mk2vsc_state(_backupRestoreInfo.value): "")
+					)
+					interactive: _backupRestoreAction.value == VenusOS.VeBusDevice_Backup_Restore_Action_None
+					onClicked: {
+						_backupRestoreFile.setValue(_restoreButton.fileToRestore)
+						_backupRestoreAction.setValue(VenusOS.VeBusDevice_Backup_Restore_Action_Restore)
+						_restoreButton.fileToRestore = ""
+					}
 				}
 			}
-			ListRadioButtonGroup {
+
+			ListItemComponent {
 				id: _deleteOptionsList
-				//% "Delete backup"
-				text: qsTrId("vebus_backup_delete_backup")
-				optionModel: _mergedBackupsModel
-				//% "Select backup file to delete"
-				secondaryText: qsTrId("vebus_backup_select_backup_file_to_delete")
-				updateDataOnClick: false
-				popDestination: root
 				preferredVisible: _backupRestoreAction.value != VenusOS.VeBusDevice_Backup_Restore_Action_Delete
 						&& !_deleteButton.fileToDelete
-				interactive: _backupRestoreAction.value == VenusOS.VeBusDevice_Backup_Restore_Action_None
-				onOptionClicked: function(index) {
-					_deleteButton.fileNameToDelete = _mergedBackupsModel.get(index).display
-					_deleteButton.fileToDelete = _mergedBackupsModel.get(index).value
+
+				ListNavigation {
+					//% "Delete backup"
+					text: qsTrId("vebus_backup_delete_backup")
+					//% "Select backup file to delete"
+					secondaryText: qsTrId("vebus_backup_select_backup_file_to_delete")
+					interactive: _backupRestoreAction.value == VenusOS.VeBusDevice_Backup_Restore_Action_None
+					onClicked: {
+						Global.pageManager.pushPage(deleteListComponent, { title: text })
+					}
 				}
 			}
-			ListButton {
+
+			ListItemComponent {
 				id: _deleteButton
+
 				property string fileToDelete
 				property string fileNameToDelete
-				//% "Delete - %1"
-				text: qsTrId("vebus_backup_delete_named_backup").arg(fileNameToDelete || _backupRestoreFile.value || "")
-				secondaryText: (
-					//% "Delete"
-					(_backupRestoreAction.value != VenusOS.VeBusDevice_Backup_Restore_Action_Delete)? qsTrId("vebus_backup_delete")
-					//% "Deleting..."
-					: qsTrId("vebus_backup_deleting") + (_backupRestoreInfo.valid? " " + get_mk2vsc_state(_backupRestoreInfo.value): "")
-				)
-				interactive: _backupRestoreAction.value == VenusOS.VeBusDevice_Backup_Restore_Action_None
 				preferredVisible: !_deleteOptionsList.preferredVisible
-				onClicked: {
-					_backupRestoreFile.setValue(fileToDelete)
-					_backupRestoreAction.setValue(VenusOS.VeBusDevice_Backup_Restore_Action_Delete)
-					fileToDelete = ""
+
+				ListButton {
+					//% "Delete - %1"
+					text: qsTrId("vebus_backup_delete_named_backup").arg(_deleteButton.fileNameToDelete || _backupRestoreFile.value || "")
+					secondaryText: (
+						//% "Delete"
+						(_backupRestoreAction.value != VenusOS.VeBusDevice_Backup_Restore_Action_Delete)? qsTrId("vebus_backup_delete")
+						//% "Deleting..."
+						: qsTrId("vebus_backup_deleting") + (_backupRestoreInfo.valid? " " + get_mk2vsc_state(_backupRestoreInfo.value): "")
+					)
+					interactive: _backupRestoreAction.value == VenusOS.VeBusDevice_Backup_Restore_Action_None
+					onClicked: {
+						_backupRestoreFile.setValue(_deleteButton.fileToDelete)
+						_backupRestoreAction.setValue(VenusOS.VeBusDevice_Backup_Restore_Action_Delete)
+						_deleteButton.fileToDelete = ""
+					}
 				}
 			}
-			ListButton {
-				id: _cancelButton
-				//% "Cancel actions"
-				text: qsTrId("vebus_backup_cancel_actions")
-				secondaryText: CommonWords.cancel
-				interactive: _backupRestoreAction.value == VenusOS.VeBusDevice_Backup_Restore_Action_None
+
+			ListItemComponent {
 				preferredVisible: _backupRestoreAction.value == VenusOS.VeBusDevice_Backup_Restore_Action_None && (!_deleteOptionsList.preferredVisible  ||
-								  !_restoreOptionsList.preferredVisible || !_backupNameInput.preferredVisible)
-				onClicked: {
-					resetPageToInitialState()
-				}
-			}
-			ListTextField {
-				//% "VE.Bus settings access password"
-				text: qsTrId("vebus_settings_access_password")
-				preferredVisible: _backupRestorePasswordUserInputPending.value === 1
-				//% "Enter VE.Bus password for access level %1"
-				placeholderText: qsTrId("vebus_settings_enter_password").arg(_backupRestorePasswordAccessLevel.value)
-				saveInput: function() {
-					_backupRestorePasswordInput.setValue(secondaryText)
-					secondaryText = ""
-				}
-			}
-			ListButton {
-				id: _passwordEntryCancelButton
-				//% "Cancel password entry"
-				text: qsTrId("vebus_backup_cancel_password_entry")
-				secondaryText: CommonWords.cancel
-				preferredVisible: _backupRestorePasswordUserInputPending.value === 1
-				onClicked: {
-					_backupRestoreCancelUserInput.setValue(1)
+						!_restoreOptionsList.preferredVisible || !_backupNameInput.preferredVisible)
+
+				ListButton {
+					//% "Cancel actions"
+					text: qsTrId("vebus_backup_cancel_actions")
+					secondaryText: CommonWords.cancel
+					interactive: _backupRestoreAction.value == VenusOS.VeBusDevice_Backup_Restore_Action_None
+					onClicked: {
+						resetPageToInitialState()
+					}
 				}
 			}
 
+			ListItemComponent {
+				preferredVisible: _backupRestorePasswordUserInputPending.value === 1
 
-			PrimaryListLabel {
-				//% "Note: Backup files are VE.Bus firmware version specific and can only be used to restore settings on products with matching firmware versions"
-				text: qsTrId("vebus_backup_firmware_version_specific_message")
+				ListTextField {
+					//% "VE.Bus settings access password"
+					text: qsTrId("vebus_settings_access_password")
+					//% "Enter VE.Bus password for access level %1"
+					placeholderText: qsTrId("vebus_settings_enter_password").arg(_backupRestorePasswordAccessLevel.value)
+					saveInput: function() {
+						_backupRestorePasswordInput.setValue(secondaryText)
+						secondaryText = ""
+					}
+				}
+			}
+
+			ListItemComponent {
+				preferredVisible: _backupRestorePasswordUserInputPending.value === 1
+
+				ListButton {
+					id: _passwordEntryCancelButton
+					//% "Cancel password entry"
+					text: qsTrId("vebus_backup_cancel_password_entry")
+					secondaryText: CommonWords.cancel
+					onClicked: {
+						_backupRestoreCancelUserInput.setValue(1)
+					}
+				}
+			}
+
+			ListItemComponent {
+				PrimaryListLabel {
+					//% "Note: Backup files are VE.Bus firmware version specific and can only be used to restore settings on products with matching firmware versions"
+					text: qsTrId("vebus_backup_firmware_version_specific_message")
+				}
+			}
+		}
+	}
+
+	Component {
+		id: restoreListComponent
+
+		RadioButtonListPage {
+			currentIndex: -1
+			optionModel: _availableBackupsModel
+			onOptionClicked: (index, value) => {
+				_restoreButton.fileNameToRestore = _availableBackupsModel.get(index).display
+				_restoreButton.fileToRestore = _availableBackupsModel.get(index).value
+			}
+		}
+	}
+
+	Component {
+		id: deleteListComponent
+
+		RadioButtonListPage {
+			currentIndex: -1
+			optionModel: _mergedBackupsModel
+			onOptionClicked: (index, value) => {
+				_deleteButton.fileNameToDelete = _mergedBackupsModel.get(index).display
+				_deleteButton.fileToDelete = _mergedBackupsModel.get(index).value
 			}
 		}
 	}

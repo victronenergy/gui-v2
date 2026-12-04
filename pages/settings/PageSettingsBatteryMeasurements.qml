@@ -81,29 +81,39 @@ Page {
 
 				Page {
 					GradientListView {
-						model: VisibleItemModel {
-							ListText {
-								text: root._visibleText
-								//% "Active battery monitor"
-								secondaryText: qsTrId("settings_batteries_active_battery_monitor")
+						model: ListItemComponentModel {
+							ListItemComponent {
 								preferredVisible: batteryMenuItem.activeBattery
+
+								ListText {
+									text: root._visibleText
+									//% "Active battery monitor"
+									secondaryText: qsTrId("settings_batteries_active_battery_monitor")
+								}
 							}
 
-							ListSwitch {
-								text: root._visibleText
+							ListItemComponent {
 								preferredVisible: !batteryMenuItem.activeBattery
-								dataItem.uid: batteryEnabled.uid
-								writeAccessLevel: VenusOS.User_AccessType_User
+
+								ListSwitch {
+									text: root._visibleText
+									dataItem.uid: batteryEnabled.uid
+									writeAccessLevel: VenusOS.User_AccessType_User
+								}
 							}
 
-							ListTextField {
-								//% "Name"
-								text: qsTrId("settings_batteries_name")
-								//% "Enter name"
-								placeholderText: qsTrId("settings_batteries_enter_name")
-								dataItem.uid: Services.settings.serviceUid + "/Settings/SystemSetup/Batteries/Configuration/" + batteryMenuItem.configId + "/Name"
+							ListItemComponent {
+								dataItem: VeQuickItem { uid: Services.settings.serviceUid + "/Settings/SystemSetup/Batteries/Configuration/" + batteryMenuItem.configId + "/Name" }
 								preferredVisible: dataItem.valid
-								maximumLength: 32
+
+								ListTextField {
+									//% "Name"
+									text: qsTrId("settings_batteries_name")
+									//% "Enter name"
+									placeholderText: qsTrId("settings_batteries_enter_name")
+									dataItem: listItemComponent.dataItem
+									maximumLength: 32
+								}
 							}
 						}
 					}

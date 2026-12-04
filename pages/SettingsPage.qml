@@ -79,7 +79,10 @@ SwipeViewPage {
 		id: settingsListView
 
 		clip: true
-		model: VisibleItemModel {
+
+		// Use ObjectModel instead of ListItemComponentModel so that all items are always
+		// available, to allow the "Connectivity" item to be activated from goToConnectivityPage().
+		model: ObjectModel {
 			MainListNavigation {
 				text: CommonWords.devices
 				//% "All connected devices"

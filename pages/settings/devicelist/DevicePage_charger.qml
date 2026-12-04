@@ -12,110 +12,138 @@ import Victron.VenusOS
 DevicePage {
 	id: root
 
-	settingsModel: VisibleItemModel {
-		ListSwitch {
-			text: CommonWords.switch_mode
-			dataItem.uid: root.serviceUid + "/Mode"
-			valueTrue: 1
-			valueFalse: 4
+	settingsModel: ListItemComponentModel {
+		ListItemComponent {
+			dataItem: VeQuickItem { uid: root.serviceUid + "/Mode" }
 			preferredVisible: dataItem.valid
-			writeAccessLevel: VenusOS.User_AccessType_User
-		}
 
-		ListText {
-			text: CommonWords.state
-			secondaryText: VenusOS.system_stateToText(dataItem.value)
-			dataItem.uid: root.serviceUid + "/State"
-		}
-
-		ListSpinBox {
-			text: CommonWords.input_current_limit
-			writeAccessLevel: VenusOS.User_AccessType_User
-			preferredVisible: dataItem.valid
-			dataItem.uid: root.serviceUid + "/Ac/In/CurrentLimit"
-			suffix: Units.defaultUnitString(VenusOS.Units_Amp)
-			stepSize: 0.1
-			decimals: 1
-		}
-
-		SettingsColumn {
-			width: parent ? parent.width : 0
-			preferredVisible: outputRepeater.count > 0
-
-			VeQuickItem {
-				id: nrOfOutputs
-				uid: root.serviceUid + "/NrOfOutputs"
+			ListSwitch {
+				text: CommonWords.switch_mode
+				valueTrue: 1
+				valueFalse: 4
+				writeAccessLevel: VenusOS.User_AccessType_User
+				dataItem: listItemComponent.dataItem
 			}
+		}
 
-			Repeater {
-				id: outputRepeater
-				model: nrOfOutputs.value || 1
-				delegate: ListQuantityGroup {
-					id: phaseDelegate
+		ListItemComponent {
+			ListText {
+				text: CommonWords.state
+				secondaryText: VenusOS.system_stateToText(dataItem.value)
+				dataItem.uid: root.serviceUid + "/State"
+			}
+		}
 
-					required property int index
-					readonly property string bindPrefix: `${root.serviceUid}/Dc/${index}`
+		ListItemComponent {
+			dataItem: VeQuickItem { uid: root.serviceUid + "/Ac/In/CurrentLimit" }
+			preferredVisible: dataItem.valid
 
-					//: %1 = battery number
-					//% "Battery %1"
-					text: qsTrId("settings_accharger_battery").arg(index + 1)
-					model: QuantityObjectModel {
-						QuantityObject { object: dcVoltage; unit: VenusOS.Units_Volt_DC }
-						QuantityObject { object: dcCurrent; unit: VenusOS.Units_Amp }
-					}
+			ListSpinBox {
+				text: CommonWords.input_current_limit
+				writeAccessLevel: VenusOS.User_AccessType_User
+				suffix: Units.defaultUnitString(VenusOS.Units_Amp)
+				stepSize: 0.1
+				decimals: 1
+				dataItem: listItemComponent.dataItem
+			}
+		}
 
-					VeQuickItem {
-						id: dcVoltage
-						uid: phaseDelegate.bindPrefix + "/Voltage"
-					}
+		ListItemComponent {
+			SettingsColumn {
+				width: parent ? parent.width : 0
 
-					VeQuickItem {
-						id: dcCurrent
-						uid: phaseDelegate.bindPrefix + "/Current"
+				Repeater {
+					model: nrOfOutputs.value || 1
+					delegate: ListQuantityGroup {
+						id: phaseDelegate
+
+						required property int index
+						readonly property string bindPrefix: `${root.serviceUid}/Dc/${index}`
+
+						//: %1 = battery number
+						//% "Battery %1"
+						text: qsTrId("settings_accharger_battery").arg(index + 1)
+						model: QuantityObjectModel {
+							QuantityObject { object: dcVoltage; unit: VenusOS.Units_Volt_DC }
+							QuantityObject { object: dcCurrent; unit: VenusOS.Units_Amp }
+						}
+
+						VeQuickItem {
+							id: dcVoltage
+							uid: phaseDelegate.bindPrefix + "/Voltage"
+						}
+
+						VeQuickItem {
+							id: dcCurrent
+							uid: phaseDelegate.bindPrefix + "/Current"
+						}
 					}
 				}
 			}
 		}
 
-		ListTemperature {
-			text: CommonWords.battery_temperature
-			dataItem.uid: root.serviceUid + "/Dc/0/Temperature"
+		ListItemComponent {
+			dataItem: VeQuickItem { uid: root.serviceUid + "/Dc/0/Temperature" }
 			preferredVisible: dataItem.valid
+
+			ListTemperature {
+				text: CommonWords.battery_temperature
+				dataItem: listItemComponent.dataItem
+			}
 		}
 
-		ListQuantity {
-			//% "AC current"
-			text: qsTrId("settings_accharger_current")
-			unit: VenusOS.Units_Amp
-			dataItem.uid: root.serviceUid + "/Ac/In/L1/I"
+		ListItemComponent {
+			dataItem: VeQuickItem { uid: root.serviceUid + "/Ac/In/L1/I" }
 			preferredVisible: dataItem.valid
+
+			ListQuantity {
+				//% "AC current"
+				text: qsTrId("settings_accharger_current")
+				unit: VenusOS.Units_Amp
+				dataItem: listItemComponent.dataItem
+			}
 		}
 
-		ListAlarm {
-			//% "Low battery voltage alarm"
-			text: qsTrId("settings_accharger_low_battery_voltage_alarm")
-			dataItem.uid: root.serviceUid + "/Alarms/LowVoltage"
+		ListItemComponent {
+			dataItem: VeQuickItem { uid: root.serviceUid + "/Alarms/LowVoltage" }
 			preferredVisible: dataItem.valid
+
+			ListAlarm {
+				//% "Low battery voltage alarm"
+				text: qsTrId("settings_accharger_low_battery_voltage_alarm")
+				dataItem: listItemComponent.dataItem
+			}
 		}
 
-		ListAlarm {
-			id: highBatteryAlarm
-
-			//% "High battery voltage alarm"
-			text: qsTrId("settings_accharger_high_battery_voltage_alarm")
-			dataItem.uid: root.serviceUid + "/Alarms/HighVoltage"
+		ListItemComponent {
+			dataItem: VeQuickItem { uid: root.serviceUid + "/Alarms/HighVoltage" }
 			preferredVisible: dataItem.valid
+
+			ListAlarm {
+				//% "High battery voltage alarm"
+				text: qsTrId("settings_accharger_high_battery_voltage_alarm")
+				dataItem: listItemComponent.dataItem
+			}
 		}
 
-		ListText {
-			text: CommonWords.error
-			dataItem.uid: root.serviceUid + "/ErrorCode"
-			secondaryText: dataItem.valid ? ChargerError.description(dataItem.value) : dataItem.invalidText
+		ListItemComponent {
+			ListText {
+				text: CommonWords.error
+				dataItem.uid: root.serviceUid + "/ErrorCode"
+				secondaryText: dataItem.valid ? ChargerError.description(dataItem.value) : dataItem.invalidText
+			}
 		}
 
 		// This is the master´s relay state
-		ListRelayState {
-			dataItem.uid: root.serviceUid + "/Relay/0/State"
+		ListItemComponent {
+			ListRelayState {
+				dataItem.uid: root.serviceUid + "/Relay/0/State"
+			}
 		}
+	}
+
+	VeQuickItem {
+		id: nrOfOutputs
+		uid: root.serviceUid + "/NrOfOutputs"
 	}
 }

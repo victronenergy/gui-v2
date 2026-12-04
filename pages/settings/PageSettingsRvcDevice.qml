@@ -10,7 +10,6 @@ Page {
 	id: root
 
 	property string bindPrefix
-
 	readonly property bool isLocalSender: manufacturer.value === 358 && vrmInstance.dataItem.valid
 
 	VeQuickItem {
@@ -19,55 +18,73 @@ Page {
 	}
 
 	GradientListView {
-		model: VisibleItemModel {
-
-			ListText {
-				text: CommonWords.model_name
-				dataItem.uid: root.bindPrefix + "/ModelName"
+		model: ListItemComponentModel {
+			ListItemComponent {
+				ListText {
+					text: CommonWords.model_name
+					dataItem.uid: root.bindPrefix + "/ModelName"
+				}
 			}
 
-			ListText {
-				text: CommonWords.manufacturer
-				dataItem.uid: root.bindPrefix + "/ManufacturerName"
+			ListItemComponent {
+				ListText {
+					text: CommonWords.manufacturer
+					dataItem.uid: root.bindPrefix + "/ManufacturerName"
+				}
 			}
 
-			ListText {
-				//% "Source address"
-				text: qsTrId("settings_rvc_source_address")
-				secondaryText: Utils.toHexFormat(dataItem.value)
-				dataItem.uid: root.bindPrefix + "/Nad"
+			ListItemComponent {
+				ListText {
+					//% "Source address"
+					text: qsTrId("settings_rvc_source_address")
+					secondaryText: Utils.toHexFormat(dataItem.value)
+					dataItem.uid: root.bindPrefix + "/Nad"
+				}
 			}
 
-			ListFirmwareVersion {
-				bindPrefix: root.bindPrefix
+			ListItemComponent {
+				ListFirmwareVersion {
+					bindPrefix: root.bindPrefix
+				}
 			}
 
-			ListText {
-				text: CommonWords.serial_number
-				dataItem.uid: root.bindPrefix + "/Serial"
+			ListItemComponent {
+				ListText {
+					text: CommonWords.serial_number
+					dataItem.uid: root.bindPrefix + "/Serial"
+				}
 			}
 
-			ListText {
-				text: CommonWords.unique_identity_number
-				dataItem.uid: root.bindPrefix + "/RvcUniqueNumber"
+			ListItemComponent {
+				ListText {
+					text: CommonWords.unique_identity_number
+					dataItem.uid: root.bindPrefix + "/RvcUniqueNumber"
+				}
 			}
 
-			ListText {
+			ListItemComponent {
 				id: vrmInstance
 
-				text: CommonWords.vrm_instance
-				dataItem.uid: root.bindPrefix + "/VrmInstance"
+				dataItem: VeQuickItem { uid: root.bindPrefix + "/VrmInstance" }
 				preferredVisible: root.isLocalSender
+
+				ListText {
+					text: CommonWords.vrm_instance
+					dataItem: listItemComponent.dataItem
+				}
 			}
 
-			ListNavigation {
-				//% "Configuration"
-				text: qsTrId("settings_rvc_configuration")
-				preferredVisible: root.isLocalSender && userHasWriteAccess
+			ListItemComponent {
+				preferredVisible: root.isLocalSender
+						&& Services.settings.canAccess(VenusOS.User_AccessType_Installer)
 
-				onClicked: {
-					Global.pageManager.pushPage("/pages/settings/PageSettingsRvcDeviceConfiguration.qml",
-						{ bindPrefix: root.bindPrefix, title: text })
+				ListNavigation {
+					//% "Configuration"
+					text: qsTrId("settings_rvc_configuration")
+					onClicked: {
+						Global.pageManager.pushPage("/pages/settings/PageSettingsRvcDeviceConfiguration.qml",
+							{ bindPrefix: root.bindPrefix, title: text })
+					}
 				}
 			}
 		}

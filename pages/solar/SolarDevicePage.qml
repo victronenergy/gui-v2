@@ -125,53 +125,59 @@ Page {
 			}
 		}
 
-		model: VisibleItemModel {
-			ListQuantityGroup {
-				text: CommonWords.battery
-				model: QuantityObjectModel {
-					QuantityObject { object: batteryVoltage; unit: VenusOS.Units_Volt_DC }
-					QuantityObject { object: batteryCurrent; unit: VenusOS.Units_Amp }
-				}
+		model: ListItemComponentModel {
+			ListItemComponent {
+				ListQuantityGroup {
+					text: CommonWords.battery
+					model: QuantityObjectModel {
+						QuantityObject { object: batteryVoltage; unit: VenusOS.Units_Volt_DC }
+						QuantityObject { object: batteryCurrent; unit: VenusOS.Units_Amp }
+					}
 
-				VeQuickItem {
-					id: batteryVoltage
-					uid: solarDevice.serviceUid + "/Dc/0/Voltage"
-				}
+					VeQuickItem {
+						id: batteryVoltage
+						uid: solarDevice.serviceUid + "/Dc/0/Voltage"
+					}
 
-				VeQuickItem {
-					id: batteryCurrent
-					uid: solarDevice.serviceUid + "/Dc/0/Current"
-				}
-
-			}
-
-			ListRelayState {
-				dataItem.uid: solarDevice.serviceUid + "/Relay/0/State"
-			}
-
-			ListText {
-				text: CommonWords.error
-				dataItem.uid: solarDevice.serviceUid + "/ErrorCode"
-				secondaryText: ChargerError.description(dataItem.value)
-			}
-
-			ListNavigation {
-				text: CommonWords.history
-				preferredVisible: daysAvailable.valid && daysAvailable.value > 0
-				onClicked: {
-					Global.pageManager.pushPage("/pages/solar/SolarHistoryPage.qml",
-							{ "serviceUid": solarDevice.serviceUid })
-				}
-
-				VeQuickItem {
-					id: daysAvailable
-					uid: solarDevice.serviceUid + "/History/Overall/DaysAvailable"
+					VeQuickItem {
+						id: batteryCurrent
+						uid: solarDevice.serviceUid + "/Dc/0/Current"
+					}
 				}
 			}
 
-			ListNavigation {
-				text: CommonWords.product_page
-				onClicked: Global.openDevicePage(solarDevice.serviceUid, { title: text })
+			ListItemComponent {
+				ListRelayState {
+					dataItem.uid: solarDevice.serviceUid + "/Relay/0/State"
+				}
+			}
+
+			ListItemComponent {
+				ListText {
+					text: CommonWords.error
+					dataItem.uid: solarDevice.serviceUid + "/ErrorCode"
+					secondaryText: ChargerError.description(dataItem.value)
+				}
+			}
+
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: solarDevice.serviceUid + "/History/Overall/DaysAvailable" }
+				preferredVisible: dataItem.valid && dataItem.value > 0
+
+				ListNavigation {
+					text: CommonWords.history
+					onClicked: {
+						Global.pageManager.pushPage("/pages/solar/SolarHistoryPage.qml",
+								{ "serviceUid": solarDevice.serviceUid })
+					}
+				}
+			}
+
+			ListItemComponent {
+				ListNavigation {
+					text: CommonWords.product_page
+					onClicked: Global.openDevicePage(solarDevice.serviceUid, { title: text })
+				}
 			}
 		}
 	}

@@ -23,39 +23,17 @@ Page {
 	title: CommonWords.alarm_status
 
 	GradientListView {
-		model: VisibleItemModel {
+		header: SettingsColumn {
+			width: parent?.width ?? 0
 
 			ListText {
 				text: CommonWords.vebus_error
 				dataItem.uid: root.bindPrefix + "/VebusError"
 			}
+		}
 
-			SettingsColumn {
-				width: parent ? parent.width : 0
-				preferredVisible: alarmStatusModel.count > 0
-
-				Repeater {
-					model: VeBusDeviceAlarmStatusModel { id: alarmStatusModel }
-
-					VeBusAlarm {
-						id: alarmDelegate
-
-						required property int index
-						required property string pathSuffix
-						required property bool errorItem
-						required property bool multiPhase
-						required property bool showOnlyIfMulti
-
-						text: alarmStatusModel.displayTexts[index]
-						bindPrefix: root.bindPrefix
-						numOfPhases: root.numberOfPhases
-						multiPhase: alarmDelegate.multiPhase
-						alarmSuffix: pathSuffix
-						errorItem: alarmDelegate.errorItem
-						preferredVisible: !showOnlyIfMulti || root.isMulti
-					}
-				}
-			}
+		footer: SettingsColumn {
+			width: parent?.width ?? 0
 
 			ListNavigation {
 				//% "VE.Bus Error 8 / 11 report"
@@ -64,6 +42,28 @@ Page {
 								bindPrefix: root.bindPrefix,
 								title: text
 				})
+			}
+		}
+
+		model: VeBusDeviceAlarmStatusModel { id: alarmStatusModel }
+
+		delegate: ListQuantityGroup {
+			id: alarmDelegate
+
+			required property int index
+			required property string pathSuffix
+			required property bool errorItem
+			required property bool multiPhase
+			required property bool showOnlyIfMulti
+
+			text: alarmStatusModel.displayTexts[index]
+			preferredVisible: !showOnlyIfMulti || root.isMulti
+			model: VeBusAlarmQuantityObjectModel {
+				bindPrefix: root.bindPrefix
+				numOfPhases: root.numberOfPhases
+				multiPhase: alarmDelegate.multiPhase
+				alarmSuffix: pathSuffix
+				errorItem: alarmDelegate.errorItem
 			}
 		}
 	}

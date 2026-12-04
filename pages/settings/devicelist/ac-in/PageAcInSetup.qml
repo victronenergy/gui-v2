@@ -31,7 +31,7 @@ Page {
 	}
 
 	function em24Locked() {
-		return em24SwitchPos.dataItem.valid && em24SwitchPos.dataItem.value === 3
+		return em24SwitchPos.valid && em24SwitchPos.value === 3
 	}
 
 	function em24SwitchText(pos) {
@@ -53,8 +53,18 @@ Page {
 	}
 
 	VeQuickItem {
+		id: em24SwitchPos
+		uid: root.bindPrefix + "/SwitchPos"
+	}
+
+	VeQuickItem {
 		id: productId
 		uid: root.bindPrefix + "/ProductId"
+	}
+
+	VeQuickItem {
+		id: roleItem
+		uid: root.bindPrefix + "/Role"
 	}
 
 	VeQuickItem {
@@ -63,125 +73,155 @@ Page {
 		uid: root.bindPrefix + "/AllowedRoles"
 		onValueChanged: {
 			const roles = value
-			role.optionModel = roles ? roles.map(function(v) {
+			root.roleOptions = roles ? roles.map(function(v) {
 				return { "display": Services.acInputs.roleName(v), "value": v }
 			}) : []
 		}
 	}
 
+	property var roleOptions: []
+
 	GradientListView {
 		id: settingsListView
 
-		model: VisibleItemModel {
-			ListRadioButtonGroup {
-				id: role
+		model: ListItemComponentModel {
+			ListItemComponent {
+				ListRadioButtonGroup {
+					text: CommonWords.ac_input_role
+					dataItem.uid: root.bindPrefix + "/Role"
+					popDestination: undefined
+					updateDataOnClick: false
+					optionModel: root.roleOptions
+					onOptionClicked: function(index) {
+						//% "%1 changed role, the devices list has been updated"
+						const msg = qsTrId("settings_ac-in-setup_changed_role").arg(device.name)
+						Global.showToastNotification(VenusOS.Notification_Info, msg, 10000)
+						roleItem.setValue(root.roleOptions[index].value)
+						Global.pageManager.popToAbovePage(root.deviceSettingsPage)
+					}
 
-				text: CommonWords.ac_input_role
-				dataItem.uid: root.bindPrefix + "/Role"
-				popDestination: undefined
-				updateDataOnClick: false
-				onOptionClicked: function(index) {
-					//% "%1 changed role, the devices list has been updated"
-					const msg = qsTrId("settings_ac-in-setup_changed_role").arg(device.name)
-					Global.showToastNotification(VenusOS.Notification_Info, msg, 10000)
-					role.dataItem.setValue(role.optionModel[index].value)
-					Global.pageManager.popToAbovePage(root.deviceSettingsPage)
-				}
-
-				Device {
-					id: device
-					serviceUid: root.bindPrefix
+					Device {
+						id: device
+						serviceUid: root.bindPrefix
+					}
 				}
 			}
 
-			ListPvInverterPositionRadioButtonGroup {
-				dataItem.uid: root.bindPrefix + "/Position"
-				preferredVisible: role.currentValue === "pvinverter"
+			ListItemComponent {
+				preferredVisible: roleItem.value === "pvinverter"
+
+				ListPvInverterPositionRadioButtonGroup {
+					dataItem.uid: root.bindPrefix + "/Position"
+				}
 			}
 
-			ListAcInPositionRadioButtonGroup {
-				bindPrefix: root.bindPrefix
-				preferredVisible: role.currentValue === "acload"
-						|| role.currentValue === "evcharger"
-						|| role.currentValue === "heatpump"
+			ListItemComponent {
+				preferredVisible: roleItem.value === "acload"
+						|| roleItem.value === "evcharger"
+						|| roleItem.value === "heatpump"
+
+				ListAcInPositionRadioButtonGroup {
+					bindPrefix: root.bindPrefix
+				}
 			}
 
 			/* EM24 settings */
 
-			ListRadioButtonGroup {
-				//% "Phase configuration"
-				text: qsTrId("ac-in-setup_phase_configuration")
+			ListItemComponent {
 				preferredVisible: productId.value == ProductInfo.ProductId_EnergyMeter_Em24
-				dataItem.uid: root.bindPrefix + "/PhaseConfig"
-				interactive: dataItem.valid && !em24Locked()
-				optionModel: [
-					{ display: "3P.n", value: 0 },
-					{ display: "3P.1", value: 1 },
-					{ display: "2P", value: 2 },
-					{ display: "1P", value: 3 },
-					{ display: "3P", value: 4 }
-				]
+
+				ListRadioButtonGroup {
+					//% "Phase configuration"
+					text: qsTrId("ac-in-setup_phase_configuration")
+					dataItem.uid: root.bindPrefix + "/PhaseConfig"
+					interactive: dataItem.valid && !em24Locked()
+					optionModel: [
+						{ display: "3P.n", value: 0 },
+						{ display: "3P.1", value: 1 },
+						{ display: "2P", value: 2 },
+						{ display: "1P", value: 3 },
+						{ display: "3P", value: 4 }
+					]
+				}
 			}
 
-			ListText {
-				id: em24SwitchPos
-				//% "Switch position"
-				text: qsTrId("ac-in-setup_switch_position")
+			ListItemComponent {
 				preferredVisible: productId.value == ProductInfo.ProductId_EnergyMeter_Em24
-				dataItem.uid: root.bindPrefix + "/SwitchPos"
-				secondaryText: dataItem.valid ? em24SwitchText(dataItem.value) : "--"
+
+				ListText {
+					//% "Switch position"
+					text: qsTrId("ac-in-setup_switch_position")
+					dataItem: em24SwitchPos
+					secondaryText: dataItem.valid ? em24SwitchText(dataItem.value) : "--"
+				}
 			}
 
-			PrimaryListLabel {
-				text: qsTr("Set the switch in an unlocked position to modify the settings.")
+			ListItemComponent {
 				preferredVisible: productId.value == ProductInfo.ProductId_EnergyMeter_Em24 && em24Locked()
+
+				PrimaryListLabel {
+					text: qsTr("Set the switch in an unlocked position to modify the settings.")
+				}
 			}
 
 			/* Smappee settings */
 
-			ListRadioButtonGroup {
-				//% "Phase configuration"
-				text: qsTrId("ac-in-setup_phase_configuration")
+			ListItemComponent {
 				preferredVisible: productId.value == ProductInfo.ProductId_PowerBox_Smappee
-				dataItem.uid: root.bindPrefix + "/PhaseConfig"
-				optionModel: [
-					//% "Single phase"
-					{ display: qsTrId("ac-in-setup_single_phase"), value: 0 },
-					//% "2-phase"
-					{ display: qsTrId("ac-in-setup_two_phase"), value: 2 },
-					//% "3-phase"
-					{ display: qsTrId("ac-in-setup_three_phase"), value: 1 },
-				]
-			}
 
-			ListRadioButtonGroup {
-				//% "Phase setting"
-				text: qsTrId("ac-in-setup-default_phase_setting")
-				dataItem.uid: root.bindPrefix + "/PhaseSetting"
-				preferredVisible: dataItem.valid
-				optionModel: [
-					{ display: CommonWords.ac_phase_x.arg(1), value: 1 },
-					{ display: CommonWords.ac_phase_x.arg(2), value: 2 },
-					{ display: CommonWords.ac_phase_x.arg(3), value: 3 },
-				]
-			}
-
-			ListNavigation {
-				text: CommonWords.current_transformers
-				preferredVisible: productId.value == ProductInfo.ProductId_PowerBox_Smappee
-				onClicked: {
-					Global.pageManager.pushPage("/pages/settings/devicelist/ac-in/PageSmappeeCTList.qml",
-							{ "title": text, "bindPrefix": root.bindPrefix })
+				ListRadioButtonGroup {
+					//% "Phase configuration"
+					text: qsTrId("ac-in-setup_phase_configuration")
+					dataItem.uid: root.bindPrefix + "/PhaseConfig"
+					optionModel: [
+						//% "Single phase"
+						{ display: qsTrId("ac-in-setup_single_phase"), value: 0 },
+						//% "2-phase"
+						{ display: qsTrId("ac-in-setup_two_phase"), value: 2 },
+						//% "3-phase"
+						{ display: qsTrId("ac-in-setup_three_phase"), value: 1 },
+					]
 				}
 			}
 
-			ListNavigation {
-				//% "Devices"
-				text: qsTrId("ac-in-setup_devices")
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: root.bindPrefix + "/PhaseSetting" }
+				preferredVisible: dataItem.valid
+
+				ListRadioButtonGroup {
+					//% "Phase setting"
+					text: qsTrId("ac-in-setup-default_phase_setting")
+					dataItem: listItemComponent.dataItem
+					optionModel: [
+						{ display: CommonWords.ac_phase_x.arg(1), value: 1 },
+						{ display: CommonWords.ac_phase_x.arg(2), value: 2 },
+						{ display: CommonWords.ac_phase_x.arg(3), value: 3 },
+					]
+				}
+			}
+
+			ListItemComponent {
 				preferredVisible: productId.value == ProductInfo.ProductId_PowerBox_Smappee
-				onClicked: {
-					Global.pageManager.pushPage("/pages/settings/devicelist/ac-in/PageSmappeeDeviceList.qml",
-							{ "bindPrefix": root.bindPrefix })
+
+				ListNavigation {
+					text: CommonWords.current_transformers
+					onClicked: {
+						Global.pageManager.pushPage("/pages/settings/devicelist/ac-in/PageSmappeeCTList.qml",
+								{ "title": text, "bindPrefix": root.bindPrefix })
+					}
+				}
+			}
+
+			ListItemComponent {
+				preferredVisible: productId.value == ProductInfo.ProductId_PowerBox_Smappee
+
+				ListNavigation {
+					//% "Devices"
+					text: qsTrId("ac-in-setup_devices")
+					onClicked: {
+						Global.pageManager.pushPage("/pages/settings/devicelist/ac-in/PageSmappeeDeviceList.qml",
+								{ "bindPrefix": root.bindPrefix })
+					}
 				}
 			}
 		}

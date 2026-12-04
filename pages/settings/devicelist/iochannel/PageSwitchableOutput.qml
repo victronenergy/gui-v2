@@ -29,65 +29,81 @@ Page {
 		uid: switchableOutput.serviceUid + "/ProductId"
 	}
 
+	VeQuickItem {
+		id: circuit
+		uid: switchableOutput.uid + "/Settings/Circuit"
+	}
+
+	VeQuickItem {
+		id: startupDimLevel
+		uid: switchableOutput.uid + "/Settings/StartupDimming"
+	}
+
 	GradientListView {
-		model: VisibleItemModel {
-			ListIOChannelNameField {
-				dataItem.uid: switchableOutput.uid + "/Settings/CustomName"
-				interactive: _writeable
-			}
-
-			ListIOChannelGroupField {
-				dataItem.uid: switchableOutput.uid + "/Settings/Group"
-				interactive: _writeable
-			}
-
-			ListNavigation {
-				//% "Circuit"
-				text: qsTrId("page_switchable_output_circuit")
-				preferredVisible: circuit.valid
-				secondaryText: (circuit.valid && circuit.value >= 0) ? circuit.value : CommonWords.disabled
-				showAccessLevel: productId.isAurelia ? VenusOS.User_AccessType_Installer : VenusOS.User_AccessType_User
-				interactive: _writeable
-				onClicked: Global.pageManager.pushPage(circuitComponent, { title: text })
-
-				VeQuickItem {
-					id: circuit
-					uid: switchableOutput.uid + "/Settings/Circuit"
+		model: ListItemComponentModel {
+			ListItemComponent {
+				ListIOChannelNameField {
+					dataItem.uid: switchableOutput.uid + "/Settings/CustomName"
+					interactive: _writeable
 				}
+			}
 
-				Component {
-					id: circuitComponent
-					Page {
-						GradientListView {
-							id: settingsListView
+			ListItemComponent {
+				ListIOChannelGroupField {
+					dataItem.uid: switchableOutput.uid + "/Settings/Group"
+					interactive: _writeable
+				}
+			}
 
-							model: VisibleItemModel {
+			ListItemComponent {
+				preferredVisible: circuit.valid
+				showAccessLevel: productId.isAurelia ? VenusOS.User_AccessType_Installer : VenusOS.User_AccessType_User
 
-								PrimaryListLabel {
-									//% "All outputs in a circuit are controlled by the inputs in that same circuit."
-									text: qsTrId("page_switchable_output_enable_circuit_description")
-								}
+				ListNavigation {
+					//% "Circuit"
+					text: qsTrId("page_switchable_output_circuit")
+					secondaryText: (circuit.valid && circuit.value >= 0) ? circuit.value : CommonWords.disabled
+					interactive: _writeable
+					onClicked: Global.pageManager.pushPage(circuitComponent, { title: text })
 
-								ListSwitch {
-									id: enable_circuit_switch
-									//% "Enable circuit"
-									text: qsTrId("page_switchable_output_enable_circuit")
-									preferredVisible: circuit.valid
-									checked: circuit.value >= 0
-									interactive: _writeable
-									onClicked: {
-										circuit.setValue(checked ? -1 : -2)
+					Component {
+						id: circuitComponent
+						Page {
+							GradientListView {
+								model: ListItemComponentModel {
+									ListItemComponent {
+										PrimaryListLabel {
+											//% "All outputs in a circuit are controlled by the inputs in that same circuit."
+											text: qsTrId("page_switchable_output_enable_circuit_description")
+										}
 									}
-								}
 
-								ListSpinBox {
-									//% "Circuit number"
-									text: qsTrId("page_switchable_output_circuit_number")
-									preferredVisible: circuit.valid && circuit.value >= 0
-									from: 0
-									to: 100
-									decimals: 0
-									dataItem.uid: circuit.uid
+									ListItemComponent {
+										preferredVisible: circuit.valid
+
+										ListSwitch {
+											//% "Enable circuit"
+											text: qsTrId("page_switchable_output_enable_circuit")
+											checked: circuit.value >= 0
+											interactive: _writeable
+											onClicked: {
+												circuit.setValue(checked ? -1 : -2)
+											}
+										}
+									}
+
+									ListItemComponent {
+										preferredVisible: circuit.valid && circuit.value >= 0
+
+										ListSpinBox {
+											//% "Circuit number"
+											text: qsTrId("page_switchable_output_circuit_number")
+											dataItem: circuit
+											from: 0
+											to: 100
+											decimals: 0
+										}
+									}
 								}
 							}
 						}
@@ -95,177 +111,215 @@ Page {
 				}
 			}
 
-			ListRadioButtonGroup {
+			ListItemComponent {
 				id: switchMode
-
-				//% "Switch mode"
-				text: qsTrId("page_switchable_output_switch_mode")
-				dataItem.uid: switchableOutput.uid + "/Settings/SwitchMode"
+				dataItem: VeQuickItem { uid: switchableOutput.uid + "/Settings/SwitchMode" }
 				preferredVisible: dataItem.valid
 				showAccessLevel: productId.isAurelia ? VenusOS.User_AccessType_Installer : VenusOS.User_AccessType_User
-				interactive: _writeable
-				optionModel: [
-					//% "Disabled"
-					{ display: qsTrId("page_switchable_output_switch_mode_disabled"), value: VenusOS.SwitchableOutput_SwitchMode_Disabled },
-					//% "Permanent on"
-					{ display: qsTrId("page_switchable_output_switch_mode_linear"), value: VenusOS.SwitchableOutput_SwitchMode_PermanentOn },
-					//% "Switching"
-					{ display: qsTrId("page_switchable_output_switch_mode_optical"), value: VenusOS.SwitchableOutput_SwitchMode_Switching }
-				]
+
+				ListRadioButtonGroup {
+					//% "Switch mode"
+					text: qsTrId("page_switchable_output_switch_mode")
+					dataItem: listItemComponent.dataItem
+					interactive: _writeable
+					optionModel: [
+						//% "Disabled"
+						{ display: qsTrId("page_switchable_output_switch_mode_disabled"), value: VenusOS.SwitchableOutput_SwitchMode_Disabled },
+						//% "Permanent on"
+						{ display: qsTrId("page_switchable_output_switch_mode_linear"), value: VenusOS.SwitchableOutput_SwitchMode_PermanentOn },
+						//% "Switching"
+						{ display: qsTrId("page_switchable_output_switch_mode_optical"), value: VenusOS.SwitchableOutput_SwitchMode_Switching }
+					]
+				}
 			}
 
-			ListRadioButtonGroup {
-				//% "Dim mode"
-				text: qsTrId("page_switchable_output_dim_mode")
-				dataItem.uid: switchableOutput.uid + "/Settings/DimMode"
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: switchableOutput.uid + "/Settings/DimMode" }
 				preferredVisible: dataItem.valid
 				showAccessLevel: productId.isAurelia ? VenusOS.User_AccessType_Installer : VenusOS.User_AccessType_User
-				interactive: _writeable
-				optionModel: [
-					//% "Dimming disabled"
-					{ display: qsTrId("page_switchable_output_dim_mode_disabled"), value: 0 },
-					//% "Linear"
-					{ display: qsTrId("page_switchable_output_dim_mode_linear"), value: 1 },
-					//% "Optical curve"
-					{ display: qsTrId("page_switchable_output_dim_mode_optical"), value: 2 }
-				]
+
+				ListRadioButtonGroup {
+					//% "Dim mode"
+					text: qsTrId("page_switchable_output_dim_mode")
+					dataItem: listItemComponent.dataItem
+					interactive: _writeable
+					optionModel: [
+						//% "Dimming disabled"
+						{ display: qsTrId("page_switchable_output_dim_mode_disabled"), value: 0 },
+						//% "Linear"
+						{ display: qsTrId("page_switchable_output_dim_mode_linear"), value: 1 },
+						//% "Optical curve"
+						{ display: qsTrId("page_switchable_output_dim_mode_optical"), value: 2 }
+					]
+				}
 			}
 
-			ListRadioButtonGroup {
-				//% "Fuse detection mode"
-				text: qsTrId("page_switchable_output_fuse_detection_mode")
-				dataItem.uid: switchableOutput.uid + "/Settings/FuseDetection"
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: switchableOutput.uid + "/Settings/FuseDetection" }
 				preferredVisible: dataItem.valid
 				showAccessLevel: productId.isAurelia ? VenusOS.User_AccessType_Installer : VenusOS.User_AccessType_User
-				interactive: _writeable
-				optionModel: [
-					{ display: CommonWords.disabled, value: 0 },
-					{ display: CommonWords.enabled, value: 1 },
-					//% "Only when the output is off"
-					{ display: qsTrId("page_switchable_output_fuse_detection_mode_only_when_off"), value: 2, readOnly: switchMode.currentValue === VenusOS.SwitchableOutput_SwitchMode_PermanentOn }
-				]
+
+				ListRadioButtonGroup {
+					//% "Fuse detection mode"
+					text: qsTrId("page_switchable_output_fuse_detection_mode")
+					dataItem: listItemComponent.dataItem
+					interactive: _writeable
+					optionModel: [
+						{ display: CommonWords.disabled, value: 0 },
+						{ display: CommonWords.enabled, value: 1 },
+						{
+							//% "Only when the output is off"
+							display: qsTrId("page_switchable_output_fuse_detection_mode_only_when_off"),
+							value: 2,
+							readOnly: switchMode.dataItem.value === VenusOS.SwitchableOutput_SwitchMode_PermanentOn
+						}
+					]
+				}
 			}
 
-			ListSpinBox {
-				//% "Fuse rating"
-				text:  qsTrId("page_switchable_output_fuse_rating")
-				dataItem.uid: switchableOutput.uid + "/Settings/FuseRating"
-				decimals: 0 // backend does not allow for decimal precision
-				suffix: Units.defaultUnitString(VenusOS.Units_Amp)
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: switchableOutput.uid + "/Settings/FuseRating" }
 				preferredVisible: dataItem.valid
 				showAccessLevel: productId.isAurelia ? VenusOS.User_AccessType_Installer : VenusOS.User_AccessType_User
-				interactive: _writeable
+
+				ListSpinBox {
+					//% "Fuse rating"
+					text:  qsTrId("page_switchable_output_fuse_rating")
+					decimals: 0 // backend does not allow for decimal precision
+					suffix: Units.defaultUnitString(VenusOS.Units_Amp)
+					dataItem: listItemComponent.dataItem
+					interactive: _writeable
+				}
 			}
 
-			ListIOChannelTypeRadioButtonGroup {
-				ioChannel: switchableOutput
-				interactive: hasSelectableType && _writeable
+			ListItemComponent {
+				ListIOChannelTypeRadioButtonGroup {
+					ioChannel: switchableOutput
+					interactive: hasSelectableType && _writeable
+				}
 			}
 
-			ListRadioButtonGroup {
-				//% "Function"
-				text: qsTrId("page_switchable_output_function")
-				dataItem.uid: switchableOutput.uid + "/Settings/Function"
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: switchableOutput.uid + "/Settings/Function" }
 				preferredVisible: dataItem.valid
 						&& (switchableOutput.validFunctions !== (1 << VenusOS.SwitchableOutput_Function_Manual))
 				showAccessLevel: productId.isAurelia ? VenusOS.User_AccessType_Installer : VenusOS.User_AccessType_User
-				secondaryTextColor: switchableOutput.hasValidFunction ? Theme.color_font_secondary : Theme.color_critical
-				optionModel: {
-					let options = []
-					for (let i = 0; i <= VenusOS.SwitchableOutput_Function_MaxSupportedType; i++) {
-						if (switchableOutput.validFunctions & (1 << i)) {
-							options.push({ display: VenusOS.switchableOutput_functionToText(i), value: i })
+
+				ListRadioButtonGroup {
+					//% "Function"
+					text: qsTrId("page_switchable_output_function")
+					dataItem: listItemComponent.dataItem
+					secondaryTextColor: switchableOutput.hasValidFunction ? Theme.color_font_secondary : Theme.color_critical
+					optionModel: {
+						let options = []
+						for (let i = 0; i <= VenusOS.SwitchableOutput_Function_MaxSupportedType; i++) {
+							if (switchableOutput.validFunctions & (1 << i)) {
+								options.push({ display: VenusOS.switchableOutput_functionToText(i), value: i })
+							}
 						}
+						return options
 					}
-					return options
+					interactive: _writeable && (optionModel.length > 1 || !switchableOutput.hasValidFunction)
+
+					// Set the fallback text explicitly, in case the output Function is not supported by its
+					// ValidFunctions, which means the current Function is not one of the listed options and
+					// thus cannot be displayed by ListRadioButtonGroup.
+					defaultSecondaryText: VenusOS.switchableOutput_functionToText(switchableOutput.function)
 				}
-				interactive: _writeable && (optionModel.length > 1 || !switchableOutput.hasValidFunction)
-
-				// Set the fallback text explicitly, in case the output Function is not supported by its
-				// ValidFunctions, which means the current Function is not one of the listed options and
-				// thus cannot be displayed by ListRadioButtonGroup.
-				defaultSecondaryText: VenusOS.switchableOutput_functionToText(switchableOutput.function)
 			}
 
-			ListIOChannelShowDetails {
-				capabilitiesUid: switchableOutput.serviceUid + "/SwitchableOutput/Capabilities"
-				showUiUid: switchableOutput.uid + "/Settings/ShowUIControl"
-				interactive: _writeable
+			ListItemComponent {
+				ListIOChannelShowDetails {
+					capabilitiesUid: switchableOutput.serviceUid + "/SwitchableOutput/Capabilities"
+					showUiUid: switchableOutput.uid + "/Settings/ShowUIControl"
+					interactive: _writeable
+				}
 			}
 
-			ListQuantity {
-				text: CommonWords.voltage
-				dataItem.uid: switchableOutput.uid + "/Voltage"
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: switchableOutput.uid + "/Voltage" }
 				preferredVisible: dataItem.valid
-				interactive: _writeable
-				unit: VenusOS.Units_Volt_DC
+
+				ListQuantity {
+					text: CommonWords.voltage
+					dataItem: listItemComponent.dataItem
+					interactive: _writeable
+					unit: VenusOS.Units_Volt_DC
+				}
 			}
 
-			ListQuantity {
-				text: CommonWords.current_amps
-				dataItem.uid: switchableOutput.uid + "/Current"
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: switchableOutput.uid + "/Current" }
 				preferredVisible: dataItem.valid
-				interactive: _writeable
-				unit: VenusOS.Units_Amp
+
+				ListQuantity {
+					text: CommonWords.current_amps
+					dataItem: listItemComponent.dataItem
+					interactive: _writeable
+					unit: VenusOS.Units_Amp
+				}
 			}
 
-			ListRadioButtonGroup {
-				//% "Startup switch state"
-				text: qsTrId("page_switchable_output_startup_state")
-				dataItem.uid: switchableOutput.uid + "/Settings/StartupState"
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: switchableOutput.uid + "/Settings/StartupState" }
 				preferredVisible: dataItem.valid
 				showAccessLevel: productId.isAurelia ? VenusOS.User_AccessType_Installer : VenusOS.User_AccessType_User
-				interactive: _writeable
-				optionModel: [
-					{ display: CommonWords.off, value: 0 },
-					{ display: CommonWords.on, value: 1 },
-					//% "Restore from memory"
-					{ display: qsTrId("page_switchable_output_startup_state_restore_from_memory"), value: -1 }
-				]
+
+				ListRadioButtonGroup {
+					//% "Startup switch state"
+					text: qsTrId("page_switchable_output_startup_state")
+					dataItem: listItemComponent.dataItem
+					interactive: _writeable
+					optionModel: [
+						{ display: CommonWords.off, value: 0 },
+						{ display: CommonWords.on, value: 1 },
+						//% "Restore from memory"
+						{ display: qsTrId("page_switchable_output_startup_state_restore_from_memory"), value: -1 }
+					]
+				}
 			}
 
-			ListNavigation {
-				//% "Startup dim level"
-				text: qsTrId("page_switchable_output_startup_dim_level")
-				secondaryText: startupDimLevel.valid ? startupDimLevel.value === -1 ? qsTrId("page_switchable_output_startup_state_restore_from_memory") : startupDimLevel.value + "%" : ""
+			ListItemComponent {
 				preferredVisible: startupDimLevel.valid
 				showAccessLevel: productId.isAurelia ? VenusOS.User_AccessType_Installer : VenusOS.User_AccessType_User
-				interactive: _writeable
-				onClicked: Global.pageManager.pushPage(dimStartupStateComponent, { title: text })
 
-				VeQuickItem {
-					id: startupDimLevel
-					uid: switchableOutput.uid + "/Settings/StartupDimming"
-				}
+				ListNavigation {
+					//% "Startup dim level"
+					text: qsTrId("page_switchable_output_startup_dim_level")
+					secondaryText: startupDimLevel.valid ? startupDimLevel.value === -1 ? qsTrId("page_switchable_output_startup_state_restore_from_memory") : startupDimLevel.value + "%" : ""
+					interactive: _writeable
+					onClicked: Global.pageManager.pushPage(dimStartupStateComponent, { title: text })
 
-				Component {
-					id: dimStartupStateComponent
-					Page {
-						GradientListView {
-							id: settingsListView
-
-							model: VisibleItemModel {
-								ListSwitch {
-									id: restoreDimLevelSwitch
-									//% "Restore dim level from memory"
-									text: qsTrId("page_switchable_output_restore_dim_level")
-									checked: startupDimLevel.value === -1
-									interactive: _writeable
-									onClicked: {
-										startupDimLevel.setValue(checked ? -2 : -1)
+					Component {
+						id: dimStartupStateComponent
+						Page {
+							GradientListView {
+								model: ListItemComponentModel {
+									ListItemComponent {
+										ListSwitch {
+											//% "Restore dim level from memory"
+											text: qsTrId("page_switchable_output_restore_dim_level")
+											checked: startupDimLevel.value === -1
+											interactive: _writeable
+											onClicked: {
+												startupDimLevel.setValue(checked ? -2 : -1)
+											}
+										}
 									}
-								}
 
-								ListSpinBox {
+									ListItemComponent {
+										preferredVisible: startupDimLevel.valid && startupDimLevel.value >= 0
 
-									//% "Startup dim level"
-									text: qsTrId("settings_dvcc_startup_dim_level")
-									preferredVisible: startupDimLevel.valid && startupDimLevel.value >= 0
-									from: 0
-									to: 100
-									suffix: "%"
-									decimals: 0
-									dataItem.uid: startupDimLevel.uid
+										ListSpinBox {
+											//% "Startup dim level"
+											text: qsTrId("settings_dvcc_startup_dim_level")
+											dataItem: startupDimLevel
+											from: 0
+											to: 100
+											suffix: "%"
+											decimals: 0
+										}
+									}
 								}
 							}
 						}
@@ -273,45 +327,57 @@ Page {
 				}
 			}
 
-			ListRadioButtonGroup {
-				//% "Polarity"
-				text: qsTrId("page_switchable_output_polarity")
-				dataItem.uid: switchableOutput.uid + "/Settings/Polarity"
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: switchableOutput.uid + "/Settings/Polarity" }
 				preferredVisible: dataItem.valid
 				showAccessLevel: productId.isAurelia ? VenusOS.User_AccessType_Installer : VenusOS.User_AccessType_User
-				interactive: _writeable
-				optionModel: [
-					//% "Normal"
-					{ display: qsTrId("page_switchable_output_polarity_normal"), value: 0 },
-					//% "Inverted"
-					{ display: qsTrId("page_switchable_output_polarity_inverted"), value: 1 }
-				]
+
+				ListRadioButtonGroup {
+					//% "Polarity"
+					text: qsTrId("page_switchable_output_polarity")
+					dataItem: listItemComponent.dataItem
+					interactive: _writeable
+					optionModel: [
+						//% "Normal"
+						{ display: qsTrId("page_switchable_output_polarity_normal"), value: 0 },
+						//% "Inverted"
+						{ display: qsTrId("page_switchable_output_polarity_inverted"), value: 1 }
+					]
+				}
 			}
 
-			ListSpinBox {
-				//% "Output limit min"
-				text: qsTrId("settings_dvcc_output_limit_min")
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: switchableOutput.uid + "/Settings/OutputLimitMin" }
 				preferredVisible: dataItem.valid
 				showAccessLevel: productId.isAurelia ? VenusOS.User_AccessType_Installer : VenusOS.User_AccessType_User
-				interactive: _writeable
-				from: 0
-				to: 100
-				decimals: 2
-				suffix: "%"
-				dataItem.uid: switchableOutput.uid + "/Settings/OutputLimitMin"
+
+				ListSpinBox {
+					//% "Output limit min"
+					text: qsTrId("settings_dvcc_output_limit_min")
+					dataItem: listItemComponent.dataItem
+					interactive: _writeable
+					from: 0
+					to: 100
+					decimals: 2
+					suffix: "%"
+				}
 			}
 
-			ListSpinBox {
-				//% "Output limit max"
-				text: qsTrId("settings_dvcc_output_limit_max")
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: switchableOutput.uid + "/Settings/OutputLimitMax" }
 				preferredVisible: dataItem.valid
 				showAccessLevel: productId.isAurelia ? VenusOS.User_AccessType_Installer : VenusOS.User_AccessType_User
-				interactive: _writeable
-				from: 0
-				to: 100
-				decimals: 2
-				suffix: "%"
-				dataItem.uid: switchableOutput.uid + "/Settings/OutputLimitMax"
+
+				ListSpinBox {
+					//% "Output limit max"
+					text: qsTrId("settings_dvcc_output_limit_max")
+					dataItem: listItemComponent.dataItem
+					interactive: _writeable
+					from: 0
+					to: 100
+					decimals: 2
+					suffix: "%"
+				}
 			}
 		}
 	}

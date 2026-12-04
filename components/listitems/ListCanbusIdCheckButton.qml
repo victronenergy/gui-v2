@@ -11,21 +11,9 @@ ListButton {
 	id: root
 
 	property string caption
-	property bool testDone
-
-	function startCheck(timeout) {
-		timer.remainingTime = timeout
-		timer.running = true
-		testDone = false
-	}
-
-	function stopTimer() {
-		timer.running = false
-	}
 
 	//% "Check unique id numbers"
 	text: qsTrId("settings_canbus_unique_id_choose")
-	secondaryText: timer.running ? Utils.secondsToString(timer.remainingTime) : CommonWords.check_now
 
 	contentItem: Item {
 		implicitWidth: Theme.geometry_listItem_width
@@ -50,21 +38,6 @@ ListButton {
 				visible: text.length > 0
 				Layout.fillWidth: true
 				Layout.columnSpan: parent.columns
-			}
-		}
-	}
-
-	Timer {
-		id: timer
-
-		property int remainingTime
-
-		interval: 1000
-		repeat: true
-		onTriggered: {
-			if (--remainingTime === 0) {
-				running = false
-				root.testDone = true
 			}
 		}
 	}

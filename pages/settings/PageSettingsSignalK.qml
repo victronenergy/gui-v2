@@ -10,20 +10,28 @@ Page {
 	id: root
 
 	GradientListView {
-		model: VisibleItemModel {
-			ListSwitch {
+		model: ListItemComponentModel {
+			ListItemComponent {
 				id: signalk
 
-				//% "Signal K"
-				text: qsTrId("settings_large_signal_k")
-				dataItem.uid: Services.platform.serviceUid + "/Services/SignalK/Enabled"
+				readonly property bool checked: dataItem.value === 1
+				dataItem: VeQuickItem { uid: Services.platform.serviceUid + "/Services/SignalK/Enabled" }
+
+				ListSwitch {
+					//% "Signal K"
+					text: qsTrId("settings_large_signal_k")
+					dataItem: listItemComponent.dataItem
+				}
 			}
 
-			ListLink {
-				//% "Access Signal K"
-				text: qsTrId("settings_large_access_signal_k")
-				url: BackendConnection.signalKUrl
+			ListItemComponent {
 				preferredVisible: signalk.checked
+
+				ListLink {
+					//% "Access Signal K"
+					text: qsTrId("settings_large_access_signal_k")
+					url: BackendConnection.signalKUrl
+				}
 			}
 		}
 	}

@@ -13,61 +13,67 @@ Page {
 	property string bindPrefix
 
 	GradientListView {
-		model: VisibleItemModel {
-			ListText {
-				//% "Shutdowns due error"
-				text: qsTrId("lynxiondiagnostics_shutdowns_due_error")
-				dataItem.uid: root.bindPrefix + "/Diagnostics/ShutDownsDueError"
+		model: ListItemComponentModel {
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: root.bindPrefix + "/Diagnostics/ShutDownsDueError" }
 				preferredVisible: dataItem.valid
+
+				ListText {
+					//% "Shutdowns due error"
+					text: qsTrId("lynxiondiagnostics_shutdowns_due_error")
+					dataItem: listItemComponent.dataItem
+				}
 			}
 
-			SettingsColumn {
-				width: parent ? parent.width : 0
+			ListItemComponent {
+				SettingsColumn {
+					width: parent ? parent.width : 0
 
-				Repeater {
-					model: [
-						//% "Last error"
-						qsTrId("lynxiondiagnostics_last_error"),
-						//% "2nd last error"
-						qsTrId("lynxiondiagnostics_2nd_last_error"),
-						//% "3rd last error"
-						qsTrId("lynxiondiagnostics_3rd_last_error"),
-						//% "4th last error"
-						qsTrId("lynxiondiagnostics_4th_last_error"),
-					]
+					Repeater {
+						model: [
+							//% "Last error"
+							qsTrId("lynxiondiagnostics_last_error"),
+							//% "2nd last error"
+							qsTrId("lynxiondiagnostics_2nd_last_error"),
+							//% "3rd last error"
+							qsTrId("lynxiondiagnostics_3rd_last_error"),
+							//% "4th last error"
+							qsTrId("lynxiondiagnostics_4th_last_error"),
+						]
 
-					delegate: ListText {
-						id: errorDelegate
+						delegate: ListText {
+							id: errorDelegate
 
-						required property int index
-						required property var modelData
-						readonly property string bindPrefix: `${root.bindPrefix}/Diagnostics/LastErrors/${index + 1}`
+							required property int index
+							required property var modelData
+							readonly property string bindPrefix: `${root.bindPrefix}/Diagnostics/LastErrors/${index + 1}`
 
-						text: modelData
-						secondaryText: error.textValue
-						contentItem: ListItemLabelLayout {
-							primaryText: errorDelegate.text
-							primaryLabel.font: errorDelegate.font
-							secondaryText: errorDelegate.secondaryText
+							text: modelData
+							secondaryText: error.textValue
+							contentItem: ListItemLabelLayout {
+								primaryText: errorDelegate.text
+								primaryLabel.font: errorDelegate.font
+								secondaryText: errorDelegate.secondaryText
 
-							CaptionLabel {
-								text: errorTimestamp.textValue
-								visible: text.length > 0
-								Layout.fillWidth: true
-								Layout.columnSpan: parent.columns
+								CaptionLabel {
+									text: errorTimestamp.textValue
+									visible: text.length > 0
+									Layout.fillWidth: true
+									Layout.columnSpan: parent.columns
+								}
 							}
-						}
 
-						VeQuickItem {
-							id: error
-							readonly property string textValue: valid ? BmsError.description(value) : invalidText
-							uid: errorDelegate.bindPrefix + "/Error"
-						}
+							VeQuickItem {
+								id: error
+								readonly property string textValue: valid ? BmsError.description(value) : invalidText
+								uid: errorDelegate.bindPrefix + "/Error"
+							}
 
-						VeQuickItem {
-							id: errorTimestamp
-							readonly property string textValue: valid ? Qt.formatDateTime(new Date(value * 1000), "yyyy-MM-dd hh:mm") : "--"
-							uid: errorDelegate.bindPrefix + "/Time"
+							VeQuickItem {
+								id: errorTimestamp
+								readonly property string textValue: valid ? Qt.formatDateTime(new Date(value * 1000), "yyyy-MM-dd hh:mm") : "--"
+								uid: errorDelegate.bindPrefix + "/Time"
+							}
 						}
 					}
 				}

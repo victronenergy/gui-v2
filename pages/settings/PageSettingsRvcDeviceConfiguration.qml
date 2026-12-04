@@ -27,84 +27,106 @@ Page {
 	}
 
 	GradientListView {
-		model: VisibleItemModel {
-			ListSpinBox {
-				//% "Charger instance"
-				text: qsTrId("settings_rvc_charger_instance")
-				dataItem.uid: root.bindPrefix + "/ChargerInstance"
+		model: ListItemComponentModel {
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: root.bindPrefix + "/ChargerInstance" }
 				preferredVisible: dataItem.valid
+
+				ListSpinBox {
+					//% "Charger instance"
+					text: qsTrId("settings_rvc_charger_instance")
+					dataItem: listItemComponent.dataItem
+				}
 			}
 
-			ListSpinBox {
-				//% "Inverter instance"
-				text: qsTrId("settings_rvc_inverter_instance")
-				dataItem.uid: root.bindPrefix + "/InverterInstance"
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: root.bindPrefix + "/InverterInstance" }
 				preferredVisible: dataItem.valid
+
+				ListSpinBox {
+					//% "Inverter instance"
+					text: qsTrId("settings_rvc_inverter_instance")
+					dataItem: listItemComponent.dataItem
+				}
 			}
 
-			ListRadioButtonGroup {
-				text: root._lineInstanceName(line2.dataItem.valid ? "1" : "")
-				dataItem.uid: root.bindPrefix + "/Line/0/Instance"
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: root.bindPrefix + "/Line/0/Instance" }
 				preferredVisible: dataItem.valid
-				optionModel: [
-					{ display: "L1", value: 0 },
-					{ display: "L2", value: 1 },
-				]
+
+				ListRadioButtonGroup {
+					text: root._lineInstanceName(line2.dataItem.valid ? "1" : "")
+					dataItem: listItemComponent.dataItem
+					optionModel: [
+						{ display: "L1", value: 0 },
+						{ display: "L2", value: 1 },
+					]
+				}
 			}
 
-			ListRadioButtonGroup {
+			ListItemComponent {
 				id: line2
 
-				text: root._lineInstanceName("2")
-				dataItem.uid: root.bindPrefix + "/Line/1/Instance"
+				dataItem: VeQuickItem { uid: root.bindPrefix + "/Line/1/Instance" }
 				preferredVisible: dataItem.valid
-				optionModel: [
-					{ display: "L1", value: 0 },
-					{ display: "L2", value: 1 },
-				]
+
+				ListRadioButtonGroup {
+					text: root._lineInstanceName("2")
+					dataItem: listItemComponent.dataItem
+					optionModel: [
+						{ display: "L1", value: 0 },
+						{ display: "L2", value: 1 },
+					]
+				}
 			}
 
-			Column {
-				width: parent ? parent.width : 0
+			ListItemComponent {
+				SettingsColumn {
+					width: parent ? parent.width : 0
 
-				Repeater {
-					model: 3
-					delegate: SettingsColumn {
-						width: parent ? parent.width : 0
-						preferredVisible: dcSourceInstance.dataItem.valid || dcSourcePriority.dataItem.valid
+					Repeater {
+						model: 3
+						delegate: SettingsColumn {
+							width: parent ? parent.width : 0
+							preferredVisible: dcSourceInstance.dataItem.valid || dcSourcePriority.dataItem.valid
 
-						ListSpinBox {
-							id: dcSourceInstance
-							text: root._hasMultipleDcSources
-								  //: %1 = number of this DC source
-								  //% "DC source #%1 instance"
-								? qsTrId("settings_rvc_dc_source_#_instance").arg(model.index + 1)
-								  //% "DC source instance"
-								: qsTrId("settings_rvc_dc_source_instance")
-							dataItem.uid: root.bindPrefix + "/DcSource/" + model.index + "/Instance"
-							preferredVisible: dataItem.valid
-						}
+							ListSpinBox {
+								id: dcSourceInstance
+								text: root._hasMultipleDcSources
+									  //: %1 = number of this DC source
+									  //% "DC source #%1 instance"
+									? qsTrId("settings_rvc_dc_source_#_instance").arg(model.index + 1)
+									  //% "DC source instance"
+									: qsTrId("settings_rvc_dc_source_instance")
+								dataItem.uid: root.bindPrefix + "/DcSource/" + model.index + "/Instance"
+								preferredVisible: dataItem.valid
+							}
 
-						ListSpinBox {
-							id: dcSourcePriority
-							text: root._hasMultipleDcSources
-								  //: %1 = number of this DC source
-								  //% "DC source #%1 priority"
-								? qsTrId("settings_rvc_dc_source_#_priority").arg(model.index + 1)
-								  //% "DC source priority"
-								: qsTrId("settings_rvc_dc_source_priority")
-							dataItem.uid: root.bindPrefix + "/DcSource/" + model.index + "/Priority"
-							preferredVisible: dataItem.valid
+							ListSpinBox {
+								id: dcSourcePriority
+								text: root._hasMultipleDcSources
+									  //: %1 = number of this DC source
+									  //% "DC source #%1 priority"
+									? qsTrId("settings_rvc_dc_source_#_priority").arg(model.index + 1)
+									  //% "DC source priority"
+									: qsTrId("settings_rvc_dc_source_priority")
+								dataItem.uid: root.bindPrefix + "/DcSource/" + model.index + "/Priority"
+								preferredVisible: dataItem.valid
+							}
 						}
 					}
 				}
 			}
 
-			ListSpinBox {
-				//% "Tank instance"
-				text: qsTrId("settings_rvc_tank_instance")
-				dataItem.uid: root.bindPrefix + "/TankInstance"
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: root.bindPrefix + "/TankInstance" }
 				preferredVisible: dataItem.valid
+
+				ListSpinBox {
+					//% "Tank instance"
+					text: qsTrId("settings_rvc_tank_instance")
+					dataItem: listItemComponent.dataItem
+				}
 			}
 		}
 	}

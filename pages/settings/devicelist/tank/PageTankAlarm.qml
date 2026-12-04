@@ -12,38 +12,46 @@ Page {
 	property string bindPrefix
 
 	GradientListView {
-		model: VisibleItemModel {
-			ListSwitch {
-				//% "Enable alarm"
-				text: qsTrId("devicelist_tankalarm_enable_alarm")
-				dataItem.uid: root.bindPrefix + "/Enable"
+		model: ListItemComponentModel {
+			ListItemComponent {
+				ListSwitch {
+					//% "Enable alarm"
+					text: qsTrId("devicelist_tankalarm_enable_alarm")
+					dataItem.uid: root.bindPrefix + "/Enable"
+				}
 			}
 
-			ListSpinBox {
-				//% "Active level"
-				text: qsTrId("devicelist_tankalarm_active_level")
-				dataItem.uid: root.bindPrefix + "/Active"
-				from: 0
-				to: 100
-				suffix: "%"
+			ListItemComponent {
+				ListSpinBox {
+					//% "Active level"
+					text: qsTrId("devicelist_tankalarm_active_level")
+					dataItem.uid: root.bindPrefix + "/Active"
+					from: 0
+					to: 100
+					suffix: "%"
+				}
 			}
 
-			ListSpinBox {
-				//% "Restore level"
-				text: qsTrId("devicelist_tankalarm_restore_level")
-				dataItem.uid: root.bindPrefix + "/Restore"
-				from: 0
-				to: 100
-				suffix: "%"
+			ListItemComponent {
+				ListSpinBox {
+					//% "Restore level"
+					text: qsTrId("devicelist_tankalarm_restore_level")
+					dataItem.uid: root.bindPrefix + "/Restore"
+					from: 0
+					to: 100
+					suffix: "%"
+				}
 			}
 
-			ListSpinBox {
-				//% "Delay"
-				text: qsTrId("devicelist_tankalarm_delay")
-				dataItem.uid: root.bindPrefix + "/Delay"
-				from: 0
-				to: 100
-				suffix: "s"
+			ListItemComponent {
+				ListSpinBox {
+					//% "Delay"
+					text: qsTrId("devicelist_tankalarm_delay")
+					dataItem.uid: root.bindPrefix + "/Delay"
+					from: 0
+					to: 100
+					suffix: "s"
+				}
 			}
 		}
 	}

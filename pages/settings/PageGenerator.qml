@@ -46,70 +46,85 @@ Page {
 		}
 	}
 
-	VisibleItemModel {
+	ListItemComponentModel {
 		id: startStopModel
 
-		ListSwitch {
-			//% "Autostart functionality"
-			text: qsTrId("settings_page_relay_generator_auto_start_enabled")
-			dataItem.uid: root.startStopBindPrefix + "/AutoStartEnabled"
+		ListItemComponent {
 			preferredVisible: root.startStopBindPrefix === root.generator0ServiceUid
+
+			ListSwitch {
+				//% "Autostart functionality"
+				text: qsTrId("settings_page_relay_generator_auto_start_enabled")
+				dataItem.uid: root.startStopBindPrefix + "/AutoStartEnabled"
+			}
 		}
 
-		ListGeneratorManualControlButton {
-			id: manualControl
+		ListItemComponent {
 			preferredVisible: root.startStopBindPrefix === root.generator0ServiceUid
-			generatorUid: root.startStopBindPrefix
+
+			ListGeneratorManualControlButton {
+				generatorUid: root.startStopBindPrefix
+			}
 		}
 
-		ListText {
-			//% "Current run time"
-			text: qsTrId("settings_page_relay_generator_run_time")
-			secondaryText: dataItem.valid ? Utils.secondsToString(dataItem.value, false) : "0"
-			dataItem.uid: root.startStopBindPrefix + "/Runtime"
+		ListItemComponent {
 			preferredVisible: generatorState.value >= 1 && generatorState.value <= 3 // Running, Warm-up, Cool-down
-		}
 
-		ListText {
-			id: state
-
-			text: CommonWords.state
-			preferredVisible: root.startStopBindPrefix === root.generator0ServiceUid
-			secondaryText: activeCondition.isAutoStarted && generatorState.value === VenusOS.Generators_State_Running
-						   ? CommonWords.autostarted_dot_running_by.arg(Services.generators.runningByText(activeCondition.value))
-						   : Services.generators.stateAndCondition(generatorState.value, activeCondition.value)
-
-			VeQuickItem {
-				id: activeCondition
-
-				readonly property bool isAutoStarted: valid && Services.generators.isAutoStarted(value)
-
-				uid: root.startStopBindPrefix + "/RunningByConditionCode"
+			ListText {
+				//% "Current run time"
+				text: qsTrId("settings_page_relay_generator_run_time")
+				secondaryText: dataItem.valid ? Utils.secondsToString(dataItem.value, false) : "0"
+				dataItem.uid: root.startStopBindPrefix + "/Runtime"
 			}
 		}
 
-		ListGeneratorError {
+		ListItemComponent {
 			preferredVisible: root.startStopBindPrefix === root.generator0ServiceUid
-			dataItem.uid: root.startStopBindPrefix + "/Error"
-		}
 
-		ListNavigation {
-			text: CommonWords.settings
-			onClicked: {
-				Global.pageManager.pushPage("/pages/settings/PageSettingsGenerator.qml",
-					{ title: text, settingsBindPrefix: root.settingsBindPrefix, startStopBindPrefix: root.startStopBindPrefix })
+			ListText {
+				text: CommonWords.state
+				secondaryText: activeCondition.isAutoStarted && generatorState.value === VenusOS.Generators_State_Running
+							   ? CommonWords.autostarted_dot_running_by.arg(Services.generators.runningByText(activeCondition.value))
+							   : Services.generators.stateAndCondition(generatorState.value, activeCondition.value)
+
+				VeQuickItem {
+					id: activeCondition
+					readonly property bool isAutoStarted: valid && Services.generators.isAutoStarted(value)
+					uid: root.startStopBindPrefix + "/RunningByConditionCode"
+				}
 			}
 		}
 
-		ListNavigation {
-			//% "Run time and service"
-			text: qsTrId("page_settings_generator_run_time_and_service")
-			onClicked: Global.pageManager.pushPage("/pages/settings/PageGeneratorRuntimeService.qml",
+		ListItemComponent {
+			dataItem: VeQuickItem { uid: root.startStopBindPrefix + "/Error" }
+			preferredVisible: dataItem.valid && root.startStopBindPrefix === root.generator0ServiceUid
+
+			ListGeneratorError {
+				dataItem: listItemComponent.dataItem
+			}
+		}
+
+		ListItemComponent {
+			ListNavigation {
+				text: CommonWords.settings
+				onClicked: {
+					Global.pageManager.pushPage("/pages/settings/PageSettingsGenerator.qml",
+						{ title: text, settingsBindPrefix: root.settingsBindPrefix, startStopBindPrefix: root.startStopBindPrefix })
+				}
+			}
+		}
+
+		ListItemComponent {
+			ListNavigation {
+				//% "Run time and service"
+				text: qsTrId("page_settings_generator_run_time_and_service")
+				onClicked: Global.pageManager.pushPage("/pages/settings/PageGeneratorRuntimeService.qml",
 													{
 														title: text,
 														settingsBindPrefix: root.settingsBindPrefix,
 														startStopBindPrefix: root.startStopBindPrefix
 													})
+			}
 		}
 	}
 }

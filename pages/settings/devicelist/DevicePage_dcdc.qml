@@ -12,60 +12,98 @@ import Victron.VenusOS
 DevicePage {
 	id: root
 
-	settingsModel: VisibleItemModel {
-		ListSwitch {
-			text: CommonWords.switch_mode
-			dataItem.uid: root.serviceUid + "/Mode"
-			valueTrue: 1
-			valueFalse: 4
+	settingsModel: ListItemComponentModel {
+		ListItemComponent {
+			dataItem: VeQuickItem { uid: root.serviceUid + "/Mode" }
 			preferredVisible: dataItem.valid
-		}
 
-		ListDcInputQuantityGroup {
-			bindPrefix: root.serviceUid
-		}
-
-		ListDcOutputQuantityGroup {
-			bindPrefix: root.serviceUid
-		}
-
-		ListTemperature {
-			text: CommonWords.battery_temperature
-			dataItem.uid: root.serviceUid + "/Dc/0/Temperature"
-			preferredVisible: dataItem.valid
-			unit: Services.settings.temperatureUnit
-		}
-
-		ListText {
-			text: CommonWords.state
-			secondaryText: VenusOS.system_stateToText(dataItem.value)
-			dataItem.uid: root.serviceUid + "/State"
-		}
-
-		ListText {
-			text: CommonWords.error
-			dataItem.uid: root.serviceUid + "/ErrorCode"
-			secondaryText: dataItem.valid ? ChargerError.description(dataItem.value) : dataItem.invalidText
-		}
-
-		DcHistorySettingsColumn {
-			width: parent?.width ?? 0
-			bindPrefix: root.serviceUid
-		}
-
-		ListNavigation {
-			text: CommonWords.settings
-			preferredVisible: setupOutputItem.valid
-			onClicked: {
-				Global.pageManager.pushPage("/pages/settings/devicelist/dc-in/DcBmsSettingsPage.qml", {
-					bindPrefix: root.serviceUid,
-					settingsPage: root,
-				})
+			ListSwitch {
+				text: CommonWords.switch_mode
+				valueTrue: 1
+				valueFalse: 4
+				dataItem: listItemComponent.dataItem
 			}
+		}
 
-			VeQuickItem {
-				id: setupOutputItem
-				uid: serviceUid + "/Settings/OutputBattery"
+		ListItemComponent {
+			ListDcInputQuantityGroup {
+				bindPrefix: root.serviceUid
+			}
+		}
+
+		ListItemComponent {
+			ListDcOutputQuantityGroup {
+				bindPrefix: root.serviceUid
+			}
+		}
+
+		ListItemComponent {
+			dataItem: VeQuickItem { uid: root.serviceUid + "/Dc/0/Temperature" }
+			preferredVisible: dataItem.valid
+
+			ListTemperature {
+				text: CommonWords.battery_temperature
+				unit: Services.settings.temperatureUnit
+				dataItem: listItemComponent.dataItem
+			}
+		}
+
+		ListItemComponent {
+			ListText {
+				text: CommonWords.state
+				secondaryText: VenusOS.system_stateToText(dataItem.value)
+				dataItem.uid: root.serviceUid + "/State"
+			}
+		}
+
+		ListItemComponent {
+			ListText {
+				text: CommonWords.error
+				dataItem.uid: root.serviceUid + "/ErrorCode"
+				secondaryText: dataItem.valid ? ChargerError.description(dataItem.value) : dataItem.invalidText
+			}
+		}
+
+		ListItemComponent {
+			readonly property DcOverallHistoryModel overallHistoryModel: DcOverallHistoryModel { bindPrefix: root.serviceUid }
+			preferredVisible: overallHistoryModel.count > 0
+
+			ListNavigation {
+				text: CommonWords.overall_history
+				onClicked: {
+					Global.pageManager.pushPage(emptySettingsComponent, { title: text, model: listItemComponent.overallHistoryModel })
+				}
+			}
+		}
+
+		ListDcCycleHistoryComponent {
+			bindPrefix: root.serviceUid
+		}
+
+		ListItemComponent {
+			dataItem: VeQuickItem { uid: root.serviceUid + "/Settings/OutputBattery" }
+			preferredVisible: dataItem.valid
+
+			ListNavigation {
+				text: CommonWords.settings
+				onClicked: {
+					Global.pageManager.pushPage("/pages/settings/devicelist/dc-in/DcBmsSettingsPage.qml", {
+						bindPrefix: root.serviceUid,
+						settingsPage: root,
+					})
+				}
+			}
+		}
+	}
+
+	Component {
+		id: emptySettingsComponent
+
+		Page {
+			property alias model: settingsListView.model
+
+			GradientListView {
+				id: settingsListView
 			}
 		}
 	}

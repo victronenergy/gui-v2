@@ -12,46 +12,65 @@ Page {
 	GradientListView {
 		id: gradientListView
 
-		model: VisibleItemModel {
-			SettingsListHeader {
-				//% "General"
-				text: qsTrId("page_controllable_loads_preferences_general")
+		model: ListItemComponentModel {
+			ListItemComponent {
+				SettingsListHeader {
+					//% "General"
+					text: qsTrId("page_controllable_loads_preferences_general")
+				}
 			}
 
-			ListSwitch {
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: BackendConnection.serviceUidForType("opportunityloads") + "/PauseWhenOffgrid" }
 				preferredVisible: dataItem.valid
-				//% "Pause if no AC input is connected"
-				text: qsTrId("page_controllable_loads_preferences_pause_if_no_ac")
-				dataItem.uid: BackendConnection.serviceUidForType("opportunityloads") + "/PauseWhenOffgrid"
+
+				ListSwitch {
+					//% "Pause if no AC input is connected"
+					text: qsTrId("page_controllable_loads_preferences_pause_if_no_ac")
+					dataItem: listItemComponent.dataItem
+				}
 			}
 
-			ListSpinBox {
-				//% "Nominal inverter utilisation limit"
-				text: qsTrId("pagecontrollableloads_preferences_nominal_inverter_utilization_limit")
-				dataItem.uid: BackendConnection.serviceUidForType("opportunityloads") + "/NominalInverterUtilizationLimit"
-				suffix: Units.defaultUnitString(VenusOS.Units_Percentage)
-				from: 0
-				to: 100
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: BackendConnection.serviceUidForType("opportunityloads") + "/NominalInverterUtilizationLimit" }
 				preferredVisible: dataItem.valid
+
+				ListSpinBox {
+					//% "Nominal inverter utilisation limit"
+					text: qsTrId("pagecontrollableloads_preferences_nominal_inverter_utilization_limit")
+					dataItem: listItemComponent.dataItem
+					suffix: Units.defaultUnitString(VenusOS.Units_Percentage)
+					from: 0
+					to: 100
+				}
 			}
 
-			SettingsListHeader {
-				//% "BatteryLife compatibility"
-				text: qsTrId("page_controllable_loads_preferences_battery_life_compatibility")
+			ListItemComponent {
+				SettingsListHeader {
+					//% "BatteryLife compatibility"
+					text: qsTrId("page_controllable_loads_preferences_battery_life_compatibility")
+				}
 			}
 
-			ListSwitch {
+			ListItemComponent {
 				id: batteryLifeSupportSwitch
+				dataItem: VeQuickItem { uid: BackendConnection.serviceUidForType("opportunityloads") + "/BatteryLifeSupport" }
 				preferredVisible: dataItem.valid
-				//% "Pause after several days without full charge"
-				text: qsTrId("page_controllable_loads_preferences_pause_after_several_days_without_full_charge")
-				dataItem.uid: BackendConnection.serviceUidForType("opportunityloads") + "/BatteryLifeSupport"
+
+				ListSwitch {
+					//% "Pause after several days without full charge"
+					text: qsTrId("page_controllable_loads_preferences_pause_after_several_days_without_full_charge")
+					dataItem: listItemComponent.dataItem
+				}
 			}
 
-			PrimaryListLabel {
-				//% "Only applies when using Optimised with BatteryLife. Opportunity Loads automatically resumes after a full charge."
-				text: qsTrId("page_controllable_loads_preferences_only_applies_when_using_optimized_with_battery_life")
+			ListItemComponent {
 				preferredVisible: batteryLifeSupportSwitch.dataItem.valid
+
+				PrimaryListLabel {
+					//% "Only applies when using Optimised with BatteryLife. Opportunity Loads automatically resumes after a full charge."
+					text: qsTrId("page_controllable_loads_preferences_only_applies_when_using_optimized_with_battery_life")
+				}
 			}
 		}
 	}
