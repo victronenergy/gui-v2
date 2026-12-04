@@ -16,95 +16,131 @@ DevicePage {
 	readonly property bool multiPhase: numberOfPhases.valid && numberOfPhases.value >= 2 && !_phase.valid
 	readonly property int trackerCount: numberOfTrackers.value || 0
 
-	settingsModel: VisibleItemModel {
-		ListText {
-			text: CommonWords.state
-			secondaryText: VenusOS.system_stateToText(dataItem.value)
-			dataItem.uid: root.serviceUid + "/State"
+	settingsModel: ListItemComponentModel {
+		ListItemComponent {
+			ListText {
+				text: CommonWords.state
+				secondaryText: VenusOS.system_stateToText(dataItem.value)
+				dataItem.uid: root.serviceUid + "/State"
+			}
 		}
 
-		ListQuantity {
-			text: CommonWords.state_of_charge
-			dataItem.uid: root.serviceUid + "/Soc"
-			unit: VenusOS.Units_Percentage
+		ListItemComponent {
+			ListQuantity {
+				text: CommonWords.state_of_charge
+				dataItem.uid: root.serviceUid + "/Soc"
+				unit: VenusOS.Units_Percentage
+			}
 		}
 
-		ListTemperature {
-			text: CommonWords.battery_temperature
-			dataItem.uid: root.serviceUid + "/Dc/0/Temperature"
+		ListItemComponent {
+			dataItem: VeQuickItem { uid: root.serviceUid + "/Dc/0/Temperature" }
 			preferredVisible: dataItem.valid
-		}
 
-		ListActiveAcInput {
-			bindPrefix: root.serviceUid
-		}
-
-		Loader {
-			width: parent ? parent.width : 0
-			sourceComponent: root.multiPhase ? threePhaseTables : singlePhaseAcInOut
-		}
-
-		ListDcOutputQuantityGroup {
-			text: CommonWords.dc
-			bindPrefix: root.serviceUid
-		}
-
-		ListItemLoader {
-			width: parent ? parent.width : 0
-			sourceComponent: root.trackerCount === 1 ? singleTrackerComponent
-					: root.trackerCount > 1 ? multiTrackerComponent
-					: null
-		}
-
-		ListQuantity {
-			//% "Total yield"
-			text: qsTrId("settings_multirs_total_yield")
-			preferredVisible: root.trackerCount > 0
-			unit: VenusOS.Units_Energy_KiloWattHour
-			dataItem.uid: root.serviceUid + "/Yield/User"
-		}
-
-		ListQuantity {
-			//% "System yield"
-			text: qsTrId("settings_multirs_system_yield")
-			preferredVisible: root.trackerCount > 0
-			unit: VenusOS.Units_Energy_KiloWattHour
-			dataItem.uid: root.serviceUid + "/Yield/System"
-		}
-
-		ListText {
-			text: CommonWords.error
-			dataItem.uid: root.serviceUid + "/ErrorCode"
-			secondaryText: dataItem.valid ? ChargerError.description(dataItem.value) : dataItem.invalidText
-		}
-
-		ListRelayState {
-			dataItem.uid: root.serviceUid + "/Relay/0/State"
-		}
-
-		ListNavigation {
-			text: CommonWords.daily_history
-			preferredVisible: root.trackerCount > 0
-			onClicked: {
-				Global.pageManager.pushPage("/pages/solar/SolarHistoryPage.qml",
-						{ "serviceUid": root.serviceUid })
+			ListTemperature {
+				text: CommonWords.battery_temperature
+				dataItem: listItemComponent.dataItem
 			}
 		}
 
-		ListNavigation {
-			text: CommonWords.overall_history
-			preferredVisible: root.trackerCount > 0
-			onClicked: {
-				Global.pageManager.pushPage("/pages/settings/devicelist/inverter/PageSolarStats.qml",
-						{ "title": text, "bindPrefix": root.serviceUid })
+		ListItemComponent {
+			ListActiveAcInput {
+				bindPrefix: root.serviceUid
 			}
 		}
 
-		ListNavigation {
-			text: CommonWords.alarm_status
-			onClicked: {
-				Global.pageManager.pushPage("/pages/settings/devicelist/rs/PageRsAlarms.qml",
-						{ "title": text, "bindPrefix": root.serviceUid })
+		ListItemComponent {
+			ListItemLoader {
+				width: parent ? parent.width : 0
+				sourceComponent: root.multiPhase ? threePhaseTables : singlePhaseAcInOut
+			}
+		}
+
+		ListItemComponent {
+			ListDcOutputQuantityGroup {
+				text: CommonWords.dc
+				bindPrefix: root.serviceUid
+			}
+		}
+
+		ListItemComponent {
+			preferredVisible: root.trackerCount > 0
+
+			ListItemLoader {
+				width: parent ? parent.width : 0
+				sourceComponent: root.trackerCount === 1 ? singleTrackerComponent
+						: root.trackerCount > 1 ? multiTrackerComponent
+						: null
+			}
+		}
+
+		ListItemComponent {
+			preferredVisible: root.trackerCount > 0
+
+			ListQuantity {
+				//% "Total yield"
+				text: qsTrId("settings_multirs_total_yield")
+				unit: VenusOS.Units_Energy_KiloWattHour
+				dataItem.uid: root.serviceUid + "/Yield/User"
+			}
+		}
+
+		ListItemComponent {
+			preferredVisible: root.trackerCount > 0
+
+			ListQuantity {
+				//% "System yield"
+				text: qsTrId("settings_multirs_system_yield")
+				unit: VenusOS.Units_Energy_KiloWattHour
+				dataItem.uid: root.serviceUid + "/Yield/System"
+			}
+		}
+
+		ListItemComponent {
+			ListText {
+				text: CommonWords.error
+				dataItem.uid: root.serviceUid + "/ErrorCode"
+				secondaryText: dataItem.valid ? ChargerError.description(dataItem.value) : dataItem.invalidText
+			}
+		}
+
+		ListItemComponent {
+			ListRelayState {
+				dataItem.uid: root.serviceUid + "/Relay/0/State"
+			}
+		}
+
+		ListItemComponent {
+			preferredVisible: root.trackerCount > 0
+
+			ListNavigation {
+				text: CommonWords.daily_history
+				onClicked: {
+					Global.pageManager.pushPage("/pages/solar/SolarHistoryPage.qml",
+							{ "serviceUid": root.serviceUid })
+				}
+			}
+		}
+
+		ListItemComponent {
+			preferredVisible: root.trackerCount > 0
+
+			ListNavigation {
+				text: CommonWords.overall_history
+				onClicked: {
+					Global.pageManager.pushPage("/pages/settings/devicelist/inverter/PageSolarStats.qml",
+							{ "title": text, "bindPrefix": root.serviceUid })
+				}
+			}
+		}
+
+		ListItemComponent {
+			ListNavigation {
+				text: CommonWords.alarm_status
+				onClicked: {
+					Global.pageManager.pushPage("/pages/settings/devicelist/rs/PageRsAlarms.qml",
+							{ "title": text, "bindPrefix": root.serviceUid })
+				}
 			}
 		}
 	}

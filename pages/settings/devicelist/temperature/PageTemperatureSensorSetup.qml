@@ -22,48 +22,64 @@ Page {
 	}
 
 	GradientListView {
-		model: VisibleItemModel {
-			ListRadioButtonGroup {
-				text: CommonWords.type
-				dataItem.uid: bindPrefix + "/TemperatureType"
+		model: ListItemComponentModel {
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: root.bindPrefix + "/TemperatureType" }
 				preferredVisible: dataItem.valid
-				optionModel: [
-					{ display: VenusOS.temperature_typeToText(VenusOS.Temperature_DeviceType_Battery), value: VenusOS.Temperature_DeviceType_Battery },
-					{ display: VenusOS.temperature_typeToText(VenusOS.Temperature_DeviceType_Fridge), value: VenusOS.Temperature_DeviceType_Fridge },
-					{ display: VenusOS.temperature_typeToText(VenusOS.Temperature_DeviceType_Generic), value: VenusOS.Temperature_DeviceType_Generic },
-					{ display: VenusOS.temperature_typeToText(VenusOS.Temperature_DeviceType_Room), value: VenusOS.Temperature_DeviceType_Room },
-					{ display: VenusOS.temperature_typeToText(VenusOS.Temperature_DeviceType_Outdoor), value: VenusOS.Temperature_DeviceType_Outdoor },
-					{ display: VenusOS.temperature_typeToText(VenusOS.Temperature_DeviceType_WaterHeater), value: VenusOS.Temperature_DeviceType_WaterHeater },
-					{ display: VenusOS.temperature_typeToText(VenusOS.Temperature_DeviceType_Freezer), value: VenusOS.Temperature_DeviceType_Freezer },
-				]
+
+				ListRadioButtonGroup {
+					text: CommonWords.type
+					optionModel: [
+						{ display: VenusOS.temperature_typeToText(VenusOS.Temperature_DeviceType_Battery), value: VenusOS.Temperature_DeviceType_Battery },
+						{ display: VenusOS.temperature_typeToText(VenusOS.Temperature_DeviceType_Fridge), value: VenusOS.Temperature_DeviceType_Fridge },
+						{ display: VenusOS.temperature_typeToText(VenusOS.Temperature_DeviceType_Generic), value: VenusOS.Temperature_DeviceType_Generic },
+						{ display: VenusOS.temperature_typeToText(VenusOS.Temperature_DeviceType_Room), value: VenusOS.Temperature_DeviceType_Room },
+						{ display: VenusOS.temperature_typeToText(VenusOS.Temperature_DeviceType_Outdoor), value: VenusOS.Temperature_DeviceType_Outdoor },
+						{ display: VenusOS.temperature_typeToText(VenusOS.Temperature_DeviceType_WaterHeater), value: VenusOS.Temperature_DeviceType_WaterHeater },
+						{ display: VenusOS.temperature_typeToText(VenusOS.Temperature_DeviceType_Freezer), value: VenusOS.Temperature_DeviceType_Freezer },
+					]
+					dataItem: listItemComponent.dataItem
+				}
 			}
 
-			ListSpinBox {
-				//% "Offset"
-				text: qsTrId("temperature_offset")
-				dataItem.uid: root.bindPrefix + "/Offset"
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: root.bindPrefix + "/Offset" }
 				preferredVisible: dataItem.valid
-				from: -100
-				to: 100
+
+				ListSpinBox {
+					//% "Offset"
+					text: qsTrId("temperature_offset")
+					from: -100
+					to: 100
+					dataItem: listItemComponent.dataItem
+				}
 			}
 
-			ListSpinBox {
-				//% "Scale"
-				text: qsTrId("temperature_scale")
-				dataItem.uid: root.bindPrefix + "/Scale"
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: root.bindPrefix + "/Scale" }
 				preferredVisible: dataItem.valid
-				from: 0
-				to: 10
-				stepSize: 0.1
-				decimals: 1
+
+				ListSpinBox {
+					//% "Scale"
+					text: qsTrId("temperature_scale")
+					from: 0
+					to: 10
+					stepSize: 0.1
+					decimals: 1
+					dataItem: listItemComponent.dataItem
+				}
 			}
 
-			ListQuantity {
-				//% "Sensor voltage"
-				text: qsTrId("temperature_sensor_voltage")
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: root.bindPrefix + "/RawValue" }
 				preferredVisible: dataItem.valid
-				dataItem.uid: root.bindPrefix + "/RawValue"
-				unit: VenusOS.Units_Volt_DC
+
+				ListQuantity {
+					//% "Sensor voltage"
+					text: qsTrId("temperature_sensor_voltage")
+					unit: VenusOS.Units_Volt_DC
+					dataItem: listItemComponent.dataItem
+				}
 			}
 		}
 	}

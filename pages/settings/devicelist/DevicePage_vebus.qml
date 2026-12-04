@@ -15,253 +15,247 @@ DevicePage {
 	readonly property bool isMulti: numberOfAcInputs.valid && numberOfAcInputs.value > 0
 	readonly property bool chargeInProcess: preferRenewableEnergy.value === 0
 
-	settingsModel: VisibleItemModel {
-		ListInverterChargerModeButton {
-			serviceUid: root.serviceUid
+	settingsModel: ListItemComponentModel {
+		ListItemComponent {
+			ListInverterChargerModeButton {
+				serviceUid: root.serviceUid
+			}
 		}
 
-		ListText {
-			text: CommonWords.state
-			secondaryText: VenusOS.system_stateToText(state.value)
+		ListItemComponent {
+			ListText {
+				text: CommonWords.state
+				secondaryText: VenusOS.system_stateToText(state.value)
+			}
 		}
 
-		PrimaryListLabel {
+		ListItemComponent {
 			id: mk3firmware
-
-			function doUpdate() { mk3Update.setValue(1) }
-
-			//% "A new MK3 version is available.\nNOTE: The update might temporarily stop the system."
-			text: qsTrId("vebus_mk3_new_version_available")
 			preferredVisible: mkVersion.value === 1170212 && mk3Update.value === 0
+
+			PrimaryListLabel {
+				//% "A new MK3 version is available.\nNOTE: The update might temporarily stop the system."
+				text: qsTrId("vebus_mk3_new_version_available")
+			}
 		}
 
-		ListButton {
-			//% "Update the MK3"
-			text: qsTrId("vebus_device_update_the_mk3")
-			//: Trigger an update action
-			//% "Update"
-			secondaryText: qsTrId("vebus_device_press_update")
-			preferredVisible: mk3firmware.visible
-			writeAccessLevel: VenusOS.User_AccessType_User
-			onClicked: {
-				//% "Updating the MK3, values will reappear after the update is complete"
-				Global.showToastNotification(VenusOS.Notification_Info, qsTrId("vebus_device_updating_the_mk3"), 10000)
-				mk3firmware.doUpdate()
+		ListItemComponent {
+			preferredVisible: mk3firmware.effectiveVisible
+
+			ListButton {
+				//% "Update the MK3"
+				text: qsTrId("vebus_device_update_the_mk3")
+				//: Trigger an update action
+				//% "Update"
+				secondaryText: qsTrId("vebus_device_press_update")
+				writeAccessLevel: VenusOS.User_AccessType_User
+				onClicked: {
+					//% "Updating the MK3, values will reappear after the update is complete"
+					Global.showToastNotification(VenusOS.Notification_Info, qsTrId("vebus_device_updating_the_mk3"), 10000)
+					mk3Update.setValue(1)
+				}
 			}
 		}
 
 		/*	This shows the current limits for Ac/In/<x>/CurrentLimit.
 			Note that gui-v1 instead shows a single current limit based on Ac/ActiveIn/CurrentLimit, which is deprecated in the dbus doco. */
-		SettingsColumn {
-			width: parent ? parent.width : 0
+		ListItemComponent {
 			preferredVisible: inputSettingsModel.count > 0
 
-			Repeater {
-				model: AcInputSettingsModel {
-					id: inputSettingsModel
-					serviceUid: root.serviceUid
-				}
-				delegate: ListCurrentLimitButton {
-					required property AcInputSettings inputSettings
+			SettingsColumn {
+				width: parent ? parent.width : 0
 
-					serviceUid: root.serviceUid
-					inputNumber: inputSettings.inputNumber
-					inputType: inputSettings.inputType
-				}
-			}
-		}
+				Repeater {
+					model: inputSettingsModel
+					delegate: ListCurrentLimitButton {
+						required property AcInputSettings inputSettings
 
-		ListText {
-			//% "Charging the battery to 100%"
-			text: qsTrId("vebus_device_charging_to_100")
-			//% "In progress"
-			secondaryText: qsTrId("vebus_device_in_progress")
-			preferredVisible: preferRenewableEnergy.value === 2
-		}
-
-		ListNavigation {
-			text: chargeInProcess ? CommonWords.stop_action : CommonWords.start_action
-			secondaryText: chargeInProcess ?
-							   //% "Charging the battery to 100%"
-							   qsTrId("vebus_device_charging_the_battery_to_100")
-							 :
-							   //% "Charge the battery to 100%"
-							   qsTrId("vebus_device_charge_the_battery_to_100")
-			preferredVisible: preferRenewableEnergy.valid && preferRenewableEnergy.value !== 2
-			onClicked: Global.pageManager.pushPage(newPageComponent)
-
-			Component {
-				id: newPageComponent
-
-				Page {
-					//% "The system will return to normal operation, prioritising renewable energy.\nDo you want to continue?"
-					readonly property string returnToNormal: qsTrId("vebus_device_return_to_normal_operation")
-
-					//% "Charge battery"
-					title: qsTrId("page_vebus_charge_battery")
-
-					GradientListView {
-
-						Timer {
-							id: popTimer
-
-							interval: Theme.animation_settings_radioButtonPage_autoClose_duration
-							onTriggered: Global.pageManager.popPage()
-						}
-
-						model: VisibleItemModel {
-							ListText {
-								text: {
-									var message = ""
-									if (firmwareVersion.value < 0x506) { // Partial support S&W support
-										message = !chargeInProcess
-												? //% "Shore power will be used when available and the \"Solar & wind priority\" option will be ignored.\nDo you want to continue?"
-												  qsTrId("vebus_device_use_shore_power")
-												: returnToNormal
-									} else {
-										message = !chargeInProcess
-												? //% "Shore power will be used to complete a full battery charge for one time.\nAfter the charging process is complete, the system will return to normal operation, prioritising solar and wind energy.\nDo you want to continue?"
-												  qsTrId("ebus_device_use_shore_power_once")
-												: returnToNormal
-									}
-									return message
-								}
-							}
-
-							ListButton {
-								secondaryText: CommonWords.yes
-								onClicked: {
-									preferRenewableEnergy.setValue(chargeInProcess ? 1 : 0)
-									popTimer.restart()
-								}
-							}
-
-							ListButton {
-								secondaryText: CommonWords.no
-								onClicked: popTimer.restart()
-							}
-						}
+						serviceUid: root.serviceUid
+						inputNumber: inputSettings.inputNumber
+						inputType: inputSettings.inputType
 					}
 				}
 			}
 		}
 
-		ListQuantity {
-			dataItem.uid: root.serviceUid + "/Dc/0/Voltage"
-			//% "DC Voltage"
-			text: qsTrId("vebus_device_page_dc_voltage")
-			unit: VenusOS.Units_Volt_DC
-		}
+		ListItemComponent {
+			preferredVisible: preferRenewableEnergy.value === 2
 
-		ListQuantity {
-			dataItem.uid: root.serviceUid + "/Dc/0/Current"
-			//% "DC Current"
-			text: qsTrId("vebus_device_page_dc_current")
-			unit: VenusOS.Units_Amp
-		}
-
-		ListQuantity {
-			preferredVisible: root.isMulti
-			dataItem.uid: root.serviceUid + "/Soc"
-			text: CommonWords.state_of_charge
-			unit:VenusOS.Units_Percentage
-		}
-
-		ListTemperature {
-			preferredVisible: dataItem.valid && root.isMulti
-			dataItem.uid: root.serviceUid + "/Dc/0/Temperature"
-			text: CommonWords.battery_temperature
-		}
-
-		ListActiveAcInput {
-			preferredVisible: root.isMulti
-			bindPrefix: root.serviceUid
-		}
-
-		VeBusAcIODisplay {
-			serviceUid: root.serviceUid
-		}
-
-		ListNavigation {
-			//% "Microgrid parameters"
-			text: qsTrId("vebus_device_page_microgrid_parameters")
-			preferredVisible: mode.valid
-			onClicked: Global.pageManager.pushPage("/pages/vebusdevice/PageMicrogrid.qml", { "bindPrefix": root.serviceUid })
-
-			VeQuickItem {
-				id: mode
-				uid: root.serviceUid + "/MicroGrid/Mode"
+			ListText {
+				//% "Charging the battery to 100%"
+				text: qsTrId("vebus_device_charging_to_100")
+				//% "In progress"
+				secondaryText: qsTrId("vebus_device_in_progress")
 			}
 		}
 
-		ListNavigation {
-			//% "Advanced"
-			text: qsTrId("vebus_device_page_advanced")
-			onClicked: Global.pageManager.pushPage("/pages/vebusdevice/PageVeBusAdvanced.qml",
-												   { "bindPrefix": root.serviceUid,
-													   "title": text
-												   })
+		ListItemComponent {
+			preferredVisible: preferRenewableEnergy.valid && preferRenewableEnergy.value !== 2
+
+			ListNavigation {
+				text: chargeInProcess ? CommonWords.stop_action : CommonWords.start_action
+				secondaryText: chargeInProcess ?
+								   //% "Charging the battery to 100%"
+								   qsTrId("vebus_device_charging_the_battery_to_100")
+								 :
+								   //% "Charge the battery to 100%"
+								   qsTrId("vebus_device_charge_the_battery_to_100")
+				onClicked: Global.pageManager.pushPage(newPageComponent)
+			}
 		}
 
-		ListNavigation {
-			text: CommonWords.alarm_status
-			onClicked: Global.pageManager.pushPage("/pages/vebusdevice/PageVeBusAlarms.qml",
-												   {
-													   "bindPrefix": root.serviceUid,
-													   "isMulti": root.isMulti
-												   })
+		ListItemComponent {
+			ListQuantity {
+				dataItem.uid: root.serviceUid + "/Dc/0/Voltage"
+				//% "DC Voltage"
+				text: qsTrId("vebus_device_page_dc_voltage")
+				unit: VenusOS.Units_Volt_DC
+			}
 		}
 
-		ListNavigation {
-			text: CommonWords.alarm_setup
-			onClicked: Global.pageManager.pushPage("/pages/vebusdevice/PageVeBusAlarmSettings.qml",
-												   {
-													   "title": text,
-													   "isMulti": root.isMulti
-												   })
-
+		ListItemComponent {
+			ListQuantity {
+				dataItem.uid: root.serviceUid + "/Dc/0/Current"
+				//% "DC Current"
+				text: qsTrId("vebus_device_page_dc_current")
+				unit: VenusOS.Units_Amp
+			}
 		}
 
-		PrimaryListLabel {
-			//% "A VE.Bus BMS automatically turns the system off when needed to protect the battery. Controlling the system from the GX device is therefore not possible."
-			text: qsTrId("vebus_device_bms_message")
+		ListItemComponent {
+			preferredVisible: root.isMulti
+
+			ListQuantity {
+				dataItem.uid: root.serviceUid + "/Soc"
+				text: CommonWords.state_of_charge
+				unit: VenusOS.Units_Percentage
+			}
+		}
+
+		ListItemComponent {
+			dataItem: VeQuickItem { uid: root.serviceUid + "/Dc/0/Temperature" }
+			preferredVisible: dataItem.valid && root.isMulti
+
+			ListTemperature {
+				text: CommonWords.battery_temperature
+				dataItem: listItemComponent.dataItem
+			}
+		}
+
+		ListItemComponent {
+			preferredVisible: root.isMulti
+
+			ListActiveAcInput {
+				bindPrefix: root.serviceUid
+			}
+		}
+
+		ListItemComponent {
+			VeBusAcIODisplay {
+				serviceUid: root.serviceUid
+			}
+		}
+
+		ListItemComponent {
+			dataItem: VeQuickItem { uid: root.serviceUid + "/MicroGrid/Mode" }
+			preferredVisible: dataItem.valid
+
+			ListNavigation {
+				//% "Microgrid parameters"
+				text: qsTrId("vebus_device_page_microgrid_parameters")
+				onClicked: Global.pageManager.pushPage("/pages/vebusdevice/PageMicrogrid.qml", { "bindPrefix": root.serviceUid })
+			}
+		}
+
+		ListItemComponent {
+			ListNavigation {
+				//% "Advanced"
+				text: qsTrId("vebus_device_page_advanced")
+				onClicked: Global.pageManager.pushPage("/pages/vebusdevice/PageVeBusAdvanced.qml",
+													   { "bindPrefix": root.serviceUid,
+														   "title": text
+													   })
+			}
+		}
+
+		ListItemComponent {
+			ListNavigation {
+				text: CommonWords.alarm_status
+				onClicked: Global.pageManager.pushPage("/pages/vebusdevice/PageVeBusAlarms.qml",
+													   {
+														   "bindPrefix": root.serviceUid,
+														   "isMulti": root.isMulti
+													   })
+			}
+		}
+
+		ListItemComponent {
+			ListNavigation {
+				text: CommonWords.alarm_setup
+				onClicked: Global.pageManager.pushPage("/pages/vebusdevice/PageVeBusAlarmSettings.qml",
+													   {
+														   "title": text,
+														   "isMulti": root.isMulti
+													   })
+
+			}
+		}
+
+		ListItemComponent {
 			preferredVisible: bmsMode.valid
+
+			PrimaryListLabel {
+				//% "A VE.Bus BMS automatically turns the system off when needed to protect the battery. Controlling the system from the GX device is therefore not possible."
+				text: qsTrId("vebus_device_bms_message")
+			}
 		}
 
-		PrimaryListLabel {
-			//% "A BMS assistant is installed configured for a VE.Bus BMS, but the VE.Bus BMS is not found!"
-			text: qsTrId("vebus_device_bms_not_found")
+		ListItemComponent {
 			preferredVisible: bmsType.value === VenusOS.VeBusDevice_Bms_Type_VeBus && !bmsMode.valid
+
+			PrimaryListLabel {
+				//% "A BMS assistant is installed configured for a VE.Bus BMS, but the VE.Bus BMS is not found!"
+				text: qsTrId("vebus_device_bms_not_found")
+			}
 		}
 
-		ListNavigation {
-			//% "VE.Bus BMS"
-			text: qsTrId("vebus_device_vebus_bms")
+		ListItemComponent {
 			preferredVisible: bmsExpected.value === 1
-			onClicked: Global.pageManager.pushPage("/pages/vebusdevice/PageVeBusBms.qml", {
+
+			ListNavigation {
+				//% "VE.Bus BMS"
+				text: qsTrId("vebus_device_vebus_bms")
+				onClicked: Global.pageManager.pushPage("/pages/vebusdevice/PageVeBusBms.qml", {
 													   "title": text,
 													   "bindPrefix": root.serviceUid
 												   })
+			}
 		}
 
-		ListNavigation {
-			text: CommonWords.ac_sensors
+		ListItemComponent {
 			showAccessLevel: VenusOS.User_AccessType_Service
-			onClicked: Global.pageManager.pushPage("/pages/vebusdevice/PageAcSensors.qml", {
+
+			ListNavigation {
+				text: CommonWords.ac_sensors
+				onClicked: Global.pageManager.pushPage("/pages/vebusdevice/PageAcSensors.qml", {
 													   "title": text,
 													   "bindPrefix": root.serviceUid + "/AcSensor"
 												   }
 												   )
+			}
 		}
 
-		ListNavigation {
-			text: CommonWords.debug
+		ListItemComponent {
 			showAccessLevel: VenusOS.User_AccessType_Service
-			onClicked: Global.pageManager.pushPage("/pages/vebusdevice/PageVeBusDebug.qml", {
+
+			ListNavigation {
+				text: CommonWords.debug
+				onClicked: Global.pageManager.pushPage("/pages/vebusdevice/PageVeBusDebug.qml", {
 													   "title": text,
 													   "bindPrefix": root.serviceUid
 												   }
 												   )
+			}
 		}
 	}
 
@@ -289,6 +283,72 @@ DevicePage {
 				})
 			}
 		}
+	}
+
+	Component {
+		id: newPageComponent
+
+		Page {
+			//% "The system will return to normal operation, prioritising renewable energy.\nDo you want to continue?"
+			readonly property string returnToNormal: qsTrId("vebus_device_return_to_normal_operation")
+
+			//% "Charge battery"
+			title: qsTrId("page_vebus_charge_battery")
+
+			GradientListView {
+
+				Timer {
+					id: popTimer
+
+					interval: Theme.animation_settings_radioButtonPage_autoClose_duration
+					onTriggered: Global.pageManager.popPage()
+				}
+
+				model: ListItemComponentModel {
+					ListItemComponent {
+						ListText {
+							text: {
+								var message = ""
+								if (firmwareVersion.value < 0x506) { // Partial support S&W support
+									message = !chargeInProcess
+											? //% "Shore power will be used when available and the \"Solar & wind priority\" option will be ignored.\nDo you want to continue?"
+											  qsTrId("vebus_device_use_shore_power")
+											: returnToNormal
+								} else {
+									message = !chargeInProcess
+											? //% "Shore power will be used to complete a full battery charge for one time.\nAfter the charging process is complete, the system will return to normal operation, prioritising solar and wind energy.\nDo you want to continue?"
+											  qsTrId("ebus_device_use_shore_power_once")
+											: returnToNormal
+								}
+								return message
+							}
+						}
+					}
+
+					ListItemComponent {
+						ListButton {
+							secondaryText: CommonWords.yes
+							onClicked: {
+								preferRenewableEnergy.setValue(chargeInProcess ? 1 : 0)
+								popTimer.restart()
+							}
+						}
+					}
+
+					ListItemComponent {
+						ListButton {
+							secondaryText: CommonWords.no
+							onClicked: popTimer.restart()
+						}
+					}
+				}
+			}
+		}
+	}
+
+	AcInputSettingsModel {
+		id: inputSettingsModel
+		serviceUid: root.serviceUid
 	}
 
 	VeQuickItem {

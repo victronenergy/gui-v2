@@ -22,156 +22,184 @@ Page {
 	}
 
 	GradientListView {
-		model: VisibleItemModel {
-			ListRadioButtonGroup {
+		model: ListItemComponentModel {
+			ListItemComponent {
 				id: dEssMode
 
-				readonly property bool vrmPortalNotFull: vrmPortal.valid && vrmPortal.value !== VenusOS.Vrm_PortalMode_Full
-					&& dataItem.value !== VenusOS.DynamicEss_Mode_NodeRed
+				dataItem: VeQuickItem { uid: Services.settings.serviceUid + "/Settings/DynamicEss/Mode" }
 
-				text: CommonWords.mode
-				dataItem.uid: Services.settings.serviceUid + "/Settings/DynamicEss/Mode"
-				interactive: opportunityLoads.value !== 1
-				//% "Dynamic ESS cannot be enabled while Opportunity Loads is enabled. Disable Opportunity Loads first."
-				caption: !interactive ? qsTrId("settings_ess_disable_ol_first")
-						//% "Dynamic ESS receives its schedule from VRM, which needs VRM Portal access set to Full. Change it in Settings > VRM."
-						: vrmPortalNotFull ? qsTrId("settings_ess_dess_vrm_portal_not_full")
-						//% "Dynamic ESS has not been set up yet. Set it up on the VRM Portal first."
-						: !(batteryCapacity.value > 0) ? qsTrId("settings_ess_dess_setup_in_vrm")
-						: ""
-				optionModel: {
-					let options = [
-						{ display: CommonWords.off, value: VenusOS.DynamicEss_Mode_Off },
-						{ display: CommonWords.auto, value: VenusOS.DynamicEss_Mode_Auto }
-					]
-					if (nodeRedMode.value > 0 || dataItem.value === VenusOS.DynamicEss_Mode_NodeRed) {
-						options.push({ display: qsTrId("settings_large_node_red"), value: VenusOS.DynamicEss_Mode_NodeRed })
+				ListRadioButtonGroup {
+
+					readonly property bool vrmPortalNotFull: vrmPortal.valid && vrmPortal.value !== VenusOS.Vrm_PortalMode_Full
+						&& dataItem.value !== VenusOS.DynamicEss_Mode_NodeRed
+
+					text: CommonWords.mode
+					dataItem: listItemComponent.dataItem
+					interactive: opportunityLoads.value !== 1
+					//% "Dynamic ESS cannot be enabled while Opportunity Loads is enabled. Disable Opportunity Loads first."
+					caption: !interactive ? qsTrId("settings_ess_disable_ol_first")
+							//% "Dynamic ESS receives its schedule from VRM, which needs VRM Portal access set to Full. Change it in Settings > VRM."
+							: vrmPortalNotFull ? qsTrId("settings_ess_dess_vrm_portal_not_full")
+							//% "Dynamic ESS has not been set up yet. Set it up on the VRM Portal first."
+							: !(batteryCapacity.value > 0) ? qsTrId("settings_ess_dess_setup_in_vrm")
+							: ""
+					optionModel: {
+						let options = [
+							{ display: CommonWords.off, value: VenusOS.DynamicEss_Mode_Off },
+							{ display: CommonWords.auto, value: VenusOS.DynamicEss_Mode_Auto }
+						]
+						if (nodeRedMode.value > 0 || dataItem.value === VenusOS.DynamicEss_Mode_NodeRed) {
+							options.push({ display: qsTrId("settings_large_node_red"), value: VenusOS.DynamicEss_Mode_NodeRed })
+						}
+						return options
 					}
-					return options
-				}
-				currentIndex: {
-					const value = dataItem.value === VenusOS.DynamicEss_Mode_Buy || dataItem.value === VenusOS.DynamicEss_Mode_Sell
-						? VenusOS.DynamicEss_Mode_Off
-						: dataItem.value
-					return optionModel.findIndex(option => option.value === value)
-				}
+					currentIndex: {
+						const value = dataItem.value === VenusOS.DynamicEss_Mode_Buy || dataItem.value === VenusOS.DynamicEss_Mode_Sell
+							? VenusOS.DynamicEss_Mode_Off
+							: dataItem.value
+						return optionModel.findIndex(option => option.value === value)
+					}
 
-				VeQuickItem {
-					id: opportunityLoads
-					uid: BackendConnection.serviceUidForType("platform") + "/Services/OpportunityLoads/Mode"
-				}
+					VeQuickItem {
+						id: opportunityLoads
+						uid: BackendConnection.serviceUidForType("platform") + "/Services/OpportunityLoads/Mode"
+					}
 
-				VeQuickItem {
-					id: batteryCapacity
-					uid: Services.settings.serviceUid + "/Settings/DynamicEss/BatteryCapacity"
-				}
+					VeQuickItem {
+						id: batteryCapacity
+						uid: Services.settings.serviceUid + "/Settings/DynamicEss/BatteryCapacity"
+					}
 
-				VeQuickItem {
-					id: vrmPortal
-					uid: Services.settings.serviceUid + "/Settings/Network/VrmPortal"
-				}
+					VeQuickItem {
+						id: vrmPortal
+						uid: Services.settings.serviceUid + "/Settings/Network/VrmPortal"
+					}
 
-				VeQuickItem {
-					id: nodeRedMode
-					uid: Services.platform.serviceUid + "/Services/NodeRed/Mode"
+					VeQuickItem {
+						id: nodeRedMode
+						uid: Services.platform.serviceUid + "/Services/NodeRed/Mode"
+					}
 				}
 			}
 
-			ListTextStatus {
-				id: dessStatus
-				readonly property real scheduleAge: windowSlot.valid && windowSlot.value >= 0
-						&& lastScheduledStart.valid && lastScheduledEnd.valid
-					? windowSlot.value * (lastScheduledEnd.value - lastScheduledStart.value)
-					: 0
-				readonly property bool scheduleOutdated: dEssMode.dataItem.value === VenusOS.DynamicEss_Mode_Auto
-					&& scheduleAge >= 90 * 60
-
-				text: CommonWords.status
+			ListItemComponent {
 				preferredVisible: root._dessActive
-				dataItem.uid: Services.system.serviceUid + "/DynamicEss/ReactiveStrategy"
-				secondaryText: dataItem.valid ? VenusOS.dynamicEss_reactiveStrategyToText(dataItem.value) : CommonWords.inactive_status
-				alarmStatus: scheduleOutdated ? VenusOS.Alarm_Level_Warning : -1
-				contentItem: GridLayout {
-					columnSpacing: dessStatus.spacing
-					rowSpacing: 0
-					columns: 2
 
-					ListItemLabelLayout {
-						primaryText: dessStatus.text
-						primaryLabel.font: dessStatus.font
-						secondaryText: dessStatus.secondaryText
+				ListTextStatus {
+					id: dessStatus
+					readonly property real scheduleAge: windowSlot.valid && windowSlot.value >= 0
+							&& lastScheduledStart.valid && lastScheduledEnd.valid
+						? windowSlot.value * (lastScheduledEnd.value - lastScheduledStart.value)
+						: 0
+					readonly property bool scheduleOutdated: dEssMode.dataItem.value === VenusOS.DynamicEss_Mode_Auto
+						&& scheduleAge >= 90 * 60
+
+					text: CommonWords.status
+					dataItem.uid: Services.system.serviceUid + "/DynamicEss/ReactiveStrategy"
+					secondaryText: dataItem.valid ? VenusOS.dynamicEss_reactiveStrategyToText(dataItem.value) : CommonWords.inactive_status
+					alarmStatus: scheduleOutdated ? VenusOS.Alarm_Level_Warning : -1
+					contentItem: GridLayout {
+						columnSpacing: dessStatus.spacing
+						rowSpacing: 0
+						columns: 2
+
+						ListItemLabelLayout {
+							primaryText: dessStatus.text
+							primaryLabel.font: dessStatus.font
+							secondaryText: dessStatus.secondaryText
+						}
+
+						AlarmIcon {
+							alarmStatus: dessStatus.alarmStatus
+						}
+
+						CaptionLabel {
+							text: dessStatus.scheduleOutdated
+									//: %1 = how long ago, e.g. "2h 0m"
+									//% "The schedule from VRM has not been updated for at least %1. Dynamic ESS keeps following the last schedule it received."
+									? qsTrId("settings_ess_dess_schedule_not_updated").arg(Utils.secondsToString(dessStatus.scheduleAge, false))
+									: ""
+							Layout.fillWidth: true
+							Layout.columnSpan: parent.columns
+						}
 					}
 
-					AlarmIcon {
-						alarmStatus: dessStatus.alarmStatus
+					VeQuickItem {
+						id: windowSlot
+						uid: Services.system.serviceUid + "/DynamicEss/WindowSlot"
 					}
 
-					CaptionLabel {
-						text: dessStatus.scheduleOutdated
-								//: %1 = how long ago, e.g. "2h 0m"
-								//% "The schedule from VRM has not been updated for at least %1. Dynamic ESS keeps following the last schedule it received."
-								? qsTrId("settings_ess_dess_schedule_not_updated").arg(Utils.secondsToString(dessStatus.scheduleAge, false))
-								: ""
-						Layout.fillWidth: true
-						Layout.columnSpan: parent.columns
+					VeQuickItem {
+						id: lastScheduledStart
+						uid: Services.system.serviceUid + "/DynamicEss/LastScheduledStart"
 					}
-				}
 
-				VeQuickItem {
-					id: windowSlot
-					uid: Services.system.serviceUid + "/DynamicEss/WindowSlot"
-				}
-
-				VeQuickItem {
-					id: lastScheduledStart
-					uid: Services.system.serviceUid + "/DynamicEss/LastScheduledStart"
-				}
-
-				VeQuickItem {
-					id: lastScheduledEnd
-					uid: Services.system.serviceUid + "/DynamicEss/LastScheduledEnd"
+					VeQuickItem {
+						id: lastScheduledEnd
+						uid: Services.system.serviceUid + "/DynamicEss/LastScheduledEnd"
+					}
 				}
 			}
 
-			ListDynamicEssError {
+			ListItemComponent {
+				readonly property bool hasError: dataItem.valid && dataItem.value !== VenusOS.DynamicEss_ErrorCode_NoError
+
+				dataItem: VeQuickItem { uid: Services.system.serviceUid + "/DynamicEss/ErrorCode" }
 				preferredVisible: root._dessActive && hasError
-					&& dataItem.value !== VenusOS.DynamicEss_ErrorCode_BatteryCapacityUnset
-				dataItem.uid: Services.system.serviceUid + "/DynamicEss/ErrorCode"
-				dessMode: dEssMode.dataItem.value ?? VenusOS.DynamicEss_Mode_Auto
+						&& dataItem.value !== VenusOS.DynamicEss_ErrorCode_BatteryCapacityUnset
+
+				ListDynamicEssError {
+					dataItem: listItemComponent.dataItem
+					dessMode: dEssMode.dataItem.value ?? VenusOS.DynamicEss_Mode_Auto
+				}
 			}
 
-			ListQuantity {
-				text: CommonWords.state_of_charge
+			ListItemComponent {
 				preferredVisible: root._dessActive
-				value: Services.system.battery.stateOfCharge
-				unit: VenusOS.Units_Percentage
+
+				ListQuantity {
+					text: CommonWords.state_of_charge
+					value: Services.system.battery.stateOfCharge
+					unit: VenusOS.Units_Percentage
+				}
 			}
 
-			ListQuantity {
-				//% "Target SOC"
-				text: qsTrId("settings_ess_target_soc")
+			ListItemComponent {
 				preferredVisible: root._dessActive && root._targetSocInUse
-				value: targetSoc.value
-				unit: VenusOS.Units_Percentage
+
+				ListQuantity {
+					//% "Target SOC"
+					text: qsTrId("settings_ess_target_soc")
+					value: targetSoc.value
+					unit: VenusOS.Units_Percentage
+				}
 			}
 
-			SettingsListHeader {
-				text: CommonWords.settings
+			ListItemComponent {
+				SettingsListHeader {
+					text: CommonWords.settings
+				}
 			}
 
-			PrimaryListLabel {
-				//% "Most of the Dynamic ESS configuration, such as the price formulas, is done on the VRM Portal. This needs a VRM user with Full control or Technician access to the installation."
-				text: qsTrId("settings_ess_dess_configured_in_vrm")
+			ListItemComponent {
+				PrimaryListLabel {
+					//% "Most of the Dynamic ESS configuration, such as the price formulas, is done on the VRM Portal. This needs a VRM user with Full control or Technician access to the installation."
+					text: qsTrId("settings_ess_dess_configured_in_vrm")
+				}
 			}
 
-			ListSpinBox {
-				//% "Battery capacity"
-				text: qsTrId("settings_ess_dess_battery_capacity")
-				dataItem.uid: Services.settings.serviceUid + "/Settings/DynamicEss/BatteryCapacity"
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: Services.settings.serviceUid + "/Settings/DynamicEss/BatteryCapacity" }
 				preferredVisible: dataItem.valid
-				suffix: Units.defaultUnitString(VenusOS.Units_Energy_KiloWattHour)
-				decimals: 1
-				stepSize: 0.1
+
+				ListSpinBox {
+					//% "Battery capacity"
+					text: qsTrId("settings_ess_dess_battery_capacity")
+					dataItem: listItemComponent.dataItem
+					suffix: Units.defaultUnitString(VenusOS.Units_Energy_KiloWattHour)
+					decimals: 1
+					stepSize: 0.1
+				}
 			}
 		}
 	}

@@ -175,6 +175,8 @@ For every function or property setter:
 
 2.g.vi. **Resource cleanup on all exit paths**: If a function acquires a resource (starts a timer, registers a callback, allocates memory), verify that ALL exit paths — including early returns, error branches, and exceptions — release or account for that resource.
 
+2.g.vii. **Changes in a page or dialog that cause its parent list item to disappear**: A `ListItemComponentModel` destroys a list item when it becomes hidden. A page or dialog that the list item opened (for example the option page of a `ListRadioButtonGroup`, or the page pushed by a `ListNavigation`) can still be showing at that time. If that page or dialog component was declared inside the list item, its bindings, signal handlers and `setValue` calls that refer to the list item stop working, and the page may no longer pop back. Verify that no action in such a page or dialog can hide the list item that opened it, for example by changing a value that the list item's `preferredVisible` depends on. If this cannot be avoided, use an `ObjectModel` instead of `ListItemComponentModel` for that page, so that its list items are never destroyed.
+
 ### 2.h. Enable/disable and reconfiguration cycles
 
 2.h.i. **Disable must clear all side effects**: When a component is deactivated (`active = false`, timer stopped, config cleared), ALL outputs and registrations produced while active must be cleaned up. Stale values left in caches, models, or backend paths after deactivation are bugs.
@@ -224,6 +226,8 @@ For every function or property setter:
 2.k.v. **Duplicate VeQuickItems**: Multiple `VeQuickItem` instances bound to the same uid create redundant subscriptions and backend traffic. Prefer reusing a single instance (via `id` reference or shared component) where possible.
 
 2.k.vi. **Type coercion in comparisons**: JavaScript `==` performs type coercion. Prefer `===` unless coercion is intentional. Watch for `0 == ""` (true), `null == undefined` (true), `NaN == NaN` (false).
+
+2.k.vii. **Assigning a new `dataItem` object**: The core list item types such as `ListText` and `ListSwitch` create a `dataItem` instance by default,  so that callers only need to set `dataItem.uid`. Some types may set properties on that default object: for example, `ListIOChannelGroupField` sets `dataItem.invalidate: false`. When a caller assigns a different object to `dataItem` (for example `dataItem: listItemComponent.dataItem`), those other settings are not applied to the new object, as the `dataItem` property is overwritten, and no warning is shown. Thus, for every assignment of a `dataItem` object, check whether the list item type, or any type it is based on, sets `dataItem` properties other than `uid`. If it does, set the same properties on the assigned object, or use a `VeQuickItem` type that already sets them (for example `TemperatureDataItem`).
 
 ### 2.l. State machine and enum correctness
 

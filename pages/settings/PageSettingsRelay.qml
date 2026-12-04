@@ -9,6 +9,13 @@ import Victron.VenusOS
 Page {
 	id: root
 
+	readonly property var polarityOptions: [
+		//% "Normally open"
+		{ display: qsTrId("settings_relay_normally_open"), value: 0 },
+		//% "Normally closed"
+		{ display: qsTrId("settings_relay_normally_closed"), value: 1 },
+	]
+
 	function notifyRelayFunctionChange(relayFunction) {
 		switch (relayFunction) {
 		case VenusOS.SwitchableOutput_Function_GeneratorStartStop:
@@ -38,81 +45,88 @@ Page {
 	}
 
 	GradientListView {
-		model: VisibleItemModel {
-
-			ListRadioButtonGroup {
+		model: ListItemComponentModel {
+			ListItemComponent {
 				id: relayFunction
+				dataItem: VeQuickItem { uid: Services.settings.serviceUid + "/Settings/Relay/Function" }
 
-				text: relay1State.seen
-					  //% "Function (relay 1)"
-					? qsTrId("settings_relay_function_relay1")
-					  //% "Function"
-					: qsTrId("settings_relay_function")
-				dataItem.uid: Services.settings.serviceUid + "/Settings/Relay/Function"
-				optionModel: [
-					{ display: VenusOS.switchableOutput_functionToText(VenusOS.SwitchableOutput_Function_Disabled), value: VenusOS.SwitchableOutput_Function_Disabled },
-					{ display: VenusOS.switchableOutput_functionToText(VenusOS.SwitchableOutput_Function_Alarm), value: VenusOS.SwitchableOutput_Function_Alarm },
-					{ display: VenusOS.switchableOutput_functionToText(VenusOS.SwitchableOutput_Function_GeneratorStartStop), value: VenusOS.SwitchableOutput_Function_GeneratorStartStop },
-					{ display: VenusOS.switchableOutput_functionToText(VenusOS.SwitchableOutput_Function_GensetHelperRelay), value: VenusOS.SwitchableOutput_Function_GensetHelperRelay },
-					{ display: VenusOS.switchableOutput_functionToText(VenusOS.SwitchableOutput_Function_Tank_Pump), value: VenusOS.SwitchableOutput_Function_Tank_Pump },
-					{ display: VenusOS.switchableOutput_functionToText(VenusOS.SwitchableOutput_Function_Manual), value: VenusOS.SwitchableOutput_Function_Manual },
-					{ display: VenusOS.switchableOutput_functionToText(VenusOS.SwitchableOutput_Function_Temperature), value: VenusOS.SwitchableOutput_Function_Temperature },
-				]
-				onOptionClicked: function(index) {
-					root.notifyRelayFunctionChange(optionModel[index].value)
+				ListRadioButtonGroup {
+					text: relay1State.seen
+						  //% "Function (relay 1)"
+						? qsTrId("settings_relay_function_relay1")
+						  //% "Function"
+						: qsTrId("settings_relay_function")
+					dataItem: listItemComponent.dataItem
+					optionModel: [
+						{ display: VenusOS.switchableOutput_functionToText(VenusOS.SwitchableOutput_Function_Disabled), value: VenusOS.SwitchableOutput_Function_Disabled },
+						{ display: VenusOS.switchableOutput_functionToText(VenusOS.SwitchableOutput_Function_Alarm), value: VenusOS.SwitchableOutput_Function_Alarm },
+						{ display: VenusOS.switchableOutput_functionToText(VenusOS.SwitchableOutput_Function_GeneratorStartStop), value: VenusOS.SwitchableOutput_Function_GeneratorStartStop },
+						{ display: VenusOS.switchableOutput_functionToText(VenusOS.SwitchableOutput_Function_GensetHelperRelay), value: VenusOS.SwitchableOutput_Function_GensetHelperRelay },
+						{ display: VenusOS.switchableOutput_functionToText(VenusOS.SwitchableOutput_Function_Tank_Pump), value: VenusOS.SwitchableOutput_Function_Tank_Pump },
+						{ display: VenusOS.switchableOutput_functionToText(VenusOS.SwitchableOutput_Function_Manual), value: VenusOS.SwitchableOutput_Function_Manual },
+						{ display: VenusOS.switchableOutput_functionToText(VenusOS.SwitchableOutput_Function_Temperature), value: VenusOS.SwitchableOutput_Function_Temperature },
+					]
+					onOptionClicked: function(index) {
+						root.notifyRelayFunctionChange(optionModel[index].value)
+					}
 				}
 			}
 
-			ListRadioButtonGroup {
-				id: relayPolaritySwitch
-				text: relay1State.seen
-					  //% "Polarity (relay 1)"
-					? qsTrId("settings_relay_polarity_relay1")
-					  //% "Polarity"
-					: qsTrId("settings_relay_polarity")
-				dataItem.uid: Services.settings.serviceUid + "/Settings/Relay/Polarity"
-				preferredVisible: [VenusOS.SwitchableOutput_Function_Alarm, VenusOS.SwitchableOutput_Function_Manual].indexOf(relayFunction.currentValue) >= 0
-				optionModel: [
-					//% "Normally open"
-					{ display: qsTrId("settings_relay_normally_open"), value: 0 },
-					//% "Normally closed"
-					{ display: qsTrId("settings_relay_normally_closed"), value: 1 },
-				]
+			ListItemComponent {
+				preferredVisible: [VenusOS.SwitchableOutput_Function_Alarm, VenusOS.SwitchableOutput_Function_Manual].indexOf(relayFunction.dataItem.value) >= 0
+
+				ListRadioButtonGroup {
+					text: relay1State.seen
+						  //% "Polarity (relay 1)"
+						? qsTrId("settings_relay_polarity_relay1")
+						  //% "Polarity"
+						: qsTrId("settings_relay_polarity")
+					dataItem.uid: Services.settings.serviceUid + "/Settings/Relay/Polarity"
+					optionModel: root.polarityOptions
+				}
 			}
 
-			ListRadioButtonGroup {
+			ListItemComponent {
 				id: relay1Function
-
-				//% "Function (relay 2)"
-				text: qsTrId("settings_relay_function_relay2")
-				dataItem.uid: Services.settings.serviceUid + "/Settings/Relay/1/Function"
+				dataItem: VeQuickItem { uid: Services.settings.serviceUid + "/Settings/Relay/1/Function" }
 				preferredVisible: relay1State.seen
-				optionModel: [
-					{ display: VenusOS.switchableOutput_functionToText(VenusOS.SwitchableOutput_Function_Disabled), value: VenusOS.SwitchableOutput_Function_Disabled },
-					{ display: VenusOS.switchableOutput_functionToText(VenusOS.SwitchableOutput_Function_Manual), value: VenusOS.SwitchableOutput_Function_Manual },
-					{ display: VenusOS.switchableOutput_functionToText(VenusOS.SwitchableOutput_Function_Temperature), value: VenusOS.SwitchableOutput_Function_Temperature },
-				]
-				onOptionClicked: function(index) {
-					root.notifyRelayFunctionChange(optionModel[index].value)
+
+				ListRadioButtonGroup {
+					//% "Function (relay 2)"
+					text: qsTrId("settings_relay_function_relay2")
+					dataItem: listItemComponent.dataItem
+					optionModel: [
+						{ display: VenusOS.switchableOutput_functionToText(VenusOS.SwitchableOutput_Function_Disabled), value: VenusOS.SwitchableOutput_Function_Disabled },
+						{ display: VenusOS.switchableOutput_functionToText(VenusOS.SwitchableOutput_Function_Manual), value: VenusOS.SwitchableOutput_Function_Manual },
+						{ display: VenusOS.switchableOutput_functionToText(VenusOS.SwitchableOutput_Function_Temperature), value: VenusOS.SwitchableOutput_Function_Temperature },
+					]
+					onOptionClicked: function(index) {
+						root.notifyRelayFunctionChange(optionModel[index].value)
+					}
 				}
 			}
 
-			ListRadioButtonGroup {
-				id: relay1PolaritySwitch
-				//% "Polarity (relay 2)"
-				text: qsTrId("settings_relay_polarity_relay2")
-				dataItem.uid: Services.settings.serviceUid + "/Settings/Relay/1/Polarity"
-				preferredVisible: relay1Function.currentValue === VenusOS.SwitchableOutput_Function_Manual
-				optionModel: relayPolaritySwitch.optionModel
+			ListItemComponent {
+				preferredVisible: relay1Function.dataItem.value === VenusOS.SwitchableOutput_Function_Manual
+
+				ListRadioButtonGroup {
+					//% "Polarity (relay 2)"
+					text: qsTrId("settings_relay_polarity_relay2")
+					dataItem.uid: Services.settings.serviceUid + "/Settings/Relay/1/Polarity"
+					optionModel: root.polarityOptions
+				}
 			}
 
-			ListNavigation {
-				//% "Temperature control rules"
-				text: qsTrId("settings_relay_temp_control_rules")
-				preferredVisible: relayFunction.currentValue === VenusOS.SwitchableOutput_Function_Temperature
-					|| relay1Function.currentValue === VenusOS.SwitchableOutput_Function_Temperature
-				onClicked: {
-					Global.pageManager.pushPage("/pages/settings/PageSettingsRelayTempSensors.qml", { title: text })
+			ListItemComponent {
+				preferredVisible: relayFunction.dataItem.value === VenusOS.SwitchableOutput_Function_Temperature
+						|| relay1Function.dataItem.value === VenusOS.SwitchableOutput_Function_Temperature
+
+				ListNavigation {
+					//% "Temperature control rules"
+					text: qsTrId("settings_relay_temp_control_rules")
+					onClicked: {
+						Global.pageManager.pushPage("/pages/settings/PageSettingsRelayTempSensors.qml", { title: text })
+					}
 				}
 			}
 		}

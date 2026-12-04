@@ -19,8 +19,9 @@ Page {
 	}
 
 	GradientListView {
-		model: VisibleItemModel {
-
+		// Use ObjectModel instead of ListItemComponentModel so that all items are always
+		// available, to allow "Add" to validate the fields.
+		model: ObjectModel {
 			ListRadioButtonGroup {
 				id: protocol
 

@@ -25,20 +25,25 @@ Page {
 	}
 
 	GradientListView {
-		model: VisibleItemModel {
-			ListButton {
-				//% "Scan for E-drives"
-				text: qsTrId("page_settings_canopenmotordrive_scan_for_motor_drives")
-				secondaryText: scanItem.value ? CommonWords.scanning.arg(Math.round(scanProgressItem.value || 0)) : CommonWords.scan_action
-				onClicked: scanItem.setValue(!scanItem.value)
-				preferredVisible: userHasWriteAccess
+		model: ListItemComponentModel {
+			ListItemComponent {
+				preferredVisible: Services.settings.canAccess(VenusOS.User_AccessType_Installer)
+
+				ListButton {
+					//% "Scan for E-drives"
+					text: qsTrId("page_settings_canopenmotordrive_scan_for_motor_drives")
+					secondaryText: scanItem.value ? CommonWords.scanning.arg(Math.round(scanProgressItem.value || 0)) : CommonWords.scan_action
+					onClicked: scanItem.setValue(!scanItem.value)
+				}
 			}
 
-			ListText {
-				//% "Discovered E-drive IDs"
-				text: qsTrId("page_settings_canopenmotordrive_discovered_motor_drive_ids")
-				dataItem.uid: root.service + "/DiscoveredNodes"
-				dataItem.invalidate: false
+			ListItemComponent {
+				ListText {
+					//% "Discovered E-drive IDs"
+					text: qsTrId("page_settings_canopenmotordrive_discovered_motor_drive_ids")
+					dataItem.uid: root.service + "/DiscoveredNodes"
+					dataItem.invalidate: false
+				}
 			}
 		}
 	}

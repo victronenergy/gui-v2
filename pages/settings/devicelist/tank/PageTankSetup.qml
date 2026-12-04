@@ -12,146 +12,174 @@ Page {
 	property string bindPrefix
 
 	GradientListView {
-		model: VisibleItemModel {
-			ListSpinBox {
-				//% "Capacity"
-				text: qsTrId("devicelist_tanksetup_capacity")
-				dataItem.uid: root.bindPrefix + "/Capacity"
-				dataItem.sourceUnit: Units.unitToVeUnit(VenusOS.Units_Volume_CubicMetre)
-				dataItem.displayUnit: Units.unitToVeUnit(Services.settings.volumeUnit)
-				suffix: Units.defaultUnitString(Services.settings.volumeUnit)
-				stepSize: Services.settings.volumeUnit === VenusOS.Units_Volume_CubicMetre
-						  ? 0.005
-						  : 1   // Litres, Gallons
-				decimals: Units.defaultUnitDecimals(Services.settings.volumeUnit)
+		model: ListItemComponentModel {
+			ListItemComponent {
+				ListSpinBox {
+					//% "Capacity"
+					text: qsTrId("devicelist_tanksetup_capacity")
+					dataItem.uid: root.bindPrefix + "/Capacity"
+					dataItem.sourceUnit: Units.unitToVeUnit(VenusOS.Units_Volume_CubicMetre)
+					dataItem.displayUnit: Units.unitToVeUnit(Services.settings.volumeUnit)
+					suffix: Units.defaultUnitString(Services.settings.volumeUnit)
+					stepSize: Services.settings.volumeUnit === VenusOS.Units_Volume_CubicMetre
+							  ? 0.005
+							  : 1   // Litres, Gallons
+					decimals: Units.defaultUnitDecimals(Services.settings.volumeUnit)
+				}
 			}
 
-			ListRadioButtonGroup {
-				//% "Sensor type"
-				text: qsTrId("devicelist_tanksetup_sensor_type")
-				dataItem.uid: root.bindPrefix + "/SenseType"
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: root.bindPrefix + "/SenseType" }
 				preferredVisible: dataItem.valid
-				optionModel: [
-					{ display: CommonWords.voltage, value: 1 },
-					{ display: CommonWords.current_amps, value: 2 },
-				]
+
+				ListRadioButtonGroup {
+					//% "Sensor type"
+					text: qsTrId("devicelist_tanksetup_sensor_type")
+					dataItem: listItemComponent.dataItem
+					optionModel: [
+						{ display: CommonWords.voltage, value: 1 },
+						{ display: CommonWords.current_amps, value: 2 },
+					]
+				}
 			}
 
-			ListRadioButtonGroup {
+			ListItemComponent {
 				id: standard
-
-				//% "Standard"
-				text: qsTrId("devicelist_tanksetup_standard")
-				dataItem.uid: root.bindPrefix + "/Standard"
+				dataItem: VeQuickItem { uid: root.bindPrefix + "/Standard" }
 				preferredVisible: dataItem.valid
-				optionModel: [
-					//% "European (0 to 180 ohm)"
-					{ display: qsTrId("devicelist_tanksetup_european_(0_to_180_ohm)"), value: 0 },
-					//% "US (240 to 30 ohm)"
-					{ display: qsTrId("devicelist_tanksetup_us_(240_to_30_ohm)"), value: 1 },
-					//% "Custom"
-					{ display: qsTrId("devicelist_tanksetup_custom"), value: 2 },
-				]
+
+				ListRadioButtonGroup {
+					//% "Standard"
+					text: qsTrId("devicelist_tanksetup_standard")
+					dataItem: listItemComponent.dataItem
+					optionModel: [
+						//% "European (0 to 180 ohm)"
+						{ display: qsTrId("devicelist_tanksetup_european_(0_to_180_ohm)"), value: 0 },
+						//% "US (240 to 30 ohm)"
+						{ display: qsTrId("devicelist_tanksetup_us_(240_to_30_ohm)"), value: 1 },
+						//% "Custom"
+						{ display: qsTrId("devicelist_tanksetup_custom"), value: 2 },
+					]
+				}
 			}
 
-			ListSpinBox {
-				//% "Sensor value when empty"
-				text: qsTrId("devicelist_tanksetup_sensor_value_when_empty")
-				preferredVisible: dataItem.seen && (!standard.dataItem.valid || standard.currentValue === 2)
-				dataItem.uid: root.bindPrefix + "/RawValueEmpty"
-				suffix: rawUnit.value || ""
-				decimals: rawUnit.displayDecimals
-				stepSize: rawUnit.stepSize
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: root.bindPrefix + "/RawValueEmpty" }
+				preferredVisible: dataItem.seen && (!standard.dataItem.valid || standard.dataItem.value === 2)
+
+				ListSpinBox {
+					//% "Sensor value when empty"
+					text: qsTrId("devicelist_tanksetup_sensor_value_when_empty")
+					suffix: rawUnit.value || ""
+					decimals: rawUnit.displayDecimals
+					stepSize: rawUnit.stepSize
+					dataItem: listItemComponent.dataItem
+				}
 			}
 
-			ListSpinBox {
-				//% "Sensor value when full"
-				text: qsTrId("devicelist_tanksetup_sensor_value_when_full")
-				preferredVisible: dataItem.seen && (!standard.dataItem.valid || standard.currentValue === 2)
-				dataItem.uid: root.bindPrefix + "/RawValueFull"
-				suffix: rawUnit.value || ""
-				decimals: rawUnit.displayDecimals
-				stepSize: rawUnit.stepSize
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: root.bindPrefix + "/RawValueFull" }
+				preferredVisible: dataItem.seen && (!standard.dataItem.valid || standard.dataItem.value === 2)
+
+				ListSpinBox {
+					//% "Sensor value when full"
+					text: qsTrId("devicelist_tanksetup_sensor_value_when_full")
+					suffix: rawUnit.value || ""
+					decimals: rawUnit.displayDecimals
+					stepSize: rawUnit.stepSize
+					dataItem: listItemComponent.dataItem
+				}
 			}
 
-			ListRadioButtonGroup {
-				//% "Fluid type"
-				text: qsTrId("devicelist_tanksetup_fluid_type")
-				dataItem.uid: root.bindPrefix + "/FluidType"
-				optionModel: Services.tanks.tankTypes.map(function(tankType) {
-					return { display: VenusOS.tank_fluidTypeToText(tankType), value: tankType }
-				})
+			ListItemComponent {
+				ListRadioButtonGroup {
+					//% "Fluid type"
+					text: qsTrId("devicelist_tanksetup_fluid_type")
+					dataItem.uid: root.bindPrefix + "/FluidType"
+					optionModel: Services.tanks.tankTypes.map(function(tankType) {
+						return { display: VenusOS.tank_fluidTypeToText(tankType), value: tankType }
+					})
+				}
 			}
 
-			ListSpinBox {
-				//% "Butane ratio"
-				text: qsTrId("devicelist_tanksetup_butane_ratio")
+			ListItemComponent {
 				preferredVisible: dataItem.valid
-				dataItem.uid: root.bindPrefix + "/ButaneRatio"
-				suffix: "%"
-			}
+				dataItem: VeQuickItem { uid: root.bindPrefix + "/ButaneRatio" }
 
-			ListVolumeUnitRadioButtonGroup {}
-
-			ListNavigation {
-				//% "Custom shape"
-				text: qsTrId("devicelist_tanksetup_custom_shape")
-				preferredVisible: shape.seen
-
-				onClicked: {
-					Global.pageManager.pushPage("/pages/settings/devicelist/tank/PageTankShape.qml",
-							{ "title": text, "bindPrefix": root.bindPrefix })
-				}
-
-				VeQuickItem {
-					id: shape
-					uid: root.bindPrefix + "/Shape"
+				ListSpinBox {
+					//% "Butane ratio"
+					text: qsTrId("devicelist_tanksetup_butane_ratio")
+					suffix: "%"
+					dataItem: listItemComponent.dataItem
 				}
 			}
 
-			ListSpinBox {
-				//% "Averaging time"
-				text: qsTrId("devicelist_tanksetup_averaging_time")
-				dataItem.uid: root.bindPrefix + "/FilterLength"
+			ListItemComponent {
+				ListVolumeUnitRadioButtonGroup {}
+			}
+
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: root.bindPrefix + "/Shape" }
+				preferredVisible: dataItem.seen
+
+				ListNavigation {
+					//% "Custom shape"
+					text: qsTrId("devicelist_tanksetup_custom_shape")
+
+					onClicked: {
+						Global.pageManager.pushPage("/pages/settings/devicelist/tank/PageTankShape.qml",
+								{ "title": text, "bindPrefix": root.bindPrefix })
+					}
+				}
+			}
+
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: root.bindPrefix + "/FilterLength" }
 				preferredVisible: dataItem.valid
-				suffix: "s"
+
+				ListSpinBox {
+					//% "Averaging time"
+					text: qsTrId("devicelist_tanksetup_averaging_time")
+					suffix: "s"
+					dataItem: listItemComponent.dataItem
+				}
 			}
 
-			ListText {
-				//% "Sensor value"
-				text: qsTrId("devicelist_tanksetup_sensor_value")
-				dataItem.uid: root.bindPrefix + "/RawValue"
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: root.bindPrefix + "/RawValue" }
 				preferredVisible: dataItem.valid
-				secondaryText: dataItem.valid ? Units.formatNumber(dataItem.value, rawUnit.displayDecimals) + (rawUnit.value || "") : "--"
-			}
 
-			ListNavigation {
-				text: CommonWords.low_level_alarm
-				preferredVisible: low.seen
-
-				onClicked: {
-					Global.pageManager.pushPage("/pages/settings/devicelist/tank/PageTankAlarm.qml",
-							{ "title": text, "bindPrefix": root.bindPrefix + "/Alarms/Low" })
-				}
-
-				VeQuickItem {
-					id: low
-					uid: root.bindPrefix + "/Alarms/Low/Enable"
+				ListText {
+					//% "Sensor value"
+					text: qsTrId("devicelist_tanksetup_sensor_value")
+					secondaryText: dataItem.valid ? Units.formatNumber(dataItem.value, rawUnit.displayDecimals) + (rawUnit.value || "") : "--"
+					dataItem: listItemComponent.dataItem
 				}
 			}
 
-			ListNavigation {
-				text: CommonWords.high_level_alarm
-				preferredVisible: high.seen
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: root.bindPrefix + "/Alarms/Low/Enable" }
+				preferredVisible: dataItem.seen
 
-				onClicked: {
-					Global.pageManager.pushPage("/pages/settings/devicelist/tank/PageTankAlarm.qml",
-							{ "title": text, "bindPrefix": root.bindPrefix + "/Alarms/High" })
+				ListNavigation {
+					text: CommonWords.low_level_alarm
+					onClicked: {
+						Global.pageManager.pushPage("/pages/settings/devicelist/tank/PageTankAlarm.qml",
+								{ "title": text, "bindPrefix": root.bindPrefix + "/Alarms/Low" })
+					}
 				}
+			}
 
-				VeQuickItem {
-					id: high
-					uid: root.bindPrefix + "/Alarms/High/Enable"
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: root.bindPrefix + "/Alarms/High/Enable" }
+				preferredVisible: dataItem.seen
+
+				ListNavigation {
+					text: CommonWords.high_level_alarm
+					onClicked: {
+						Global.pageManager.pushPage("/pages/settings/devicelist/tank/PageTankAlarm.qml",
+								{ "title": text, "bindPrefix": root.bindPrefix + "/Alarms/High" })
+					}
 				}
 			}
 		}

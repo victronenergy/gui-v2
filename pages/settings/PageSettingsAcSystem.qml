@@ -9,8 +9,8 @@ import Victron.VenusOS
 Page {
 	id: root
 
-	property bool _isGrid: acInput1.currentIndex === 1 || acInput2.currentIndex === 1
-	property bool _isShore: acInput1.currentIndex === 3 || acInput2.currentIndex === 3
+	property bool _isGrid: acInput1.dataItem.value === 1 || acInput2.dataItem.value === 1
+	property bool _isShore: acInput1.dataItem.value === 3 || acInput2.dataItem.value === 3
 
 	property var _acInputsModel: [
 		{ display: CommonWords.not_available, value: 0 },
@@ -34,71 +34,84 @@ Page {
 	}
 
 	GradientListView {
-		model: VisibleItemModel {
-			ListRadioButtonGroup {
+		model: ListItemComponentModel {
+			ListItemComponent {
 				id: acInput1
 
-				//% "AC input 1"
-				text: qsTrId("settings_system_ac_input_1")
-				dataItem.uid: Services.settings.serviceUid + "/Settings/SystemSetup/AcInput1"
-				optionModel: root._acInputsModel
-			}
+				dataItem: VeQuickItem { uid: Services.settings.serviceUid + "/Settings/SystemSetup/AcInput1" }
 
-			ListRadioButtonGroup {
-				id: acInput2
-
-				//% "AC input 2"
-				text: qsTrId("settings_system_ac_input_2")
-				dataItem.uid: Services.settings.serviceUid + "/Settings/SystemSetup/AcInput2"
-				optionModel: root._acInputsModel
-			}
-
-			ListRadioButtonGroup {
-				//% "Position of AC loads"
-				text: qsTrId("settings_system_ac_position")
-				currentIndex: (hasAcInLoadsItem.value === 1 ? 1 : 0) + (
-					hasAcOutLoadsItem.value === 1 ? 2 : 0) - 1
-				optionModel: [
-					{
-						//% "AC input only"
-						display: qsTrId("settings_system_ac_input_only"),
-						//% "The AC output of the inverter/charger is not used."
-						caption: qsTrId("settings_system_ac_input_only_description"),
-						readOnly: !Services.system.hasEss
-					},
-					{
-						//% "AC output only"
-						display: qsTrId("settings_system_ac_output_only"),
-						//% "All AC loads are on the output of the inverter/charger."
-						caption: qsTrId("settings_system_ac_output_only_description"),
-					},
-					{
-						//% "AC input & output"
-						display: qsTrId("settings_system_ac_input_and_output"),
-						//% "The system will automatically display loads on the input of the inverter/charger if a grid meter is present. Loads on the output are always displayed."
-						caption: qsTrId("settings_system_ac_input_and_output_description"),
-					},
-				]
-
-				onOptionClicked: function(index) {
-					index += 1
-					hasAcInLoadsItem.setValue(index & 1)
-					hasAcOutLoadsItem.setValue((index & 2) >> 1)
+				ListRadioButtonGroup {
+					//% "AC input 1"
+					text: qsTrId("settings_system_ac_input_1")
+					dataItem: listItemComponent.dataItem
+					optionModel: root._acInputsModel
 				}
 			}
 
-			ListRadioButtonGroup {
-				text: root._isGrid
-					  //% "Monitor for grid failure"
-					? qsTrId("settings_system_monitor_for_grid_failure")
-					  //% "Monitor for shore disconnect"
-					: qsTrId("settings_system_monitor_for_shore_disconnect")
+			ListItemComponent {
+				id: acInput2
+
+				dataItem: VeQuickItem { uid: Services.settings.serviceUid + "/Settings/SystemSetup/AcInput2" }
+
+				ListRadioButtonGroup {
+					//% "AC input 2"
+					text: qsTrId("settings_system_ac_input_2")
+					dataItem: listItemComponent.dataItem
+					optionModel: root._acInputsModel
+				}
+			}
+
+			ListItemComponent {
+				ListRadioButtonGroup {
+					//% "Position of AC loads"
+					text: qsTrId("settings_system_ac_position")
+					currentIndex: (hasAcInLoadsItem.value === 1 ? 1 : 0) + (
+						hasAcOutLoadsItem.value === 1 ? 2 : 0) - 1
+					optionModel: [
+						{
+							//% "AC input only"
+							display: qsTrId("settings_system_ac_input_only"),
+							//% "The AC output of the inverter/charger is not used."
+							caption: qsTrId("settings_system_ac_input_only_description"),
+							readOnly: !Services.system.hasEss
+						},
+						{
+							//% "AC output only"
+							display: qsTrId("settings_system_ac_output_only"),
+							//% "All AC loads are on the output of the inverter/charger."
+							caption: qsTrId("settings_system_ac_output_only_description"),
+						},
+						{
+							//% "AC input & output"
+							display: qsTrId("settings_system_ac_input_and_output"),
+							//% "The system will automatically display loads on the input of the inverter/charger if a grid meter is present. Loads on the output are always displayed."
+							caption: qsTrId("settings_system_ac_input_and_output_description"),
+						},
+					]
+
+					onOptionClicked: function(index) {
+						index += 1
+						hasAcInLoadsItem.setValue(index & 1)
+						hasAcOutLoadsItem.setValue((index & 2) >> 1)
+					}
+				}
+			}
+
+			ListItemComponent {
 				preferredVisible: root._isGrid || root._isShore
-				dataItem.uid: Services.settings.serviceUid + "/Settings/Alarm/System/GridLost"
-				optionModel: [
-					{ display: CommonWords.disabled, value: 0 },
-					{ display: CommonWords.enabled, value: 1 },
-				]
+
+				ListRadioButtonGroup {
+					text: root._isGrid
+						  //% "Monitor for grid failure"
+						? qsTrId("settings_system_monitor_for_grid_failure")
+						  //% "Monitor for shore disconnect"
+						: qsTrId("settings_system_monitor_for_shore_disconnect")
+					dataItem.uid: Services.settings.serviceUid + "/Settings/Alarm/System/GridLost"
+					optionModel: [
+						{ display: CommonWords.disabled, value: 0 },
+						{ display: CommonWords.enabled, value: 1 },
+					]
+				}
 			}
 		}
 	}

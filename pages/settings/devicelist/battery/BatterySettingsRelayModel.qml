@@ -6,7 +6,7 @@
 import QtQuick
 import Victron.VenusOS
 
-VisibleItemModel {
+ListItemComponentModel {
 	id: root
 
 	property string bindPrefix
@@ -14,141 +14,186 @@ VisibleItemModel {
 	/* Show setting depending on the mode */
 	function showSetting() {
 		for (var i = 0; i < arguments.length; i++) {
-			if (arguments[i] === mode.currentValue)
+			if (arguments[i] === modeItem.value)
 				return true;
 		}
 		return false
 	}
 
-	ListRadioButtonGroup {
-		id: mode
-		//% "Relay function"
-		text: qsTrId("batterysettingrelay_relay_function")
-		dataItem.uid: root.bindPrefix + "/Settings/Relay/Mode"
-		optionModel: [
-			//: Relay function is 'alarm'
-			//% "Alarm"
-			{ display: qsTrId("batterysettingrelay_alarm"), value: 0 },
-			//% "Charger or generator start/stop"
-			{ display: qsTrId("batterysettingrelay_charger_or_generator_start_stop"), value: 1 },
-			//% "Manual control"
-			{ display: qsTrId("batterysettingrelay_manual_control"), value: 2 },
-			//% "Always open (don't use the relay)"
-			{ display: qsTrId("batterysettingrelay_always_open_dont_use_the_relay"), value: 3 },
-		]
-		preferredVisible: dataItem.valid
+	readonly property VeQuickItem modeItem: VeQuickItem {
+		uid: root.bindPrefix + "/Settings/Relay/Mode"
 	}
 
-	ListSwitch {
-		text: CommonWords.state
-		dataItem.uid: root.bindPrefix + "/Relay/0/State"
-		interactive: dataItem.valid && mode.dataItem.valid && mode.dataItem.value === 2
+	ListItemComponent {
+		dataItem: root.modeItem
 		preferredVisible: dataItem.valid
-	}
 
-	PrimaryListLabel {
-		//% "Note that changing the Low state-of-charge setting also changes the Time-to-go discharge floor setting in the battery menu."
-		text: qsTrId("batterysettingrelay_low_state_of_charge_setting_note")
-		preferredVisible: dischargeFloorLinkedToRelay.valid && dischargeFloorLinkedToRelay.value !== 0 && lowSoc.visible
-
-		VeQuickItem {
-			id: dischargeFloorLinkedToRelay
-			uid: root.bindPrefix + "/Settings/DischargeFloorLinkedToRelay"
+		ListRadioButtonGroup {
+			id: mode
+			//% "Relay function"
+			text: qsTrId("batterysettingrelay_relay_function")
+			dataItem: listItemComponent.dataItem
+			optionModel: [
+				//: Relay function is 'alarm'
+				//% "Alarm"
+				{ display: qsTrId("batterysettingrelay_alarm"), value: 0 },
+				//% "Charger or generator start/stop"
+				{ display: qsTrId("batterysettingrelay_charger_or_generator_start_stop"), value: 1 },
+				//% "Manual control"
+				{ display: qsTrId("batterysettingrelay_manual_control"), value: 2 },
+				//% "Always open (don't use the relay)"
+				{ display: qsTrId("batterysettingrelay_always_open_dont_use_the_relay"), value: 3 },
+			]
 		}
 	}
 
-	ListRangeSlider {
+	ListItemComponent {
+		dataItem: VeQuickItem { uid: root.bindPrefix + "/Relay/0/State" }
+		preferredVisible: dataItem.valid
+
+		ListSwitch {
+			text: CommonWords.state
+			dataItem: listItemComponent.dataItem
+			interactive: root.modeItem.valid && root.modeItem.value === 2
+		}
+	}
+
+	ListItemComponent {
+		dataItem: VeQuickItem { uid: root.bindPrefix + "/Settings/DischargeFloorLinkedToRelay" }
+		preferredVisible: dataItem.valid && dataItem.value !== 0 && lowSoc.effectiveVisible
+
+		PrimaryListLabel {
+			//% "Note that changing the Low state-of-charge setting also changes the Time-to-go discharge floor setting in the battery menu."
+			text: qsTrId("batterysettingrelay_low_state_of_charge_setting_note")
+		}
+	}
+
+	ListItemRangeComponent {
 		id: lowSoc
-
-		text: CommonWords.low_state_of_charge
-		suffix: "%"
-		firstColor: Theme.color_critical
-		secondColor: Theme.color_success
-		firstDataItem.uid: root.bindPrefix + "/Settings/Relay/LowSoc"
-		secondDataItem.uid: root.bindPrefix + "/Settings/Relay/LowSocClear"
+		firstDataUid: root.bindPrefix + "/Settings/Relay/LowSoc"
+		secondDataUid: root.bindPrefix + "/Settings/Relay/LowSocClear"
 		preferredVisible: dataValid && showSetting(0, 1)
+
+		ListRangeSlider {
+			text: CommonWords.low_state_of_charge
+			suffix: "%"
+			firstColor: Theme.color_critical
+			secondColor: Theme.color_success
+			firstDataItem: listItemComponent.firstDataItem
+			secondDataItem: listItemComponent.secondDataItem
+		}
 	}
 
-	ListRangeSlider {
-		text: CommonWords.low_battery_voltage
-		suffix: "V"
-		decimals: 1
-		stepSize: 0.1
-		firstColor: Theme.color_critical
-		secondColor: Theme.color_success
-		firstDataItem.uid: root.bindPrefix + "/Settings/Relay/LowVoltage"
-		secondDataItem.uid: root.bindPrefix + "/Settings/Relay/LowVoltageClear"
+	ListItemRangeComponent {
+		firstDataUid: root.bindPrefix + "/Settings/Relay/LowVoltage"
+		secondDataUid: root.bindPrefix + "/Settings/Relay/LowVoltageClear"
 		preferredVisible: dataValid && showSetting(0, 1)
+
+		ListRangeSlider {
+			text: CommonWords.low_battery_voltage
+			suffix: "V"
+			decimals: 1
+			stepSize: 0.1
+			firstColor: Theme.color_critical
+			secondColor: Theme.color_success
+			firstDataItem: listItemComponent.firstDataItem
+			secondDataItem: listItemComponent.secondDataItem
+		}
 	}
 
-	ListRangeSlider {
-		text: CommonWords.high_battery_voltage
-		suffix: "V"
-		decimals: 1
-		stepSize: 0.1
-		firstColor: Theme.color_success
-		secondColor: Theme.color_critical
-		firstDataItem.uid: root.bindPrefix + "/Settings/Relay/HighVoltageClear"
-		secondDataItem.uid: root.bindPrefix + "/Settings/Relay/HighVoltage"
+	ListItemRangeComponent {
+		firstDataUid: root.bindPrefix + "/Settings/Relay/HighVoltageClear"
+		secondDataUid: root.bindPrefix + "/Settings/Relay/HighVoltage"
 		preferredVisible: dataValid && showSetting(0)
+
+		ListRangeSlider {
+			text: CommonWords.high_battery_voltage
+			suffix: "V"
+			decimals: 1
+			stepSize: 0.1
+			firstColor: Theme.color_success
+			secondColor: Theme.color_critical
+			firstDataItem: listItemComponent.firstDataItem
+			secondDataItem: listItemComponent.secondDataItem
+		}
 	}
 
-	ListRangeSlider {
-		text: CommonWords.low_starter_battery_voltage
-		suffix: "V"
-		decimals: 1
-		stepSize: 0.1
-		firstColor: Theme.color_critical
-		secondColor: Theme.color_success
-		firstDataItem.uid: root.bindPrefix + "/Settings/Relay/LowStarterVoltage"
-		secondDataItem.uid: root.bindPrefix + "/Settings/Relay/LowStarterVoltageClear"
+	ListItemRangeComponent {
+		firstDataUid: root.bindPrefix + "/Settings/Relay/LowStarterVoltage"
+		secondDataUid: root.bindPrefix + "/Settings/Relay/LowStarterVoltageClear"
 		preferredVisible: dataValid && showSetting(0)
+
+		ListRangeSlider {
+			text: CommonWords.low_starter_battery_voltage
+			suffix: "V"
+			decimals: 1
+			stepSize: 0.1
+			firstColor: Theme.color_critical
+			secondColor: Theme.color_success
+			firstDataItem: listItemComponent.firstDataItem
+			secondDataItem: listItemComponent.secondDataItem
+		}
 	}
 
-	ListRangeSlider {
-		text: CommonWords.high_starter_battery_voltage
-		suffix: "V"
-		decimals: 1
-		stepSize: 0.1
-		firstColor: Theme.color_success
-		secondColor: Theme.color_critical
-		firstDataItem.uid: root.bindPrefix + "/Settings/Relay/HighStarterVoltageClear"
-		secondDataItem.uid: root.bindPrefix + "/Settings/Relay/HighStarterVoltage"
+	ListItemRangeComponent {
+		firstDataUid: root.bindPrefix + "/Settings/Relay/HighStarterVoltageClear"
+		secondDataUid: root.bindPrefix + "/Settings/Relay/HighStarterVoltage"
 		preferredVisible: dataValid && showSetting(0)
+
+		ListRangeSlider {
+			text: CommonWords.high_starter_battery_voltage
+			suffix: "V"
+			decimals: 1
+			stepSize: 0.1
+			firstColor: Theme.color_success
+			secondColor: Theme.color_critical
+			firstDataItem: listItemComponent.firstDataItem
+			secondDataItem: listItemComponent.secondDataItem
+		}
 	}
 
-	ListSwitch {
-		//% "Fuse blown"
-		text: qsTrId("batterysettingrelay_fuse_blown")
-		dataItem.uid: root.bindPrefix + "/Settings/Relay/FuseBlown"
+	ListItemComponent {
+		dataItem: VeQuickItem { uid: root.bindPrefix + "/Settings/Relay/FuseBlown" }
 		preferredVisible: dataItem.valid && showSetting(0)
+
+		ListSwitch {
+			//% "Fuse blown"
+			text: qsTrId("batterysettingrelay_fuse_blown")
+			dataItem: listItemComponent.dataItem
+		}
 	}
 
-	ListRangeSlider {
-		text: CommonWords.low_battery_temperature
-		suffix: Services.settings.temperatureUnitSuffix
-		firstColor: Theme.color_critical
-		secondColor: Theme.color_success
-		firstDataItem.uid: root.bindPrefix + "/Settings/Relay/LowBatteryTemperature"
-		firstDataItem.sourceUnit: Units.unitToVeUnit(VenusOS.Units_Temperature_Kelvin)
-		firstDataItem.displayUnit: Units.unitToVeUnit(Services.settings.temperatureUnit)
-		secondDataItem.uid: root.bindPrefix + "/Settings/Relay/LowBatteryTemperatureClear"
-		secondDataItem.sourceUnit: Units.unitToVeUnit(VenusOS.Units_Temperature_Kelvin)
-		secondDataItem.displayUnit: Units.unitToVeUnit(Services.settings.temperatureUnit)
+	ListItemRangeComponent {
+		firstDataUid: root.bindPrefix + "/Settings/Relay/LowBatteryTemperature"
+		secondDataUid: root.bindPrefix + "/Settings/Relay/LowBatteryTemperatureClear"
+		sourceUnit: VenusOS.Units_Temperature_Kelvin
+		displayUnit: Services.settings.temperatureUnit
 		preferredVisible: dataValid && showSetting(0)
+
+		ListRangeSlider {
+			text: CommonWords.low_battery_temperature
+			suffix: Services.settings.temperatureUnitSuffix
+			firstColor: Theme.color_critical
+			secondColor: Theme.color_success
+			firstDataItem: listItemComponent.firstDataItem
+			secondDataItem: listItemComponent.secondDataItem
+		}
 	}
 
-	ListRangeSlider {
-		text: CommonWords.high_battery_temperature
-		suffix: Services.settings.temperatureUnitSuffix
-		firstColor: Theme.color_success
-		secondColor: Theme.color_critical
-		firstDataItem.uid: root.bindPrefix + "/Settings/Relay/HighBatteryTemperatureClear"
-		firstDataItem.sourceUnit: Units.unitToVeUnit(VenusOS.Units_Temperature_Kelvin)
-		firstDataItem.displayUnit: Units.unitToVeUnit(Services.settings.temperatureUnit)
-		secondDataItem.uid: root.bindPrefix + "/Settings/Relay/HighBatteryTemperature"
-		secondDataItem.sourceUnit: Units.unitToVeUnit(VenusOS.Units_Temperature_Kelvin)
-		secondDataItem.displayUnit: Units.unitToVeUnit(Services.settings.temperatureUnit)
+	ListItemRangeComponent {
+		firstDataUid: root.bindPrefix + "/Settings/Relay/HighBatteryTemperatureClear"
+		secondDataUid: root.bindPrefix + "/Settings/Relay/HighBatteryTemperature"
+		sourceUnit: VenusOS.Units_Temperature_Kelvin
+		displayUnit: Services.settings.temperatureUnit
 		preferredVisible: dataValid && showSetting(0)
+
+		ListRangeSlider {
+			text: CommonWords.high_battery_temperature
+			suffix: Services.settings.temperatureUnitSuffix
+			firstColor: Theme.color_success
+			secondColor: Theme.color_critical
+			firstDataItem: listItemComponent.firstDataItem
+			secondDataItem: listItemComponent.secondDataItem
+		}
 	}
 }

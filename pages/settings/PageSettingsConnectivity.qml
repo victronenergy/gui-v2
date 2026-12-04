@@ -24,9 +24,9 @@ Page {
 	}
 
 	GradientListView {
-		id: settingsListView
-
-		model: VisibleItemModel {
+		// Use ObjectModel instead of ListItemComponentModel, as items must always be available for
+		// goToPage().
+		model: ObjectModel {
 			ListNavigation {
 				//% "Ethernet"
 				text: qsTrId("pagesettingsconnectivity_ethernet")
@@ -50,6 +50,7 @@ Page {
 					? CommonWords.unavailable_running_in_container
 					: wifiModel.connectedNetworkName
 				onClicked: Global.pageManager.pushPage("/pages/settings/PageSettingsWifi.qml", {"title": text, "ethernetNetworkServices": networkServices})
+
 				WifiModel {
 					id: wifiModel
 				}
@@ -94,7 +95,7 @@ Page {
 			SettingsColumn {
 				width: parent ? parent.width : 0
 				preferredVisible: canInterfaceRepeater.count > 0
-				topPadding: Theme.geometry_listItem_itemSeparator_height
+				topPadding: canInterfaceRepeater.count > 0 ? Theme.geometry_listItem_itemSeparator_height : 0
 
 				Repeater {
 					id: canInterfaceRepeater

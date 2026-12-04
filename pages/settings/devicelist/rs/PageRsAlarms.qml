@@ -21,11 +21,13 @@ Page {
 		id: settingsListView
 
 		model: Services.inverterChargers.rsAlarms
-		delegate: VeBusAlarm {
+		delegate: ListQuantityGroup {
 			text: modelData.text
-			bindPrefix: root.bindPrefix
-			numOfPhases: root.numberOfPhases
-			alarmSuffix: modelData.alarmSuffix
+			model: VeBusAlarmQuantityObjectModel {
+				bindPrefix: root.bindPrefix
+				numOfPhases: root.numberOfPhases
+				alarmSuffix: modelData.alarmSuffix
+			}
 		}
 	}
 }

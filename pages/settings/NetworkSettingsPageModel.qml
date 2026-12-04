@@ -6,219 +6,256 @@
 import QtQuick
 import Victron.VenusOS
 
-VisibleItemModel {
+ListItemComponentModel {
 	id: root
 
 	required property NetworkServices networkServices
 	required property NetworkServices ethernetNetworkServices
 
-	ListText {
-		//% "Name"
-		text: qsTrId("settings_tcpip_name")
-		secondaryText: !networkServices.wifi
-				 //% "Wired"
-				? qsTrId("settings_tcpip_wired")
-				 //% "[Hidden]"
-				: networkServices.network || qsTrId("settings_tcpip_hidden")
+	ListItemComponent {
 		preferredVisible: networkServices.wifi
+
+		ListText {
+			//% "Name"
+			text: qsTrId("settings_tcpip_name")
+			secondaryText: !networkServices.wifi
+					 //% "Wired"
+					? qsTrId("settings_tcpip_wired")
+					 //% "[Hidden]"
+					: networkServices.network || qsTrId("settings_tcpip_hidden")
+		}
 	}
 
-	ListTextField {
-		text: CommonWords.password
-		maximumLength: 63
+	ListItemComponent {
 		preferredVisible: networkServices.ready && networkServices.wifi && networkServices.disconnected
 				 && !networkServices.favorite && networkServices.secured
-		writeAccessLevel: VenusOS.User_AccessType_User
-		saveInput: function() {
-			var obj = {
-				Service: networkServices.service,
-				Action: "connect",
-				Passphrase: secondaryText
+
+		ListTextField {
+			text: CommonWords.password
+			maximumLength: 63
+			writeAccessLevel: VenusOS.User_AccessType_User
+			saveInput: function() {
+				var obj = {
+					Service: networkServices.service,
+					Action: "connect",
+					Passphrase: secondaryText
+				}
+				var json = JSON.stringify(obj);
+				networkServices.setValueItem.setValue(json)
 			}
-			var json = JSON.stringify(obj);
-			networkServices.setValueItem.setValue(json)
 		}
 	}
 
-	ListButton {
-		//% "Connect to network?"
-		text: qsTrId("settings_tcpip_connect_to_network")
-		//% "Connect"
-		secondaryText: qsTrId("settings_tcpip_connect")
+	ListItemComponent {
 		preferredVisible: networkServices.ready && networkServices.wifi && networkServices.disconnected
 				 && (networkServices.favorite || !networkServices.secured)
-		writeAccessLevel: VenusOS.User_AccessType_User
-		onClicked: networkServices.performAction("connect")
-	}
 
-	ListButton {
-		id: forgetNetworkButton
-
-		//% "Forget network?"
-		text: qsTrId("settings_tcpip_forget_network")
-		//% "Forget"
-		secondaryText: qsTrId("settings_tcpip_forget")
-		preferredVisible: networkServices.ready && networkServices.wifi && networkServices.favorite
-		writeAccessLevel: VenusOS.User_AccessType_User
-		onClicked: Global.dialogLayer.open(forgetNetworkDialogComponent)
-
-		Component {
-			id: forgetNetworkDialogComponent
-
-			ModalWarningDialog {
-				dialogDoneOptions: VenusOS.ModalDialog_DoneOptions_OkAndCancel
-				title: forgetNetworkButton.text
-				//% "Are you sure that you want to forget this network?"
-				description: qsTrId("settings_tcpip_forget_confirm")
-				onAccepted: networkServices.performAction("remove")
-			}
+		ListButton {
+			//% "Connect to network?"
+			text: qsTrId("settings_tcpip_connect_to_network")
+			//% "Connect"
+			secondaryText: qsTrId("settings_tcpip_connect")
+			writeAccessLevel: VenusOS.User_AccessType_User
+			onClicked: networkServices.performAction("connect")
 		}
 	}
 
-	ListQuantity {
-		text: CommonWords.signal_strength
-		value: networkServices.strength
-		unit: VenusOS.Units_Percentage
-		preferredVisible: networkServices.wifi
-	}
+	ListItemComponent {
+		preferredVisible: networkServices.ready && networkServices.wifi && networkServices.favorite
 
-	ListText {
-		text: CommonWords.state
-		secondaryText: Utils.connmanServiceState(networkServices.networkState)
-	}
+		ListButton {
+			id: forgetNetworkButton
 
-	ListText {
-		//% "MAC address"
-		text: qsTrId("settings_tcpip_mac_address")
-		secondaryText: networkServices.macAddress
-	}
+			//% "Forget network?"
+			text: qsTrId("settings_tcpip_forget_network")
+			//% "Forget"
+			secondaryText: qsTrId("settings_tcpip_forget")
+			writeAccessLevel: VenusOS.User_AccessType_User
+			onClicked: Global.dialogLayer.open(forgetNetworkDialogComponent)
 
-	ListRadioButtonGroup {
-		id: method
+			Component {
+				id: forgetNetworkDialogComponent
 
-		//% "IP configuration"
-		text: qsTrId("settings_tcpip_ip_config")
-		writeAccessLevel: VenusOS.User_AccessType_User
-		optionModel: [
-			//% "Automatic"
-			{ display: qsTrId("settings_tcpip_auto"), value: "dhcp" },
-			//% "Manual"
-			{ display: qsTrId("settings_tcpip_manual"), value: "manual" },
-			//% "Off"
-			{ display: qsTrId("settings_tcpip_off"), value: "off", readOnly: true },
-			//% "Fixed"
-			{ display: qsTrId("settings_tcpip_fixed"), value: "fixed", readOnly: true },
-		]
-		currentIndex: {
-			for (let i = 0; i < optionModel.length; ++i) {
-				if (optionModel[i].value === networkServices.method_) {
-					return i
+				ModalWarningDialog {
+					dialogDoneOptions: VenusOS.ModalDialog_DoneOptions_OkAndCancel
+					title: forgetNetworkButton.text
+					//% "Are you sure that you want to forget this network?"
+					description: qsTrId("settings_tcpip_forget_confirm")
+					onAccepted: networkServices.performAction("remove")
 				}
 			}
-			return -1
-		}
-		interactive: userHasReadAccess
-
-		onOptionClicked: function(index) {
-			networkServices.setServiceProperty("Method", optionModel[index].value)
 		}
 	}
 
-	ListSwitch {
+	ListItemComponent {
+		preferredVisible: networkServices.wifi
+
+		ListQuantity {
+			text: CommonWords.signal_strength
+			value: networkServices.strength
+			unit: VenusOS.Units_Percentage
+		}
+	}
+
+	ListItemComponent {
+		ListText {
+			text: CommonWords.state
+			secondaryText: Utils.connmanServiceState(networkServices.networkState)
+		}
+	}
+
+	ListItemComponent {
+		ListText {
+			//% "MAC address"
+			text: qsTrId("settings_tcpip_mac_address")
+			secondaryText: networkServices.macAddress
+		}
+	}
+
+	ListItemComponent {
+		ListRadioButtonGroup {
+			//% "IP configuration"
+			text: qsTrId("settings_tcpip_ip_config")
+			writeAccessLevel: VenusOS.User_AccessType_User
+			optionModel: [
+				//% "Automatic"
+				{ display: qsTrId("settings_tcpip_auto"), value: "dhcp" },
+				//% "Manual"
+				{ display: qsTrId("settings_tcpip_manual"), value: "manual" },
+				//% "Off"
+				{ display: qsTrId("settings_tcpip_off"), value: "off", readOnly: true },
+				//% "Fixed"
+				{ display: qsTrId("settings_tcpip_fixed"), value: "fixed", readOnly: true },
+			]
+			currentIndex: {
+				for (let i = 0; i < optionModel.length; ++i) {
+					if (optionModel[i].value === networkServices.method_) {
+						return i
+					}
+				}
+				return -1
+			}
+			interactive: userHasReadAccess
+
+			onOptionClicked: function(index) {
+				networkServices.setServiceProperty("Method", optionModel[index].value)
+			}
+		}
+	}
+
+	ListItemComponent {
 		id: ethernetGatewayEnabled
 
-		//% "Allow using ethernet for internet access"
-		text: qsTrId("settings_tcpip_ethernet_gateway_enabled")
-		dataItem.uid: Services.platform.serviceUid + "/Network/Ethernet/GatewayEnabled"
+		dataItem: VeQuickItem { uid: Services.platform.serviceUid + "/Network/Ethernet/GatewayEnabled" }
 		preferredVisible: !networkServices.wifi
-		writeAccessLevel: VenusOS.User_AccessType_User
-		valueTrue: true
-		valueFalse: false
-		updateDataOnClick: false
 
-		onClicked: {
-			if (!ethernetGatewayEnabled.checked) {
-				ethernetGatewayEnabled.toggleDataValue()
-			} else {
-				Global.dialogLayer.open(disableEthernetGatewayComponent)
+		ListSwitch {
+			id: ethernetGatewaySwitch
+
+			//% "Allow using ethernet for internet access"
+			text: qsTrId("settings_tcpip_ethernet_gateway_enabled")
+			dataItem: listItemComponent.dataItem
+			writeAccessLevel: VenusOS.User_AccessType_User
+			valueTrue: true
+			valueFalse: false
+			updateDataOnClick: false
+
+			onClicked: {
+				if (!ethernetGatewaySwitch.checked) {
+					ethernetGatewaySwitch.toggleDataValue()
+				} else {
+					Global.dialogLayer.open(disableEthernetGatewayComponent)
+				}
+			}
+
+			Component {
+				id: disableEthernetGatewayComponent
+
+				ModalWarningDialog {
+					dialogDoneOptions: VenusOS.ModalDialog_DoneOptions_OkAndCancel
+					//% "Disable internet access over ethernet?"
+					title: qsTrId("settings_tcpip_disable_ethernet_gateway")
+					//% "This will disconnect the device from VRM, unless it can connect to VRM over WiFi. Are you sure that you want to disable internet access over ethernet?"
+					description: qsTrId("settings_tcpip_disable_ethernet_gateway_confirm")
+					onAccepted: ethernetGatewaySwitch.toggleDataValue()
+				}
 			}
 		}
+	}
 
-		Component {
-			id: disableEthernetGatewayComponent
-
-			ModalWarningDialog {
-				dialogDoneOptions: VenusOS.ModalDialog_DoneOptions_OkAndCancel
-				//% "Disable internet access over ethernet?"
-				title: qsTrId("settings_tcpip_disable_ethernet_gateway")
-				//% "This will disconnect the device from VRM, unless it can connect to VRM over WiFi. Are you sure that you want to disable internet access over ethernet?"
-				description: qsTrId("settings_tcpip_disable_ethernet_gateway_confirm")
-				onAccepted: ethernetGatewayEnabled.toggleDataValue()
-			}
+	ListItemComponent {
+		ListIpAddressField {
+			interactive: networkServices.manual
+			writeAccessLevel: VenusOS.User_AccessType_User
+			secondaryText: networkServices.ipAddress
+			saveInput: function() { networkServices.setServiceProperty("Address", secondaryText) }
 		}
 	}
 
-	ListIpAddressField {
-		interactive: networkServices.manual
-		writeAccessLevel: VenusOS.User_AccessType_User
-		secondaryText: networkServices.ipAddress
-		saveInput: function() { networkServices.setServiceProperty("Address", secondaryText) }
+	ListItemComponent {
+		ListIpAddressField {
+			//% "Netmask"
+			text: qsTrId("settings_tcpip_netmask")
+			interactive: userHasWriteAccess && networkServices.manual
+			writeAccessLevel: VenusOS.User_AccessType_User
+			secondaryText: networkServices.netmask
+			saveInput: function() { networkServices.setServiceProperty("Netmask", secondaryText) }
+		}
 	}
 
-	ListIpAddressField {
-		//% "Netmask"
-		text: qsTrId("settings_tcpip_netmask")
-		interactive: method.userHasWriteAccess && networkServices.manual
-		writeAccessLevel: VenusOS.User_AccessType_User
-		secondaryText: networkServices.netmask
-		saveInput: function() { networkServices.setServiceProperty("Netmask", secondaryText) }
-	}
+	ListItemComponent {
+		readonly property VeQuickItem wifiGatewayEnabled: VeQuickItem {
+			uid: networkServices.wifi ? Services.platform.serviceUid + "/Network/Wifi/GatewayEnabled" : ""
+		}
 
-	ListIpAddressField {
-		//% "Gateway"
-		text: qsTrId("settings_tcpip_gateway")
-		interactive: method.userHasWriteAccess && networkServices.manual
 		// if we are connected to both wifi and ethernet,
 		// if we are currently showing a wifi settings page
 		// we should hide the gateway field if the ethernet gateway is also enabled,
 		// because the system will override the wifi gateway address to null
 		// in order to prefer routing traffic via the ethernet gateway.
 		preferredVisible: (wifiGatewayEnabled.valid && wifiGatewayEnabled.value === true
-				&& (ethernetNetworkServices.ipAddress.length === 0 || !ethernetGatewayEnabled.checked))
-			|| (!networkServices.wifi && ethernetGatewayEnabled.checked)
-		writeAccessLevel: VenusOS.User_AccessType_User
-		secondaryText: networkServices.gateway
-		saveInput: function() { networkServices.setServiceProperty("Gateway", secondaryText) }
+				&& (ethernetNetworkServices.ipAddress.length === 0 || ethernetGatewayEnabled.dataItem.value !== true))
+			|| (!networkServices.wifi && ethernetGatewayEnabled.dataItem.value === true)
 
-		VeQuickItem {
-			id: wifiGatewayEnabled
-			uid: networkServices.wifi ? Services.platform.serviceUid + "/Network/Wifi/GatewayEnabled" : ""
+		ListIpAddressField {
+			//% "Gateway"
+			text: qsTrId("settings_tcpip_gateway")
+			interactive: userHasWriteAccess && networkServices.manual
+			writeAccessLevel: VenusOS.User_AccessType_User
+			secondaryText: networkServices.gateway
+			saveInput: function() { networkServices.setServiceProperty("Gateway", secondaryText) }
 		}
 	}
 
-	ListIpAddressField {
-		//% "DNS server"
-		text: qsTrId("settings_tcpip_dns_server")
-		interactive: method.userHasWriteAccess && networkServices.manual
-		writeAccessLevel: VenusOS.User_AccessType_User
-		secondaryText: networkServices.nameserver
-		saveInput: function() { networkServices.setServiceProperty("Nameserver", secondaryText) }
+	ListItemComponent {
+		ListIpAddressField {
+			//% "DNS server"
+			text: qsTrId("settings_tcpip_dns_server")
+			interactive: userHasWriteAccess && networkServices.manual
+			writeAccessLevel: VenusOS.User_AccessType_User
+			secondaryText: networkServices.nameserver
+			saveInput: function() { networkServices.setServiceProperty("Nameserver", secondaryText) }
+		}
 	}
 
-	ListSwitch {
-		//% "Enable link-local"
-		text: qsTrId("settings_tcpip_ethernet_linklocal_enabled")
-		dataItem.uid: Services.settings.serviceUid + "/Settings/Services/EthernetLinkLocal"
+	ListItemComponent {
 		preferredVisible: !networkServices.wifi
-		writeAccessLevel: VenusOS.User_AccessType_User
+
+		ListSwitch {
+			//% "Enable link-local"
+			text: qsTrId("settings_tcpip_ethernet_linklocal_enabled")
+			dataItem.uid: Services.settings.serviceUid + "/Settings/Services/EthernetLinkLocal"
+			writeAccessLevel: VenusOS.User_AccessType_User
+		}
 	}
 
-	ListText {
-		id: linklocal
-
-		//% "Link-local IP address"
-		text: qsTrId("settings_tcpip_link_local")
+	ListItemComponent {
 		preferredVisible: !networkServices.wifi
-		dataItem.uid: Services.platform.serviceUid + "/Network/Ethernet/LinkLocalIpAddress"
+
+		ListText {
+			//% "Link-local IP address"
+			text: qsTrId("settings_tcpip_link_local")
+			dataItem.uid: Services.platform.serviceUid + "/Network/Ethernet/LinkLocalIpAddress"
+		}
 	}
 }

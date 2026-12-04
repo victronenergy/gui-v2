@@ -15,65 +15,72 @@ Page {
 		header: PrimaryListLabel {
 			//% "No alarms"
 			text: qsTrId("dcmeter_alarms_no_alarms")
-			preferredVisible: !lowVoltage.visible
-					 && !highVoltage.visible
-					 && !lowAuxVoltage.visible
-					 && !highAuxVoltage.visible
-					 && !lowTemp.visible
-					 && !highTemp.visible
+			preferredVisible: ListView.view.count === 0
 		}
 
-		model: VisibleItemModel {
-			ListAlarm {
-				id: lowVoltage
-
-				//% "Low voltage"
-				text: qsTrId("dcmeter_alarms_low_voltage")
-				dataItem.uid: root.bindPrefix + "/Alarms/LowVoltage"
+		model: ListItemComponentModel {
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: root.bindPrefix + "/Alarms/LowVoltage" }
 				preferredVisible: dataItem.valid
+
+				ListAlarm {
+					//% "Low voltage"
+					text: qsTrId("dcmeter_alarms_low_voltage")
+					dataItem: listItemComponent.dataItem
+				}
 			}
 
-			ListAlarm {
-				id: highVoltage
-
-				//% "High voltage"
-				text: qsTrId("dcmeter_alarms_high_voltage")
-				dataItem.uid: root.bindPrefix + "/Alarms/HighVoltage"
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: root.bindPrefix + "/Alarms/HighVoltage" }
 				preferredVisible: dataItem.valid
+
+				ListAlarm {
+					//% "High voltage"
+					text: qsTrId("dcmeter_alarms_high_voltage")
+					dataItem: listItemComponent.dataItem
+				}
 			}
 
-			ListAlarm {
-				id: lowAuxVoltage
-
-				//% "Low aux voltage"
-				text: qsTrId("dcmeter_alarms_low_aux_voltage")
-				dataItem.uid: root.bindPrefix + "/Alarms/LowStarterVoltage"
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: root.bindPrefix + "/Alarms/LowStarterVoltage" }
 				preferredVisible: dataItem.valid
+
+				ListAlarm {
+					//% "Low aux voltage"
+					text: qsTrId("dcmeter_alarms_low_aux_voltage")
+					dataItem: listItemComponent.dataItem
+				}
 			}
 
-			ListAlarm {
-				id: highAuxVoltage
-
-				//% "High aux voltage"
-				text: qsTrId("dcmeter_alarms_high_aux_voltage")
-				dataItem.uid: root.bindPrefix + "/Alarms/HighStarterVoltage"
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: root.bindPrefix + "/Alarms/HighStarterVoltage" }
 				preferredVisible: dataItem.valid
+
+				ListAlarm {
+					//% "High aux voltage"
+					text: qsTrId("dcmeter_alarms_high_aux_voltage")
+					dataItem: listItemComponent.dataItem
+				}
 			}
 
-			ListAlarm {
-				id: lowTemp
-
-				text: CommonWords.low_temperature
-				dataItem.uid: root.bindPrefix + "/Alarms/LowTemperature"
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: root.bindPrefix + "/Alarms/LowTemperature" }
 				preferredVisible: dataItem.valid
+
+				ListAlarm {
+					text: CommonWords.low_temperature
+					dataItem: listItemComponent.dataItem
+				}
 			}
 
-			ListAlarm {
-				id: highTemp
-
-				text: CommonWords.high_temperature
-				dataItem.uid: root.bindPrefix + "/Alarms/HighTemperature"
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: root.bindPrefix + "/Alarms/HighTemperature" }
 				preferredVisible: dataItem.valid
+
+				ListAlarm {
+					text: CommonWords.high_temperature
+					dataItem: listItemComponent.dataItem
+				}
 			}
 		}
 	}

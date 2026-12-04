@@ -29,44 +29,53 @@ Page {
 	}
 
 	GradientListView {
-		id: settingsListView
-
 		model: simStatus.valid ? modemConnected : notConnected
+	}
 
-		VisibleItemModel {
-			id: notConnected
+	ListItemComponentModel {
+		id: notConnected
 
+		ListItemComponent {
 			PrimaryListLabel {
 				//% "Connect a Victron Energy GX GSM or GX LTE 4G modem to enable mobile network connectivity."
 				text: qsTrId("page_settings_connect_cellular_modem")
 			}
 		}
+	}
 
-		VisibleItemModel {
-			id: modemConnected
+	ListItemComponentModel {
+		id: modemConnected
+
+		ListItemComponent {
+			id: status
+			dataItem: VeQuickItem { uid: bindPrefix + "/Connected" }
 
 			ListText {
-				id: status
-
 				//% "Internet"
 				text: qsTrId("page_settings_gsm_internet")
 				secondaryText: dataItem.value ? CommonWords.online : CommonWords.offline
-				dataItem.uid: bindPrefix + "/Connected"
+				dataItem: listItemComponent.dataItem
 			}
+		}
+
+		ListItemComponent {
+			id: carrier
+			dataItem: VeQuickItem { uid: bindPrefix + "/NetworkName" }
 
 			ListText {
-				id: carrier
-
 				//% "Carrier"
 				text: qsTrId("page_settings_gsm_carrier")
 				secondaryText: dataItem.valid ? dataItem.value + " " + Utils.simplifiedNetworkType(networkType.value) : "--"
-				dataItem.uid: bindPrefix + "/NetworkName"
+				dataItem: listItemComponent.dataItem
 			}
+		}
+
+		ListItemComponent {
+			preferredVisible: simStatus.valid
 
 			ListItem {
 				id: signalStrength
 
-				preferredVisible: gsmStatusIcon.valid
 				contentItem: RowLayout {
 					spacing: signalStrength.spacing
 
@@ -87,20 +96,27 @@ Page {
 					}
 				}
 			}
+		}
+
+		ListItemComponent {
+			preferredVisible: status.dataItem.value === 0 && carrier.dataItem.valid && simStatus.value === 1000
 
 			PrimaryListLabel {
 				//% "It may be necessary to configure the APN settings below in this page, contact your operator for details.\nIf that doesn't work, check sim-card in a phone to make sure that there is credit and/or it is registered to be used for data."
 				text: qsTrId("page_settings_gsm_error_message")
-				preferredVisible: status.dataItem.value === 0 && carrier.dataItem.valid && simStatus.value === 1000
 			}
+		}
 
+		ListItemComponent {
 			ListSwitch {
 				//% "Allow roaming"
 				text: qsTrId("page_settings_gsm_allow_roaming")
 				dataItem.uid: settingsBindPrefix + "/RoamingPermitted"
 				writeAccessLevel: VenusOS.User_AccessType_User
 			}
+		}
 
+		ListItemComponent {
 			ListText {
 				//% "Sim status"
 				text: qsTrId("page_settings_gsm_sim_status")
@@ -137,6 +153,11 @@ Page {
 				}
 				dataItem.uid: bindPrefix + "/SimStatus"
 			}
+		}
+
+		ListItemComponent {
+			dataItem: VeQuickItem { uid: root.bindPrefix + "/RegStatus" }
+			preferredVisible: dataItem.valid
 
 			ListText {
 				//% "Registration status"
@@ -166,9 +187,13 @@ Page {
 						return qsTrId("page_settings_gsm_unknown_value")
 					}
 				}
-				dataItem.uid: bindPrefix + "/RegStatus"
-				preferredVisible: dataItem.valid
+				dataItem: listItemComponent.dataItem
 			}
+		}
+
+		ListItemComponent {
+			dataItem: VeQuickItem { uid: root.bindPrefix + "/PPPStatus" }
+			preferredVisible: dataItem.valid
 
 			ListText {
 				//% "Data link (PPP) status"
@@ -189,103 +214,134 @@ Page {
 						return qsTrId("page_settings_gsm_unknown_value")
 					}
 				}
-				dataItem.uid: bindPrefix + "/PPPStatus"
-				preferredVisible: dataItem.valid
+				dataItem: listItemComponent.dataItem
 			}
+		}
+
+		ListItemComponent {
+			dataItem: VeQuickItem { uid: root.settingsBindPrefix + "/PIN" }
+			// Show only when PIN required
+			preferredVisible: dataItem.valid && [11, 16].indexOf(simStatus.value) > -1
 
 			ListTextField {
 				//% "PIN"
 				text: qsTrId("page_settings_gsm_pin")
 				maximumLength: 35
-				dataItem.uid: settingsBindPrefix + "/PIN"
 				writeAccessLevel: VenusOS.User_AccessType_User
-				// Show only when PIN required
-				preferredVisible: dataItem.valid && [11, 16].indexOf(simStatus.value)  > -1
+				dataItem: listItemComponent.dataItem
 			}
+		}
+
+		ListItemComponent {
+			preferredVisible: status.dataItem.value === 1
 
 			ListText {
 				text: CommonWords.ip_address
 				dataItem.uid: bindPrefix + "/IP"
-				preferredVisible: status.dataItem.value === 1
 			}
+		}
 
+		ListItemComponent {
 			ListNavigation {
 				//% "APN"
 				text: qsTrId("page_settings_gsm_apn")
 				//% "Default"
 				secondaryText: (!apnSetting.valid || apnSetting.value === "") ? qsTrId("page_settings_gsm_default") : apnSetting.value
 				onClicked: Global.pageManager.pushPage(apnPage, { title: text })
-				Component {
-					id: apnPage
-
-					Page {
-
-						GradientListView {
-
-							model: VisibleItemModel {
-
-								ListSwitch {
-									id: useDefaultApn
-									//% "Use default APN"
-									text: qsTrId("page_settings_gsm_use_default_apn")
-									checked: apnSetting.value === ""
-									checkable: true
-									onCheckedChanged: {
-										if (apnSetting.valid && checked) {
-											apnSetting.setValue("")
-										}
-									}
-								}
-
-								ListTextField {
-									//% "APN name"
-									text: qsTrId("page_settings_gsm_apn_name")
-									dataItem.uid: root.settingsBindPrefix + "/APN"
-									preferredVisible: !useDefaultApn.checked
-									maximumLength: 50
-								}
-							}
-						}
-					}
-				}
 			}
+		}
+
+		ListItemComponent {
+			id: useAuth
+
+			property bool checked: authUser.dataItem.value !== "" || authPass.dataItem.value !== ""
 
 			ListSwitch {
-				id: useAuth
 				//% "Use authentication"
 				text: qsTrId("page_settings_gsm_use_authentication")
-				checked: authUser.dataItem.value !== "" || authPass.dataItem.value !== ""
+				checked: useAuth.checked
 				checkable: true
-				onCheckedChanged: {
+				onClicked: {
 					if (!checked) {
 						authUser.dataItem.setValue("")
 						authPass.dataItem.setValue("")
 					}
+					useAuth.checked = checked // Breaks the initial binding.
 				}
 			}
+		}
+
+		ListItemComponent {
+			id: authUser
+			preferredVisible: useAuth.checked
+			dataItem: VeQuickItem { uid: root.settingsBindPrefix + "/User" }
 
 			ListTextField {
-				id: authUser
-
 				//% "User name"
 				text: qsTrId("page_settings_gsm_user_name")
-				dataItem.uid: settingsBindPrefix + "/User"
-				preferredVisible: useAuth.checked
+				dataItem: listItemComponent.dataItem
 			}
+		}
+
+		ListItemComponent {
+			id: authPass
+			dataItem: VeQuickItem { uid: root.settingsBindPrefix + "/Password" }
+			preferredVisible: useAuth.checked
 
 			ListTextField {
-				id: authPass
-
 				text: CommonWords.password
-				dataItem.uid: settingsBindPrefix + "/Password"
-				preferredVisible: useAuth.checked
+				dataItem: listItemComponent.dataItem
 			}
+		}
+
+		ListItemComponent {
+			dataItem: VeQuickItem { uid: root.bindPrefix + "/IMEI" }
+			preferredVisible: dataItem.valid
 
 			ListText {
 				//% "IMEI"
 				text: qsTrId("page_settings_gsm_imei")
-				dataItem.uid: bindPrefix + "/IMEI"
-				preferredVisible: dataItem.valid
+				dataItem: listItemComponent.dataItem
+			}
+		}
+	}
+
+	Component {
+		id: apnPage
+
+		Page {
+			GradientListView {
+				model: ListItemComponentModel {
+					ListItemComponent {
+						id: useDefaultApn
+
+						property bool checked: apnSetting.value === ""
+
+						ListSwitch {
+							//% "Use default APN"
+							text: qsTrId("page_settings_gsm_use_default_apn")
+							checked: useDefaultApn.checked
+							checkable: true
+							onClicked: {
+								if (apnSetting.valid && checked) {
+									apnSetting.setValue("")
+								}
+								useDefaultApn.checked = checked
+							}
+						}
+					}
+
+					ListItemComponent {
+						preferredVisible: !useDefaultApn.checked
+
+						ListTextField {
+							//% "APN name"
+							text: qsTrId("page_settings_gsm_apn_name")
+							dataItem.uid: root.settingsBindPrefix + "/APN"
+							maximumLength: 50
+						}
+					}
+				}
 			}
 		}
 	}

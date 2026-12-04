@@ -6,7 +6,7 @@
 import QtQuick
 import Victron.VenusOS
 
-VisibleItemModel {
+ListItemComponentModel {
 	id: root
 
 	property string bindPrefix
@@ -58,166 +58,193 @@ VisibleItemModel {
 	// data for that phase.
 	readonly property bool phaseCountKnown: phase.valid || nrOfPhases.valid || phaseSetting.valid
 
-	ListText {
-		text: CommonWords.status
-		dataItem.uid: root.bindPrefix + "/StatusCode"
+	readonly property VeQuickItem allowedRoles: VeQuickItem {
+		uid: root.bindPrefix + "/AllowedRoles"
+	}
+
+	readonly property VeQuickItem role: VeQuickItem {
+		uid: root.bindPrefix + "/Role"
+	}
+
+	ListItemComponent {
 		preferredVisible: dataItem.valid && !(role.value === "pvinverter" && dataItem.value === 99)  // hide status code when not supported (pvinverters only)
-		secondaryText: VenusOS.pvInverter_statusCodeToText(dataItem.value)
+		dataItem: VeQuickItem { uid: root.bindPrefix + "/StatusCode" }
+
+		ListText {
+			dataItem: listItemComponent.dataItem
+			text: CommonWords.status
+			secondaryText: VenusOS.pvInverter_statusCodeToText(dataItem.value)
+		}
 	}
 
-	ListAcInError {
-		bindPrefix: root.bindPrefix
+	ListItemComponent {
+		ListAcInError {
+			bindPrefix: root.bindPrefix
+		}
 	}
 
-	SettingsColumn {
-		width: parent ? parent.width : 0
+	ListItemComponent {
 		preferredVisible: root.phaseNumbers.length > 0
 
-		Repeater {
-			model: root.phaseNumbers
-			delegate: ListQuantityGroup {
-				preferredVisible: root.phaseCountKnown || (phaseVoltage.valid || phaseCurrent.valid ||
-												  phasePower.valid || phasePowerFactor.valid)
-				text: CommonWords.ac_phase_x.arg(modelData)
-				model: QuantityObjectModel {
-					filterType: QuantityObjectModel.HasValue
+		SettingsColumn {
+			width: parent ? parent.width : 0
 
-					QuantityObject { object: phaseVoltage; unit: VenusOS.Units_Volt_AC; defaultValue: "--" }
-					QuantityObject { object: phaseCurrent; unit: VenusOS.Units_Amp; defaultValue: "--" }
-					QuantityObject { object: phasePower; unit: VenusOS.Units_Watt; defaultValue: "--" }
-					QuantityObject { object: phasePowerFactor; unit: VenusOS.Units_PowerFactor }
-				}
+			Repeater {
+				model: root.phaseNumbers
+				delegate: ListQuantityGroup {
+					preferredVisible: root.phaseCountKnown || (phaseVoltage.valid || phaseCurrent.valid ||
+													  phasePower.valid || phasePowerFactor.valid)
+					text: CommonWords.ac_phase_x.arg(modelData)
+					model: QuantityObjectModel {
+						filterType: QuantityObjectModel.HasValue
 
-				VeQuickItem {
-					id: phaseVoltage
-					uid: root.bindPrefix + "/Ac/L" + modelData + "/Voltage"
-				}
-				VeQuickItem {
-					id: phaseCurrent
-					uid: root.bindPrefix + "/Ac/L" + modelData + "/Current"
-				}
-				VeQuickItem {
-					id: phasePower
-					uid: root.bindPrefix + "/Ac/L" + modelData + "/Power"
-				}
-				VeQuickItem {
-					id: phasePowerFactor
-					uid: root.bindPrefix + "/Ac/L" + modelData + "/PowerFactor"
+						QuantityObject { object: phaseVoltage; unit: VenusOS.Units_Volt_AC; defaultValue: "--" }
+						QuantityObject { object: phaseCurrent; unit: VenusOS.Units_Amp; defaultValue: "--" }
+						QuantityObject { object: phasePower; unit: VenusOS.Units_Watt; defaultValue: "--" }
+						QuantityObject { object: phasePowerFactor; unit: VenusOS.Units_PowerFactor }
+					}
+
+					VeQuickItem {
+						id: phaseVoltage
+						uid: root.bindPrefix + "/Ac/L" + modelData + "/Voltage"
+					}
+					VeQuickItem {
+						id: phaseCurrent
+						uid: root.bindPrefix + "/Ac/L" + modelData + "/Current"
+					}
+					VeQuickItem {
+						id: phasePower
+						uid: root.bindPrefix + "/Ac/L" + modelData + "/Power"
+					}
+					VeQuickItem {
+						id: phasePowerFactor
+						uid: root.bindPrefix + "/Ac/L" + modelData + "/PowerFactor"
+					}
 				}
 			}
 		}
 	}
 
-	ListQuantityGroup {
-		//% "AC totals"
-		text: qsTrId("ac-in-modeldefault_ac_totals")
+	ListItemComponent {
 		preferredVisible: root.phaseNumbers.length > 1
 
-		model: QuantityObjectModel {
-			QuantityObject { object: totalPower; unit: VenusOS.Units_Watt }
-			QuantityObject { object: totalEnergy; unit: VenusOS.Units_Energy_KiloWattHour; defaultValue: "--" }
-			QuantityObject { object: totalEnergyReverse; unit: VenusOS.Units_Energy_KiloWattHour; defaultValue: "--" }
-		}
+		ListQuantityGroup {
+			//% "AC totals"
+			text: qsTrId("ac-in-modeldefault_ac_totals")
 
-		VeQuickItem {
-			id: totalPower
-			uid: root.bindPrefix + "/Ac/Power"
-		}
+			model: QuantityObjectModel {
+				QuantityObject { object: totalPower; unit: VenusOS.Units_Watt }
+				QuantityObject { object: totalEnergy; unit: VenusOS.Units_Energy_KiloWattHour; defaultValue: "--" }
+				QuantityObject { object: totalEnergyReverse; unit: VenusOS.Units_Energy_KiloWattHour; defaultValue: "--" }
+			}
 
-		VeQuickItem {
-			id: totalEnergy
-			uid: root.bindPrefix + "/Ac/Energy/Forward"
-		}
+			VeQuickItem {
+				id: totalPower
+				uid: root.bindPrefix + "/Ac/Power"
+			}
 
-		VeQuickItem {
-			id: totalEnergyReverse
-			uid: root.bindPrefix + "/Ac/Energy/Reverse"
-		}
-	}
+			VeQuickItem {
+				id: totalEnergy
+				uid: root.bindPrefix + "/Ac/Energy/Forward"
+			}
 
-	SettingsColumn {
-		width: parent ? parent.width : 0
-		preferredVisible: root.phaseNumbers.length > 0
-
-		Repeater {
-			model: root.phaseNumbers
-			delegate: ListQuantity {
-				//: %1 = phase number (1-3)
-				//% "Energy L%1"
-				text: qsTrId("ac-in-modeldefault_energy_x").arg(modelData)
-				valueColor: Theme.color_quantityTable_quantityValue
-				unitColor: Theme.color_quantityTable_quantityUnit
-				dataItem.uid: "%1/Ac/L%2/Energy/Forward".arg(root.bindPrefix).arg(modelData)
-				unit: VenusOS.Units_Energy_KiloWattHour
-				preferredVisible: root.phaseCountKnown || dataItem.valid
+			VeQuickItem {
+				id: totalEnergyReverse
+				uid: root.bindPrefix + "/Ac/Energy/Reverse"
 			}
 		}
 	}
 
-	SettingsColumn {
-		width: parent ? parent.width : 0
+	ListItemComponent {
 		preferredVisible: root.phaseNumbers.length > 0
 
-		Repeater {
-			model: root.phaseNumbers
-			delegate: ListQuantity {
-				//: %1 = phase number (1-3)
-				//% "Reversed energy L%1"
-				text: qsTrId("ac-in-modeldefault_energy_reverse_x").arg(modelData)
-				valueColor: Theme.color_quantityTable_quantityValue
-				unitColor: Theme.color_quantityTable_quantityUnit
-				dataItem.uid: "%1/Ac/L%2/Energy/Reverse".arg(root.bindPrefix).arg(modelData)
-				unit: VenusOS.Units_Energy_KiloWattHour
-				preferredVisible: root.phaseCountKnown || dataItem.valid
+		SettingsColumn {
+			width: parent ? parent.width : 0
+
+			Repeater {
+				model: root.phaseNumbers
+				delegate: ListQuantity {
+					//: %1 = phase number (1-3)
+					//% "Energy L%1"
+					text: qsTrId("ac-in-modeldefault_energy_x").arg(modelData)
+					valueColor: Theme.color_quantityTable_quantityValue
+					unitColor: Theme.color_quantityTable_quantityUnit
+					dataItem.uid: "%1/Ac/L%2/Energy/Forward".arg(root.bindPrefix).arg(modelData)
+					unit: VenusOS.Units_Energy_KiloWattHour
+					visible: root.phaseCountKnown || dataItem.valid
+				}
 			}
 		}
 	}
 
-	ListQuantity {
-		text: CommonWords.dynamic_power_limit
-		unit: VenusOS.Units_Watt
-		dataItem.uid: root.bindPrefix + "/Ac/PowerLimit"
-		preferredVisible: dataItem.valid
+	ListItemComponent {
+		preferredVisible: root.phaseNumbers.length > 0
+
+		SettingsColumn {
+			width: parent ? parent.width : 0
+
+			Repeater {
+				model: root.phaseNumbers
+				delegate: ListQuantity {
+					//: %1 = phase number (1-3)
+					//% "Reversed energy L%1"
+					text: qsTrId("ac-in-modeldefault_energy_reverse_x").arg(modelData)
+					valueColor: Theme.color_quantityTable_quantityValue
+					unitColor: Theme.color_quantityTable_quantityUnit
+					dataItem.uid: "%1/Ac/L%2/Energy/Reverse".arg(root.bindPrefix).arg(modelData)
+					unit: VenusOS.Units_Energy_KiloWattHour
+					visible: root.phaseCountKnown || dataItem.valid
+				}
+			}
+		}
 	}
 
-	ListText {
-		//% "Phase sequence"
-		text: qsTrId("ac-in-modeldefault_phase_sequence")
-		dataItem.uid: root.bindPrefix + "/PhaseSequence"
+	ListItemComponent {
+		dataItem: VeQuickItem { uid: root.bindPrefix + "/Ac/PowerLimit" }
 		preferredVisible: dataItem.valid
-		secondaryText: dataItem.value === 1
-				  //: Phase sequence L1-L3-L2
-				  //% "L1-L3-L2"
-				? qsTrId("ac-in-modeldefault_phase_sequence_l3_first")
-				  //: Phase sequence L1-L2-L3
-				  //% "L1-L2-L3"
-				: qsTrId("ac-in-modeldefault_phase_sequence_ordered")
+
+		ListQuantity {
+			dataItem: listItemComponent.dataItem
+			text: CommonWords.dynamic_power_limit
+			unit: VenusOS.Units_Watt
+		}
 	}
 
-	ListNavigation {
-		text: CommonWords.setup
+	ListItemComponent {
+		dataItem: VeQuickItem { uid: root.bindPrefix + "/PhaseSequence" }
+		preferredVisible: dataItem.valid
+
+		ListText {
+			//% "Phase sequence"
+			text: qsTrId("ac-in-modeldefault_phase_sequence")
+			dataItem: listItemComponent.dataItem
+			secondaryText: dataItem.value === 1
+					  //: Phase sequence L1-L3-L2
+					  //% "L1-L3-L2"
+					? qsTrId("ac-in-modeldefault_phase_sequence_l3_first")
+					  //: Phase sequence L1-L2-L3
+					  //% "L1-L2-L3"
+					: qsTrId("ac-in-modeldefault_phase_sequence_ordered")
+		}
+	}
+
+	ListItemComponent {
 		preferredVisible: allowedRoles.valid
-		onClicked: {
-			Global.pageManager.pushPage("/pages/settings/devicelist/ac-in/PageAcInSetup.qml",
-					{ "title": text, "bindPrefix": root.bindPrefix, "deviceSettingsPage": root.deviceSettingsPage })
-		}
 
-		VeQuickItem {
-			id: allowedRoles
-			uid: root.bindPrefix + "/AllowedRoles"
-		}
-
-		VeQuickItem {
-			id: role
-			uid: root.bindPrefix + "/Role"
+		ListNavigation {
+			text: CommonWords.setup
+			onClicked: {
+				Global.pageManager.pushPage("/pages/settings/devicelist/ac-in/PageAcInSetup.qml",
+						{ "title": text, "bindPrefix": root.bindPrefix, "deviceSettingsPage": root.deviceSettingsPage })
+			}
 		}
 	}
 
-	PowerGuardConsumptionSettings {
+	PowerGuardConsumptionSettingsComponent {
 		bindPrefix: root.bindPrefix
 	}
 
-	PowerGuardProductionSettings {
+	PowerGuardProductionSettingsComponent {
 		bindPrefix: root.bindPrefix
 	}
 }

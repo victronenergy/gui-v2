@@ -15,8 +15,9 @@ Page {
 	title: qsTrId("page_settings_fronius_add_modbus_location")
 
 	GradientListView {
-		model: VisibleItemModel {
-
+		// Use ObjectModel instead of ListItemComponentModel so that all items are always
+		// available, to allow "Add" to validate the fields.
+		model: ObjectModel {
 			ListPortField {
 				id: port
 				secondaryText: "1502"

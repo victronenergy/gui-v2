@@ -49,113 +49,133 @@ Page {
 		uid: root.serviceUid + "/IsInverterCharger"
 	}
 
+	AcInputSettingsModel {
+		id: inputSettingsModel
+		serviceUid: root.serviceUid
+	}
+
 	GradientListView {
-		model: VisibleItemModel {
-			ListInverterChargerModeButton {
-				serviceUid: root.serviceUid
+		model: ListItemComponentModel {
+			ListItemComponent {
+				ListInverterChargerModeButton {
+					serviceUid: root.serviceUid
+				}
 			}
 
-			ListText {
-				text: CommonWords.state
-				secondaryText: VenusOS.system_stateToText(dataItem.value)
-				dataItem.uid: root.serviceUid + "/State"
+			ListItemComponent {
+				ListText {
+					text: CommonWords.state
+					secondaryText: VenusOS.system_stateToText(dataItem.value)
+					dataItem.uid: root.serviceUid + "/State"
+				}
 			}
 
-			SettingsColumn {
-				width: parent ? parent.width : 0
+			ListItemComponent {
 				preferredVisible: inputSettingsModel.count > 0
 
-				Repeater {
-					model: AcInputSettingsModel {
-						id: inputSettingsModel
-						serviceUid: root.serviceUid
-					}
-					delegate: ListCurrentLimitButton {
-						required property AcInputSettings inputSettings
+				SettingsColumn {
+					width: parent ? parent.width : 0
 
-						serviceUid: root.serviceUid
-						inputNumber: inputSettings.inputNumber
-						inputType: inputSettings.inputType
-					}
-				}
-			}
+					Repeater {
+						model: inputSettingsModel
+						delegate: ListCurrentLimitButton {
+							required property AcInputSettings inputSettings
 
-			ListItemLoader {
-				width: parent ? parent.width : 0
-				sourceComponent: root.serviceType === "inverter" ? inverterAcOutQuantityGroup
-						: root.serviceType === "vebus" ? veBusAcIODisplay
-						: root.serviceType === "acsystem" ? rsSystemAcIODisplay
-						: null
-
-				Component {
-					id: inverterAcOutQuantityGroup
-					InverterAcOutSettings {
-						bindPrefix: root.serviceUid
-					}
-				}
-
-				Component {
-					id: veBusAcIODisplay
-					VeBusAcIODisplay {
-						serviceUid: root.serviceUid
-					}
-				}
-
-				Component {
-					id: rsSystemAcIODisplay
-					RsSystemAcIODisplay {
-						serviceUid: root.serviceUid
+							serviceUid: root.serviceUid
+							inputNumber: inputSettings.inputNumber
+							inputType: inputSettings.inputType
+						}
 					}
 				}
 			}
 
-			ListActiveAcInput {
-				bindPrefix: root.serviceUid
+			ListItemComponent {
+				ListItemLoader {
+					width: parent ? parent.width : 0
+					sourceComponent: root.serviceType === "inverter" ? inverterAcOutQuantityGroup
+							: root.serviceType === "vebus" ? veBusAcIODisplay
+							: root.serviceType === "acsystem" ? rsSystemAcIODisplay
+							: null
+
+					Component {
+						id: inverterAcOutQuantityGroup
+						InverterAcOutSettings {
+							bindPrefix: root.serviceUid
+						}
+					}
+
+					Component {
+						id: veBusAcIODisplay
+						VeBusAcIODisplay {
+							serviceUid: root.serviceUid
+						}
+					}
+
+					Component {
+						id: rsSystemAcIODisplay
+						RsSystemAcIODisplay {
+							serviceUid: root.serviceUid
+						}
+					}
+				}
+			}
+
+			ListItemComponent {
 				preferredVisible: root.serviceType !== "inverter"
-			}
 
-			ListQuantityGroup {
-				text: CommonWords.dc
-				model: QuantityObjectModel {
-					// Power is only shown for non-inverter services.
-					QuantityObject { object: root.serviceType !== "inverter" ? dcPower : null; unit: VenusOS.Units_Watt }
-
-					QuantityObject { object: dcVoltage; unit: VenusOS.Units_Volt_DC }
-					QuantityObject { object: dcCurrent; unit: VenusOS.Units_Amp }
-
-					// SOC is shown for non-inverter services, or inverter services with IsInverterCharger=1.
-					QuantityObject { object: root.serviceType !== "inverter" || isInverterChargerItem.value === 1 ? socObject : null }
-				}
-
-				QtObject {
-					id: socObject
-					readonly property string value: CommonWords.soc_with_prefix.arg(stateOfCharge.valid ? Units.getCombinedDisplayText(VenusOS.Units_Percentage, stateOfCharge.value) : "--")
+				ListActiveAcInput {
+					bindPrefix: root.serviceUid
 				}
 			}
 
-			ListNavigation {
-				text: CommonWords.ess
+			ListItemComponent {
+				ListQuantityGroup {
+					text: CommonWords.dc
+					model: QuantityObjectModel {
+						// Power is only shown for non-inverter services.
+						QuantityObject { object: root.serviceType !== "inverter" ? dcPower : null; unit: VenusOS.Units_Watt }
+
+						QuantityObject { object: dcVoltage; unit: VenusOS.Units_Volt_DC }
+						QuantityObject { object: dcCurrent; unit: VenusOS.Units_Amp }
+
+						// SOC is shown for non-inverter services, or inverter services with IsInverterCharger=1.
+						QuantityObject { object: root.serviceType !== "inverter" || isInverterChargerItem.value === 1 ? socObject : null }
+					}
+
+					QtObject {
+						id: socObject
+						readonly property string value: CommonWords.soc_with_prefix.arg(stateOfCharge.valid ? Units.getCombinedDisplayText(VenusOS.Units_Percentage, stateOfCharge.value) : "--")
+					}
+				}
+			}
+
+			ListItemComponent {
 				preferredVisible: root.serviceType === "acsystem"
-				onClicked: {
-					Global.pageManager.pushPage("/pages/settings/devicelist/rs/PageRsSystemEss.qml",
-							{ "title": text, "bindPrefix": root.serviceUid })
+
+				ListNavigation {
+					text: CommonWords.ess
+					onClicked: {
+						Global.pageManager.pushPage("/pages/settings/devicelist/rs/PageRsSystemEss.qml",
+								{ "title": text, "bindPrefix": root.serviceUid })
+					}
 				}
 			}
 
-			ListNavigation {
-				text: qsTrId("vebus_device_page_microgrid_parameters")
-				preferredVisible: mode.valid
-				onClicked: Global.pageManager.pushPage("/pages/vebusdevice/PageMicrogrid.qml", { "bindPrefix": root.serviceUid })
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: root.serviceUid + "/MicroGrid/Mode" }
+				preferredVisible: dataItem.valid
 
-				VeQuickItem {
-					id: mode
-					uid: root.serviceUid + "/MicroGrid/Mode"
+				ListNavigation {
+					text: qsTrId("vebus_device_page_microgrid_parameters")
+					onClicked: Global.pageManager.pushPage("/pages/vebusdevice/PageMicrogrid.qml", { "bindPrefix": root.serviceUid })
 				}
 			}
 
-			ListNavigation {
-				text: CommonWords.product_page
-				onClicked: Global.openDevicePage(root.serviceUid, { title: text })
+			ListItemComponent {
+				ListNavigation {
+					text: CommonWords.product_page
+					onClicked: Global.openDevicePage(root.serviceUid, { title: text })
+				}
 			}
 		}
 	}

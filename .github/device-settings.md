@@ -234,6 +234,8 @@ Page {
 }
 ```
 
+In rare cases, use ObjectModel instead of ListItemComponentModel, if all delegate items must always be created and available. This is useful, for example, in form-like pages where each list item is part of a form, and the page has a submit-type button that validates all list items. Otherwise, if the list items were in a ListItemComponentModel, only the items that are visible on-screen would be instantiated and accessible to the validation feature.
+
 ## Rules for new settings UI
 
 - Always use `ListSetting`-derived types from `components/listitems/core/` — do not create ad-hoc settings rows
@@ -244,7 +246,7 @@ Page {
 - Respect the interaction rules: never disable the item itself, always call `checkWriteAccessLevel()` before writes
 - Items that only display data (no user writes) should use `ListText` or `ListQuantity`
 - Items that navigate to sub-pages should use `ListNavigation` — it does not require write access to click
-- Bind `ListItemComponent.preferredVisible` to data that outlives the incubated row. Use `ListItemComponent.dataItem` (or another property on the `ListItemComponent` / page) for `VeQuickItem` paths that drive filtering. Do not declare a sibling `VeQuickItem {}` as a default-property child of `ListItemComponent`: that object becomes part of the uninstantiated delegate and cannot be used from `preferredVisible`.
+- Bind `ListItemComponent.preferredVisible` to data that outlives the instantiated row. Use `ListItemComponent.dataItem` (or another property on the `ListItemComponent` / page) for `VeQuickItem` paths that drive filtering.
 - List item types expose `dataItem` as an overwritable VeQuickItem object, so that code like `ListText { dataItem: someOtherItem }` is possible.
 - Declare `Component` objects for pushed pages and dialogs at page (or model) scope, not inside the incubated list item. Hiding or releasing that row destroys the delegate and would freeze an already-open page/dialog.
 - Do not reference `id`s declared inside a `ListItemComponent` delegate from outside it. The object does not exist until the row is instantiated.
