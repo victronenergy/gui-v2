@@ -1,4 +1,4 @@
-FullApiExample: a plugin that uses every type in Victron.GuiPlugins
+FullApiExample: a plugin that uses the page types in Victron.GuiPlugins
 
 It adds a settings page with seven subpages, and a page on the page of a
 Skylla-i charger (product id 0x106), with a subpage of its own:
@@ -26,13 +26,13 @@ Skylla-i charger (product id 0x106), with a subpage of its own:
   opened from the device page. A path with child paths opens the page
   again, for those paths.
 
-Together, the pages show every type in the API. A member that several types
-share, such as preferredVisible, showAccessLevel, writeAccessLevel, click()
-and checkWriteAccessLevel(), works the same way on each type, so it is shown
-on one of them. Apart from the
-common words in PluginWords, the text is not translated, to keep the pages
-short: SimpleTrExample shows how to translate a plugin. The rules that
-plugin pages must follow, and a reference for each type, are in
+Together, the pages show the page types in Victron.GuiPlugins. They do not
+use Installer. A member that several types share, such as preferredVisible,
+showAccessLevel, writeAccessLevel, click() and checkWriteAccessLevel(),
+works the same way on each type, so it is shown on one of them. Apart from
+the common words in PluginWords, the text is not translated, to keep the
+pages short: SimpleTrExample shows how to translate a plugin. The rules
+that plugin pages must follow, and a reference for each type, are in
 .github/gui-plugins.md in the gui-v2 source.
 
 1) Compile this plugin for gui-v2 using the gui-v2-plugin-compiler

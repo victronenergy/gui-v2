@@ -16,8 +16,19 @@ FocusScope {
 	// If false, each button keeps its space while it is hidden.
 	property bool collapseHiddenButtons: false
 
-	property int visibleButtonCount: Math.min(model.count,
-			(buttonRow.width - firstLeftInset - lastRightInset) / Theme.geometry_statusBar_button_height)
+	property int maximumVisibleButtonCount: -1
+	property real widthForButtons: root.width
+	readonly property bool _usesWordmark: GuiPluginLoader.installer.wordmark.toString().length > 0
+			&& (Theme.screenSize === Theme.FiveInch || Theme.screenSize === Theme.SevenInch)
+
+	property int visibleButtonCount: {
+		const installerWidth = installerButton.visible ? installerButton.width : 0
+		const leftInset = installerButton.visible ? 0 : firstLeftInset
+		const available = widthForButtons - installerWidth - leftInset - lastRightInset
+		const byWidth = Math.floor(available / Theme.geometry_statusBar_button_height)
+		const capped = maximumVisibleButtonCount < 0 ? byWidth : Math.min(byWidth, maximumVisibleButtonCount)
+		return Math.min(model.count, Math.max(0, capped))
+	}
 
 	readonly property var focusableButtons: {
 			let buttons = []
@@ -71,17 +82,48 @@ FocusScope {
 						: root.model.secondModel.integrationAt(index - first.count)
 	}
 
+	Component {
+		id: installerDialogComponent
+
+		InstallerDialog {}
+	}
+
 	Row {
 		id: buttonRow
 
 		width: parent.width
 
+		StatusBarButton {
+			id: installerButton
+
+			property int index: -1
+
+			readonly property bool usesWordmark: root._usesWordmark
+
+			visible: GuiPluginLoader.installer.active
+			enabled: root._interactive
+			width: visible ? (usesWordmark ? 128 + leftInset + rightInset : implicitWidth) : 0
+			leftInset: visible ? root.firstLeftInset : 0
+			bottomInset: root.bottomInset
+			color: Theme.color_font_primary
+			icon.source: usesWordmark ? GuiPluginLoader.installer.wordmark
+					: GuiPluginLoader.installer.icon
+			icon.width: usesWordmark ? 128 : 0
+			icon.height: usesWordmark ? 32 : 0
+
+			KeyNavigation.right: buttonRepeater.count > 0
+					? buttonRepeater.itemAt(0)
+					: moreButtonLoader.item
+
+			onClicked: Global.dialogLayer?.open(installerDialogComponent)
+		}
+
 		Repeater {
 			id: buttonRepeater
 
-			model: root.visibleButtonCount < root.model.count // If we cannot show all available buttons...
-				   ? root.visibleButtonCount - 1  // -1 to make space for the "More" button
-				   : root.model.count // show all available buttons
+			model: root.visibleButtonCount < root.model.count
+				   ? Math.max(0, root.visibleButtonCount - 1) // leave space for overflow button
+				   : root.model.count
 
 			delegate: StatusBarButton {
 				id: button
@@ -95,7 +137,7 @@ FocusScope {
 				readonly property bool shown: row.buttonId === "aux" ? (available && !root._cardsActive) || paneOpened
 							: Global.allPagesLoaded && (!root._cardsActive || paneOpened)
 
-				leftInset: index === 0 ? root.firstLeftInset : 0
+				leftInset: index === 0 && !installerButton.visible ? root.firstLeftInset : 0
 				rightInset: index === root.visibleButtonCount - 1 ? root.lastRightInset : 0
 				bottomInset: root.bottomInset
 				// Without an active icon, the button keeps its icon while its pane is open.
@@ -106,6 +148,7 @@ FocusScope {
 				// Fades the button out when the UI is idle.
 				opacity: shown && root._interactive ? 1 : 0
 
+				KeyNavigation.left: index === 0 && installerButton.visible ? installerButton : null
 				KeyNavigation.right: index >= 0 && index < buttonRepeater.count - 1
 						? buttonRepeater.itemAt(index + 1)
 						: moreButtonLoader.item
@@ -121,6 +164,10 @@ FocusScope {
 			sourceComponent: StatusBarButton {
 
 				readonly property var openedPopupButton: root._popupButtons?.find(b => b.paneOpened) ?? null
+
+				KeyNavigation.left: buttonRepeater.count > 0
+						? buttonRepeater.itemAt(buttonRepeater.count - 1)
+						: (installerButton.visible ? installerButton : null)
 
 				readonly property bool shown: Global.allPagesLoaded && !root._cardsActive || (openedPopupButton?.paneOpened ?? false)
 				enabled: shown && root._interactive
@@ -181,7 +228,7 @@ FocusScope {
 					id: moreButtonsRepeater
 
 					model: root.visibleButtonCount < root.model.count
-						   ? root.model.count - (root.visibleButtonCount - 1)
+						   ? root.model.count - Math.max(0, root.visibleButtonCount - 1)
 						   : 0
 
 					delegate: StatusBarButton {

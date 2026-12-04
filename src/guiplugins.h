@@ -42,6 +42,57 @@ namespace VenusOS {
 class GuiPlugin;
 class GuiPluginIntegration;
 class GuiPluginMqttFetcher;
+class InstallerData;
+
+// Values copied from one Installer plugin. GuiPluginLoader creates this. A plugin file does not.
+class InstallerData : public QObject
+{
+	Q_OBJECT
+	QML_ELEMENT
+	QML_UNCREATABLE("GuiPluginLoader creates this")
+
+	Q_PROPERTY(bool active READ active NOTIFY changed)
+	Q_PROPERTY(QUrl icon READ icon NOTIFY changed)
+	Q_PROPERTY(QUrl wordmark READ wordmark NOTIFY changed)
+	Q_PROPERTY(QUrl logo READ logo NOTIFY changed)
+	Q_PROPERTY(QString title READ title NOTIFY changed)
+	Q_PROPERTY(QString contactName READ contactName NOTIFY changed)
+	Q_PROPERTY(QString phone READ phone NOTIFY changed)
+	Q_PROPERTY(QString email READ email NOTIFY changed)
+	Q_PROPERTY(QString website READ website NOTIFY changed)
+
+public:
+	explicit InstallerData(QObject *parent = nullptr);
+
+	bool active() const { return m_active; }
+	QUrl icon() const { return m_icon; }
+	QUrl wordmark() const { return m_wordmark; }
+	QUrl logo() const { return m_logo; }
+	QString title() const { return m_title; }
+	QString contactName() const { return m_contactName; }
+	QString phone() const { return m_phone; }
+	QString email() const { return m_email; }
+	QString website() const { return m_website; }
+
+	void clear();
+	void setValues(const QUrl &icon, const QUrl &wordmark, const QUrl &logo,
+			const QString &title, const QString &contactName, const QString &phone,
+			const QString &email, const QString &website);
+
+Q_SIGNALS:
+	void changed();
+
+private:
+	bool m_active = false;
+	QUrl m_icon;
+	QUrl m_wordmark;
+	QUrl m_logo;
+	QString m_title;
+	QString m_contactName;
+	QString m_phone;
+	QString m_email;
+	QString m_website;
+};
 
 // needs to be initialised before loading the UI.
 class GuiPluginLoader : public QObject
@@ -53,6 +104,7 @@ class GuiPluginLoader : public QObject
 	Q_PROPERTY(bool busy READ busy NOTIFY busyChanged)
 	Q_PROPERTY(QString pluginsJson READ pluginsJson WRITE setPluginsJson NOTIFY pluginsJsonChanged)
 	Q_PROPERTY(QVector<GuiPlugin> plugins READ plugins NOTIFY pluginsChanged)
+	Q_PROPERTY(InstallerData* installer READ installer CONSTANT)
 
 public:
 	enum IntegrationType {
@@ -62,7 +114,8 @@ public:
 		NavigationPage,
 		QuickAccessPane,
 		QuickAccessPaneCard,
-		Branding
+		Branding,
+		Installer
 	};
 	Q_ENUM(IntegrationType)
 
@@ -97,6 +150,7 @@ public:
 	~GuiPluginLoader() override;
 
 	bool busy() const;
+	InstallerData *installer() const { return m_installer; }
 
 	QString pluginsJson() const;
 	void setPluginsJson(const QString &json);
@@ -118,8 +172,9 @@ public:
 	static QString checkPluginName(const QString &name);
 
 	// Reads plugin entries from a compiled-plugins JSON array. Skips an entry
-	// that cannot be used, including one whose name is not valid. Does not load
-	// the plugin resources.
+	// that cannot be used, including one whose name is not valid, and one that
+	// has a Branding or Installer integration together with another integration.
+	// Does not load the plugin resources.
 	static QVector<GuiPlugin> pluginsFromJson(const QString &json);
 
 	// Creates the Branding object at url, copies the properties that it set,
@@ -141,6 +196,16 @@ public:
 			QList<Victron::BrandingData> *branding,
 			QList<int> *fontIds);
 
+	// Enables the first Installer plugin in *plugins (load order). A later plugin that has an
+	// Installer integration is removed and returned, so the caller can unload it. Copies that
+	// plugin's values into *installer. A file that cannot be loaded, or that is missing
+	// icon, logo or title, does not count as enabled, so a later Installer plugin can
+	// still be enabled. A second Installer integration on the accepted plugin is not read.
+	static QVector<GuiPlugin> enableFirstInstallerPlugin(
+			QQmlEngine *engine,
+			QVector<GuiPlugin> *plugins,
+			InstallerData *installer);
+
 	// Logs a warning for each card that it removes. Does not catch a card that compiles but
 	// cannot be created, or check a file that is not local. Removes and returns each plugin
 	// that is left without integrations, so the caller can unload it.
@@ -161,8 +226,8 @@ public:
 	static bool checkAndResolveBrandingSnapshot(Victron::BrandingData *data, const QUrl &url, QList<int> *fontIds);
 
 	// Checks the requiredBrandingVersion value from a compiled plugin.
-	// Returns an empty string if this build can load the plugin's Branding
-	// file, or the reason it cannot. A missing value means no requirement.
+	// Returns an empty string if this build's Victron.Branding is new
+	// enough, or the reason it is not. A missing value means no requirement.
 	// The value must be a "major.minor" string, with the same major as the
 	// Victron.Branding module and a minor that is not newer.
 	static QString checkRequiredBrandingVersion(const QJsonValue &value);
@@ -170,7 +235,8 @@ public:
 	// Returns the valid integrations of the plugin. If
 	// checkRequiredGuiPluginsVersion() rejects requiredGuiPluginsVersion,
 	// the integrations are left out. If checkRequiredBrandingVersion()
-	// rejects requiredBrandingVersion, its custom branding integrations are left out.
+	// rejects requiredBrandingVersion, the Branding and Installer
+	// integrations are left out.
 	static QVector<GuiPluginIntegration> parseIntegrations(const QJsonObject &plugin, const QString &pluginName);
 
 Q_SIGNALS:
@@ -193,11 +259,14 @@ private:
 	void unloadSinglePluginData(const GuiPlugin &plugin);
 	void loadBrandingAndCards(QVector<GuiPlugin> *plugins);
 	void loadPendingBrandingAndCards();
+	static bool readInstaller(QQmlEngine *engine, const QUrl &url, const QString &pluginName,
+			InstallerData *installer);
 	void applyBranding();
 	bool installPluginTranslatorForLanguage(const QString &pluginName, QLocale::Language language);
 	QString m_pluginsJson;
 	QVector<GuiPlugin> m_plugins;
 	QList<Victron::BrandingData> m_branding;
+	InstallerData *m_installer = nullptr;
 	QList<int> m_brandingFontIds;
 	QHash<QString, QHash<QLocale::Language, QTranslator*> > m_pluginTranslators;
 	QHash<QString, QPointer<QTranslator> > m_currentTranslators;
@@ -213,41 +282,17 @@ private:
 };
 
 /*
-Each plugin can specify one or more integrations.
+Each plugin can specify one or more integrations. Each integration belongs to the plugin named by
+pluginName.
 
-Each integration is associated with a plugin,
-which is identified by the pluginName property.
-
-There are currently 6 supported types of integrations:
-	1) a plugin settings page
-		- causes the plugin entry in Settings/Integrations/UI Plugins
-		  to become a drill-down to the custom settings page.
-	2) a device list settings page
-		- causes a new navigation list item to be injected into
-		  the device list settings page associated with any
-		  device whose productId matches the specified productId.
-	3) a navigation page
-		- causes a new icon to be added to the navigation bar
-		  at a named location (default: BeforeNotifications), and an
-		  associated page to be added to the swipe view.
-	4) a quick access pane
-		- causes a new icon to be added to the status bar,
-		  which opens an associated custom quick access pane
-		  when pressed.
-	5) a quick access pane card
-		- causes a new card to be injected into one of the
-		  existing quick action pane views (i.e. either a
-		  controls card, or a switches card).
-	6) custom branding
-		- the url is a Branding.qml file (Victron.Branding module)
-		  whose colors, fonts and splash logos override the
-		  built-in ones. The loader reads it once and destroys it.
-		  Only the first custom branding plugin in load order is enabled.
-		  A later plugin that has a custom branding integration is not enabled.
-
-** TODO: actually support 4. **
-Types 1, 2, 3 (navigation page), 5 (quick access pane card) and 6 (custom branding) are supported.
-Type 4 (quick access pane) is not.
+The integration types are the IntegrationType values:
+	PluginSettingsPage: the plugin entry in Settings/Integrations/UI Plugins opens this page.
+	DeviceListSettingsPage: a list item on the settings page of a device with this productId.
+	NavigationPage: an icon in the navigation bar, at a named location, and a page in the swipe view.
+	QuickAccessPane: an icon in the status bar that opens a quick access pane.
+	QuickAccessPaneCard: a card in the Controls pane or the Switches pane.
+	Branding: a Branding.qml file. The loader reads it once and destroys it. Only the first one is enabled.
+	Installer: an Installer file. The loader copies its values and destroys it. Only the first valid one is used.
 */
 class GuiPluginIntegration
 {

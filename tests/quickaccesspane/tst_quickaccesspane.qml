@@ -19,8 +19,10 @@ TestCase {
 
 	property var initialMainView
 	property var initialPageManager
+	property var initialDialogLayer
 	property bool initialAllPagesLoaded
 	property string initialPluginsJson
+	property int initialScreenSize
 
 	readonly property real buttonWidth: Theme.geometry_statusBar_button_height
 	readonly property string pluginName: "TestQuickAccess"
@@ -106,12 +108,25 @@ TestCase {
 		}
 	}
 
+	DialogLayer {
+		id: dialogLayer
+	}
+
+	Component {
+		id: installerDialogComponent
+
+		InstallerDialog {}
+	}
+
 	function initTestCase() {
 		root.initialMainView = Global.mainView
 		root.initialPageManager = Global.pageManager
+		root.initialDialogLayer = Global.dialogLayer
 		root.initialAllPagesLoaded = Global.allPagesLoaded
+		root.initialScreenSize = Theme.screenSize
 		Global.mainView = mockMainView
 		Global.pageManager = mockPageManager
+		Global.dialogLayer = dialogLayer
 		// The plugin buttons are only shown once the pages are loaded.
 		Global.allPagesLoaded = true
 
@@ -127,7 +142,9 @@ TestCase {
 	function cleanupTestCase() {
 		Global.mainView = root.initialMainView
 		Global.pageManager = root.initialPageManager
+		Global.dialogLayer = root.initialDialogLayer
 		Global.allPagesLoaded = root.initialAllPagesLoaded
+		Theme.screenSize = root.initialScreenSize
 	}
 
 	function init() {
@@ -142,10 +159,18 @@ TestCase {
 
 	function cleanup() {
 		Global.keyNavigationEnabled = false
+		// Clear the layer's reference first. Changing the screen size also destroys the open dialog.
+		if (dialogLayer.currentDialog) {
+			const dialog = dialogLayer.currentDialog
+			dialogLayer.currentDialog = null
+			dialog.destroy()
+		}
+		Theme.screenSize = root.initialScreenSize
 		if (GuiPluginLoader.pluginsJson !== root.initialPluginsJson) {
 			GuiPluginLoader.pluginsJson = root.initialPluginsJson
 		}
 		tryCompare(paneIntegrations, "count", 3)
+		tryCompare(GuiPluginLoader.installer, "active", false)
 	}
 
 	// Loads the plugins with only the given panes ("PaneA", "PaneB", "PaneC") of the
@@ -181,7 +206,9 @@ TestCase {
 			}
 		}
 		return {
-			visibleButtonCount: 3,
+			width: 800,
+			widthForButtons: 800,
+			maximumVisibleButtonCount: 3,
 			collapseHiddenButtons: true,
 			firstLeftInset: Theme.geometry_statusBar_spacing / 2,
 			lastRightInset: 0,
@@ -201,7 +228,12 @@ TestCase {
 	// be in place, and a click on it would go to another button.
 	function waitForRowLayout(view) {
 		tryVerify(function() {
-			const buttons = rowButtons(view).filter(b => b.visible)
+			const buttons = []
+			const installer = installerButton(view)
+			if (installer && installer.visible) {
+				buttons.push(installer)
+			}
+			buttons.push(...rowButtons(view).filter(b => b.visible))
 			// The overflow button is in a Loader, which the row places.
 			buttons.push(overflowButton(view).parent)
 			let x = 0
@@ -213,6 +245,17 @@ TestCase {
 			}
 			return true
 		}, 5000, "The row did not place its buttons")
+	}
+
+	function installerButton(view) {
+		const row = buttonRow(view)
+		for (let i = 0; i < row.children.length; ++i) {
+			const child = row.children[i]
+			if (child instanceof StatusBarButton && child.index === -1) {
+				return child
+			}
+		}
+		return null
 	}
 
 	function buttonRow(view) {
@@ -559,5 +602,186 @@ TestCase {
 		ignoreWarning(/^Ignoring invalid integration at index 3 in plugin TestQuickAccess .*- missing icon$/)
 		GuiPluginLoader.pluginsJson = JSON.stringify(plugins)
 		compare(paneIntegrations.count, 3)
+	}
+
+	// Loads the plugins and a TestInstaller plugin, whose only integration is the Installer.qml
+	// file in the given directory of this test's resource. A plugin with an Installer integration
+	// may also have a Branding integration, but no other, so the TestQuickAccess plugin cannot have
+	// it. The loader ignores a plugin without a valid resource, so TestInstaller has a copy of the
+	// TestQuickAccess plugin's resource.
+	function loadInstaller(directory) {
+		const plugins = JSON.parse(root.initialPluginsJson)
+		plugins.push({
+			name: "TestInstaller",
+			version: "1.0",
+			resource: plugins.find(p => p.name === root.pluginName).resource,
+			integrations: [{
+				type: GuiPluginLoader.Installer,
+				url: "qrc:/quickaccess-test/" + directory + "/Installer.qml"
+			}]
+		})
+		GuiPluginLoader.pluginsJson = JSON.stringify(plugins)
+		tryVerify(function() { return GuiPluginLoader.installer.active })
+	}
+
+	function findNamed(item, objectName) {
+		if (!item) {
+			return null
+		}
+		if (item.objectName === objectName) {
+			return item
+		}
+		const kids = item.children
+		for (let i = 0; i < kids.length; ++i) {
+			const found = findNamed(kids[i], objectName)
+			if (found) {
+				return found
+			}
+		}
+		return null
+	}
+
+	// The Installer button is not a row of the quick access model, and a press does not open a pane.
+	function test_installerButtonIsNotAQuickAccessRow() {
+		// Unit tests do not register the QZXing image provider. Qt lowercases the provider id in the warning.
+		ignoreWarning(/Invalid image provider: image:\/\/qzxing\//)
+		loadInstaller("full")
+		const view = createView(viewProperties("landscape"))
+		const installer = installerButton(view)
+		verify(installer.visible)
+		verify(installer.row === undefined)
+		compare(rowNames(view)[0], "control")
+		verify(installer.x < findButton(rowButtons(view), "control").x)
+		compare(mockMainView.cardsLoader.showCount, 0)
+
+		mouseClick(installer)
+		compare(mockMainView.cardsLoader.showCount, 0)
+		tryVerify(function() { return dialogLayer.currentDialog !== null }, 5000, "The dialog did not open")
+		compare(dialogLayer.currentDialog.companyTitle, "Installer Co")
+	}
+
+	function test_installerIcon_data() {
+		return [
+			{ tag: "five inch wordmark", screen: Theme.FiveInch, directory: "full", wordmark: true },
+			{ tag: "seven inch wordmark", screen: Theme.SevenInch, directory: "full", wordmark: true },
+			{ tag: "portrait square", screen: Theme.Portrait, directory: "full", wordmark: false },
+			{ tag: "five inch without wordmark", screen: Theme.FiveInch, directory: "minimal", wordmark: false },
+		]
+	}
+
+	function test_installerIcon(data) {
+		Theme.screenSize = data.screen
+		loadInstaller(data.directory)
+		const view = createView(viewProperties(data.screen === Theme.Portrait ? "portrait" : "landscape"))
+		const installer = installerButton(view)
+		const prefix = "qrc:/quickaccess-test/" + data.directory + "/"
+		compare(String(installer.icon.source), prefix + (data.wordmark ? "wordmark.svg" : "square.svg"))
+		compare(installer.color, Theme.color_font_primary)
+		if (data.wordmark) {
+			compare(installer.icon.width, 128)
+			compare(installer.icon.height, 32)
+			compare(installer.width, 128 + installer.leftInset + installer.rightInset)
+		} else {
+			compare(installer.icon.width, 0)
+		}
+	}
+
+	// The Installer button stays in the row. Buttons that no longer fit move into More.
+	function test_installerButtonIsNotInMore() {
+		Theme.screenSize = Theme.FiveInch
+		loadInstaller("full")
+		const view = createView({
+			width: 800,
+			firstLeftInset: 0,
+			lastRightInset: 0,
+		})
+		const installer = installerButton(view)
+		verify(installer.visible)
+		view.width = installer.width + root.buttonWidth
+		waitForRowLayout(view)
+		compare(rowButtons(view).filter(b => b.visible).length, 0)
+		openPopup(view)
+		verify(popupNames(view).length > 0)
+		verify(popupButtons(view).indexOf(installer) === -1)
+	}
+
+	function test_installerDialogOmitsEmptyDetails() {
+		loadInstaller("minimal")
+		const dialog = createTemporaryObject(installerDialogComponent, root)
+		verify(dialog !== null)
+		dialog.open()
+		compare(findNamed(dialog.contentItem, "companyTitle").text, "Minimal Co")
+		verify(!findNamed(dialog.contentItem, "contactValue").visible)
+		verify(!findNamed(dialog.contentItem, "phoneValue").visible)
+		verify(!findNamed(dialog.contentItem, "emailValue").visible)
+		verify(!findNamed(dialog.contentItem, "websiteValue").visible)
+		verify(findNamed(dialog.contentItem, "websiteQr") === null)
+		compare(dialog.websiteQrSource, "")
+		compare(findNamed(dialog.contentItem, "installerLogo").color, Theme.color_font_primary)
+	}
+
+	function test_installerDialogQr_data() {
+		return [
+			{ tag: "landscape", screen: Theme.FiveInch, portrait: false },
+			{ tag: "portrait", screen: Theme.Portrait, portrait: true },
+		]
+	}
+
+	function test_installerDialogQr(data) {
+		// Unit tests do not register the QZXing image provider. Qt lowercases the provider id in the warning.
+		ignoreWarning(/Invalid image provider: image:\/\/qzxing\//)
+		Theme.screenSize = data.screen
+		loadInstaller("full")
+		const dialog = createTemporaryObject(installerDialogComponent, root)
+		dialog.open()
+		let details = null
+		let qr = null
+		tryVerify(function() {
+			details = findNamed(dialog.contentItem, "details")
+			qr = findNamed(dialog.contentItem, "websiteQr")
+			return details !== null && qr !== null && qr.visible
+		}, 5000, "The QR code was not shown")
+		compare(dialog.websiteQrSource, "image://QZXing/encode/https://example.com/path?q=1?correctionLevel=M&format=qrcode")
+		const qrImage = findNamed(dialog.contentItem, "websiteQrImage")
+		verify(qrImage.sourceSize.width > 0)
+		verify(qrImage.sourceSize.height > 0)
+		const detailsPos = details.mapToItem(dialog.contentItem, 0, 0)
+		compare(detailsPos.x, Theme.geometry_modalDialog_content_horizontalMargin)
+		const qrPos = qr.mapToItem(dialog.contentItem, 0, 0)
+		if (data.portrait) {
+			verify(qrPos.y >= detailsPos.y + details.height - 1)
+		} else {
+			verify(qrPos.x >= detailsPos.x + details.width - 1)
+		}
+	}
+
+	function test_installerKeyNavigation_data() {
+		return [
+			{ tag: "landscape", layout: "landscape", screen: Theme.FiveInch },
+			{ tag: "portrait", layout: "portrait", screen: Theme.Portrait },
+		]
+	}
+
+	function test_installerKeyNavigation(data) {
+		Theme.screenSize = data.screen
+		Global.keyNavigationEnabled = true
+		loadInstaller("minimal")
+		const view = createView(viewProperties(data.layout))
+		const installer = installerButton(view)
+		compare(view.firstFocusableButton, installer)
+
+		installer.forceActiveFocus()
+		keyClick(Qt.Key_Right)
+		const control = findButton(rowButtons(view), "control")
+		tryVerify(function() { return control.activeFocus }, 5000, "Focus did not move to the Controls button")
+		keyClick(Qt.Key_Left)
+		tryVerify(function() { return installer.activeFocus }, 5000, "Focus did not move back to the Installer button")
+
+		keyClick(Qt.Key_Space)
+		tryVerify(function() { return dialogLayer.currentDialog !== null }, 5000, "The dialog did not open")
+		const dialog = dialogLayer.currentDialog
+		tryVerify(function() { return dialog.acceptButton.activeFocus }, 5000, "Close did not take focus")
+		keyClick(Qt.Key_Space)
+		tryVerify(function() { return !dialog.visible }, 5000, "Close did not dismiss the dialog")
 	}
 }

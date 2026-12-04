@@ -1,5 +1,19 @@
 add_single_file_unit_test(quickaccesspane)
 
+# Installer files the status-bar tests load. The icon sources are real files in this resource.
+qt_add_resources(tst_quickaccesspane "tst_quickaccesspane_installer"
+    PREFIX "/quickaccess-test"
+    BASE data
+    FILES
+        data/full/Installer.qml
+        data/full/square.svg
+        data/full/wordmark.svg
+        data/full/logo.svg
+        data/minimal/Installer.qml
+        data/minimal/square.svg
+        data/minimal/logo.svg
+)
+
 # The test loads the plugins that tests/plugins compiles.
 add_dependencies(tst_quickaccesspane test_plugins)
 target_compile_definitions(tst_quickaccesspane PRIVATE

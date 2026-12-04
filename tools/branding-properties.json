@@ -1,6 +1,12 @@
 {
     "module": "Victron.Branding",
-    "version": "1.0",
+    "version": "1.1",
+    "types": [
+        {
+            "name": "Installer",
+            "since": "1.1"
+        }
+    ],
     "properties": [
         {
             "name": "color_brand",

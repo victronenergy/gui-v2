@@ -259,13 +259,19 @@ GuiPluginLoader* GuiPluginLoader::create(QQmlEngine *engine, QJSEngine *)
 }
 
 GuiPluginLoader::GuiPluginLoader(QQmlEngine *engine, QObject *parent)
-	: QObject(parent), m_invokeOnceTimer(this), m_timeoutTimer(this), m_qmlEngine(engine)
+	: QObject(parent)
+	, m_installer(new InstallerData(this))
+	, m_invokeOnceTimer(this)
+	, m_timeoutTimer(this)
+	, m_qmlEngine(engine)
 {
 	Language *languageSingleton = Language::create();
 	connect(languageSingleton, &Language::currentLanguageChanged,
 		this, [this, languageSingleton] {
 			for (const GuiPlugin &p : std::as_const(m_plugins)) {
-				installPluginTranslatorForLanguage(p.name(), languageSingleton->getCurrentLanguage());
+				if (!p.translations().isEmpty()) {
+					installPluginTranslatorForLanguage(p.name(), languageSingleton->getCurrentLanguage());
+				}
 			}
 		});
 
@@ -839,6 +845,10 @@ QVector<GuiPluginIntegration> GuiPluginLoader::parseIntegrations(const QJsonObje
 		// {
 		//     type: 6, // custom branding
 		//     url: "qrc:/AppName/Branding.qml"
+		// },
+		// {
+		//     type: 7, // installer
+		//     url: "qrc:/AppName/Installer.qml"
 		// }
 
 		const QJsonObject integration = iv.toObject();
@@ -851,7 +861,7 @@ QVector<GuiPluginIntegration> GuiPluginLoader::parseIntegrations(const QJsonObje
 		const int integrationCardType = integration.value(QStringLiteral("cardType")).toInt(0);
 
 		const bool invalidType = integrationType == GuiPluginLoader::InvalidIntegrationType
-				|| integrationType > GuiPluginLoader::Branding;
+				|| integrationType > GuiPluginLoader::Installer;
 		const bool missingDeviceListFields = integrationType == GuiPluginLoader::DeviceListSettingsPage
 				&& (integrationProductId.isEmpty() || integrationTitle.isEmpty());
 		const bool missingIcon = (integrationType == GuiPluginLoader::NavigationPage
@@ -890,8 +900,11 @@ QVector<GuiPluginIntegration> GuiPluginLoader::parseIntegrations(const QJsonObje
 			continue;
 		}
 
-		if (integrationType == GuiPluginLoader::Branding && !brandingVersionProblem.isEmpty()) {
-			qCWarning(venusGui).noquote() << "Ignoring the branding integration in plugin" << pluginName
+		if ((integrationType == GuiPluginLoader::Branding || integrationType == GuiPluginLoader::Installer)
+				&& !brandingVersionProblem.isEmpty()) {
+			const QString kind = integrationType == GuiPluginLoader::Branding
+					? QStringLiteral("branding") : QStringLiteral("installer");
+			qCWarning(venusGui).noquote() << "Ignoring the" << kind << "integration in plugin" << pluginName
 				<< "-" << brandingVersionProblem;
 			continue;
 		}
@@ -921,6 +934,35 @@ QVector<GuiPluginIntegration> GuiPluginLoader::parseIntegrations(const QJsonObje
 	return integrations;
 }
 
+// A plugin that has a Branding or Installer integration may also have the other of those
+// two, and no other integration. Returns the reason to skip the plugin, or an empty string.
+static QString exclusiveIntegrationMixReason(const QJsonArray &integrations)
+{
+	bool hasExclusive = false;
+	bool hasOther = false;
+	for (const QJsonValue &value : integrations) {
+		if (!value.isObject()) {
+			continue;
+		}
+		const int type = value.toObject().value(QStringLiteral("type")).toInt(
+				GuiPluginLoader::InvalidIntegrationType);
+		if (type == GuiPluginLoader::Branding || type == GuiPluginLoader::Installer) {
+			hasExclusive = true;
+		} else if (type == GuiPluginLoader::PluginSettingsPage
+				|| type == GuiPluginLoader::DeviceListSettingsPage
+				|| type == GuiPluginLoader::NavigationPage
+				|| type == GuiPluginLoader::QuickAccessPane
+				|| type == GuiPluginLoader::QuickAccessPaneCard) {
+			hasOther = true;
+		}
+	}
+	if (hasExclusive && hasOther) {
+		return QStringLiteral(
+				"a Branding or Installer integration cannot be combined with another integration");
+	}
+	return QString();
+}
+
 QVector<GuiPlugin> GuiPluginLoader::pluginsFromJson(const QString &pluginsJson)
 {
 	QVector<GuiPlugin> data;
@@ -938,7 +980,7 @@ QVector<GuiPlugin> GuiPluginLoader::pluginsFromJson(const QString &pluginsJson)
 	//   minRequiredVersion: "version",
 	//   maxRequiredVersion: "version,
 	//   requiredGuiPluginsVersion: "major.minor", // optional, only if the plugin uses Victron.GuiPlugins
-	//   requiredBrandingVersion: "major.minor", // optional, only for custom branding plugins
+	//   requiredBrandingVersion: "major.minor", // optional, for a Branding or Installer integration
 	//   resource: "base64-encoded-rcc-file",
 	//   translations: [ "qrc:/AppName/translations_en.qm", ... ]
 	//   integrations: [ ... ]
@@ -991,6 +1033,13 @@ QVector<GuiPlugin> GuiPluginLoader::pluginsFromJson(const QString &pluginsJson)
 		const QJsonValue iva = plugin.value(QStringLiteral("integrations"));
 		if (!iva.isArray()) {
 			qCWarning(venusGui) << "Ignoring plugin with invalid integrations at index" << i << ":" << pluginName;
+			continue;
+		}
+
+		const QString mixReason = exclusiveIntegrationMixReason(iva.toArray());
+		if (!mixReason.isEmpty()) {
+			qCWarning(venusGui).noquote() << "Ignoring plugin" << pluginName << "at index" << i
+					<< "-" << mixReason;
 			continue;
 		}
 
@@ -1063,7 +1112,9 @@ void GuiPluginLoader::populatePlugins()
 	} else {
 		m_brandingAndCardsPending = std::any_of(data.cbegin(), data.cend(), [](const GuiPlugin &p) {
 			return std::any_of(p.m_integrations.cbegin(), p.m_integrations.cend(), [](const GuiPluginIntegration &i) {
-				return i.type() == GuiPluginLoader::Branding || i.type() == GuiPluginLoader::QuickAccessPaneCard;
+				return i.type() == GuiPluginLoader::Branding
+						|| i.type() == GuiPluginLoader::QuickAccessPaneCard
+						|| i.type() == GuiPluginLoader::Installer;
 			});
 		});
 	}
@@ -1117,7 +1168,10 @@ bool GuiPluginLoader::loadPluginData(const GuiPlugin &plugin)
 		return false;
 	}
 
-	// load the translation catalogues.
+	// load the translation catalogues. Branding and Installer plugins have none.
+	if (plugin.translations().isEmpty()) {
+		return true;
+	}
 	Language *languageSingleton = Language::create();
 	QLocale::Language currentLanguage = languageSingleton->getCurrentLanguage();
 	installPluginTranslatorForLanguage(plugin.name(), QLocale::English);
@@ -1150,6 +1204,9 @@ void GuiPluginLoader::unloadPluginData(bool clearCache)
 	}
 	m_brandingFontIds.clear();
 	m_branding.clear();
+	if (m_installer) {
+		m_installer->clear();
+	}
 
 	if (clearCache) {
 		// On a reload the QML engine caches the old compiled component bytecode under
@@ -1241,12 +1298,169 @@ QVector<GuiPlugin> GuiPluginLoader::enableFirstBrandingPlugin(
 	return removed;
 }
 
+InstallerData::InstallerData(QObject *parent)
+	: QObject(parent)
+{
+}
+
+void InstallerData::clear()
+{
+	m_active = false;
+	m_icon = QUrl();
+	m_wordmark = QUrl();
+	m_logo = QUrl();
+	m_title.clear();
+	m_contactName.clear();
+	m_phone.clear();
+	m_email.clear();
+	m_website.clear();
+	Q_EMIT changed();
+}
+
+void InstallerData::setValues(const QUrl &icon, const QUrl &wordmark, const QUrl &logo,
+		const QString &title, const QString &contactName, const QString &phone,
+		const QString &email, const QString &website)
+{
+	m_active = true;
+	m_icon = icon;
+	m_wordmark = wordmark;
+	m_logo = logo;
+	m_title = title;
+	m_contactName = contactName;
+	m_phone = phone;
+	m_email = email;
+	m_website = website;
+	Q_EMIT changed();
+}
+
+bool GuiPluginLoader::readInstaller(
+		QQmlEngine *engine, const QUrl &url, const QString &pluginName, InstallerData *installer)
+{
+	if (!engine || !installer) {
+		qCWarning(venusGui) << "Cannot load installer plugin" << pluginName << ": no QML engine";
+		return false;
+	}
+
+	QQmlComponent component(engine, url, QQmlComponent::PreferSynchronous);
+	if (component.isLoading()) {
+		qCWarning(venusGui) << "Cannot load installer plugin" << pluginName << ":" << url << "is not local";
+		return false;
+	}
+	std::unique_ptr<QObject> object(component.isReady() ? component.create() : nullptr);
+	if (!object) {
+		qCWarning(venusGui).noquote() << QStringLiteral("Cannot load installer plugin %1: %2")
+				.arg(pluginName, component.errorString().trimmed());
+		return false;
+	}
+	if (!object->property("__is_installer__").toBool()) {
+		qCWarning(venusGui) << "Cannot load installer plugin" << pluginName << ":" << url
+				<< "does not declare an Installer object";
+		return false;
+	}
+
+	const QUrl icon = object->property("icon").toUrl();
+	const QUrl wordmark = object->property("wordmark").toUrl();
+	const QUrl logo = object->property("logo").toUrl();
+	const QString title = object->property("title").toString();
+	const QString contactName = object->property("contactName").toString();
+	const QString phone = object->property("phone").toString();
+	const QString email = object->property("email").toString();
+	const QString website = object->property("website").toString();
+	object.reset();
+
+	QStringList missing;
+	if (icon.isEmpty()) {
+		missing.append(QStringLiteral("icon"));
+	}
+	if (logo.isEmpty()) {
+		missing.append(QStringLiteral("logo"));
+	}
+	if (title.isEmpty()) {
+		missing.append(QStringLiteral("title"));
+	}
+	if (!missing.isEmpty()) {
+		qCWarning(venusGui).noquote() << QStringLiteral("Cannot load installer plugin %1: missing %2")
+				.arg(pluginName, missing.join(QStringLiteral(", ")));
+		return false;
+	}
+
+	installer->setValues(
+			url.resolved(icon),
+			wordmark.isEmpty() ? QUrl() : url.resolved(wordmark),
+			url.resolved(logo),
+			title, contactName, phone, email, website);
+	return true;
+}
+
+QVector<GuiPlugin> GuiPluginLoader::enableFirstInstallerPlugin(
+		QQmlEngine *engine,
+		QVector<GuiPlugin> *plugins,
+		InstallerData *installer)
+{
+	QVector<GuiPlugin> removed;
+	if (!plugins || !installer) {
+		return removed;
+	}
+	installer->clear();
+
+	bool installerEnabled = false;
+	for (auto it = plugins->begin(); it != plugins->end();) {
+		const bool hasInstaller = std::any_of(it->m_integrations.cbegin(), it->m_integrations.cend(),
+				[](const GuiPluginIntegration &integration) {
+			return integration.type() == Installer;
+		});
+		if (installerEnabled && hasInstaller) {
+			qCWarning(venusGui).noquote() << QStringLiteral(
+					"Refusing to enable installer plugin %1 as a prior installer plugin is already enabled")
+					.arg(it->name());
+			removed.append(*it);
+			it = plugins->erase(it);
+			continue;
+		}
+
+		QVector<GuiPluginIntegration> integrations;
+		bool acceptedInstaller = false;
+		for (const GuiPluginIntegration &integration : std::as_const(it->m_integrations)) {
+			if (integration.type() != Installer) {
+				integrations.append(integration);
+				continue;
+			}
+			if (acceptedInstaller) {
+				qCWarning(venusGui).noquote() << QStringLiteral(
+						"Ignoring extra installer integration in plugin %1; only the first installer integration is used")
+						.arg(it->name());
+				continue;
+			}
+			if (readInstaller(engine, integration.url(), it->name(), installer)) {
+				integrations.append(integration);
+				acceptedInstaller = true;
+				installerEnabled = true;
+			} else {
+				qCWarning(venusGui) << "Ignoring invalid installer integration in plugin" << it->name();
+			}
+		}
+
+		if (integrations.isEmpty()) {
+			qCWarning(venusGui) << "Ignoring plugin without valid integrations:" << it->name();
+			removed.append(*it);
+			it = plugins->erase(it);
+		} else {
+			it->m_integrations = integrations;
+			++it;
+		}
+	}
+	return removed;
+}
+
 void GuiPluginLoader::loadBrandingAndCards(QVector<GuiPlugin> *plugins)
 {
 	// loadPluginData() has already registered these plugins. Unload any that are not enabled,
 	// or that are left without integrations.
+	// Branding first: a later branding plugin is removed entirely, so its Installer file
+	// must not be read.
 	QVector<GuiPlugin> removed = enableFirstBrandingPlugin(
 			m_qmlEngine, plugins, &m_branding, &m_brandingFontIds);
+	removed += enableFirstInstallerPlugin(m_qmlEngine, plugins, m_installer);
 	removed += removeCardsThatCannotBeCompiled(m_qmlEngine, plugins);
 	for (const GuiPlugin &plugin : std::as_const(removed)) {
 		unloadSinglePluginData(plugin);

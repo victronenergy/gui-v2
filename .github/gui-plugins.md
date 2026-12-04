@@ -1,24 +1,27 @@
 # GUI plugins
 
-A GUI plugin adds pages to gui-v2, without changing gui-v2. A plugin can add a:
+A GUI plugin adds pages, cards, or an installer dialog to gui-v2, without modifying gui-v2. A plugin can add a:
 
 - **plugin settings page**, opened from Settings -> Integrations -> UI Plugins
 - **device sub-page**, opened from the page of a device in the Devices list
 - **navigation page**, added to the main navigation bar at a named location
 - **quick access pane**, opened from a status-bar icon, in the same overlay as Controls and Switches
 - **card in the Controls or Switches pane**, shown after gui-v2's own cards
+- **installer dialog**, shown from the left-most status-bar icon. The `Installer` type is in `Victron.Branding`. See [Installer](#installer).
 
-This document is for OEM and third-party developers, and for AI agents that write or check a plugin. It is complete on its own: you do not need to read gui-v2's internals. Custom branding plugins, which change the GUI's colors, fonts and logos, are a separate kind of plugin and are not covered here.
+This document is for OEM and third-party developers, and for AI agents that write or check a plugin. It is complete on its own: you do not need to read gui-v2's internals. Custom branding plugins, which change colors, fonts and logos, are a separate kind of plugin and are not covered here.
 
-Six example plugins show the rules in practice:
+These example plugins show the rules in practice:
 
 - `examples/SimpleExample`: a plugin settings page with one switch.
 - `examples/SimpleTrExample`: the same, with the switch text translated.
 - `examples/DeviceListExample`: device sub-pages.
 - `examples/NavigationExample`: a navigation page that draws tiles of live system values with `PluginPalette` colors and text sizes, and changes layout with `PluginPalette.orientation`.
-- `examples/FullApiExample`: a plugin settings page and a device sub-page that, between them, show every type in the [type reference](#type-reference).
+- `examples/FullApiExample`: a plugin settings page and a device sub-page that, between them, show the page types in the [type reference](#type-reference). It does not use `Installer`.
 - `examples/QuickAccessExample`: a quick access pane, with cards laid out as in the Controls pane.
 - `examples/CardExample`: a card in the Controls pane.
+- `examples/InstallerExample`: an installer dialog, opened from the left-most status-bar icon.
+- `examples/BrandingInstallerExample`: one Branding integration and one Installer integration, and nothing else. The Branding rules are in [Custom branding plugins](branding-plugins.md).
 
 `Victron.GuiPlugins` is not finished yet. It has the types in the [type reference](#type-reference); more list item types will be added.
 
@@ -40,9 +43,83 @@ Six example plugins show the rules in practice:
 
    For a card, give the card file and the pane, `1` for Controls or `2` for Switches: `--card PluginNameCard.qml 1`.
 
+   For an installer dialog, give the Installer file: `--installer Installer.qml`. See [Installer](#installer).
+
    Alternatively, compile it on a GX device, using `/opt/victronenergy/gui-v2/gui-v2-plugin-compiler.py`. Since Venus OS v3.90-beta15 no image includes the compiler, so install it first. On a beta, run `/opt/victronenergy/swupdate-scripts/set-feed.sh candidate`, which also moves firmware updates to the beta channel; on an official release, run `/opt/victronenergy/swupdate-scripts/resize2fs.sh`. Then run `opkg update && opkg install gui-v2-plugin-compiler`.
 4. The compiler packs every `.qml` file in the directory, so subpages need no option of their own. It writes `PluginName.json`.
 5. To try it on a GX device, add `--install <gx-host> --ssh-key <private-key>` to the compile command. This is for testing only. The compiler connects as root with that key, copies `PluginName.json` to `/data/apps/available/PluginName/gui-v2/`, and symlinks that app directory to `/data/apps/enabled/PluginName`. A repeat install replaces that symlink. It will not replace a real directory. You can do the same copy and symlink by hand. On a desktop build of gui-v2, copy `PluginName.json` into the `plugins` directory next to the `venus-gui-v2` executable.
+6. To ship the plugin, pack it into a `.gxapp` file. See [Packing an app](#packing-an-app).
+
+## Installer
+
+An Installer plugin does not add a page. It supplies the values for a status-bar button and a dialog that gui-v2 draws. The file is one `Installer` object from `Victron.Branding`. Import `Victron.Branding`, and `QtQml` or `QtQuick` if you need them. Do not import `Victron.VenusOS` or `Victron.GuiPlugins`.
+
+Required:
+
+- `icon`: a square status-bar icon, an `.svg` or `.png` next to the file, or in a subdirectory of the plugin.
+- `logo`: the dialog logo, 48 pixels tall and no wider than 200. gui-v2 colors it with the foreground color, so use a transparent single-color image.
+- `title`: the company name, shown as written.
+
+Optional. Leave one out, or set it to `""`, to omit it:
+
+- `wordmark`: shown instead of `icon` on a 5 inch or 7 inch screen. 128 by 32 pixels. Portrait always uses `icon`.
+- `contactName`, `phone`, `email`, `website`.
+
+The icons and the logo must be paths relative to the file, inside the plugin directory. An Installer plugin has no translations, so its text is shown as written. The compiler rejects an Installer file that contains `qsTr`, `qsTrId` or `qsTranslate`. Compile with `--installer Installer.qml`. `gui-v2-plugin-compiler.py` passes that option to `gui-v2-branding-plugin-compiler.py`. A plugin with that integration may also have one Branding integration, and no other integrations. gui-v2 does not enable a plugin that also has another integration. `examples/BrandingInstallerExample` is that pair. gui-v2 uses the first valid Installer file. A later plugin that also has one is not enabled.
+
+`Installer` was added in `Victron.Branding` 1.1. The compiler writes `requiredBrandingVersion` at least that high when the plugin has an Installer file. If this gui-v2 has an older `Victron.Branding`, it ignores the Installer integration and logs why. See [Custom branding plugins](branding-plugins.md#versioning).
+
+## Packing an app
+
+A `.gxapp` file is an app for a GX device. It holds one compiled branding plugin, one compiled UI plugin, or one of each. A branding plugin has a Branding integration, an Installer integration, or both, and no other integrations. A UI plugin has neither. Compile each plugin first, then pack them with `tools/gui-v2-gxapp-builder.py`, which needs only Python 3:
+
+```
+python3 <gui-v2>/tools/gui-v2-gxapp-builder.py --name Example --version 1.0 --title "Example" \
+    --branding-plugin Example_Branding/Example_Branding.json \
+    --ui-plugin Example_UiMods/Example_UiMods.json \
+    --license LICENSE
+```
+
+The app name follows the same rule as a plugin name. Each plugin name should start with the app name, as `Example_Branding` does. The builder warns if one does not. The version is major.minor, for example `1.0`. `--description`, `--organization`, `--support` (an email address or URL), `--min-venus-os` (major.minor) and `--license` are optional. The builder checks that each file is a compiled plugin, named after the plugin in it, and that the branding plugin and the UI plugin are each of that kind. It writes `Example.gxapp`, or the file given with `--output`. That file is a zip file that holds:
+
+- `gxapp.json`: the app's details, and its `components`: the plugins' file names in `gui-v2`, and the branding plugin's file name in `custom-branding`. With no branding plugin, `custom-branding` is `{}`.
+- `SHA256SUMS`: the SHA-256 of `gxapp.json`, `Example.zip` and, if given, `LICENSE`.
+- `Example.zip`: the plugins, unchanged, in `gui-v2/`. With a branding plugin, it also holds `custom-branding/Example.json`, which names the branding plugin's file.
+- `LICENSE`, if given.
+
+### An app from installer details
+
+`tools/gui-v2-branding-gxapp-builder.py` builds a `.gxapp` file with installer details and, optionally, a brand color and start-up logos, without a plugin directory or a compile. It writes the Installer and Branding files itself. It also needs only Python 3, and the other scripts and `branding-properties.json` installed next to it:
+
+```
+python3 <gui-v2>/tools/gui-v2-branding-gxapp-builder.py --name AppName --title "Company Title" \
+    --icon icon.svg --logo logo.svg --wordmark wordmark.svg \
+    --contact-name "Alex Installer" --phone "+31 10 123 4567" \
+    --email service@example.com --website https://example.com \
+    --brand-color "#5A189A" --brand-icon splash_icon.svg --brand-wordmark splash_wordmark.svg
+```
+
+For example, you can run this from the gui-v2 source root:
+
+```
+python3 tools/gui-v2-branding-gxapp-builder.py \
+    --name "Example" \
+    --title "Example Pty Ltd" \
+    --icon "examples/InstallerExample/square.svg" \
+    --logo "examples/InstallerExample/logo.svg" \
+    --wordmark "examples/InstallerExample/wordmark.svg" \
+    --contact-name "Jane Doe" \
+    --phone "+31 123 456" \
+    --email "jane@example.com" \
+    --website "https://example.com" \
+    --brand-color "#5A189A" \
+    --brand-icon "examples/BrandingExample/logo.svg" \
+    --brand-wordmark "examples/BrandingExample/wordmark.svg"
+```
+
+`--name`, `--title`, `--icon` and `--logo` are required. The title is the [Installer](#installer) `title`, and the app title. `--icon`, `--logo` and `--wordmark` set the Installer's `icon`, `logo` and `wordmark`, and `--contact-name`, `--phone`, `--email` and `--website` its `contactName`, `phone`, `email` and `website`. Images are `.svg` or `.png` files. The app holds one branding plugin, `Example_Branding`, so the app name is at most 55 characters. `--version` sets the app and plugin version, `1.0` by default.
+
+The plugin always has an Installer integration. It also has a Branding integration if `--brand-color` is given, or both `--brand-icon` and `--brand-wordmark` are. `--brand-color` is `#RRGGBB`, and sets both `color_brand` and `color_info`. `--brand-icon` and `--brand-wordmark` set the start-up screen's `splash_logo_icon` and `splash_logo_text`, drawn in one color: see [Logos](branding-plugins.md#logos). One of those two without the other is ignored, with a warning. The script writes `Example.gxapp`.
 
 ## Rules for plugin pages
 
