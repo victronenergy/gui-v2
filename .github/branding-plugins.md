@@ -35,14 +35,14 @@ Custom branding does not change:
    python3 <gui-v2>/tools/gui-v2-plugin-compiler.py --branding Branding.qml
    ```
 
-   On a GX device, the compiler is `/opt/victronenergy/gui-v2/gui-v2-plugin-compiler.py`, once installed as described in [GUI plugins](gui-plugins.md#quick-start).
+   On a GX device, the compiler is `/opt/victronenergy/gui-v2/gui-v2-plugin-compiler.py`, once installed as described in [GUI plugins](gui-plugins.md#quick-start). For a custom branding plugin, the compiler needs only Python 3, not Qt's tools.
 4. Fix every problem the compiler reports, and compile again, until it succeeds. It writes `OemName.json`.
 5. Install it on a GX device by adding `--install <gx-host> --ssh-key <private-key>` to the compile command, or by hand: copy `OemName.json` to `/data/apps/available/OemName/gui-v2/`, then `ln -s /data/apps/available/OemName /data/apps/enabled/OemName`.
 6. Look at the device. The colors change straight away. The start-up logos and gauge animation show only when the GUI starts: restart it with `svc -d /service/start-gui && svc -u /service/start-gui`. Switch Settings -> General -> Display & Appearance -> GX display appearance between Dark and Light, and check both.
 
 To remove the custom branding, remove the link: `rm /data/apps/enabled/OemName`.
 
-A plugin can have a custom branding integration and other integrations, such as a settings page. Compile it with `--branding Branding.qml` and the other options together.
+A custom branding plugin must not have any other integration, such as a settings page. The compiler rejects `--branding` together with another integration option. Put other integrations in a separate plugin.
 
 ## Rules for Branding.qml
 
@@ -51,6 +51,8 @@ The GUI reads each value once, when the plugin loads, and then destroys the obje
 Do not start other objects, load scripts, or do I/O from this file. The compiler rejects a file that contains any of these names:
 
 `XMLHttpRequest`, `WebSocket`, `LocalStorage`, `createQmlObject`, `createObject`, `createComponent`, `WorkerScript`, `openUrlExternally`, `setContextProperty`, `Qt.include`, `Qt.quit`, `Qt.exit`.
+
+A custom branding plugin has no translations. The compiler also rejects a file that contains `qsTr`, `qsTrId` or `qsTranslate`.
 
 Text in a comment does not count. A name inside a string does count. `//` hides the rest of its line, and `/*` hides through the next `*/`, even inside a string. This is a text search for a few obvious cases, not a complete check and not a QML parser. If the file does something else when it loads, that is not supported. The GUI may misbehave, and that is not a bug in gui-v2.
 
@@ -62,7 +64,7 @@ The compiler enforces the import rule and that name search. It does not check pr
 4. **Values the GUI accepts.** The compiler does not check these. The GUI does, when it loads the plugin.
    - Colors must be opaque. Write `"#RGB"`, `"#RRGGBB"`, or an SVG color name such as `"orange"`. The GUI ignores, and logs, a color that is not opaque, including `"transparent"`. QML's 8-digit form is `#AARRGGBB`, with the alpha first; CSS's `#RRGGBBAA` is not the same color.
    - File paths are relative to `Branding.qml`. Write `"logo.svg"`, not a `qrc:` or `file:` URL, not a leading `/`, and not `..`. Logos are `.svg` or `.png`. Font files are `.ttf` or `.otf`. Gauge animations are `.gif`. With `--branding`, the compiler packs every such file in the plugin directory and its subdirectories. It does not read the paths out of the file, so a file that is not in that directory is not packed.
-   - `font_family` and `quantity_font_family` must name a family that `font_files` in this same file registers. If not, the GUI ignores this plugin's custom branding and logs why. The plugin's other integrations still load.
+   - `font_family` and `quantity_font_family` must name a family that `font_files` in this same file registers. If not, the GUI ignores this plugin's custom branding and logs why.
    - `light_mode_background_factor` must be more than 0 and at most 2. The GUI ignores a value outside that range, and logs it.
 5. **Do not touch gui-v2's own files.** Do not edit gui-v2's theme JSON files, and do not copy files over gui-v2's images. Custom branding is only what `Branding.qml` sets.
 
@@ -100,7 +102,7 @@ The GUI ignores, and logs, a `Branding.qml` that does not load. It also logs a w
 ## Fonts
 
 - List the font files in `font_files`, and name the family in `font_family`, the font for all text except quantities, and `quantity_font_family`, the font for numbers with their units.
-- The family must be one that a font file in this same file registers. Do not name a family that another plugin's file provides, or a font that is only installed on the device. If you do, the GUI ignores this plugin's custom branding and logs why. The plugin's other integrations still load.
+- The family must be one that a font file in this same file registers. Do not name a family that another plugin's file provides, or a font that is only installed on the device. If you do, the GUI ignores this plugin's custom branding and logs why.
 - The font must have the letters of every language your product ships. For a language it does not have the letters for, the GUI uses its built-in font (Roboto) instead, and logs it. Languages that have their own font on the device, such as Chinese, Japanese, Arabic, and Thai, always keep it.
 - The quantity font is used for every language, and needs digits of equal width (tabular digits), or values jitter as they change.
 
@@ -118,7 +120,7 @@ Branding {
 
 ## One custom branding plugin
 
-Only one custom branding plugin is used. If more than one is enabled, the GUI uses the first one in the order it loads plugins, and does not enable the others. A later plugin that has a custom branding integration is not enabled, including its other pages. The GUI logs:
+Only one custom branding plugin is used. If more than one is enabled, the GUI uses the first one in the order it loads plugins, and does not enable the others. The GUI logs:
 
 `Refusing to enable branding plugin <name> as a prior branding plugin is already enabled`
 
@@ -126,7 +128,7 @@ Plugins are loaded in directory-path order, and by file name within a directory.
 
 A property the active plugin does not set keeps Victron's value. The exceptions are the background factor, `color_background_secondary` and `color_background_page`, which follow `color_background_primary` as described in [Colors](#colors). A font family is not shared: the plugin that names it must also list the font file. Another plugin's file does not count.
 
-If a Branding file cannot be loaded, that plugin is not the active custom branding plugin. Its other pages still load, and the next custom branding plugin can be used. A plugin should have one custom branding integration. If it has more than one, only the first that loads is used.
+If a Branding file cannot be loaded, that plugin is not the active custom branding plugin, and the next custom branding plugin can be used. A plugin should have one custom branding integration. If it has more than one, only the first that loads is used.
 
 ## Checking your work
 
@@ -150,7 +152,7 @@ This is the loop to follow, by hand or as an agent:
 
 - **Minor versions add properties.** The property reference says which version added each property ("Added in").
 - **The required version.** The compiler writes `requiredBrandingVersion` into the plugin's JSON file: the lowest `Victron.Branding` version that has every property it can see. It sees a property only when that property is written on its own line, as `name: value`, with nothing before the name except spaces or tabs. A plugin that sets only properties from 1.0 needs 1.0, even if the compiler was built for a newer version, so it still runs on older GX devices. A property set in any other way is not counted. If that property is newer than the version written here, an older GUI fails to load the file, instead of logging the version it needs.
-- **What the GUI does with it.** If the GUI's `Victron.Branding` has a different major version, or an older minor version, than `requiredBrandingVersion`, the GUI ignores the plugin's custom branding integration and logs why, for example `Ignoring the branding integration in plugin OemName - it needs Victron.Branding 1.2, but this GUI only has 1.1`. The plugin's other integrations still load. A plugin without `requiredBrandingVersion` is not checked.
+- **What the GUI does with it.** If the GUI's `Victron.Branding` has a different major version, or an older minor version, than `requiredBrandingVersion`, the GUI ignores the plugin's custom branding integration and logs why, for example `Ignoring the branding integration in plugin OemName - it needs Victron.Branding 1.2, but this GUI only has 1.1`. A plugin without `requiredBrandingVersion` is not checked.
 - **Deprecation.** A property that is to be removed is first marked as deprecated in the property reference, and from then on the GUI logs a warning, once, when a plugin sets it. It is removed only in the next major version. No property is deprecated yet.
 - **Major versions** remove or change properties. When a new major version is announced, plugin authors must port their plugins to the new API.
 
