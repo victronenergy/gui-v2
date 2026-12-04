@@ -96,7 +96,12 @@ if (Python3_Interpreter_FOUND)
     # Lets tst_plugincompiler run qmllint on the example custom branding plugins, against the
     # Victron.Branding module in the build directory.
     if (TARGET Qt6::qmllint)
-        set_tests_properties(tst_plugincompiler PROPERTIES ENVIRONMENT
-            "GUI_V2_QMLLINT=$<TARGET_FILE:Qt6::qmllint>;GUI_V2_QML_IMPORT_PATH=${CMAKE_BINARY_DIR}")
+        set_property(TEST tst_plugincompiler APPEND PROPERTY ENVIRONMENT
+            "GUI_V2_QMLLINT=$<TARGET_FILE:Qt6::qmllint>" "GUI_V2_QML_IMPORT_PATH=${CMAKE_BINARY_DIR}")
+    endif()
+    # Lets tst_plugincompiler check that the branding plugin compiler writes the same resource
+    # data as rcc.
+    if (TARGET Qt6::rcc)
+        set_property(TEST tst_plugincompiler APPEND PROPERTY ENVIRONMENT "GUI_V2_RCC=$<TARGET_FILE:Qt6::rcc>")
     endif()
 endif()

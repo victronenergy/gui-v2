@@ -22,6 +22,7 @@ page and a navigation page in one JSON file).
 
 All examples use `tools/gui-v2-plugin-compiler.py`. Requirements:
 Python 3, and the Qt tools `lupdate`, `lrelease` and `rcc` in PATH.
+The Branding examples need only Python 3.
 
 ```
 cd examples/SimpleExample/

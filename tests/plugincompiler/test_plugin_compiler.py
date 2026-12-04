@@ -3,11 +3,12 @@
 # See LICENSE.txt for license information.
 #
 # Tests for tools/gui-v2-plugin-compiler.py: the requiredGuiPluginsVersion that it writes,
-# the warning it prints for a deprecated type or member, the Branding import and name checks,
-# the image and font files it packs, the requiredBrandingVersion that it writes, the navigation
-# page integration that it writes for each --navigation option, the card integration that it
-# writes for each --card option, and the escaping of file names in the resource URLs and the
-# .qrc file that it writes.
+# the warning it prints for a deprecated type or member, the navigation page integration that it
+# writes for each --navigation option, the card integration that it writes for each --card option,
+# and the escaping of file names in the resource URLs and the .qrc file that it writes.
+# The Branding checks, and the writing of the resource data in place of Qt's rcc, are in
+# tools/gui-v2-branding-plugin-compiler.py. A Branding plugin may not also have another
+# integration.
 
 import contextlib
 import copy
@@ -15,6 +16,7 @@ import importlib.util
 import io
 import json
 import os
+import struct
 import subprocess
 import sys
 import tempfile
@@ -31,6 +33,10 @@ sys.dont_write_bytecode = True
 spec = importlib.util.spec_from_file_location('plugincompiler', os.path.join(TOOLS_DIR, 'gui-v2-plugin-compiler.py'))
 compiler = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(compiler)
+branding_spec = importlib.util.spec_from_file_location(
+    'brandingcompiler', os.path.join(TOOLS_DIR, 'gui-v2-branding-plugin-compiler.py'))
+branding = importlib.util.module_from_spec(branding_spec)
+branding_spec.loader.exec_module(branding)
 
 def tokens(text):
     return compiler.tokenize_qml(text)[0]
@@ -598,7 +604,7 @@ Branding {
     color_success: Qt.rgba(0, 1, 0, 1)
     color_warning: color_success
     splash_logo_icon: Qt.resolvedUrl("logo.svg")
-    font_family: qsTr("Brand")
+    font_family: "Br" + "and"
     font_files: ["a" + ".ttf"]
     light_mode_background_factor: true ? 0.45 : 1
     id: branding
@@ -609,7 +615,7 @@ Branding {
 
 class BrandingCheckTest(unittest.TestCase):
     def check(self, text, assigned=None):
-        errors = compiler.check_branding_text('Branding.qml', text, PROPERTIES, assigned)
+        errors = branding.check_branding_text('Branding.qml', text, PROPERTIES, assigned)
         prefix = 'Branding.qml:'
         return [error[len(prefix):] if error.startswith(prefix) else error for error in errors]
 
@@ -648,6 +654,9 @@ class BrandingCheckTest(unittest.TestCase):
             'Qt.quit()',
             'Qt.exit(1)',
             'Qt . exit(0)',
+            'qsTr("Brand")',
+            'qsTrId("brand_name")',
+            'qsTranslate("Branding", "Brand")',
         ]
         for snippet in cases:
             with self.subTest(snippet=snippet):
@@ -724,7 +733,7 @@ class BrandingCheckTest(unittest.TestCase):
 
     def test_assigned_properties_are_line_start_names(self):
         assigned = []
-        errors = compiler.check_branding_text(
+        errors = branding.check_branding_text(
             'Branding.qml',
             'import Victron.Branding\nBranding {\n    color_brand: "#003366"\n'
             '    splash_logo_icon_preserve_colors: true\n    splash_logo_icon: "logo.svg"\n'
@@ -746,7 +755,7 @@ class BrandingCheckTest(unittest.TestCase):
         # No directory is created. open and os.walk are mocked, and the walk
         # mock only descends into names the caller left in dirnames.
         directory = 'Plugin'
-        branding = os.path.join(directory, 'Branding.qml')
+        branding_path = os.path.join(directory, 'Branding.qml')
         text = 'import Victron.Branding\nBranding {\n    color_brand: "#003366"\n}\n'
         tree = {
             directory: (['fonts', 'nested', '.hidden'], ['Branding.qml', 'logo.svg', 'gauge.gif', 'notes.txt']),
@@ -768,9 +777,9 @@ class BrandingCheckTest(unittest.TestCase):
                     pending.append(os.path.join(root, name))
 
         with patch('builtins.open', mock_open(read_data=text)) as opened, \
-                patch.object(compiler.os, 'walk', side_effect=walk):
-            errors, files = compiler.check_branding_file(branding, PROPERTIES)
-        opened.assert_called_once_with(branding, encoding='utf-8')
+                patch.object(branding.os, 'walk', side_effect=walk):
+            errors, files = branding.check_branding_file(branding_path, PROPERTIES)
+        opened.assert_called_once_with(branding_path, encoding='utf-8')
         self.assertEqual(errors, [])
         self.assertEqual(files, ['fonts/Brand.ttf', 'gauge.gif', 'logo.svg', 'nested/mark.PNG'])
 
@@ -781,16 +790,104 @@ class BrandingCheckTest(unittest.TestCase):
             raise UnicodeDecodeError('utf-8', b'\xff', 0, 1, 'invalid start byte')
 
         with patch('builtins.open', side_effect=fail_open):
-            errors, files = compiler.check_branding_file('Branding.qml', ['color_brand'])
+            errors, files = branding.check_branding_file('Branding.qml', ['color_brand'])
         self.assertEqual(files, [])
         self.assertEqual(errors, ['Branding.qml:1:1: the file is not valid UTF-8.'])
 
     def test_packed_paths_are_relative_to_the_working_directory(self):
-        self.assertEqual(compiler.branding_packed_paths('Branding.qml', ['logo.svg', 'fonts/a.ttf']),
+        self.assertEqual(branding.branding_packed_paths('Branding.qml', ['logo.svg', 'fonts/a.ttf']),
                          ['logo.svg', 'fonts/a.ttf'])
-        self.assertEqual(compiler.branding_packed_paths('examples/BrandingExample/Branding.qml',
+        self.assertEqual(branding.branding_packed_paths('examples/BrandingExample/Branding.qml',
                                                         ['logo.svg']),
                          ['examples/BrandingExample/logo.svg'])
+
+
+class BrandingCompilerDelegationTest(unittest.TestCase):
+    def test_plugin_compiler_runs_the_branding_compiler_for_branding(self):
+        script = os.path.join(TOOLS_DIR, 'gui-v2-plugin-compiler.py')
+        directory = os.path.join(EXAMPLES_DIR, 'BrandingExample')
+        completed = subprocess.run(
+            [sys.executable, script, '--name', 'BrandingExample', '--branding', 'Branding.qml',
+             '--settings', 'Page.qml'],
+            cwd=directory, capture_output=True, text=True)
+        output = completed.stdout + completed.stderr
+        self.assertNotEqual(completed.returncode, 0, output)
+        self.assertIn('a plugin with a Branding integration may contain only', output)
+        self.assertIn('--settings', output)
+
+
+class BrandingOptionsFileTest(unittest.TestCase):
+    """The branding compiler reads an --options file as the plugin compiler does. The plugin
+    compiler passes its --options on when the file sets branding."""
+
+    def run_main(self, args, options):
+        branding.plugin_compiler()  # Loaded before open() is replaced.
+        with patch('builtins.open', mock_open(read_data=json.dumps(options))), \
+                patch.object(branding, 'compile_branding_plugin') as compile_plugin, \
+                contextlib.redirect_stdout(io.StringIO()) as output:
+            with self.assertRaises(SystemExit) as exited:
+                branding.main(['--name', 'OemName'] + args)
+        return exited.exception.code, compile_plugin, output.getvalue()
+
+    def test_options_from_an_options_file(self):
+        # The other integration options are read too, so that compiling rejects them.
+        code, compile_plugin, output = self.run_main(
+            ['--options', 'options.json'], {'branding': 'Branding.qml', 'version': '2.1', 'settings': 'Page.qml'})
+        self.assertEqual(code, 0, output)
+        args = compile_plugin.call_args.args[0]
+        self.assertEqual((args.branding, args.version, args.settings), ('Branding.qml', '2.1', 'Page.qml'))
+
+    def test_command_line_replaces_the_options_file(self):
+        code, compile_plugin, output = self.run_main(
+            ['--options', 'options.json', '--version', '3.0'], {'branding': 'Branding.qml', 'version': '2.1'})
+        self.assertEqual(code, 0, output)
+        self.assertEqual(compile_plugin.call_args.args[0].version, '3.0')
+
+    def test_options_file_cannot_be_the_plugin_file(self):
+        code, compile_plugin, output = self.run_main(['--options', 'OemName.json'], {'branding': 'Branding.qml'})
+        self.assertNotEqual(code, 0)
+        self.assertIn('the --options file cannot be OemName.json', output)
+        compile_plugin.assert_not_called()
+
+
+class RccArgumentTest(unittest.TestCase):
+    """--rcc needs a file name. Without one, each compiler stops with a usage error."""
+
+    def test_plugin_compiler(self):
+        script = os.path.join(TOOLS_DIR, 'gui-v2-plugin-compiler.py')
+        with tempfile.TemporaryDirectory() as work:
+            result = subprocess.run([sys.executable, '-B', script, '-n', 'OemName', '--rcc'],
+                                    cwd=work, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        self.assertIn('--rcc: expected one argument', result.stderr)
+
+    def test_branding_compiler(self):
+        with patch.object(branding, 'compile_branding_plugin') as compile_plugin, \
+                contextlib.redirect_stderr(io.StringIO()) as errors:
+            with self.assertRaises(SystemExit) as exited:
+                branding.main(['-n', 'OemName', '--branding', 'Branding.qml', '--rcc'])
+        self.assertEqual(exited.exception.code, 2)
+        self.assertIn('--rcc: expected one argument', errors.getvalue())
+        compile_plugin.assert_not_called()
+
+
+class MixedIntegrationTest(unittest.TestCase):
+    def test_rejects_other_integrations_with_branding(self):
+        others = ['--settings', '--devicelist', '--navigation', '--quickaccess', '--card']
+        error = branding.mixed_integration_error(True, others)
+        self.assertIsNotNone(error)
+        for option in others:
+            self.assertIn(option, error)
+
+    def test_allows_branding_alone_and_other_integrations_without_branding(self):
+        self.assertIsNone(branding.mixed_integration_error(True, []))
+        self.assertIsNone(branding.mixed_integration_error(False, ['--settings', '--card']))
+
+    def test_other_integration_options_lists_only_the_ones_passed(self):
+        self.assertEqual(branding.other_integration_options('', None, None, None, None), [])
+        self.assertEqual(
+            branding.other_integration_options('Page.qml', [['0x1']], ['Nav.qml'], 'Pane.qml', ['Card.qml']),
+            ['--settings', '--devicelist', '--navigation', '--quickaccess', '--card'])
 
 
 class QtToolLookupTest(unittest.TestCase):
@@ -875,15 +972,15 @@ class RequiredBrandingVersionTest(unittest.TestCase):
         }
         for assigned, expected in cases.items():
             with self.subTest(assigned=assigned):
-                self.assertEqual(compiler.required_branding_version(self.PROPERTY_LIST, list(assigned)), expected)
+                self.assertEqual(branding.required_branding_version(self.PROPERTY_LIST, list(assigned)), expected)
 
     def test_checked_in_property_list(self):
-        propertyList = compiler.load_branding_property_list()
+        propertyList = branding.load_branding_property_list()
         major = propertyList['version'].split('.')[0]
-        self.assertEqual(compiler.required_branding_version(propertyList, []), major + '.0')
+        self.assertEqual(branding.required_branding_version(propertyList, []), major + '.0')
         for prop in propertyList['properties']:
             with self.subTest(property=prop['name']):
-                self.assertEqual(compiler.required_branding_version(propertyList, [prop['name']]), prop['since'])
+                self.assertEqual(branding.required_branding_version(propertyList, [prop['name']]), prop['since'])
 
 
 class ExampleBrandingTest(unittest.TestCase):
@@ -896,17 +993,17 @@ class ExampleBrandingTest(unittest.TestCase):
     }
 
     def test_branding_check(self):
-        propertyList = compiler.load_branding_property_list()
+        propertyList = branding.load_branding_property_list()
         firstVersion = propertyList['version'].split('.')[0] + '.0'
         for name, expectedFiles in self.EXAMPLES.items():
             with self.subTest(example=name):
                 assigned = []
-                errors, files = compiler.check_branding_file(
+                errors, files = branding.check_branding_file(
                     os.path.join(EXAMPLES_DIR, name, 'Branding.qml'), PROPERTIES, assigned)
                 self.assertEqual(errors, [])
                 self.assertEqual(files, expectedFiles)
                 self.assertIn('color_brand', assigned)
-                self.assertEqual(compiler.required_branding_version(propertyList, assigned), firstVersion)
+                self.assertEqual(branding.required_branding_version(propertyList, assigned), firstVersion)
 
     # tests/CMakeLists.txt sets these to qmllint and the build directory, which holds Victron.Branding.
     def test_qmllint(self):
@@ -923,6 +1020,67 @@ class ExampleBrandingTest(unittest.TestCase):
                 result = subprocess.run([qmllint, '-I', importPath, os.path.join(EXAMPLES_DIR, name, 'Branding.qml')],
                                         capture_output=True, text=True, env=env)
                 self.assertEqual((result.returncode, (result.stdout + result.stderr).strip()), (0, ''))
+
+
+class RccTest(unittest.TestCase):
+    """reimpl_qt_rcc writes the same resource as Qt's rcc."""
+
+    REPO_DIR = os.path.join(TOOLS_DIR, '..')
+    # Files in different directories, two files with the same name, and files that rcc compresses
+    # and does not compress: FullApiExample_Settings.qml compresses by 67% and FullApiExample_Device.qml
+    # by 72%, either side of the 70% that rcc needs.
+    FILES = [
+        'examples/BrandingExample/Branding.qml',
+        'examples/BrandingExample/logo.svg',
+        'examples/BrandingExample/splash_gauge.gif',
+        'examples/BrandingExample/wordmark.svg',
+        'examples/BrandingMinimalExample/Branding.qml',
+        'examples/FullApiExample/FullApiExample_Device.qml',
+        'examples/FullApiExample/FullApiExample_Settings.qml',
+        'tools/branding-properties.json',
+    ]
+
+    @staticmethod
+    def entries(resource):
+        """The header's version and flags, then each tree entry with its name and data instead of
+        their offsets, which depend on the order in which the names and data are written."""
+        version, tree, data, names, flags = struct.unpack('>IIIII', resource[4:24])
+
+        def name(offset):
+            length, name_hash = struct.unpack('>HI', resource[names + offset:names + offset + 6])
+            return name_hash, resource[names + offset + 6:names + offset + 6 + 2 * length].decode('utf-16-be')
+
+        entries = [resource[:4], version, flags]
+        for index in range((len(resource) - tree) // 22):
+            entry = resource[tree + 22 * index:tree + 22 * (index + 1)]
+            name_offset, entry_flags = struct.unpack('>IH', entry[:6])
+            modified = struct.unpack('>Q', entry[14:])[0]
+            entry_name = name(name_offset) if index > 0 else None
+            if entry_flags & branding.RCC_FLAG_DIRECTORY:
+                entries.append((entry_name, entry_flags, struct.unpack('>II', entry[6:14]), modified))
+            else:
+                territory, language, data_offset = struct.unpack('>HHI', entry[6:14])
+                size = struct.unpack('>I', resource[data + data_offset:data + data_offset + 4])[0]
+                payload = resource[data + data_offset + 4:data + data_offset + 4 + size]
+                entries.append((entry_name, entry_flags, territory, language, modified, payload))
+        return entries
+
+    # tests/CMakeLists.txt sets this to Qt's rcc.
+    def test_same_as_qt_rcc(self):
+        rcc = os.environ.get('GUI_V2_RCC')
+        if not rcc:
+            self.skipTest('GUI_V2_RCC is not set')
+        qrc = '<RCC><qresource prefix="/Test">%s</qresource></RCC>' % ''.join(
+            '<file>%s</file>' % path for path in self.FILES)
+        # rcc reads the .qrc from stdin and writes the resource to stdout.
+        with patch.dict(os.environ, {'SOURCE_DATE_EPOCH': '1700000000'}):
+            expected = subprocess.run([rcc, '-binary', '-compress-algo', 'zlib', '-'], input=qrc.encode(),
+                                      cwd=self.REPO_DIR, capture_output=True, check=True).stdout
+            written = branding.reimpl_qt_rcc('Test', self.FILES, self.REPO_DIR)
+        self.assertEqual(self.entries(written), self.entries(expected))
+        file_flags = [entry[1] for entry in self.entries(written)[3:] if len(entry) == 6]
+        self.assertIn(branding.RCC_FLAG_COMPRESSED, file_flags)
+        self.assertIn(0, file_flags)
 
 
 if __name__ == '__main__':
