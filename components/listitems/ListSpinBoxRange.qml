@@ -10,10 +10,12 @@ import Victron.VenusOS
 ListSetting {
 	id: root
 
-	readonly property alias dataItemFrom: dataItemFrom
-	readonly property alias dataItemTo: dataItemTo
-	readonly property alias dataItemModifiedFrom: dataItemModifiedFrom
-	readonly property alias dataItemModifiedTo: dataItemModifiedTo
+	// Note: if dataItemFrom/dataItemTo properties are set to custom values, be sure to bind their
+	// 'decimals' properties to root.decimals.
+	property VeQuickItem dataItemFrom: VeQuickItem { decimals: root.decimals }
+	property VeQuickItem dataItemTo: VeQuickItem { decimals: root.decimals }
+	property VeQuickItem dataItemModifiedFrom: VeQuickItem {}
+	property VeQuickItem dataItemModifiedTo: VeQuickItem {}
 
 	readonly property alias rangeModelFrom: rangeModelFrom
 	readonly property alias rangeModelTo: rangeModelTo
@@ -53,7 +55,7 @@ ListSetting {
 				spacing: Theme.geometry_listItem_content_spacing
 
 				ListItemButton {
-					text: Units.getCombinedDisplayText(root.unit, dataItemFrom.value, root.decimals, Units.NoDecimalAdjustment)
+					text: Units.getCombinedDisplayText(root.unit, root.dataItemFrom?.value, root.decimals, Units.NoDecimalAdjustment)
 					down: root.clickable && (pressed || checked)
 					enabled: root.clickable && !root.readOnly
 					flat: root.readOnly
@@ -65,10 +67,14 @@ ListSetting {
 					Keys.onEnterPressed: root.contentItem.focus = false
 					Keys.onReturnPressed: root.contentItem.focus = false
 
-					onClicked: Global.dialogLayer.open(numberSelectorComponentFrom, { value: dataItemFrom.value })
+					onClicked: {
+						if (root.dataItemFrom) {
+							Global.dialogLayer.open(numberSelectorComponentFrom, { value: root.dataItemFrom.value })
+						}
+					}
 
 					Binding on borderColor {
-						when: dataItemModifiedFrom.value === 1
+						when: root.dataItemModifiedFrom?.value === 1
 						value: Theme.color_button_on_border_modified
 					}
 
@@ -85,7 +91,7 @@ ListSetting {
 							to: rangeModelFrom.maximumValue
 							decimals: root.decimals
 							presets: Array.from({ length: 5 }, (_, i) => from + i * (to - from)/4).map(function(v) { return { value: v.toFixed(root.decimals) } })
-							onAccepted: dataItemFrom.setValue(value)
+							onAccepted: root.dataItemFrom.setValue(value)
 						}
 					}
 				}
@@ -100,7 +106,7 @@ ListSetting {
 				ListItemButton {
 					id: maximumValueButton
 
-					text: Units.getCombinedDisplayText(root.unit, dataItemTo.value, root.decimals, Units.NoDecimalAdjustment)
+					text: Units.getCombinedDisplayText(root.unit, root.dataItemTo?.value, root.decimals, Units.NoDecimalAdjustment)
 					down: root.clickable && (pressed || checked)
 					enabled: root.clickable && !root.readOnly
 					flat: root.readOnly
@@ -110,10 +116,14 @@ ListSetting {
 					Keys.onEnterPressed: root.contentItem.focus = false
 					Keys.onReturnPressed: root.contentItem.focus = false
 
-					onClicked: Global.dialogLayer.open(numberSelectorComponentTo, { value: dataItemTo.value })
+					onClicked: {
+						if (root.dataItemTo) {
+							Global.dialogLayer.open(numberSelectorComponentTo, { value: root.dataItemTo.value })
+						}
+					}
 
 					Binding on borderColor {
-						when: dataItemModifiedTo.value === 1
+						when: root.dataItemModifiedTo?.value === 1
 						value: Theme.color_button_on_border_modified
 					}
 
@@ -130,7 +140,7 @@ ListSetting {
 							to: rangeModelTo.maximumValue
 							decimals: root.decimals
 							presets: Array.from({ length: 5 }, (_, i) => from + i * (to - from)/4).map(function(v) { return { value: v.toFixed(root.decimals) } })
-							onAccepted: dataItemTo.setValue(value)
+							onAccepted: root.dataItemTo.setValue(value)
 						}
 					}
 				}
@@ -155,20 +165,5 @@ ListSetting {
 	}
 	RangeModel {
 		id: rangeModelTo
-	}
-
-	VeQuickItem {
-		id: dataItemFrom
-		decimals: root.decimals
-	}
-	VeQuickItem {
-		id: dataItemTo
-		decimals: root.decimals
-	}
-	VeQuickItem {
-		id: dataItemModifiedFrom
-	}
-	VeQuickItem {
-		id: dataItemModifiedTo
 	}
 }

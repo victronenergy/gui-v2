@@ -10,11 +10,7 @@ import Victron.VenusOS
 ListSetting {
 	id: root
 
-	readonly property alias dataItem: dataItem
-
-	VeQuickItem {
-		id: dataItem
-	}
+	property VeQuickItem dataItem: VeQuickItem {}
 
 	contentItem: RowLayout {
 		spacing: root.spacing
@@ -47,8 +43,8 @@ ListSetting {
 	component GearIndicator : Label {
 		required property int gear
 
-		color: dataItem.value === gear ? Theme.color_font_primary : Theme.color_font_secondary
+		color: dataItem?.value === gear ? Theme.color_font_primary : Theme.color_font_secondary
 		font.pixelSize: Theme.font_listItem_secondary_size
-		visible: dataItem.valid
+		visible: dataItem?.valid ?? false
 	}
 }

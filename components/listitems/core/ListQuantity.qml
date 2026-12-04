@@ -10,8 +10,8 @@ import Victron.VenusOS
 ListSetting {
 	id: root
 
-	readonly property alias dataItem: dataItem
-	property real value: dataItem.valid ? dataItem.value : NaN
+	property VeQuickItem dataItem: VeQuickItem {}
+	property real value: dataItem?.value ?? NaN
 	property color valueColor: Theme.color_font_primary
 	property int unit: VenusOS.Units_None
 	property color unitColor: Theme.color_font_secondary
@@ -41,9 +41,5 @@ ListSetting {
 
 			Layout.alignment: Qt.AlignRight
 		}
-	}
-
-	VeQuickItem {
-		id: dataItem
 	}
 }

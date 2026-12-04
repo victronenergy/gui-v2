@@ -9,7 +9,7 @@ import Victron.VenusOS
 ListTextField {
 	id: root
 
-	property real value: dataItem.valid ? dataItem.value : NaN
+	property real value: dataItem?.value ?? NaN
 	property int unit: VenusOS.Units_None
 	property int decimals: Units.defaultUnitDecimals(unit)
 
@@ -28,7 +28,7 @@ ListTextField {
 		return Utils.validationResult(VenusOS.InputValidation_Result_OK, "", formattedNumber)
 	}
 	saveInput: function() {
-		if (dataItem.uid) {
+		if (dataItem?.uid) {
 			dataItem.setValue(Units.formattedNumberToReal(secondaryText))
 		}
 	}
