@@ -47,6 +47,8 @@ ModalDialog {
 	Component.onCompleted: resetValidation()
 
 	contentItem: ModalDialog.FocusableContentItem {
+		dialog: root
+
 		implicitHeight: contentColumn.implicitHeight
 
 		ColumnLayout {

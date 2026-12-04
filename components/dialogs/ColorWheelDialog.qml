@@ -102,6 +102,8 @@ ModalDialog {
 	rightPadding: leftInset + Theme.geometry_colorWheelDialog_rightPadding
 
 	contentItem: ModalDialog.FocusableContentItem {
+		dialog: root
+
 		implicitWidth: contentLayout.implicitWidth
 		implicitHeight: contentLayout.implicitHeight
 

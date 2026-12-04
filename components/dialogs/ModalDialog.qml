@@ -14,7 +14,7 @@ import Victron.VenusOS
 	If the contentItem contains focusable UI controls, the contentItem should extend
 	ModalDialog.FocusableContentItem, so that the contentItem can receive the Enter/Return/Escape
 	shortcuts for accepting/rejecting the dialog, and also move the focus between the header and
-	footer.
+	footer. Set its 'dialog' property to the ModalDialog that owns it.
 */
 T.Dialog {
 	id: root
@@ -77,23 +77,27 @@ T.Dialog {
 	}
 
 	// Base type for contentItem of child dialogs.
+	// Inline components cannot see the ids of the enclosing file, so the dialog must be passed in
+	// explicitly; otherwise 'root' would resolve to whatever 'root' is in the instantiating file.
 	component FocusableContentItem : FocusScope {
+		required property ModalDialog dialog
+
 		// Give the initial focus to this content item so that child UI controls will receive focus.
 		focus: true
 
 		implicitWidth: Theme.geometry_modalDialog_width
 		implicitHeight: Theme.geometry_modalDialog_contentItem_defaultHeight
 
-		KeyNavigation.down: Global.keyNavigationEnabled ? root.footer : null
-		Keys.onEscapePressed: root.handleReject()
+		KeyNavigation.down: Global.keyNavigationEnabled ? (dialog?.footer ?? null) : null
+		Keys.onEscapePressed: dialog?.handleReject()
 		Keys.enabled: Global.keyNavigationEnabled
 
 		// If a text field is focused and the Qt/native VKB is shown, and the user clicks outside of
 		// the focused item, then close the VKB (by removing the focus).
 		MouseArea {
 			anchors.fill: parent
-			enabled: !!root.focusedInputItem
-			onClicked: root.focusedInputItem.focus = false
+			enabled: !!dialog?.focusedInputItem
+			onClicked: dialog.focusedInputItem.focus = false
 		}
 	}
 

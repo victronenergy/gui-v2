@@ -26,6 +26,8 @@ GeneratorDialog {
 	}
 
 	contentItem: ModalDialog.FocusableContentItem {
+		dialog: root
+
 		implicitHeight: contentColumn.implicitHeight
 
 		Column {
