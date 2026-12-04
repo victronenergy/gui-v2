@@ -211,7 +211,7 @@ bool ListItemComponent::computedEffectiveVisible() const
 	AccessLevelMonitor *monitor = AccessLevelMonitor::instance();
 	if (!monitor->valid()) {
 		// Until the access level is known, only User-level rows are included. That matches a
-		// logged-in User and keeps unit tests (no backend) from hiding every default row.
+		// logged-in User and ensures unit tests without a backend still show User-level rows.
 		return m_showAccessLevel <= static_cast<int>(Enums::User_AccessType_User);
 	}
 	return monitor->value() >= m_showAccessLevel;

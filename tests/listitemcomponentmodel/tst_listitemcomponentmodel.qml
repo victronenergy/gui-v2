@@ -4,6 +4,7 @@
 */
 
 import QtQuick
+import Victron.Mock
 import Victron.VenusOS
 import QtQuick.Window
 import QtTest
@@ -213,6 +214,7 @@ TestCase {
 								height: 20
 								objectName: "HUser"
 								Component.onCompleted: root.userDelegatesBuilt++
+								Component.onDestruction: root.userDelegatesDestroyed++
 							}
 						}
 					}
@@ -225,6 +227,7 @@ TestCase {
 								height: 20
 								objectName: "HService"
 								Component.onCompleted: root.serviceDelegatesBuilt++
+								Component.onDestruction: root.serviceDelegatesDestroyed++
 							}
 						}
 					}
@@ -302,6 +305,8 @@ TestCase {
 	property int delegatesDestroyed: 0
 	property int userDelegatesBuilt: 0
 	property int serviceDelegatesBuilt: 0
+	property int userDelegatesDestroyed: 0
+	property int serviceDelegatesDestroyed: 0
 	property int selfHideBuilt: 0
 	property int selfHideDestroyed: 0
 	property int viewportDelegatesBuilt: 0
@@ -477,13 +482,46 @@ TestCase {
 		verify(findChild(viewG, "G1") === null)
 	}
 
-	// Default showAccessLevel is User, so the row stays in the model even when the
-	// access-level setting is not connected (unit tests have no backend).
-	function test_userAccessLevelRowStaysInTheModel() {
+	// Default showAccessLevel is User, so only user-level rows should be shown when the access
+	// level is unknown. If the access level is known, then only rows that match the access level
+	// should be shown.
+	function test_userAccessLevelChanges() {
 		compare(modelH.count, 1)
 		compare(viewH.count, 1)
 		tryCompare(root, "userDelegatesBuilt", 1)
+		tryCompare(root, "serviceDelegatesBuilt", 0)
 		verify(findChild(viewH, "HUser") !== null)
+		verify(findChild(viewH, "HService") === null)
+
+		// Change to Service access; both delegates should now be visible.
+		MockManager.setValue("com.victronenergy.settings/Settings/System/AccessLevel", VenusOS.User_AccessType_Service)
+		tryCompare(root, "userDelegatesBuilt", 1)
+		tryCompare(root, "serviceDelegatesBuilt", 1)
+		verify(findChild(viewH, "HUser") !== null)
+		verify(findChild(viewH, "HService") !== null)
+
+		// Change to User access; the second delegate should be hidden and destroyed.
+		MockManager.setValue("com.victronenergy.settings/Settings/System/AccessLevel", VenusOS.User_AccessType_User)
+		tryCompare(root, "userDelegatesDestroyed", 0)
+		tryCompare(root, "serviceDelegatesDestroyed", 1)
+		verify(findChild(viewH, "HUser") !== null)
+		verify(findChild(viewH, "HService") === null)
+
+		// Change the first delegate to Service access; it should be hidden and destroyed.
+		userLevelComp.showAccessLevel = VenusOS.User_AccessType_Service
+		tryCompare(root, "userDelegatesDestroyed", 1)
+		tryCompare(root, "serviceDelegatesDestroyed", 1)
+		verify(findChild(viewH, "HUser") === null)
+		verify(findChild(viewH, "HService") === null)
+
+		// Set the access level back to undefined (i.e. unknown) and restore the original User
+		// access for the first delegate; only the first delegate should be visible.
+		userLevelComp.showAccessLevel = VenusOS.User_AccessType_User
+		MockManager.setValue("com.victronenergy.settings/Settings/System/AccessLevel", undefined)
+		tryCompare(root, "userDelegatesBuilt", 2)
+		tryCompare(root, "serviceDelegatesBuilt", 1)
+		verify(findChild(viewH, "HUser") !== null)
+		verify(findChild(viewH, "HService") === null)
 	}
 
 	// A Service-only row must be omitted without constructing its delegate when the
