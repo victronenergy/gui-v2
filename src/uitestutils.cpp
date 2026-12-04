@@ -567,7 +567,7 @@ void parseStatusBarActivations(const QString &filePath, QHash<QString, ClickIden
 
 	static const QRegularExpression svgRe(R"REGEX("([^"]+\.svg)")REGEX");
 	static const QRegularExpression signalRe(
-			R"REGEX(\b(controlCardsActivated|auxCardsActivated|sidePanelToggled)\s*\()REGEX");
+			R"REGEX(\b(sidePanelToggled)\s*\()REGEX");
 
 	const QStringList lines = QString::fromUtf8(file.readAll()).split('\n');
 	bool inButton = false;
@@ -798,18 +798,18 @@ QList<ShownTypeRoute> scanShownTypeRoutes(const QList<RootRoute> &swipeRoots)
 	QHash<QString, QStringList> typeToContainerTypes;
 	QSet<QString> onDemandTypes;
 	QSet<QString> typesWithToggleSidePanel;
-	QHash<QString, QString> mainViewComponentIdToType;
-	QHash<QString, QString> mainViewSignalToComponentId;
+	QHash<QString, QString> quickAccessIconByType;
 	QHash<QString, ClickIdentifier> tabActivationByType;
 
 	static const QRegularExpression sourceComponentRe(
 			R"REGEX(^\s*sourceComponent\s*:\s*([A-Z][A-Za-z0-9_]*))REGEX");
 	static const QRegularExpression loaderStartRe(R"REGEX(\bLoader\s*\{)REGEX");
 	static const QRegularExpression componentStartRe(R"REGEX(^\s*Component\s*\{)REGEX");
-	static const QRegularExpression componentIdRe(R"REGEX(^\s*id\s*:\s*([A-Za-z_][A-Za-z0-9_]*))REGEX");
 	static const QRegularExpression typeBraceRe(R"REGEX(^\s*([A-Z][A-Za-z0-9_]*)\s*\{)REGEX");
-	static const QRegularExpression cardsShowRe(
-			R"REGEX(on([A-Za-z]+)\s*:\s*cardsLoader\.show\((\w+)\))REGEX");
+	// The built-in QuickAccessView buttons are MainView ListElements, e.g.
+	// `ListElement { buttonId: "control"; url: "ControlCardsPage.qml"; icon: "qrc:/images/icon_controls_off_32.svg"; ... }`
+	static const QRegularExpression quickAccessElementRe(
+			R"REGEX(ListElement\s*\{[^}]*\burl\s*:\s*"([^"]+\.qml)"[^}]*\bicon\s*:\s*"([^"]+)")REGEX");
 	static const QRegularExpression toggleSidePanelRe(R"REGEX(\btoggleSidePanel\s*\()REGEX");
 
 	const bool portraitLayout = isPortraitLayout();
@@ -879,14 +879,12 @@ QList<ShownTypeRoute> scanShownTypeRoutes(const QList<RootRoute> &swipeRoots)
 			}
 		}
 
-		QRegularExpressionMatchIterator showMatches = cardsShowRe.globalMatch(content);
-		while (showMatches.hasNext()) {
-			const QRegularExpressionMatch match = showMatches.next();
-			QString signalName = match.captured(1);
-			if (!signalName.isEmpty()) {
-				signalName[0] = signalName[0].toLower();
+		if (isMainView) {
+			QRegularExpressionMatchIterator elementMatches = quickAccessElementRe.globalMatch(content);
+			while (elementMatches.hasNext()) {
+				const QRegularExpressionMatch match = elementMatches.next();
+				quickAccessIconByType.insert(QFileInfo(match.captured(1)).baseName(), match.captured(2));
 			}
-			mainViewSignalToComponentId.insert(signalName, match.captured(2));
 		}
 
 		bool inLoader = false;
@@ -895,7 +893,6 @@ QList<ShownTypeRoute> scanShownTypeRoutes(const QList<RootRoute> &swipeRoots)
 		QString loaderType;
 		QStringList loaderNestedTypes;
 		bool loaderActiveFalse = false;
-		QString componentId;
 		QString componentType;
 
 		// active: false may be on the Loader opening line (`Loader { active: false`).
@@ -943,7 +940,6 @@ QList<ShownTypeRoute> scanShownTypeRoutes(const QList<RootRoute> &swipeRoots)
 				} else if (componentStartRe.match(line).hasMatch()) {
 					inComponent = true;
 					depth = countChar(line, '{') - countChar(line, '}');
-					componentId.clear();
 					componentType.clear();
 				} else {
 					continue;
@@ -970,11 +966,6 @@ QList<ShownTypeRoute> scanShownTypeRoutes(const QList<RootRoute> &swipeRoots)
 					finishLoader();
 				}
 			} else if (inComponent) {
-				if (componentId.isEmpty()) {
-					if (const QRegularExpressionMatch idMatch = componentIdRe.match(line); idMatch.hasMatch()) {
-						componentId = idMatch.captured(1);
-					}
-				}
 				if (componentType.isEmpty()) {
 					if (const QRegularExpressionMatch typeMatch = typeBraceRe.match(line); typeMatch.hasMatch()) {
 						componentType = typeMatch.captured(1);
@@ -983,9 +974,6 @@ QList<ShownTypeRoute> scanShownTypeRoutes(const QList<RootRoute> &swipeRoots)
 				if (depth <= 0) {
 					if (!componentType.isEmpty()) {
 						recordInstantiation(componentType, containerType);
-						if (isMainView && !componentId.isEmpty()) {
-							mainViewComponentIdToType.insert(componentId, componentType);
-						}
 					}
 					inComponent = false;
 				}
@@ -1024,13 +1012,14 @@ QList<ShownTypeRoute> scanShownTypeRoutes(const QList<RootRoute> &swipeRoots)
 		routes.append(route);
 	};
 
-	for (auto it = mainViewSignalToComponentId.cbegin(); it != mainViewSignalToComponentId.cend(); ++it) {
-		const QString typeName = mainViewComponentIdToType.value(it.value());
-		const QString typeUrl = uniquePageUrlForTypeName(qmlFilesByTypeName, typeName);
-		const ClickIdentifier identifier = signalToClick.value(it.key());
-		if (typeUrl.isEmpty() || identifier.values.isEmpty() || briefEntry.isEmpty()) {
+	// Control/Switches panes open from a StatusBar QuickAccessView button, whose
+	// icon.source is the ListElement's inactive icon.
+	for (auto it = quickAccessIconByType.cbegin(); it != quickAccessIconByType.cend(); ++it) {
+		const QString typeUrl = uniquePageUrlForTypeName(qmlFilesByTypeName, it.key());
+		if (typeUrl.isEmpty() || briefEntry.isEmpty()) {
 			continue;
 		}
+		const ClickIdentifier identifier{ ClickIdentifier::IconSource, QStringList{ it.value() } };
 		appendRoute(ShownTypeRoute{
 			typeUrl,
 			briefEntry,

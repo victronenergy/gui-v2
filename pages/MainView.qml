@@ -463,9 +463,22 @@ FocusScope {
 	CardViewLoader {
 		id: cardsLoader
 
-		function show(viewComponent) {
-			sourceComponent = viewComponent
-			viewActive = true
+		property url pluginUrl
+		property url pluginName
+
+		function show(name, url) {
+			if (name === "control" || name === "aux") {
+				// load control/aux cards
+				pluginUrl = ""
+				pluginName = name
+				source = url
+				viewActive = true
+			} else {
+				pluginUrl = url
+				pluginName = name
+				sourceComponent = pluginPaneComponent
+				viewActive = true
+			}
 		}
 
 		function hide() {
@@ -495,14 +508,32 @@ FocusScope {
 
 		KeyNavigation.up: statusBar
 
-		Component {
-			id: controlCardsComponent
-			ControlCardsPage {}
+		// The buttons of the QuickAccessView: the built-in Controls and Switches buttons,
+		// followed by a button for each QuickAccessPane plugin integration.
+		readonly property CombinedListModel quickAccessModel: CombinedListModel {
+			firstModel: ListModel {
+				ListElement { buttonId: "control"; url: "ControlCardsPage.qml"; icon: "qrc:/images/icon_controls_off_32.svg"; iconActive: "qrc:/images/icon_controls_on_32.svg" }
+				ListElement { buttonId: "aux"; url: "AuxCardsPage.qml"; icon: "qrc:/images/icon_smartswitch_off_32.svg"; iconActive: "qrc:/images/icon_smartswitch_on_32.svg" }
+			}
+			secondModel: GuiPluginIntegrationModel {
+				type: GuiPluginLoader.QuickAccessPane
+			}
 		}
 
 		Component {
-			id: auxCardsComponent
-			AuxCardsPage {}
+			id: pluginPaneComponent
+
+			Page {
+				title: cardsLoader.pluginName
+
+				Loader {
+					id: pluginPaneLoader
+					anchors.fill: parent
+					active: String(cardsLoader.pluginUrl).length > 0
+					source: cardsLoader.pluginUrl
+					asynchronous: true
+				}
+			}
 		}
 	}
 
@@ -514,9 +545,6 @@ FocusScope {
 		opacity: 0.0
 		pageStack: root._pageStack
 
-		onControlCardsActivated: cardsLoader.show(controlCardsComponent)
-		onAuxCardsActivated: cardsLoader.show(auxCardsComponent)
-		onCardsDeactivated: cardsLoader.hide()
 		onSidePanelToggled: root.currentPage.toggleSidePanel()
 
 		Component.onCompleted: if (!UiConfig.showSplashAnimation || !Global.animationEnabled) { statusBar.opacity = 1.0 }
