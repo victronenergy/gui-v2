@@ -264,6 +264,35 @@ class RequiredGuiPluginsVersionTest(unittest.TestCase):
         self.assertIn('later major version', output.getvalue())
 
 
+class BrandingIntegrationsTest(unittest.TestCase):
+    """A custom branding plugin can have no other integrations."""
+
+    def args(self, **options):
+        values = dict(branding='', settings='', devicelist=None, navigation=None, quickaccess='', card=None)
+        values.update(options)
+        return compiler.argparse.Namespace(**values)
+
+    def test_branding_alone_is_accepted(self):
+        self.assertIsNone(compiler.branding_integrations_error(self.args(branding='Branding.qml')))
+
+    def test_other_integrations_without_branding_are_accepted(self):
+        self.assertIsNone(compiler.branding_integrations_error(self.args(
+            settings='Settings.qml', navigation=[['Page.qml', 'icon.svg']], card=[['Card.qml', '1']])))
+
+    def test_branding_with_other_integrations_is_refused(self):
+        error = compiler.branding_integrations_error(self.args(
+            branding='Branding.qml', settings='Settings.qml', card=[['Card.qml', '1']]))
+        self.assertIn('--settings, --card', error)
+        for option, value in (('settings', 'Settings.qml'),
+                              ('devicelist', [['0xA389', 'Device.qml', 'Device']]),
+                              ('navigation', [['Page.qml', 'icon.svg']]),
+                              ('quickaccess', 'Pane.qml'),
+                              ('card', [['Card.qml', '1']])):
+            with self.subTest(option=option):
+                self.assertIsNotNone(compiler.branding_integrations_error(
+                    self.args(branding='Branding.qml', **{option: value})))
+
+
 class GxInstallCommandTest(unittest.TestCase):
     def test_connects_as_root_and_enables_the_app(self):
         argv, remote_json = compiler.gx_install_command('OemName', 'root@gx.local', 'id_ed25519')

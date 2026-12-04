@@ -351,6 +351,17 @@ public:
 	// Fonts registered by an accepted snapshot are removed before this returns.
 	Q_INVOKABLE QVariantMap enableFirstBrandingPlugin(const QString &pluginsJson)
 	{
+		return enableBrandingPlugin(pluginsJson, std::nullopt);
+	}
+
+	// As enableFirstBrandingPlugin(), with the custom branding selected in /CustomBranding.
+	Q_INVOKABLE QVariantMap enableSelectedBrandingPlugin(const QString &pluginsJson, const QString &selectedBranding)
+	{
+		return enableBrandingPlugin(pluginsJson, selectedBranding);
+	}
+
+	QVariantMap enableBrandingPlugin(const QString &pluginsJson, const std::optional<QString> &selectedBranding)
+	{
 		// pluginsFromJson() parses a compiled plugin, so it requires a version and a
 		// resource. These tests only describe integrations, so fill those in.
 		QJsonArray array = QJsonDocument::fromJson(pluginsJson.toUtf8()).array();
@@ -375,7 +386,7 @@ public:
 		QStringList warnings;
 		{
 			WarningCapture capture;
-			removed = GuiPluginLoader::enableFirstBrandingPlugin(m_engine, &plugins, &branding, &fontIds);
+			removed = GuiPluginLoader::enableFirstBrandingPlugin(m_engine, &plugins, &branding, &fontIds, selectedBranding);
 			warnings = capture.warnings;
 		}
 		removeFonts(fontIds);
