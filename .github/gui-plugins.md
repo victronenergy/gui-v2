@@ -48,6 +48,7 @@ These example plugins show the rules in practice:
    Alternatively, compile it on a GX device, using `/opt/victronenergy/gui-v2/gui-v2-plugin-compiler.py`. Since Venus OS v3.90-beta15 no image includes the compiler, so install it first. On a beta, run `/opt/victronenergy/swupdate-scripts/set-feed.sh candidate`, which also moves firmware updates to the beta channel; on an official release, run `/opt/victronenergy/swupdate-scripts/resize2fs.sh`. Then run `opkg update && opkg install gui-v2-plugin-compiler`.
 4. The compiler packs every `.qml` file in the directory, so subpages need no option of their own. It writes `PluginName.json`.
 5. To try it on a GX device, add `--install <gx-host> --ssh-key <private-key>` to the compile command. This is for testing only. The compiler connects as root with that key, copies `PluginName.json` to `/data/apps/available/PluginName/gui-v2/`, and symlinks that app directory to `/data/apps/enabled/PluginName`. A repeat install replaces that symlink. It will not replace a real directory. You can do the same copy and symlink by hand. On a desktop build of gui-v2, copy `PluginName.json` into the `plugins` directory next to the `venus-gui-v2` executable.
+6. To ship the plugin, pack it into a `.gxapp` file. See [Packing an app](#packing-an-app).
 
 ## Installer
 
@@ -67,6 +68,24 @@ Optional. Leave one out, or set it to `""`, to omit it:
 The icons and the logo must be paths relative to the file, inside the plugin directory. An Installer plugin has no translations, so its text is shown as written. The compiler rejects an Installer file that contains `qsTr`, `qsTrId` or `qsTranslate`. Compile with `--installer Installer.qml`. `gui-v2-plugin-compiler.py` passes that option to `gui-v2-branding-plugin-compiler.py`. A plugin with that integration may also have one Branding integration, and no other integrations. gui-v2 does not enable a plugin that also has another integration. `examples/BrandingInstallerExample` is that pair. gui-v2 uses the first valid Installer file. A later plugin that also has one is not enabled.
 
 `Installer` was added in `Victron.Branding` 1.1. The compiler writes `requiredBrandingVersion` at least that high when the plugin has an Installer file. If this gui-v2 has an older `Victron.Branding`, it ignores the Installer integration and logs why. See [Custom branding plugins](branding-plugins.md#versioning).
+
+## Packing an app
+
+A `.gxapp` file is an app for a GX device. It holds one compiled branding plugin, one compiled UI plugin, or one of each. A branding plugin has a Branding integration, an Installer integration, or both, and no other integrations. A UI plugin has neither. Compile each plugin first, then pack them with `tools/gui-v2-gxapp-builder.py`, which needs only Python 3:
+
+```
+python3 <gui-v2>/tools/gui-v2-gxapp-builder.py --name Example --version 1.0 --title "Example" \
+    --branding-plugin Example_Branding/Example_Branding.json \
+    --ui-plugin Example_UiMods/Example_UiMods.json \
+    --license LICENSE
+```
+
+The app name follows the same rule as a plugin name. Each plugin name should start with the app name, as `Example_Branding` does. The builder warns if one does not. The version is major.minor, for example `1.0`. `--description`, `--organization`, `--support` (an email address or URL), `--min-venus-os` (major.minor) and `--license` are optional. The builder checks that each file is a compiled plugin, named after the plugin in it, and that the branding plugin and the UI plugin are each of that kind. It writes `Example.gxapp`, or the file given with `--output`. That file is a zip file that holds:
+
+- `gxapp.json`: the app's details, and its `components`: the plugins' file names in `gui-v2`, and the branding plugin's file name in `custom-branding`. With no branding plugin, `custom-branding` is `{}`.
+- `SHA256SUMS`: the SHA-256 of `gxapp.json`, `Example.zip` and, if given, `LICENSE`.
+- `Example.zip`: the plugins, unchanged, in `gui-v2/`. With a branding plugin, it also holds `custom-branding/Example.json`, which names the branding plugin's file.
+- `LICENSE`, if given.
 
 ## Rules for plugin pages
 

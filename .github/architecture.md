@@ -332,6 +332,8 @@ Plugins are built with `tools/gui-v2-plugin-compiler.py`. `--branding` and `--in
 
 A plugin with a Branding or Installer integration may contain one Branding integration and/or one Installer integration, and no other integrations. The compiler rejects a plugin that also has another integration, and the loader does not enable a plugin whose JSON contains that mix. A plugin with neither may still combine the other integration types.
 
+`tools/gui-v2-gxapp-builder.py` packs compiled plugins into a `.gxapp` file, an app for a GX device: one branding plugin (a plugin with a Branding or Installer integration), one UI plugin, or one of each. It needs only Python 3. `tst_gxappbuilder` tests it. See [GUI plugins](gui-plugins.md#packing-an-app).
+
 ### Victron.Branding module
 
 The `Branding` type and the `Installer` type are in their own QML module, `Victron.Branding` (`src/branding/`, `cmake/ModuleBranding.cmake`), so that a custom branding or installer plugin is checked against this one small module, and so that it has its own version. The module's `qmldir`, `qmltypes` and `Installer.qml` are installed under `Victron/Branding` in the install directory. The plugin compiler runs `qmllint` against that module.

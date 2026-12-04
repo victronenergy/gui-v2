@@ -43,6 +43,8 @@ Custom branding does not change:
 
 To remove the custom branding, remove the link: `rm /data/apps/enabled/OemName`.
 
+To ship the plugin, pack it into a `.gxapp` file, as described in [GUI plugins](gui-plugins.md#packing-an-app).
+
 A plugin with a Branding integration may also have one Installer integration, and no other integrations. Compile that pair with `--branding Branding.qml --installer Installer.qml`. gui-v2 does not enable a plugin that also has another integration. A plugin with neither may still combine the other integration types. The Installer rules are in [GUI plugins](gui-plugins.md#installer).
 
 ## Rules for Branding.qml
