@@ -7,8 +7,9 @@
 # writes for each --navigation option, the quick access integration that it writes for each
 # --quickaccess option, the card integration that it writes for each --card option, and the
 # escaping of file names in the resource URLs and the .qrc file that it writes.
-# The Branding and Installer checks live in tools/gui-v2-branding-plugin-compiler.py. A Branding
-# or Installer plugin may not also have another integration.
+# The Branding and Installer checks, and the writing of the resource data in place of Qt's rcc, are
+# in tools/gui-v2-branding-plugin-compiler.py. A Branding or Installer plugin may not also have
+# another integration.
 
 import contextlib
 import copy
@@ -16,6 +17,7 @@ import importlib.util
 import io
 import json
 import os
+import struct
 import subprocess
 import sys
 import unittest
@@ -549,7 +551,7 @@ Branding {
     color_success: Qt.rgba(0, 1, 0, 1)
     color_warning: color_success
     splash_logo_icon: Qt.resolvedUrl("logo.svg")
-    font_family: qsTr("Brand")
+    font_family: "Br" + "and"
     font_files: ["a" + ".ttf"]
     light_mode_background_factor: true ? 0.45 : 1
     id: branding
@@ -599,6 +601,9 @@ class BrandingCheckTest(unittest.TestCase):
             'Qt.quit()',
             'Qt.exit(1)',
             'Qt . exit(0)',
+            'qsTr("Brand")',
+            'qsTrId("brand_name")',
+            'qsTranslate("Branding", "Brand")',
         ]
         for snippet in cases:
             with self.subTest(snippet=snippet):
@@ -834,12 +839,34 @@ class InstallerCheckTest(unittest.TestCase):
         _images, errors = branding.installer_image_errors(text, lambda path: True)
         self.assertTrue(any('icon must be a string' in error for error in errors), errors)
 
+    def test_translated_title_is_an_error(self):
+        text = VALID_INSTALLER.replace('"Installer Co"', 'qsTrId("installer_title")')
+        self.assertEqual(branding.check_branding_forbidden(text, 'Installer file'), [
+            (7, 12, '"qsTrId" is not allowed: text in this Installer file is not translated, '
+                    'so write it as it should be shown.')])
+
     def test_other_import_is_an_error(self):
         errors = branding.check_branding_imports(
             'import Victron.Branding\nimport Victron.VenusOS\nInstaller {}',
             branding.INSTALLER_IMPORTS, 'Installer file', 'Victron.Branding', 'Installer')
         self.assertTrue(any('importing Victron.VenusOS is not allowed' in message for _line, _col, message in errors))
         self.assertTrue(any('Victron.Branding, QtQml, QtQuick' in message for _line, _col, message in errors))
+
+    def test_messages_name_an_installer_file(self):
+        text = ('pragma Singleton\nimport Victron.Branding\nimport "dir"\nimport Victron.VenusOS\n'
+                'Installer { title: Qt.quit() }\n')
+        errors = branding.check_branding_imports(
+            text, branding.INSTALLER_IMPORTS, 'Installer file', 'Victron.Branding', 'Installer')
+        errors += branding.check_branding_forbidden(text, 'Installer file')
+        self.assertEqual([message for _line, _col, message in errors], [
+            'pragma is not allowed in an Installer file. Remove it.',
+            'importing a file or directory ("dir") is not allowed. An Installer file may import only '
+            'Victron.Branding, QtQml, QtQuick.',
+            'importing Victron.VenusOS is not allowed. An Installer file may import only '
+            'Victron.Branding, QtQml, QtQuick.',
+            '"Qt.quit" is not allowed in an Installer file. '
+            'Do not start other objects, load scripts, or do I/O from this file.',
+        ])
 
     def test_installer_requires_the_recorded_branding_version(self):
         property_list = branding.load_branding_property_list()
@@ -992,6 +1019,67 @@ class ExampleBrandingTest(unittest.TestCase):
                 result = subprocess.run([qmllint, '-I', importPath, os.path.join(EXAMPLES_DIR, name, 'Branding.qml')],
                                         capture_output=True, text=True, env=env)
                 self.assertEqual((result.returncode, (result.stdout + result.stderr).strip()), (0, ''))
+
+
+class RccTest(unittest.TestCase):
+    """reimpl_qt_rcc writes the same resource as Qt's rcc."""
+
+    REPO_DIR = os.path.join(TOOLS_DIR, '..')
+    # Files in different directories, two files with the same name, and files that rcc compresses
+    # and does not compress: icon_solar.svg compresses by 68% and FullApiExample_Device.qml by 72%,
+    # either side of the 70% that rcc needs.
+    FILES = [
+        'examples/BrandingExample/Branding.qml',
+        'examples/BrandingExample/logo.svg',
+        'examples/BrandingExample/splash_gauge.gif',
+        'examples/BrandingExample/wordmark.svg',
+        'examples/BrandingInstallerExample/logo.svg',
+        'examples/FullApiExample/FullApiExample_Device.qml',
+        'examples/QuickAccessExample/icon_solar.svg',
+        'tools/branding-properties.json',
+    ]
+
+    @staticmethod
+    def entries(resource):
+        """The header's version and flags, then each tree entry with its name and data instead of
+        their offsets, which depend on the order in which the names and data are written."""
+        version, tree, data, names, flags = struct.unpack('>IIIII', resource[4:24])
+
+        def name(offset):
+            length, name_hash = struct.unpack('>HI', resource[names + offset:names + offset + 6])
+            return name_hash, resource[names + offset + 6:names + offset + 6 + 2 * length].decode('utf-16-be')
+
+        entries = [resource[:4], version, flags]
+        for index in range((len(resource) - tree) // 22):
+            entry = resource[tree + 22 * index:tree + 22 * (index + 1)]
+            name_offset, entry_flags = struct.unpack('>IH', entry[:6])
+            modified = struct.unpack('>Q', entry[14:])[0]
+            entry_name = name(name_offset) if index > 0 else None
+            if entry_flags & branding.RCC_FLAG_DIRECTORY:
+                entries.append((entry_name, entry_flags, struct.unpack('>II', entry[6:14]), modified))
+            else:
+                territory, language, data_offset = struct.unpack('>HHI', entry[6:14])
+                size = struct.unpack('>I', resource[data + data_offset:data + data_offset + 4])[0]
+                payload = resource[data + data_offset + 4:data + data_offset + 4 + size]
+                entries.append((entry_name, entry_flags, territory, language, modified, payload))
+        return entries
+
+    # tests/CMakeLists.txt sets this to Qt's rcc.
+    def test_same_as_qt_rcc(self):
+        rcc = os.environ.get('GUI_V2_RCC')
+        if not rcc:
+            self.skipTest('GUI_V2_RCC is not set')
+        qrc = '<RCC><qresource prefix="/Test">%s</qresource></RCC>' % ''.join(
+            '<file>%s</file>' % path for path in self.FILES)
+        # rcc reads the .qrc from stdin and writes the resource to stdout.
+        with patch.dict(os.environ, {'SOURCE_DATE_EPOCH': '1700000000'}):
+            expected = subprocess.run([rcc, '-binary', '-compress-algo', 'zlib', '-'], input=qrc.encode(),
+                                      cwd=self.REPO_DIR, capture_output=True, check=True).stdout
+            written = branding.reimpl_qt_rcc('Test', self.FILES, self.REPO_DIR)
+        self.assertEqual(self.entries(written), self.entries(expected))
+        file_flags = [entry[1] for entry in self.entries(written)[3:] if len(entry) == 6]
+        self.assertIn(branding.RCC_FLAG_COMPRESSED, file_flags)
+        self.assertIn(0, file_flags)
 
 
 if __name__ == '__main__':

@@ -64,7 +64,7 @@ Optional. Leave one out, or set it to `""`, to omit it:
 - `wordmark`: shown instead of `icon` on a 5 inch or 7 inch screen. 128 by 32 pixels. Portrait always uses `icon`.
 - `contactName`, `phone`, `email`, `website`.
 
-The icons and the logo must be paths relative to the file, inside the plugin directory. Compile with `--installer Installer.qml`. `gui-v2-plugin-compiler.py` passes that option to `gui-v2-branding-plugin-compiler.py`. A plugin with that integration may also have one Branding integration, and no other integrations. gui-v2 does not enable a plugin that also has another integration. `examples/BrandingInstallerExample` is that pair. gui-v2 uses the first valid Installer file. A later plugin that also has one is not enabled.
+The icons and the logo must be paths relative to the file, inside the plugin directory. An Installer plugin has no translations, so its text is shown as written. The compiler rejects an Installer file that contains `qsTr`, `qsTrId` or `qsTranslate`. Compile with `--installer Installer.qml`. `gui-v2-plugin-compiler.py` passes that option to `gui-v2-branding-plugin-compiler.py`. A plugin with that integration may also have one Branding integration, and no other integrations. gui-v2 does not enable a plugin that also has another integration. `examples/BrandingInstallerExample` is that pair. gui-v2 uses the first valid Installer file. A later plugin that also has one is not enabled.
 
 `Installer` was added in `Victron.Branding` 1.1. The compiler writes `requiredBrandingVersion` at least that high when the plugin has an Installer file. If this gui-v2 has an older `Victron.Branding`, it ignores the Installer integration and logs why. See [Custom branding plugins](branding-plugins.md#versioning).
 

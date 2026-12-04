@@ -7,15 +7,19 @@
 # gui-v2-plugin-compiler.py runs this script when --branding or --installer is given. It can also
 # be run directly with the same arguments. Packing the plugin JSON uses the helpers in
 # gui-v2-plugin-compiler.py. This file does not import that script until a compile needs it, and
-# that script does not import this one.
+# that script does not import this one. It does not need Qt's tools: these plugins have no
+# translations, and it writes the resource data itself (see reimpl_qt_rcc). It runs qmllint only
+# if it finds both qmllint and the Victron.Branding module.
 
 import importlib.util
 import json
 import os
 import re
+import struct
 import sys
 import subprocess
 import argparse
+import zlib
 
 # The Branding property list (name and version), generated from src/branding/branding.h by
 # tools/brandingproperties.py. It is installed next to this script. The compiler uses it to
@@ -42,6 +46,18 @@ BRANDING_FORBIDDEN_WORDS = (
     'openUrlExternally',
     'setContextProperty',
 )
+# Text in a Branding or Installer file is shown as written: these plugins have no translations.
+BRANDING_TRANSLATION_FUNCTIONS = ('qsTr', 'qsTrId', 'qsTranslate')
+# The resource data that Qt's rcc writes, in its format version 3. See reimpl_qt_rcc.
+RCC_FORMAT_VERSION = 3
+RCC_HEADER_SIZE = 24
+RCC_FLAG_COMPRESSED = 0x01
+RCC_FLAG_DIRECTORY = 0x02
+# rcc compresses a file only if that makes it at least this many percent smaller.
+RCC_COMPRESS_THRESHOLD = 70
+# QLocale::C and QLocale::AnyTerritory: the locale of a file that has no lang attribute.
+RCC_LANGUAGE_C = 1
+RCC_ANY_TERRITORY = 0
 _IMPORT_LINE_RE = re.compile(
     r'^[ \t]*import[ \t]+(?P<module>"[^"]*"|\'[^\']*\'|[A-Za-z_][\w.]*)'
     r'(?:[ \t]+(?P<version>\d+(?:\.\d+)*))?'
@@ -51,6 +67,7 @@ _IMPORT_LINE_RE = re.compile(
 _FORBIDDEN_RE = re.compile(
     r'\b(?:%s)\b|\bQt\s*\.\s*(?:include|quit|exit)\b' % '|'.join(BRANDING_FORBIDDEN_WORDS)
 )
+_TRANSLATION_RE = re.compile(r'\b(?:%s)\b' % '|'.join(BRANDING_TRANSLATION_FUNCTIONS))
 _INSTALLER_ASSIGNMENT_RE = re.compile(
     r'(?m)^[ \t]*(icon|wordmark|logo)[ \t]*:[ \t]*(.*)$')
 _INSTALLER_STRING_RE = re.compile(r'''^(?P<quote>['"])(?P<value>[^'"\\]*)(?P=quote)[ \t]*$''')
@@ -125,6 +142,11 @@ def _property_names(properties):
     return list(properties)
 
 
+def _article(noun):
+    """"a" or "an", to write before noun."""
+    return 'an' if noun[:1] in tuple('AEIOUaeiou') else 'a'
+
+
 def check_branding_imports(text, allowed_imports=BRANDING_IMPORTS, file_kind='Branding file',
                            required_import='Victron.Branding', root_name='Branding'):
     """Returns (line, col, message) for import and pragma problems."""
@@ -132,10 +154,11 @@ def check_branding_imports(text, allowed_imports=BRANDING_IMPORTS, file_kind='Br
     masked = _mask_comments(text)
     seen = {}
     allowed = ', '.join(allowed_imports)
+    article = _article(file_kind)
     for line_no, line in enumerate(masked.splitlines(), 1):
         if re.match(r'^[ \t]*pragma\b', line):
             errors.append((line_no, line.find('pragma') + 1,
-                           'pragma is not allowed in a %s. Remove it.' % file_kind))
+                           'pragma is not allowed in %s %s. Remove it.' % (article, file_kind)))
             continue
         if not re.match(r'^[ \t]*import\b', line):
             continue
@@ -146,16 +169,16 @@ def check_branding_imports(text, allowed_imports=BRANDING_IMPORTS, file_kind='Br
             continue
         module = match.group('module')
         if module.startswith('"') or module.startswith("'"):
-            errors.append((line_no, col, 'importing a file or directory (%s) is not allowed. A %s '
-                           'may import only %s.' % (module, file_kind, allowed)))
+            errors.append((line_no, col, 'importing a file or directory (%s) is not allowed. %s %s '
+                           'may import only %s.' % (module, article.capitalize(), file_kind, allowed)))
             continue
         if match.group('qualifier'):
             errors.append((line_no, col, 'qualified imports ("as") are not allowed. Remove "as" and '
                            'the qualifier, so that the root object is written as %s.' % root_name))
             continue
         if module not in allowed_imports:
-            errors.append((line_no, col, 'importing %s is not allowed. A %s may import only %s.'
-                           % (module, file_kind, allowed)))
+            errors.append((line_no, col, 'importing %s is not allowed. %s %s may import only %s.'
+                           % (module, article.capitalize(), file_kind, allowed)))
             continue
         if module in seen:
             errors.append((line_no, col, '%s is imported more than once (first on line %d). Remove the '
@@ -168,14 +191,21 @@ def check_branding_imports(text, allowed_imports=BRANDING_IMPORTS, file_kind='Br
 
 
 def check_branding_forbidden(text, file_kind='Branding file'):
-    """Returns (line, col, message) for a few obvious calls. Comments are ignored."""
+    """Returns (line, col, message) for a few obvious calls, and for the translation functions.
+    Comments are ignored."""
     errors = []
-    for match in _FORBIDDEN_RE.finditer(_mask_comments(text)):
+    masked = _mask_comments(text)
+    for match in _FORBIDDEN_RE.finditer(masked):
         line, col = _line_col(text, match.start())
         found = re.sub(r'\s+', '', match.group(0))
-        errors.append((line, col, '"%s" is not allowed in a %s. '
-                       'Do not start other objects, load scripts, or do I/O from this file.' % (found, file_kind)))
-    return errors
+        errors.append((line, col, '"%s" is not allowed in %s %s. '
+                       'Do not start other objects, load scripts, or do I/O from this file.'
+                       % (found, _article(file_kind), file_kind)))
+    for match in _TRANSLATION_RE.finditer(masked):
+        line, col = _line_col(text, match.start())
+        errors.append((line, col, '"%s" is not allowed: text in this %s is not translated, '
+                       'so write it as it should be shown.' % (match.group(0), file_kind)))
+    return sorted(errors)
 
 
 def assigned_branding_properties(text, property_names):
@@ -467,6 +497,104 @@ def check_installer(installer_path, import_path):
     return packed
 
 
+def _qt_hash(name):
+    """Qt's qt_hash() of name, over its UTF-16 code units. QResource finds an entry with a binary
+    search on this hash, so the entries of each directory are sorted by it."""
+    h = 0
+    data = name.encode('utf-16-be')
+    for i in range(0, len(data), 2):
+        h = ((h << 4) + int.from_bytes(data[i:i + 2], 'big')) & 0xffffffff
+        h ^= (h & 0xf0000000) >> 23
+    return h & 0x0fffffff
+
+
+class _RccEntry:
+    """A directory, or a file read from path, in the resource tree."""
+    def __init__(self, name, path=None):
+        self.name = name
+        self.path = path
+        self.children = {}
+        self.sorted_children = []
+        self.first_child = 0
+        self.flags = RCC_FLAG_DIRECTORY if path is None else 0
+        self.data_offset = 0
+
+
+def reimpl_qt_rcc(prefix, file_paths, base_dir='.'):
+    """Returns the resource data that `rcc -binary -compress-algo zlib` writes for a .qrc file that
+    lists file_paths in one <qresource prefix="/prefix">, so that Qt's rcc is not needed.
+
+    file_paths are normalized paths relative to base_dir, with "/" separators. Each keeps its
+    directories in the resource. Only what this compiler uses is supported: no aliases, no
+    languages, and no other compression. As in rcc, SOURCE_DATE_EPOCH, if set, replaces the
+    modification time of every entry."""
+    root = _RccEntry('')
+    for path in file_paths:
+        parts = [part for part in (prefix + '/' + path).split('/') if part not in ('', '.')]
+        directory = root
+        for part in parts[:-1]:
+            directory = directory.children.setdefault(part, _RccEntry(part))
+        directory.children[parts[-1]] = _RccEntry(parts[-1], path)
+
+    source_date = os.environ.get('SOURCE_DATE_EPOCH', '')
+    source_date_ms = 1000 * int(source_date) if source_date.isascii() and source_date.isdigit() else 0
+
+    # The tree is a list of entries. A directory's entries are next to each other, and the
+    # directories are visited from a stack, in the same order as rcc.
+    entries = [root]
+    pending = [root]
+    while pending:
+        directory = pending.pop()
+        directory.first_child = len(entries)
+        directory.sorted_children = sorted(directory.children.values(), key=lambda entry: _qt_hash(entry.name))
+        entries.extend(directory.sorted_children)
+        pending.extend(entry for entry in directory.sorted_children if entry.path is None)
+
+    # Each name is written once: its length in UTF-16 code units, its hash, then the name.
+    names = bytearray()
+    name_offsets = {}
+    for entry in entries[1:]:
+        if entry.name not in name_offsets:
+            name_offsets[entry.name] = len(names)
+            encoded = entry.name.encode('utf-16-be')
+            names += struct.pack('>HI', len(encoded) // 2, _qt_hash(entry.name)) + encoded
+
+    data = bytearray()
+    overall_flags = 0
+    for entry in entries:
+        if entry.path is None:
+            continue
+        with open(os.path.join(base_dir, entry.path), 'rb') as file:
+            content = file.read()
+        if content:
+            # The format of qCompress(): the uncompressed size, then a zlib stream.
+            compressed = struct.pack('>I', len(content)) + zlib.compress(content)
+            if int(100.0 * (len(content) - len(compressed)) / len(content)) >= RCC_COMPRESS_THRESHOLD:
+                content = compressed
+                entry.flags |= RCC_FLAG_COMPRESSED
+                overall_flags |= RCC_FLAG_COMPRESSED
+        entry.data_offset = len(data)
+        data += struct.pack('>I', len(content)) + content
+
+    tree = bytearray()
+    for entry in entries:
+        name_offset = 0 if entry is root else name_offsets[entry.name]
+        if entry.path is None:
+            tree += struct.pack('>IHII', name_offset, entry.flags, len(entry.sorted_children), entry.first_child)
+            modified_ms = source_date_ms
+        else:
+            tree += struct.pack('>IHHHI', name_offset, entry.flags, RCC_ANY_TERRITORY, RCC_LANGUAGE_C,
+                                entry.data_offset)
+            modified_ms = source_date_ms or os.stat(os.path.join(base_dir, entry.path)).st_mtime_ns // 1000000
+        tree += struct.pack('>Q', modified_ms)
+
+    names_offset = RCC_HEADER_SIZE + len(data)
+    tree_offset = names_offset + len(names)
+    header = b'qres' + struct.pack('>IIIII', RCC_FORMAT_VERSION, tree_offset, RCC_HEADER_SIZE, names_offset,
+                                   overall_flags)
+    return bytes(header + data + names + tree)
+
+
 def compile_branding_plugin(args):
     """Checks the Branding and Installer files, then packs the plugin JSON."""
     compiler = plugin_compiler()
@@ -509,7 +637,6 @@ def compile_branding_plugin(args):
     font_files = compiler.collect_filenames('.', '.ttf')
     font_files += compiler.collect_filenames('.', '.otf')
     qml_files = compiler.collect_filenames('.', '.qml')
-    ts_files = compiler.collect_filenames('.', '.ts')
     # collect_filenames only lists the current directory. A file in a subdirectory still has to be
     # checked for the Victron.GuiPlugins version.
     for extra in branding_files + installer_files:
@@ -519,30 +646,25 @@ def compile_branding_plugin(args):
     print("--- checking the Victron.GuiPlugins version")
     required_guiplugins_version = compiler.check_guiplugins_version(qml_files)
 
-    print("--- running lupdate")
-    compiler.run_lupdate(qml_files, ts_files, args.name)
-    if args.filter_empty_sources and ts_files:
-        compiler.strip_empty_sources(ts_files)
+    # A file can be in more than one of these lists: a top-level image, for example, is also in
+    # the files that the Branding check returns. Pack each file once.
+    packed_files = list(dict.fromkeys(qml_files + image_files + font_files + branding_files + installer_files))
 
-    print("--- running lrelease")
-    compiler.run_lrelease(ts_files, args.name)
-    qm_files = compiler.collect_filenames('.', '.qm')
-
+    # The .qrc is not used here. With it, Qt's rcc can write <name>.rcc instead: then pass --rcc,
+    # and this script packs that file.
     print("--- writing .qrc")
-    compiler.write_qrc(qml_files, qm_files, image_files + font_files + branding_files + installer_files, args.name)
+    compiler.write_qrc(packed_files, [], [], args.name)
 
-    print("--- running rcc")
+    print("--- writing .rcc")
     if len(args.rcc) == 0:
-        compiler.run_rcc(args.name)
+        with open(args.name + '.rcc', 'wb') as file:
+            file.write(reimpl_qt_rcc(args.name, packed_files))
 
     print("--- base64 encoding rcc data")
     resource = compiler.b64_encode_rcc(args.name)
     if not resource:
         print("\n\nERROR: no rcc data to pack, so the plugin json was not written")
         sys.exit(1)
-
-    print("--- building translations array")
-    translations = [compiler.resource_url(args.name, qm_file) for qm_file in qm_files]
 
     print("--- building integrations dictionary")
     integrations = []
@@ -557,7 +679,7 @@ def compile_branding_plugin(args):
 
     print("--- writing compiled json")
     compiler.write_compiled_json(
-        args.name, args.version, args.min_required_version, args.max_required_version, translations,
+        args.name, args.version, args.min_required_version, args.max_required_version, [],
         integrations, resource, required_guiplugins_version, required_version)
 
     if args.install:
@@ -590,7 +712,8 @@ def main(argv=None):
     parser.add_argument('--qml-import-path', default=os.path.dirname(os.path.abspath(__file__)),
                         help='The directory containing Victron/Branding/qmldir, used by qmllint '
                              '(default: the directory of this script)')
-    parser.add_argument('-f', '--filter-empty-sources', action='store_true', help='Strip empty source entries from .ts files')
+    # gui-v2-plugin-compiler.py passes all of its options on. There are no .ts files to filter here.
+    parser.add_argument('-f', '--filter-empty-sources', action='store_true', help=argparse.SUPPRESS)
     parser.add_argument('--install', metavar='HOST', default='',
                         help='For testing only: install the compiled JSON on a GX device as root. '
                              'HOST is the device address, or root@HOST')

@@ -36,7 +36,7 @@ Custom branding does not change:
    python3 <gui-v2>/tools/gui-v2-plugin-compiler.py --branding Branding.qml
    ```
 
-   On a GX device, the compiler is `/opt/victronenergy/gui-v2/gui-v2-plugin-compiler.py`, once installed as described in [GUI plugins](gui-plugins.md#quick-start).
+   On a GX device, the compiler is `/opt/victronenergy/gui-v2/gui-v2-plugin-compiler.py`, once installed as described in [GUI plugins](gui-plugins.md#quick-start). For a custom branding plugin, the compiler needs only Python 3, not Qt's tools.
 4. Fix every problem the compiler reports, and compile again, until it succeeds. It writes `OemName.json`.
 5. Install it on a GX device by adding `--install <gx-host> --ssh-key <private-key>` to the compile command, or by hand: copy `OemName.json` to `/data/apps/available/OemName/gui-v2/`, then `ln -s /data/apps/available/OemName /data/apps/enabled/OemName`.
 6. Look at the device. The colors change straight away. The start-up logos and gauge animation show only when the GUI starts: restart it with `svc -d /service/start-gui && svc -u /service/start-gui`. Switch Settings -> General -> Display & Appearance -> GX display appearance between Dark and Light, and check both.
@@ -52,6 +52,8 @@ The GUI reads each value once, when the plugin loads, and then destroys the obje
 Do not start other objects, load scripts, or do I/O from this file. The compiler rejects a file that contains any of these names:
 
 `XMLHttpRequest`, `WebSocket`, `LocalStorage`, `createQmlObject`, `createObject`, `createComponent`, `WorkerScript`, `openUrlExternally`, `setContextProperty`, `Qt.include`, `Qt.quit`, `Qt.exit`.
+
+A custom branding plugin has no translations. The compiler also rejects a file that contains `qsTr`, `qsTrId` or `qsTranslate`.
 
 Text in a comment does not count. A name inside a string does count. `//` hides the rest of its line, and `/*` hides through the next `*/`, even inside a string. This is a text search for a few obvious cases, not a complete check and not a QML parser. If the file does something else when it loads, that is not supported. The GUI may misbehave, and that is not a bug in gui-v2.
 

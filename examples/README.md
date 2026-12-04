@@ -27,6 +27,7 @@ plugin that also has another integration type.
 
 All examples use `tools/gui-v2-plugin-compiler.py`. Requirements:
 Python 3, and the Qt tools `lupdate`, `lrelease` and `rcc` in PATH.
+The Branding and Installer examples need only Python 3.
 
 ```
 cd examples/SimpleExample/

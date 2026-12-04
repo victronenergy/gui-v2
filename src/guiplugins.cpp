@@ -269,7 +269,9 @@ GuiPluginLoader::GuiPluginLoader(QQmlEngine *engine, QObject *parent)
 	connect(languageSingleton, &Language::currentLanguageChanged,
 		this, [this, languageSingleton] {
 			for (const GuiPlugin &p : std::as_const(m_plugins)) {
-				installPluginTranslatorForLanguage(p.name(), languageSingleton->getCurrentLanguage());
+				if (!p.translations().isEmpty()) {
+					installPluginTranslatorForLanguage(p.name(), languageSingleton->getCurrentLanguage());
+				}
 			}
 		});
 
@@ -1166,7 +1168,10 @@ bool GuiPluginLoader::loadPluginData(const GuiPlugin &plugin)
 		return false;
 	}
 
-	// load the translation catalogues.
+	// load the translation catalogues. Branding and Installer plugins have none.
+	if (plugin.translations().isEmpty()) {
+		return true;
+	}
 	Language *languageSingleton = Language::create();
 	QLocale::Language currentLanguage = languageSingleton->getCurrentLanguage();
 	installPluginTranslatorForLanguage(plugin.name(), QLocale::English);
