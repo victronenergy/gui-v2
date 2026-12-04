@@ -27,6 +27,8 @@ ModalDialog {
 	title: CommonWords.mode
 
 	contentItem: ModalDialog.FocusableContentItem {
+		dialog: root
+
 		implicitHeight: contentColumn.implicitHeight
 
 		SettingsColumn {

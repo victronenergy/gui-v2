@@ -17,6 +17,8 @@ ModalDialog {
 	title: qsTrId("dateselectordialog_set_date")
 
 	contentItem: ModalDialog.FocusableContentItem {
+		dialog: root
+
 		implicitHeight: dateSelector.implicitHeight
 
 		DateSelector {

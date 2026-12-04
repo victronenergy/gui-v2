@@ -52,6 +52,8 @@ ModalDialog {
 	contentItem: ModalDialog.FocusableContentItem {
 		id: dialogContent
 
+		dialog: root
+
 		function valueModified() {
 			root.value = decimalConverter.intToDecimal(spinBox.value)
 		}
