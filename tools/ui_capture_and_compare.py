@@ -54,6 +54,14 @@ The above command triggers a sequence as follows:
    c) Launches the UI Compare binary that was built
 
 If step 1) or 2) fails, step 3) is still run to restore the original repo state.
+
+The script exits with the exit code of UI Compare. In headless mode (--headless), UI Compare exits
+with 1 if any image differed or was missing from either image set, and with 2 if it could not
+compare them at all, so this script does the same.
+
+If venus-gui-v2 reports failed test steps, the script warns and carries on, since the sweep still
+finished. If venus-gui-v2 ends any other way with a non-zero code (e.g. it crashes or is killed),
+the script stops with exit code 2 instead of comparing an incomplete image set.
 '''
 
 import os
@@ -70,6 +78,12 @@ DEFAULT_CANDIDATE_BUILD_DIR = os.path.join(TEMP_DIR, 'build-gui-v2-candidate')
 DEFAULT_UICOMPARE_BUILD_DIR = os.path.join(TEMP_DIR, 'build-gui-v2-uicompare')
 DRY_RUN = False
 
+# venus-gui-v2 exits with this code when a UI test finished with failed steps or QML errors.
+UI_TEST_FAILED_EXIT_CODE = 1
+
+# This script exits with this code when a venus-gui-v2 sweep did not finish.
+SWEEP_DID_NOT_FINISH_EXIT_CODE = 2
+
 # --- Utility functions ---
 
 def run_command(cmd, cwd=None, check=True, env=None):
@@ -85,17 +99,19 @@ def run_command(cmd, cwd=None, check=True, env=None):
 
 
 def start_and_wait(binary, cwd=None, args=None):
-    '''Starts a process and blocks until the process is finished.'''
+    '''Starts a process and blocks until the process is finished. Returns the exit code.'''
     args = args or []
     args.insert(0, binary)
     print(f'\n > {" ".join(args)}')
-    if not DRY_RUN:
-        if not os.path.exists(binary):
-            sys.exit(f'Error: binary not found at {binary}')
-        binary_process = subprocess.Popen(args, cwd=cwd)
-        result = binary_process.wait()
-        if result:
-            print(f'Error: binary {binary} exited with non-zero code: {result}')
+    if DRY_RUN:
+        return 0
+    if not os.path.exists(binary):
+        sys.exit(f'Error: binary not found at {binary}')
+    binary_process = subprocess.Popen(args, cwd=cwd)
+    result = binary_process.wait()
+    if result:
+        print(f'Error: binary {binary} exited with non-zero code: {result}', file=sys.stderr)
+    return result
 
 
 def is_git_tree_dirty():
@@ -193,7 +209,27 @@ def generate_images(build_dir, ui_test, mock_conf=None, offscreen=False):
         cmd.append('--mock')
         cmd.append(f'--mock-conf={mock_conf}')
     env = {**os.environ, 'QT_QPA_PLATFORM': 'offscreen'} if offscreen else None
-    run_command(cmd, cwd=build_dir, env=env)
+
+    result = run_command(cmd, cwd=build_dir, check=False, env=env)
+    if result is None or result.returncode == 0:
+        return
+
+    # Exit code 1 means test steps failed or QML errors occurred, but the sweep still finished, so
+    # its images are worth comparing.
+    if result.returncode == UI_TEST_FAILED_EXIT_CODE:
+        print(f'Warning: {binary} reported test failures (exit code {result.returncode})',
+              file=sys.stderr)
+        return
+
+    # Any other code means the sweep died part way, e.g. a crash or a kill. Stop, because comparing
+    # its truncated image set would report every missing screen as a difference.
+    if result.returncode < 0:
+        reason = f'killed by signal {-result.returncode}'
+    else:
+        reason = f'exit code {result.returncode}'
+    print(f'Error: {binary} did not finish the UI test ({reason}), so its image set is incomplete.',
+          file=sys.stderr)
+    sys.exit(SWEEP_DID_NOT_FINISH_EXIT_CODE)
 
 
 def copy_images_to_uicompare(baseline_dir, candidate_dir, uicompare_dir):
@@ -308,9 +344,13 @@ if __name__ == '__main__':
             uicompare_args.append(f'--output={args.output}')
         if args.error_tolerance is not None:
             uicompare_args.append(f'--error-tolerance={args.error_tolerance}')
-        start_and_wait(uicompare_binary, cwd=args.uicompare_dir, args=uicompare_args)
+        uicompare_result = start_and_wait(uicompare_binary, cwd=args.uicompare_dir, args=uicompare_args)
 
         print('\nDone!')
+
+        # In headless mode, UI Compare exits with a non-zero code if the two image sets are not
+        # equivalent. Pass that on to the caller (e.g. a CI job).
+        sys.exit(uicompare_result)
 
     except subprocess.CalledProcessError as e:
         print(f'\nError: command failed with exit code {e.returncode}', file=sys.stderr)

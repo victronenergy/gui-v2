@@ -192,6 +192,12 @@ void ImageComparator::onDiscoveryComplete(const QStringList &filenames)
 	m_fileCount = filenames.count();
 	emit discoveryComplete(filenames);
 
+	// With no files, no worker will ever report back, so finish now rather than wait forever.
+	if (filenames.isEmpty()) {
+		emit allComparisonsComplete();
+		return;
+	}
+
 	m_comparisonTimer.start();
 	for (const QString &fileName : filenames) {
 		ImageComparisonWorker *worker = new ImageComparisonWorker(this, fileName);
