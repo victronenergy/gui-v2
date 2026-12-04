@@ -10,6 +10,7 @@ ListNavigation {
 	id: root
 
 	property int scheduleNumber
+	readonly property bool scheduleEnabled: itemDay.valid && itemDay.value >= 0
 	readonly property string _scheduleSource: Services.settings.serviceUid + "/Settings/CGwacs/BatteryLife/Schedule/Charge/" + scheduleNumber
 
 	property var _dayModel: [
@@ -108,70 +109,83 @@ ListNavigation {
 			id: scheduledOptionsPage
 
 			GradientListView {
-				model: VisibleItemModel {
-					ListSwitch {
-						id: itemEnabled
-
-						text: CommonWords.enabled
-						checked: itemDay.valid && itemDay.value >= 0
-						checkable: true
-						writeAccessLevel: VenusOS.User_AccessType_User
-						onCheckedChanged: {
-							if (checked ^ itemDay.value >= 0) {
-								itemDay.setValue(toggleDay(itemDay.value))
+				model: ListItemComponentModel {
+					ListItemComponent {
+						ListSwitch {
+							text: CommonWords.enabled
+							checked: root.scheduleEnabled
+							checkable: true
+							writeAccessLevel: VenusOS.User_AccessType_User
+							onCheckedChanged: {
+								if (checked ^ itemDay.value >= 0) {
+									itemDay.setValue(toggleDay(itemDay.value))
+								}
 							}
 						}
 					}
 
-					ListRadioButtonGroup {
-						//% "Day"
-						text: qsTrId("cgwacs_battery_schedule_day")
-						dataItem.uid: root._scheduleSource + "/Day"
-						preferredVisible: itemEnabled.checked
-						//% "Not set"
-						defaultSecondaryText: qsTrId("cgwacs_battery_schedule_day_not_set")
-						optionModel: root._dayModel
+					ListItemComponent {
+						preferredVisible: root.scheduleEnabled
+
+						ListRadioButtonGroup {
+							//% "Day"
+							text: qsTrId("cgwacs_battery_schedule_day")
+							dataItem.uid: root._scheduleSource + "/Day"
+							//% "Not set"
+							defaultSecondaryText: qsTrId("cgwacs_battery_schedule_day_not_set")
+							optionModel: root._dayModel
+						}
 					}
 
-					ListTimeSelector {
-						text: CommonWords.start_time
-						dataItem.uid: root._scheduleSource + "/Start"
-						preferredVisible: itemEnabled.checked
+					ListItemComponent {
+						preferredVisible: root.scheduleEnabled
+
+						ListTimeSelector {
+							text: CommonWords.start_time
+							dataItem.uid: root._scheduleSource + "/Start"
+						}
 					}
 
-					ListTimeSelector {
-						//% "Duration"
-						text: qsTrId("cgwacs_battery_schedule_duration")
-						secondaryText: dataItem.value > 0 ? Utils.secondsToString(dataItem.value) : "--"
-						dataItem.uid: root._scheduleSource + "/Duration"
-						preferredVisible: itemEnabled.checked
-						maximumHour: 9999
+					ListItemComponent {
+						preferredVisible: root.scheduleEnabled
+
+						ListTimeSelector {
+							//% "Duration"
+							text: qsTrId("cgwacs_battery_schedule_duration")
+							secondaryText: dataItem.value > 0 ? Utils.secondsToString(dataItem.value) : "--"
+							dataItem.uid: root._scheduleSource + "/Duration"
+							maximumHour: 9999
+						}
 					}
 
-					ListSpinBox {
-						id: socLimitSpinBox
+					ListItemComponent {
+						preferredVisible: root.scheduleEnabled
 
-						//% "SOC limit"
-						text: qsTrId("cgwacs_battery_schedule_soc_limit")
-						preferredVisible: itemEnabled.checked
-						dataItem.uid: root._scheduleSource + "/Soc"
-						suffix: "%"
-						from: 5
-						to: 100
-						stepSize: 5
+						ListSpinBox {
+							//% "SOC limit"
+							text: qsTrId("cgwacs_battery_schedule_soc_limit")
+							dataItem.uid: root._scheduleSource + "/Soc"
+							suffix: "%"
+							from: 5
+							to: 100
+							stepSize: 5
+						}
 					}
 
-					ListRadioButtonGroup {
-						//% "Self-consumption above limit"
-						text: qsTrId("cgwacs_battery_schedule_self_consumption_above_limit")
-						dataItem.uid: root._scheduleSource + "/AllowDischarge"
-						preferredVisible: itemEnabled.checked && socLimit.value < 100
-						optionModel: [
-							//% "PV"
-							{ display: qsTrId("cgwacs_battery_schedule_pv"), value: 0 },
-							//% "PV & Battery"
-							{ display: qsTrId("cgwacs_battery_schedule_pv_and_battery"), value: 1 }
-						]
+					ListItemComponent {
+						preferredVisible: root.scheduleEnabled && socLimit.value < 100
+
+						ListRadioButtonGroup {
+							//% "Self-consumption above limit"
+							text: qsTrId("cgwacs_battery_schedule_self_consumption_above_limit")
+							dataItem.uid: root._scheduleSource + "/AllowDischarge"
+							optionModel: [
+								//% "PV"
+								{ display: qsTrId("cgwacs_battery_schedule_pv"), value: 0 },
+								//% "PV & Battery"
+								{ display: qsTrId("cgwacs_battery_schedule_pv_and_battery"), value: 1 }
+							]
+						}
 					}
 				}
 			}

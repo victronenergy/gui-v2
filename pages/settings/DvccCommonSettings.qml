@@ -7,9 +7,6 @@ import QtQuick
 import Victron.VenusOS
 
 SettingsColumn {
-	readonly property bool dvccActive: dvccSwitch.checked
-	readonly property bool userHasWriteAccess: dvccSwitch.userHasWriteAccess
-
 	ListSwitchForced {
 		id: dvccSwitch
 

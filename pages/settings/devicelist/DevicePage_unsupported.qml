@@ -12,11 +12,13 @@ import Victron.VenusOS
 DevicePage {
 	id: root
 
-	settingsModel: VisibleItemModel {
-		ListText {
-			//% "Unsupported device found"
-			text: qsTrId("devicelist_unsupporteddevices_found")
-			dataItem.uid: root.serviceUid + "/Reason"
+	settingsModel: ListItemComponentModel {
+		ListItemComponent {
+			ListText {
+				//% "Unsupported device found"
+				text: qsTrId("devicelist_unsupporteddevices_found")
+				dataItem.uid: root.serviceUid + "/Reason"
+			}
 		}
 	}
 }

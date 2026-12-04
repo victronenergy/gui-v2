@@ -9,218 +9,290 @@ import Victron.VenusOS
 Page {
 	id: root
 
+	function resetAcInputCurrents() {
+		acInput1MinCurrent.setValue(0)
+		acInput1MaxCurrent.setValue(0)
+		acInput2MinCurrent.setValue(0)
+		acInput2MaxCurrent.setValue(0)
+	}
+
+	VeQuickItem {
+		id: acInput1MinCurrent
+		uid: Services.settings.serviceUid + "/Settings/Gui/Gauges/Ac/In/0/Current/Min"
+	}
+	VeQuickItem {
+		id: acInput1MaxCurrent
+		uid: Services.settings.serviceUid + "/Settings/Gui/Gauges/Ac/In/0/Current/Max"
+	}
+	VeQuickItem {
+		id: acInput2MinCurrent
+		uid: Services.settings.serviceUid + "/Settings/Gui/Gauges/Ac/In/1/Current/Min"
+	}
+	VeQuickItem {
+		id: acInput2MaxCurrent
+		uid: Services.settings.serviceUid + "/Settings/Gui/Gauges/Ac/In/1/Current/Max"
+	}
+
 	GradientListView {
-		model: VisibleItemModel {
-			ListSwitch {
-				//: Whether to adjust the min/max values in the range dynamically, based on the lowest and highest values observed on the system.
-				//% "Auto-ranging"
-				text: qsTrId("settings_minmax_autorange")
-				dataItem.uid: Services.settings.serviceUid + "/Settings/Gui/Gauges/AutoMax"
-				writeAccessLevel: VenusOS.User_AccessType_User
-				//% "Adjust the minima and maxima of gauges and graphs automatically, based on past values."
-				caption: qsTrId("settings_minmax_autorange_adjust_desc")
+		model: ListItemComponentModel {
+			ListItemComponent {
+				ListSwitch {
+					//: Whether to adjust the min/max values in the range dynamically, based on the lowest and highest values observed on the system.
+					//% "Auto-ranging"
+					text: qsTrId("settings_minmax_autorange")
+					dataItem.uid: Services.settings.serviceUid + "/Settings/Gui/Gauges/AutoMax"
+					writeAccessLevel: VenusOS.User_AccessType_User
+					//% "Adjust the minima and maxima of gauges and graphs automatically, based on past values."
+					caption: qsTrId("settings_minmax_autorange_adjust_desc")
+				}
 			}
 
-			ListButton {
-				//% "Reset all range values to zero"
-				text: qsTrId("settings_minmax_reset")
-				secondaryText: CommonWords.reset
-				writeAccessLevel: VenusOS.User_AccessType_User
-				onClicked: Global.dialogLayer.open(confirmResetDialog)
+			ListItemComponent {
+				ListButton {
+					//% "Reset all range values to zero"
+					text: qsTrId("settings_minmax_reset")
+					secondaryText: CommonWords.reset
+					writeAccessLevel: VenusOS.User_AccessType_User
+					onClicked: Global.dialogLayer.open(confirmResetDialog)
 
-				Component {
-					id: confirmResetDialog
+					Component {
+						id: confirmResetDialog
 
-					ModalWarningDialog {
-						dialogDoneOptions: VenusOS.ModalDialog_DoneOptions_OkAndCancel
-						//% "Reset range values"
-						title: qsTrId("settings_minmax_reset_range_values")
-						//% "Are you sure that you want to reset all the values to zero?"
-						description: qsTrId("settings_minmax_reset_are_you_sure")
+						ModalWarningDialog {
+							dialogDoneOptions: VenusOS.ModalDialog_DoneOptions_OkAndCancel
+							//% "Reset range values"
+							title: qsTrId("settings_minmax_reset_range_values")
+							//% "Are you sure that you want to reset all the values to zero?"
+							description: qsTrId("settings_minmax_reset_are_you_sure")
 
-						onAccepted: {
-							for (let i = 0; i < acInputsRepeater.count; ++i) {
-								acInputsRepeater.itemAt(i).reset()
+							onAccepted: {
+								root.resetAcInputCurrents()
+								dcInMaxPower.dataItem.setValue(0)
+								acIn1MaxOutCurrent.dataItem.setValue(0)
+								acIn2MaxOutCurrent.dataItem.setValue(0)
+								noAcInMaxOutCurrent.dataItem.setValue(0)
+								dcOutMaxPower.dataItem.setValue(0)
+								pvMaxPower.dataItem.setValue(0)
+								motorDriveMaxPower.dataItem.setValue(0)
+								maxSpeed.dataItem.setValue(0)
+								motorDriveMaxRpm.dataItem.setValue(0)
 							}
-							dcInMaxPower.dataItem.setValue(0)
-							acIn1MaxOutCurrent.dataItem.setValue(0)
-							acIn2MaxOutCurrent.dataItem.setValue(0)
-							noAcInMaxOutCurrent.dataItem.setValue(0)
-							dcOutMaxPower.dataItem.setValue(0)
-							pvMaxPower.dataItem.setValue(0)
-							motorDriveMaxPower.dataItem.setValue(0)
-							maxSpeed.dataItem.setValue(0)
-							motorDriveMaxRpm.dataItem.setValue(0)
 						}
 					}
 				}
 			}
 
-			SettingsColumn {
-				width: parent ? parent.width : 0
+			ListItemComponent {
+				SettingsColumn {
+					width: parent ? parent.width : 0
 
-				Repeater {
-					id: acInputsRepeater
+					Repeater {
+						model: 2
+						delegate: SettingsColumn {
+							required property int index
 
-					model: 2
-					delegate: SettingsColumn {
-						required property int index
-						function reset() {
-							acInputMinCurrent.dataItem.setValue(0)
-							acInputMaxCurrent.dataItem.setValue(0)
-						}
+							width: parent ? parent.width : 0
 
-						width: parent ? parent.width : 0
-
-						SettingsListHeader {
-							text: {
-								const inputInfo = Services.acInputs["input" + (index + 1) + "Info"]
-								if (inputInfo.source === VenusOS.AcInputs_InputSource_NotAvailable) {
-									//: %1 = 'AC input 1' or 'AC input 2'
-									//% "%1 (not available)"
-									return qsTrId("settings_minmax_ac_in_not_available").arg(CommonWords.acInputFromIndex(index))
+							SettingsListHeader {
+								text: {
+									const inputInfo = index === 0 ? Services.acInputs.input1Info : Services.acInputs.input2Info
+									if (inputInfo.source === VenusOS.AcInputs_InputSource_NotAvailable) {
+										//: %1 = 'AC input 1' or 'AC input 2'
+										//% "%1 (not available)"
+										return qsTrId("settings_minmax_ac_in_not_available").arg(CommonWords.acInputFromIndex(index))
+									}
+									//: %1 = 'AC input 1' or 'AC input 2', %2 = name of connected input (e.g. Grid, Shore)
+									//% "%1 (%2)"
+									return qsTrId("settings_minmax_ac_in_header_with_source")
+											.arg(CommonWords.acInputFromIndex(index))
+											.arg(Services.acInputs.sourceToText(inputInfo.source))
 								}
-								//: %1 = 'AC input 1' or 'AC input 2', %2 = name of connected input (e.g. Grid, Shore)
-								//% "%1 (%2)"
-								return qsTrId("settings_minmax_ac_in_header_with_source")
-										.arg(CommonWords.acInputFromIndex(index))
-										.arg(Services.acInputs.sourceToText(inputInfo.source))
 							}
-						}
 
-						ListQuantityField {
-							id: acInputMinCurrent
-							text: CommonWords.minimum_current
-							dataItem.uid: Services.settings.serviceUid + "/Settings/Gui/Gauges/Ac/In/%1/Current/Min".arg(index)
-							writeAccessLevel: VenusOS.User_AccessType_User
-							unit: VenusOS.Units_Amp
-						}
-						ListQuantityField {
-							id: acInputMaxCurrent
-							text: CommonWords.maximum_current
-							dataItem.uid: Services.settings.serviceUid + "/Settings/Gui/Gauges/Ac/In/%1/Current/Max".arg(index)
-							writeAccessLevel: VenusOS.User_AccessType_User
-							unit: VenusOS.Units_Amp
+							ListQuantityField {
+								text: CommonWords.minimum_current
+								dataItem: index === 0 ? acInput1MinCurrent : acInput2MinCurrent
+								writeAccessLevel: VenusOS.User_AccessType_User
+								unit: VenusOS.Units_Amp
+							}
+							ListQuantityField {
+								text: CommonWords.maximum_current
+								dataItem: index === 0 ? acInput1MaxCurrent : acInput2MaxCurrent
+								writeAccessLevel: VenusOS.User_AccessType_User
+								unit: VenusOS.Units_Amp
+							}
 						}
 					}
 				}
 			}
 
-			SettingsListHeader {
-				//% "DC input"
-				text: qsTrId("settings_minmax_dc_input")
+			ListItemComponent {
+				SettingsListHeader {
+					//% "DC input"
+					text: qsTrId("settings_minmax_dc_input")
+				}
 			}
 
-			ListQuantityField {
+			ListItemComponent {
 				id: dcInMaxPower
-				text: CommonWords.maximum_power
-				dataItem.uid: Services.settings.serviceUid + "/Settings/Gui/Gauges/Dc/Input/Power/Max"
-				writeAccessLevel: VenusOS.User_AccessType_User
-				unit: VenusOS.Units_Watt
+				dataItem: VeQuickItem { uid: Services.settings.serviceUid + "/Settings/Gui/Gauges/Dc/Input/Power/Max" }
+
+				ListQuantityField {
+					text: CommonWords.maximum_power
+					writeAccessLevel: VenusOS.User_AccessType_User
+					unit: VenusOS.Units_Watt
+					dataItem: listItemComponent.dataItem
+				}
 			}
 
-			SettingsListHeader {
-				//% "AC output"
-				text: qsTrId("settings_minmax_acout_max_power")
+			ListItemComponent {
+				SettingsListHeader {
+					//% "AC output"
+					text: qsTrId("settings_minmax_acout_max_power")
+				}
 			}
 
-			ListQuantityField {
+			ListItemComponent {
 				id: acIn1MaxOutCurrent
-				//% "Maximum current: AC in 1 connected"
-				text: qsTrId("settings_minmax_acout_max_acin1")
-				dataItem.uid: Services.settings.serviceUid + "/Settings/Gui/Gauges/Ac/AcIn1/Consumption/Current/Max"
-				writeAccessLevel: VenusOS.User_AccessType_User
-				unit: VenusOS.Units_Amp
+				dataItem: VeQuickItem { uid: Services.settings.serviceUid + "/Settings/Gui/Gauges/Ac/AcIn1/Consumption/Current/Max" }
+
+				ListQuantityField {
+					//% "Maximum current: AC in 1 connected"
+					text: qsTrId("settings_minmax_acout_max_acin1")
+					writeAccessLevel: VenusOS.User_AccessType_User
+					unit: VenusOS.Units_Amp
+					dataItem: listItemComponent.dataItem
+				}
 			}
 
-			ListQuantityField {
+			ListItemComponent {
 				id: acIn2MaxOutCurrent
-				//% "Maximum current: AC in 2 connected"
-				text: qsTrId("settings_minmax_acout_max_acin2")
-				dataItem.uid: Services.settings.serviceUid + "/Settings/Gui/Gauges/Ac/AcIn2/Consumption/Current/Max"
-				writeAccessLevel: VenusOS.User_AccessType_User
-				unit: VenusOS.Units_Amp
+				dataItem: VeQuickItem { uid: Services.settings.serviceUid + "/Settings/Gui/Gauges/Ac/AcIn2/Consumption/Current/Max" }
+
+				ListQuantityField {
+					//% "Maximum current: AC in 2 connected"
+					text: qsTrId("settings_minmax_acout_max_acin2")
+					writeAccessLevel: VenusOS.User_AccessType_User
+					unit: VenusOS.Units_Amp
+					dataItem: listItemComponent.dataItem
+				}
 			}
 
-			ListQuantityField {
+			ListItemComponent {
 				id: noAcInMaxOutCurrent
-				//% "Maximum current: no AC inputs"
-				text: qsTrId("settings_minmax_acout_max")
-				dataItem.uid: Services.settings.serviceUid + "/Settings/Gui/Gauges/Ac/NoAcIn/Consumption/Current/Max"
-				writeAccessLevel: VenusOS.User_AccessType_User
-				unit: VenusOS.Units_Amp
+				dataItem: VeQuickItem { uid: Services.settings.serviceUid + "/Settings/Gui/Gauges/Ac/NoAcIn/Consumption/Current/Max" }
+
+				ListQuantityField {
+					//% "Maximum current: no AC inputs"
+					text: qsTrId("settings_minmax_acout_max")
+					writeAccessLevel: VenusOS.User_AccessType_User
+					unit: VenusOS.Units_Amp
+					dataItem: listItemComponent.dataItem
+				}
 			}
 
-			SettingsListHeader {
-				//% "DC output"
-				text: qsTrId("settings_minmax_dc_out")
+			ListItemComponent {
+				SettingsListHeader {
+					//% "DC output"
+					text: qsTrId("settings_minmax_dc_out")
+				}
 			}
 
-			ListQuantityField {
+			ListItemComponent {
 				id: dcOutMaxPower
-				text: CommonWords.maximum_power
-				dataItem.uid: Services.settings.serviceUid + "/Settings/Gui/Gauges/Dc/System/Power/Max"
-				writeAccessLevel: VenusOS.User_AccessType_User
-				unit: VenusOS.Units_Watt
+				dataItem: VeQuickItem { uid: Services.settings.serviceUid + "/Settings/Gui/Gauges/Dc/System/Power/Max" }
+
+				ListQuantityField {
+					text: CommonWords.maximum_power
+					writeAccessLevel: VenusOS.User_AccessType_User
+					unit: VenusOS.Units_Watt
+					dataItem: listItemComponent.dataItem
+				}
 			}
 
-			SettingsListHeader {
-				text: CommonWords.solar
+			ListItemComponent {
+				SettingsListHeader {
+					text: CommonWords.solar
+				}
 			}
 
-			ListQuantityField {
+			ListItemComponent {
 				id: pvMaxPower
-				text: CommonWords.maximum_power
-				dataItem.uid: Services.settings.serviceUid + "/Settings/Gui/Gauges/Pv/Power/Max"
-				writeAccessLevel: VenusOS.User_AccessType_User
-				unit: VenusOS.Units_Watt
+				dataItem: VeQuickItem { uid: Services.settings.serviceUid + "/Settings/Gui/Gauges/Pv/Power/Max" }
+
+				ListQuantityField {
+					text: CommonWords.maximum_power
+					writeAccessLevel: VenusOS.User_AccessType_User
+					unit: VenusOS.Units_Watt
+					dataItem: listItemComponent.dataItem
+				}
 			}
 
-			SettingsListHeader {
-				//% "Boat page"
-				text: qsTrId("settings_minmax_boat_page")
+			ListItemComponent {
+				SettingsListHeader {
+					//% "Boat page"
+					text: qsTrId("settings_minmax_boat_page")
+				}
 			}
 
-			ListRadioButtonGroup {
-				//% "Gauge display"
-				text: qsTrId("settings_minmax_gauge_display")
-				dataItem.uid: Services.settings.serviceUid + "/Settings/Gui/ElectricPropulsionUI/CenterGauge/Type" // TBC
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: Services.settings.serviceUid + "/Settings/Gui/ElectricPropulsionUI/CenterGauge/Type" } // TBC
 				preferredVisible: dataItem.valid
-				writeAccessLevel: VenusOS.User_AccessType_User
-				optionModel: [
-					//% "Speed"
-					{ display: qsTrId("settings_minmax_speed"), value: 0 },
-					{ display: CommonWords.time_to_go, value: 1 }
-				]
+
+				ListRadioButtonGroup {
+					//% "Gauge display"
+					text: qsTrId("settings_minmax_gauge_display")
+					writeAccessLevel: VenusOS.User_AccessType_User
+					dataItem: listItemComponent.dataItem
+					optionModel: [
+						//% "Speed"
+						{ display: qsTrId("settings_minmax_speed"), value: 0 },
+						{ display: CommonWords.time_to_go, value: 1 }
+					]
+				}
 			}
 
-			ListQuantityField {
+			ListItemComponent {
 				id: motorDriveMaxPower
-				text: CommonWords.maximum_power
-				dataItem.uid: Services.settings.serviceUid + "/Settings/Gui/Gauges/MotorDrive/Power/Max"
-				writeAccessLevel: VenusOS.User_AccessType_User
-				unit: VenusOS.Units_Watt
+				dataItem: VeQuickItem { uid: Services.settings.serviceUid + "/Settings/Gui/Gauges/MotorDrive/Power/Max" }
+
+				ListQuantityField {
+					text: CommonWords.maximum_power
+					writeAccessLevel: VenusOS.User_AccessType_User
+					unit: VenusOS.Units_Watt
+					dataItem: listItemComponent.dataItem
+				}
 			}
 
-			ListQuantityField {
+			ListItemComponent {
 				id: maxSpeed
-				//% "Max speed"
-				text: qsTrId("settings_minmax_max_speed")
-				dataItem.uid: Services.settings.serviceUid + "/Settings/Gui/Gauges/Speed/Max"
-				dataItem.sourceUnit: Units.unitToVeUnit(VenusOS.Units_Speed_MetresPerSecond)
-				dataItem.displayUnit: Units.unitToVeUnit(Services.settings.speedUnit)
-				writeAccessLevel: VenusOS.User_AccessType_User
-				unit: Services.settings.speedUnit
-				decimals: 0
+				dataItem: VeQuickItem {
+					uid: Services.settings.serviceUid + "/Settings/Gui/Gauges/Speed/Max"
+					sourceUnit: Units.unitToVeUnit(VenusOS.Units_Speed_MetresPerSecond)
+					displayUnit: Units.unitToVeUnit(Services.settings.speedUnit)
+				}
+
+				ListQuantityField {
+					//% "Max speed"
+					text: qsTrId("settings_minmax_max_speed")
+					writeAccessLevel: VenusOS.User_AccessType_User
+					unit: Services.settings.speedUnit
+					decimals: 0
+					dataItem: listItemComponent.dataItem
+				}
 			}
 
-			ListQuantityField {
+			ListItemComponent {
 				id: motorDriveMaxRpm
-				//% "Max RPM"
-				text: qsTrId("settings_minmax_max_rpm")
-				unit: VenusOS.Units_RevolutionsPerMinute
-				dataItem.uid: Services.settings.serviceUid + "/Settings/Gui/Gauges/MotorDrive/RPM/Max"
-				writeAccessLevel: VenusOS.User_AccessType_User
+				dataItem: VeQuickItem { uid: Services.settings.serviceUid + "/Settings/Gui/Gauges/MotorDrive/RPM/Max" }
+
+				ListQuantityField {
+					//% "Max RPM"
+					text: qsTrId("settings_minmax_max_rpm")
+					unit: VenusOS.Units_RevolutionsPerMinute
+					writeAccessLevel: VenusOS.User_AccessType_User
+					dataItem: listItemComponent.dataItem
+				}
 			}
 		}
 	}

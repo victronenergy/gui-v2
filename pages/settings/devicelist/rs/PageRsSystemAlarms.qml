@@ -17,51 +17,80 @@ Page {
 		uid: root.bindPrefix + "/Ac/NumberOfPhases"
 	}
 
-	VisibleItemModel {
+	VeBusAlarmQuantityObjectModel {
+		id: phaseRotationAlarmModel
+
+		bindPrefix: root.bindPrefix
+		alarmSuffix: "/PhaseRotation"
+		multiPhase: false
+		errorItem: true
+	}
+
+	VeBusAlarmQuantityObjectModel {
+		id: temperatureAlarmModel
+
+		bindPrefix: root.bindPrefix
+		numOfPhases: root.numberOfPhases
+		alarmSuffix: "/HighTemperature"
+		multiPhase: false
+	}
+
+	VeBusAlarmQuantityObjectModel {
+		id: overloadAlarmModel
+
+		bindPrefix: root.bindPrefix
+		alarmSuffix: "/Overload"
+		multiPhase: false
+	}
+
+	ListItemComponentModel {
 		id: validAlarmsModel
 
-		VeBusAlarm {
-			id: phaseRotationAlarm
+		ListItemComponent {
+			preferredVisible: phaseRotationAlarmModel.count > 0
 
-			//% "Phase rotation"
-			text: qsTrId("rssystemalarms_phase_rotation")
-			bindPrefix: root.bindPrefix
-			alarmSuffix: "/PhaseRotation"
-			errorItem: true
-			multiPhase: false
+			ListQuantityGroup {
+				//% "Phase rotation"
+				text: qsTrId("rssystemalarms_phase_rotation")
+				model: phaseRotationAlarmModel
+			}
 		}
 
-		VeBusAlarm {
-			id: temperatureAlarm
+		ListItemComponent {
+			preferredVisible: temperatureAlarmModel.count > 0
 
-			text: CommonWords.temperature
-			bindPrefix: root.bindPrefix
-			numOfPhases: root.numberOfPhases
-			alarmSuffix: "/HighTemperature"
-			multiPhase: false
+			ListQuantityGroup {
+				text: CommonWords.temperature
+				model: temperatureAlarmModel
+			}
 		}
 
-		VeBusAlarm {
-			id: overloadAlarm
+		ListItemComponent {
+			preferredVisible: overloadAlarmModel.count > 0
 
-			//% "Overload"
-			text: qsTrId("rssystemalarms_overload")
-			bindPrefix: root.bindPrefix
-			alarmSuffix: "/Overload"
-			multiPhase: false
+			ListQuantityGroup {
+				//% "Overload"
+				text: qsTrId("rssystemalarms_overload")
+				model: overloadAlarmModel
+			}
 		}
 	}
 
-	VisibleItemModel {
+	ListItemComponentModel {
 		id: noAlarmsModel
 
-		PrimaryListLabel {
-			//% "No system alarms"
-			text: qsTrId("rs_no_system_alarms")
+		ListItemComponent {
+			PrimaryListLabel {
+				//% "No system alarms"
+				text: qsTrId("rs_no_system_alarms")
+			}
 		}
 	}
 
 	GradientListView {
-		model: phaseRotationAlarm.preferredVisible || temperatureAlarm.preferredVisible || overloadAlarm.preferredVisible ? validAlarmsModel : noAlarmsModel
+		model: phaseRotationAlarmModel.count > 0
+			   || temperatureAlarmModel.count > 0
+			   || overloadAlarmModel.count > 0
+					? validAlarmsModel : noAlarmsModel
 	}
 }

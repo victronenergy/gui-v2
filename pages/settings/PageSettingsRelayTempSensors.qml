@@ -93,42 +93,52 @@ Page {
 					}
 
 					GradientListView {
-						model: relay0FunctionItem.value === VenusOS.SwitchableOutput_Function_Temperature || relay1FunctionItem.value === VenusOS.SwitchableOutput_Function_Temperature
+						model: relay0FunctionItem.value === VenusOS.SwitchableOutput_Function_Temperature
+								|| relay1FunctionItem.value === VenusOS.SwitchableOutput_Function_Temperature
 							   ? tempRelayModel
 							   : disabledModel
 
-						VisibleItemModel {
+						ListItemComponentModel {
 							id: tempRelayModel
 
-							ListSwitch {
+							ListItemComponent {
 								id: functionEnabledSwitch
+								dataItem: VeQuickItem { uid: relayDelegate.tempRelayPrefix + "/Enabled" }
 
-								//% "Relay activation on temperature"
-								text: qsTrId("settings_relay_activate_on_temp")
-								dataItem.uid: relayDelegate.tempRelayPrefix + "/Enabled"
+								ListSwitch {
+									//% "Relay activation on temperature"
+									text: qsTrId("settings_relay_activate_on_temp")
+									dataItem: listItemComponent.dataItem
+								}
 							}
 
-							TemperatureRelaySettings {
-								relayNumber: 0
-								sensorId: relayDelegate.sensorId
-								relayActivateOnTemperature: functionEnabledSwitch.checked
-								hasInvalidRelayTempConfig: _hasInvalidRelayTempConfig(relayValue)
+							ListItemComponent {
+								TemperatureRelaySettings {
+									relayNumber: 0
+									sensorId: relayDelegate.sensorId
+									relayActivateOnTemperature: functionEnabledSwitch.dataItem.value === 1
+									hasInvalidRelayTempConfig: _hasInvalidRelayTempConfig(relayValue)
+								}
 							}
 
-							TemperatureRelaySettings {
-								relayNumber: 1
-								sensorId: relayDelegate.sensorId
-								relayActivateOnTemperature: functionEnabledSwitch.checked
-								hasInvalidRelayTempConfig: _hasInvalidRelayTempConfig(relayValue)
+							ListItemComponent {
+								TemperatureRelaySettings {
+									relayNumber: 1
+									sensorId: relayDelegate.sensorId
+									relayActivateOnTemperature: functionEnabledSwitch.dataItem.value === 1
+									hasInvalidRelayTempConfig: _hasInvalidRelayTempConfig(relayValue)
+								}
 							}
 						}
 
-						VisibleItemModel {
+						ListItemComponentModel {
 							id: disabledModel
 
-							PrimaryListLabel {
-								//% "No relay is configured to be activated by temperature. Go to the relay settings page located in the main settings menu and set the relay function to \"Temperature\"."
-								text: qsTrId("settings_relay_no_temperature_relay")
+							ListItemComponent {
+								PrimaryListLabel {
+									//% "No relay is configured to be activated by temperature. Go to the relay settings page located in the main settings menu and set the relay function to \"Temperature\"."
+									text: qsTrId("settings_relay_no_temperature_relay")
+								}
 							}
 						}
 					}

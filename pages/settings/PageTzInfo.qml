@@ -81,135 +81,148 @@ Page {
 	}
 
 	GradientListView {
-		model: VisibleItemModel {
-			SettingsListHeader {
-				//: Local date and time settings
-				//% "Local"
-				text: qsTrId("settings_tz_local")
+		model: ListItemComponentModel {
+			ListItemComponent {
+				SettingsListHeader {
+					//: Local date and time settings
+					//% "Local"
+					text: qsTrId("settings_tz_local")
+				}
 			}
 
 			// Qt for WebAssembly doesn't support timezones, so we can't display the device-local
 			// date/time there, as we don't know what they are.
-			ListButton {
-				text: CommonWords.locale_date
-				secondaryText: ClockTime.currentDate
+			ListItemComponent {
 				preferredVisible: Qt.platform.os != "wasm"
-				writeAccessLevel: VenusOS.User_AccessType_User
-				readOnly: !Services.settings.time.valid
-				onClicked: root._openDateSelector()
-			}
-			ListButton {
-				text: CommonWords.locale_time
-				secondaryText: ClockTime.currentTime
-				preferredVisible: Qt.platform.os != "wasm"
-				writeAccessLevel: VenusOS.User_AccessType_User
-				readOnly: !Services.settings.time.valid
-				onClicked: root._openTimeSelector()
-			}
 
-			ListNavigation {
-				//% "Time zone"
-				text: qsTrId("settings_tz_time_zone")
-				secondaryText: root._findTimeZoneName(tzData.region, tzData.city)
-				writeAccessLevel: VenusOS.User_AccessType_User
-
-				onClicked: Global.pageManager.pushPage(pageTzMenuComponent, { title: text })
-
-				VeQuickItem {
-					id: tzData
-
-					property string city
-					property string region
-
-					function saveTimeZone(region, city) {
-						tzData.city = city
-						tzData.region = region
-						setValue(region + "/" + city)
-					}
-
-					uid: Services.settings.serviceUid + "/Settings/System/TimeZone"
-					onValueChanged: {
-						if (value !== undefined) {
-							const slash = value.indexOf('/')
-							if (slash >= 0) {
-								region = value.substring(0, slash)
-								city = value.substring(slash + 1)
-							}
-						}
-					}
+				ListButton {
+					text: CommonWords.locale_date
+					secondaryText: ClockTime.currentDate
+					writeAccessLevel: VenusOS.User_AccessType_User
+					readOnly: !Services.settings.time.valid
+					onClicked: root._openDateSelector()
 				}
+			}
+			ListItemComponent {
+				preferredVisible: Qt.platform.os != "wasm"
 
-				Component {
-					id: pageTzMenuComponent
-
-					Page {
-						GradientListView {
-							id: tzListView
-
-							header: SettingsColumn {
-								width: parent.width
-
-								ListSwitch {
-									text: CommonWords.locale_utc
-									writeAccessLevel: VenusOS.User_AccessType_User
-									checked: tzData.city === text
-									onClicked: {
-										if (!checked) {
-											tzData.saveTimeZone("", text)
-											popTimer.start()
-										}
-									}
-
-								}
-								Timer {
-									id: popTimer
-
-									interval: Theme.animation_settings_radioButtonPage_autoClose_duration
-									onTriggered: if (!!Global.pageManager) Global.pageManager.popPage(root)
-								}
-							}
-
-							model: root._timeZoneModels
-
-							delegate: ListRadioButtonGroup {
-								text: modelData.name
-								optionModel: modelData
-								secondaryText: ""
-								writeAccessLevel: VenusOS.User_AccessType_User
-								updateDataOnClick: false
-								popDestination: root
-								currentIndex: {
-									if (tzData.region === modelData.region) {
-										for (let i = 0; i < modelData.count; ++i) {
-											if (modelData.get(i).city === tzData.city) {
-												return i
-											}
-										}
-									}
-									return -1
-								}
-
-								onOptionClicked: function(index) {
-									tzData.saveTimeZone(modelData.region, modelData.get(index).city)
-								}
-							}
-						}
-					}
+				ListButton {
+					text: CommonWords.locale_time
+					secondaryText: ClockTime.currentTime
+					writeAccessLevel: VenusOS.User_AccessType_User
+					readOnly: !Services.settings.time.valid
+					onClicked: root._openTimeSelector()
 				}
 			}
 
-			SettingsListHeader {
-				text: CommonWords.locale_utc
+			ListItemComponent {
+				ListNavigation {
+					//% "Time zone"
+					text: qsTrId("settings_tz_time_zone")
+					secondaryText: root._findTimeZoneName(tzData.region, tzData.city)
+					writeAccessLevel: VenusOS.User_AccessType_User
+					onClicked: Global.pageManager.pushPage(pageTzMenuComponent, { title: text })
+				}
 			}
 
-			ListText {
-				text: CommonWords.locale_date
-				secondaryText: ClockTime.currentDateToUtc
+			ListItemComponent {
+				SettingsListHeader {
+					text: CommonWords.locale_utc
+				}
 			}
 
-			ListText {
-				text: CommonWords.locale_time
-				secondaryText: ClockTime.currentTimeToUtc
+			ListItemComponent {
+				ListText {
+					text: CommonWords.locale_date
+					secondaryText: ClockTime.currentDateToUtc
+				}
+			}
+
+			ListItemComponent {
+				ListText {
+					text: CommonWords.locale_time
+					secondaryText: ClockTime.currentTimeToUtc
+				}
+			}
+		}
+	}
+
+	VeQuickItem {
+		id: tzData
+
+		property string city
+		property string region
+
+		function saveTimeZone(region, city) {
+			tzData.city = city
+			tzData.region = region
+			setValue(region + "/" + city)
+		}
+
+		uid: Services.settings.serviceUid + "/Settings/System/TimeZone"
+		onValueChanged: {
+			if (value !== undefined) {
+				const slash = value.indexOf('/')
+				if (slash >= 0) {
+					region = value.substring(0, slash)
+					city = value.substring(slash + 1)
+				}
+			}
+		}
+	}
+
+	Component {
+		id: pageTzMenuComponent
+
+		Page {
+			GradientListView {
+				header: SettingsColumn {
+					width: parent.width
+
+					ListSwitch {
+						text: CommonWords.locale_utc
+						writeAccessLevel: VenusOS.User_AccessType_User
+						checked: tzData.city === text
+						onClicked: {
+							if (!checked) {
+								tzData.saveTimeZone("", text)
+								popTimer.start()
+							}
+						}
+
+					}
+					Timer {
+						id: popTimer
+
+						interval: Theme.animation_settings_radioButtonPage_autoClose_duration
+						onTriggered: if (!!Global.pageManager) Global.pageManager.popPage(root)
+					}
+				}
+
+				model: root._timeZoneModels
+
+				delegate: ListRadioButtonGroup {
+					text: modelData.name
+					optionModel: modelData
+					secondaryText: ""
+					writeAccessLevel: VenusOS.User_AccessType_User
+					updateDataOnClick: false
+					popDestination: root
+					currentIndex: {
+						if (tzData.region === modelData.region) {
+							for (let i = 0; i < modelData.count; ++i) {
+								if (modelData.get(i).city === tzData.city) {
+									return i
+								}
+							}
+						}
+						return -1
+					}
+
+					onOptionClicked: function(index) {
+						tzData.saveTimeZone(modelData.region, modelData.get(index).city)
+					}
+				}
 			}
 		}
 	}

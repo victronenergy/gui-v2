@@ -81,42 +81,53 @@ ListNavigation {
 
 		Page {
 			GradientListView {
-				model: VisibleItemModel {
+				model: ListItemComponentModel {
+					ListItemComponent {
+						ListSwitch {
+							text: CommonWords.local
+							//% "GX screen and local LAN"
+							caption: qsTrId("iochannel_showui_custom_local_caption")
+							checked: showUiControl.value & VenusOS.IOChannel_ShowUI_Always
+									|| showUiControl.value & VenusOS.IOChannel_ShowUI_Local
+							writeAccessLevel: root.writeAccessLevel
+							onClicked: showUiControl.setValue(calculatedShowUiControlValue(VenusOS.IOChannel_ShowUI_Local, checked))
+						}
+					}
 
-					ListSwitch {
-						text: CommonWords.local
-						//% "GX screen and local LAN"
-						caption: qsTrId("iochannel_showui_custom_local_caption")
-						checked: showUiControl.value & VenusOS.IOChannel_ShowUI_Always
-								|| showUiControl.value & VenusOS.IOChannel_ShowUI_Local
-						writeAccessLevel: root.writeAccessLevel
-						onClicked: showUiControl.setValue(calculatedShowUiControlValue(VenusOS.IOChannel_ShowUI_Local, checked))
+					ListItemComponent {
+						ListSwitch {
+							text: CommonWords.vrm
+							//% "VRM Portal"
+							caption: qsTrId("iochannel_showui_custom_vrm_caption")
+							checked: showUiControl.value & VenusOS.IOChannel_ShowUI_Always
+									|| showUiControl.value & VenusOS.IOChannel_ShowUI_Remote
+							writeAccessLevel: root.writeAccessLevel
+							onClicked: showUiControl.setValue(calculatedShowUiControlValue(VenusOS.IOChannel_ShowUI_Remote, checked))
+						}
 					}
-					ListSwitch {
-						text: CommonWords.vrm
-						//% "VRM Portal"
-						caption: qsTrId("iochannel_showui_custom_vrm_caption")
-						checked: showUiControl.value & VenusOS.IOChannel_ShowUI_Always
-								|| showUiControl.value & VenusOS.IOChannel_ShowUI_Remote
-						writeAccessLevel: root.writeAccessLevel
-						onClicked: showUiControl.setValue(calculatedShowUiControlValue(VenusOS.IOChannel_ShowUI_Remote, checked))
-					}
-					ListSwitch {
-						text: CommonWords.watch_app
-						//% "Victron watch app"
-						caption: qsTrId("iochannel_showui_custom_watch_caption")
-						checked: showUiControl.value & VenusOS.IOChannel_ShowUI_Always
-								|| showUiControl.value & VenusOS.IOChannel_ShowUI_Watch
-						writeAccessLevel: root.writeAccessLevel
-						onClicked: showUiControl.setValue(calculatedShowUiControlValue(VenusOS.IOChannel_ShowUI_Watch, checked))
+
+					ListItemComponent {
 						preferredVisible: (capabilities.value & VenusOS.IOChannel_Capability_Watch)
+
+						ListSwitch {
+							text: CommonWords.watch_app
+							//% "Victron watch app"
+							caption: qsTrId("iochannel_showui_custom_watch_caption")
+							checked: showUiControl.value & VenusOS.IOChannel_ShowUI_Always
+									|| showUiControl.value & VenusOS.IOChannel_ShowUI_Watch
+							writeAccessLevel: root.writeAccessLevel
+							onClicked: showUiControl.setValue(calculatedShowUiControlValue(VenusOS.IOChannel_ShowUI_Watch, checked))
+						}
 					}
-					PrimaryListLabel {
-						//% "Choose where this switch can be operated. The switch keeps working when its control is hidden."
-						text: qsTrId("iochannel_showui_output_note")
-						font.pixelSize: Theme.font_size_caption
-						color: Theme.color_font_secondary
-						leftPadding: Theme.geometry_page_content_horizontalMargin
+
+					ListItemComponent {
+						PrimaryListLabel {
+							//% "Choose where this switch can be operated. The switch keeps working when its control is hidden."
+							text: qsTrId("iochannel_showui_output_note")
+							font.pixelSize: Theme.font_size_caption
+							color: Theme.color_font_secondary
+							leftPadding: Theme.geometry_page_content_horizontalMargin
+						}
 					}
 				}
 			}

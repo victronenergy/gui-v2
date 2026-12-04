@@ -12,24 +12,27 @@ Page {
 	GradientListView {
 		id: settingsListView
 
-		model: VisibleItemModel {
-			ListSwitch {
-				//% "Audible alarm"
-				text: qsTrId("settings_audible_alarm")
-				dataItem.uid: Services.settings.serviceUid + "/Settings/Alarm/Audible"
-				preferredVisible: buzzerStateDataItem.valid
+		model: ListItemComponentModel {
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: Services.system.serviceUid + "/Buzzer/State" }
+				preferredVisible: dataItem.valid
 
-				VeQuickItem {
-					id: buzzerStateDataItem
-					uid: Services.system.serviceUid + "/Buzzer/State"
+				ListSwitch {
+					//% "Audible alarm"
+					text: qsTrId("settings_audible_alarm")
+					dataItem.uid: Services.settings.serviceUid + "/Settings/Alarm/Audible"
 				}
 			}
 
-			ListSwitch {
-				//% "Enable status LEDs"
-				text: qsTrId("settings_enable_status_leds")
-				dataItem.uid: Services.settings.serviceUid + "/Settings/LEDs/Enable"
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: Services.settings.serviceUid + "/Settings/LEDs/Enable" }
 				preferredVisible: dataItem.valid
+
+				ListSwitch {
+					//% "Enable status LEDs"
+					text: qsTrId("settings_enable_status_leds")
+					dataItem: listItemComponent.dataItem
+				}
 			}
 		}
 	}

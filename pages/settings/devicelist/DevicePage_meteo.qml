@@ -14,108 +14,138 @@ DevicePage {
 
 	readonly property string settingsPrefix: Services.settings.serviceUid + "/Settings/Service/meteo/" + device.deviceInstance
 
-	settingsModel: VisibleItemModel {
-		ListLink {
-			//% "Configuration required"
-			text: qsTrId("page_meteo_configuration_required")
-			url: "https://ve3.nl/solarsense"
+	settingsModel: ListItemComponentModel {
+		ListItemComponent {
 			// Check bits 26-27 of ErrorCode for Configuration Incomplete status
 			// 0=Unsupported, 1=OK, 2=Warning, 3=Alarm
-			property int configStatus: errorCode.valid ? ((errorCode.value >> 26) & 0x3) : 1
-			preferredVisible: errorCode.valid && (configStatus === 2 || configStatus === 3)
-			//: %1 = url text
-			//% "Setup is needed for power estimation. For instructions, open the QR code to scan it with your portable device.<br />Or insert the link: %1"
-			caption: qsTrId("page_meteo_config_caption").arg(formattedUrl)
+			readonly property int configStatus: dataItem.valid ? ((dataItem.value >> 26) & 0x3) : 1
 
-			VeQuickItem {
-				id: errorCode
-				uid: root.serviceUid + "/ErrorCode"
+			dataItem: VeQuickItem { uid: root.serviceUid + "/ErrorCode" }
+			preferredVisible: dataItem.valid && (configStatus === 2 || configStatus === 3)
+
+			ListLink {
+				//% "Configuration required"
+				text: qsTrId("page_meteo_configuration_required")
+				url: "https://ve3.nl/solarsense"
+				//: %1 = url text
+				//% "Setup is needed for power estimation. For instructions, open the QR code to scan it with your portable device.<br />Or insert the link: %1"
+				caption: qsTrId("page_meteo_config_caption").arg(formattedUrl)
 			}
 		}
 
-		ListQuantity {
-			property var displayText: Units.getDisplayText(VenusOS.Units_WattsPerSquareMetre, dataItem.value, 1)
-			//% "Irradiance"
-			text: qsTrId("page_meteo_irradiance")
-			dataItem.uid: root.serviceUid + "/Irradiance"
-			value: Units.getDisplayText(VenusOS.Units_WattsPerSquareMetre, dataItem.value, 1).number
-			unit: VenusOS.Units_WattsPerSquareMetre
-			decimals: 1
+		ListItemComponent {
+			ListQuantity {
+				//% "Irradiance"
+				text: qsTrId("page_meteo_irradiance")
+				dataItem.uid: root.serviceUid + "/Irradiance"
+				value: Units.getDisplayText(VenusOS.Units_WattsPerSquareMetre, dataItem.value, 1).number
+				unit: VenusOS.Units_WattsPerSquareMetre
+				decimals: 1
+			}
 		}
 
-		ListTemperature {
-			//% "Cell temperature"
-			text: qsTrId("page_meteo_cell_temperature")
+		ListItemComponent {
+			dataItem: VeQuickItem { uid: root.serviceUid + "/CellTemperature" }
 			preferredVisible: dataItem.valid
-			dataItem.uid: root.serviceUid + "/CellTemperature"
-			decimals: 1
+
+			ListTemperature {
+				//% "Cell temperature"
+				text: qsTrId("page_meteo_cell_temperature")
+				decimals: 1
+				dataItem: listItemComponent.dataItem
+			}
 		}
 
-		ListTemperature {
-			text: sensor2.dataItem.valid
-				//% "External temperature (1)"
-				? qsTrId("page_meteo_external_temperature_1")
-				//% "External temperature"
-				: qsTrId("page_meteo_external_temperature")
+		ListItemComponent {
+			dataItem: VeQuickItem { uid: root.serviceUid + "/ExternalTemperature" }
 			preferredVisible: dataItem.valid
-			dataItem.uid: root.serviceUid + "/ExternalTemperature"
-			decimals: 1
+
+			ListTemperature {
+				text: sensor2.dataItem.valid
+					//% "External temperature (1)"
+					? qsTrId("page_meteo_external_temperature_1")
+					//% "External temperature"
+					: qsTrId("page_meteo_external_temperature")
+				decimals: 1
+				dataItem: listItemComponent.dataItem
+			}
 		}
 
-		ListTemperature {
+		ListItemComponent {
 			id: sensor2
 
-			dataItem.uid: root.serviceUid + "/ExternalTemperature2"
-			//% "External temperature (2)"
-			text: qsTrId("page_meteo_external_temperature_2")
+			dataItem: VeQuickItem { uid: root.serviceUid + "/ExternalTemperature2" }
 			preferredVisible: dataItem.valid
-			decimals: 1
+
+			ListTemperature {
+				//% "External temperature (2)"
+				text: qsTrId("page_meteo_external_temperature_2")
+				decimals: 1
+				dataItem: listItemComponent.dataItem
+			}
 		}
 
-		ListQuantity {
-			dataItem.uid: root.serviceUid + "/WindSpeed"
-			//% "Wind speed"
-			text: qsTrId("page_meteo_wind_speed")
+		ListItemComponent {
+			dataItem: VeQuickItem { uid: root.serviceUid + "/WindSpeed" }
 			preferredVisible: dataItem.valid
-			unit: VenusOS.Units_Speed_MetresPerSecond
-			decimals: 1
+
+			ListQuantity {
+				//% "Wind speed"
+				text: qsTrId("page_meteo_wind_speed")
+				unit: VenusOS.Units_Speed_MetresPerSecond
+				decimals: 1
+				dataItem: listItemComponent.dataItem
+			}
 		}
 
-		ListQuantity {
-			dataItem.uid: root.serviceUid + "/WindDirection"
-			//% "Wind direction"
-			text: qsTrId("page_meteo_wind_direction")
+		ListItemComponent {
+			dataItem: VeQuickItem { uid: root.serviceUid + "/WindDirection" }
 			preferredVisible: dataItem.valid
-			unit: VenusOS.Units_CardinalDirection
+
+			ListQuantity {
+				//% "Wind direction"
+				text: qsTrId("page_meteo_wind_direction")
+				unit: VenusOS.Units_CardinalDirection
+				dataItem: listItemComponent.dataItem
+			}
 		}
 
-		ListQuantity {
-			dataItem.uid: root.serviceUid + "/InstallationPower"
-			//% "Estimated power"
-			text: qsTrId("page_meteo_estimated_power")
+		ListItemComponent {
+			dataItem: VeQuickItem { uid: root.serviceUid + "/InstallationPower" }
 			preferredVisible: dataItem.valid
-			unit: VenusOS.Units_Watt
-			decimals: 1
+
+			ListQuantity {
+				//% "Estimated power"
+				text: qsTrId("page_meteo_estimated_power")
+				unit: VenusOS.Units_Watt
+				decimals: 1
+				dataItem: listItemComponent.dataItem
+			}
 		}
 
-		ListQuantity {
-			dataItem.uid: root.serviceUid + "/TodaysYield"
-			//% "Today's yield"
-			text: qsTrId("page_meteo_daily_yield")
+		ListItemComponent {
+			dataItem: VeQuickItem { uid: root.serviceUid + "/TodaysYield" }
 			preferredVisible: dataItem.valid
-			unit: VenusOS.Units_Energy_KiloWattHour
-			decimals: 1
+
+			ListQuantity {
+				//% "Today's yield"
+				text: qsTrId("page_meteo_daily_yield")
+				unit: VenusOS.Units_Energy_KiloWattHour
+				decimals: 1
+				dataItem: listItemComponent.dataItem
+			}
 		}
 
-		ListNavigation {
-			id: settingsMenu
-
-			text: CommonWords.settings
-			onClicked: Global.pageManager.pushPage("/pages/settings/devicelist/PageMeteoSettings.qml", {
-				title: CommonWords.settings,
-				meteoSettingsPrefix: root.settingsPrefix
-			})
+		ListItemComponent {
 			preferredVisible: root.device.productId === ProductInfo.ProductId_MeteoSensor_Imt
+
+			ListNavigation {
+				text: CommonWords.settings
+				onClicked: Global.pageManager.pushPage("/pages/settings/devicelist/PageMeteoSettings.qml", {
+					title: CommonWords.settings,
+					meteoSettingsPrefix: root.settingsPrefix
+				})
+			}
 		}
 	}
 }

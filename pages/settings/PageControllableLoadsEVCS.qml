@@ -12,20 +12,28 @@ Page {
 	required property Device device
 
 	GradientListView {
-		model: VisibleItemModel {
-			ListSpinBox {
-				//% "Maximum charging power"
-				text: qsTrId("pagecontrollableloads_evcs_maximum_charging_power")
-				dataItem.uid: root.device ? root.device.serviceUid + "/S2/0/RmSettings/MaxChargePower" : ""
-				suffix: Units.defaultUnitString(VenusOS.Units_Watt)
+		model: ListItemComponentModel {
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: root.device ? root.device.serviceUid + "/S2/0/RmSettings/MaxChargePower" : "" }
 				preferredVisible: dataItem.valid
+
+				ListSpinBox {
+					//% "Maximum charging power"
+					text: qsTrId("pagecontrollableloads_evcs_maximum_charging_power")
+					dataItem: listItemComponent.dataItem
+					suffix: Units.defaultUnitString(VenusOS.Units_Watt)
+				}
 			}
 
-			ListSwitch {
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: root.device ? root.device.serviceUid + "/S2/0/RmSettings/RememberEvPhases" : "" }
 				preferredVisible: dataItem.valid
-				//% "Remember detected EV phases"
-				text: qsTrId("pagecontrollableloads_evcs_remember_detected_ev_phases")
-				dataItem.uid: root.device ? root.device.serviceUid + "/S2/0/RmSettings/RememberEvPhases" : ""
+
+				ListSwitch {
+					//% "Remember detected EV phases"
+					text: qsTrId("pagecontrollableloads_evcs_remember_detected_ev_phases")
+					dataItem: listItemComponent.dataItem
+				}
 			}
 		}
 	}

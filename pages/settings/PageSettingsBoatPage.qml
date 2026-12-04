@@ -67,40 +67,53 @@ Page {
 	}
 
 	GradientListView {
-		model: VisibleItemModel {
-			ListSwitch {
-				text: CommonWords.enabled
-				dataItem.uid: Services.settings.serviceUid + "/Settings/Gui/ElectricPropulsionUI/Enabled"
-				writeAccessLevel: VenusOS.User_AccessType_User
+		model: ListItemComponentModel {
+			ListItemComponent {
+				ListSwitch {
+					text: CommonWords.enabled
+					dataItem.uid: Services.settings.serviceUid + "/Settings/Gui/ElectricPropulsionUI/Enabled"
+					writeAccessLevel: VenusOS.User_AccessType_User
+				}
 			}
 
-			ListSwitch {
-				//% "Show temperatures"
-				text: qsTrId("pagesettingsboatpage_show_temperatures")
-				dataItem.uid: Services.settings.serviceUid + "/Settings/Gui/ElectricPropulsionUI/ShowTemperatures"
-				writeAccessLevel: VenusOS.User_AccessType_User
+			ListItemComponent {
+				ListSwitch {
+					//% "Show temperatures"
+					text: qsTrId("pagesettingsboatpage_show_temperatures")
+					dataItem.uid: Services.settings.serviceUid + "/Settings/Gui/ElectricPropulsionUI/ShowTemperatures"
+					writeAccessLevel: VenusOS.User_AccessType_User
+				}
 			}
 
-			SectionHeader {
-				//% "Dual-Drive configuration"
-				text: qsTrId("pagesettingsboatpage_dual_drive_configuration")
+			ListItemComponent {
 				preferredVisible: _motordriveClassAndVrmInstances.count >= 2
+
+				SectionHeader {
+					//% "Dual-Drive configuration"
+					text: qsTrId("pagesettingsboatpage_dual_drive_configuration")
+				}
 			}
 
-			ListRadioButtonGroup {
-				//% "Left E-drive"
-				text: qsTrId("pagesettingsboatpage_multi_drive_left")
-				dataItem.uid: leftDeviceInstanceItem.uid
-				optionModel: getOptions('left')
+			ListItemComponent {
 				preferredVisible: _motordriveClassAndVrmInstances.count >= 2
+
+				ListRadioButtonGroup {
+					//% "Left E-drive"
+					text: qsTrId("pagesettingsboatpage_multi_drive_left")
+					dataItem.uid: leftDeviceInstanceItem.uid
+					optionModel: getOptions('left')
+				}
 			}
 
-			ListRadioButtonGroup {
-				//% "Right E-drive"
-				text: qsTrId("pagesettingsboatpage_multi_drive_right")
-				dataItem.uid: rightDeviceInstanceItem.uid
-				optionModel: getOptions('right')
+			ListItemComponent {
 				preferredVisible: _motordriveClassAndVrmInstances.count >= 2
+
+				ListRadioButtonGroup {
+					//% "Right E-drive"
+					text: qsTrId("pagesettingsboatpage_multi_drive_right")
+					dataItem.uid: rightDeviceInstanceItem.uid
+					optionModel: getOptions('right')
+				}
 			}
 		}
 	}

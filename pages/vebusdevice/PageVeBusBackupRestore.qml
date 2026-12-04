@@ -315,8 +315,11 @@ Page {
 		}
 	}
 
-	GradientListView {
-		model: VisibleItemModel {
+	GradientListView {        
+		// Use ObjectModel instead of ListItemComponentModel. Choosing a backup hides the Restore or
+		// Delete item, and ListItemComponentModel would destroy that item while its option page is
+		// open, preventing it from popping back to this page.
+		model: ObjectModel {
 			ListTextField {
 				id: _backupNameInput
 				//% "Backup name"

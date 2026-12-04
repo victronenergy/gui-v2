@@ -39,80 +39,96 @@ Page {
 	}
 
 	GradientListView {
-		model: VisibleItemModel {
-			ListRadioButtonGroup {
-				text: CommonWords.ac_input_role
-				optionModel: Services.acInputs.roles.map(function(role) {
-					return { display: role.name, value: role.role }
-				})
-				currentIndex: {
-					if (!optionModel || optionModel.length === undefined) {
+		model: ListItemComponentModel {
+			ListItemComponent {
+				ListRadioButtonGroup {
+					text: CommonWords.ac_input_role
+					optionModel: Services.acInputs.roles.map(function(role) {
+						return { display: role.name, value: role.role }
+					})
+					currentIndex: {
+						if (!optionModel || optionModel.length === undefined) {
+							return defaultIndex
+						}
+						for (let i = 0; i < optionModel.length; ++i) {
+							if (root.serviceType.split(":")[0] === optionModel[i].value) {
+								return i
+							}
+						}
 						return defaultIndex
 					}
-					for (let i = 0; i < optionModel.length; ++i) {
-						if (root.serviceType.split(":")[0] === optionModel[i].value) {
-							return i
-						}
+					onOptionClicked: function(index) {
+						currentIndex = index
+						classAndVrmInstanceItem.setValue(optionModel[index].value + ":" + deviceInstance)
 					}
-					return defaultIndex
-				}
-				onOptionClicked: function(index) {
-					currentIndex = index
-					classAndVrmInstanceItem.setValue(optionModel[index].value + ":" + deviceInstance)
 				}
 			}
 
-			ListPvInverterPositionRadioButtonGroup {
-				id: positions
-				dataItem.uid: root.devicePath + "/Position"
+			ListItemComponent {
 				preferredVisible: root.serviceType === "pvinverter"
+
+				ListPvInverterPositionRadioButtonGroup {
+					dataItem.uid: root.devicePath + "/Position"
+				}
 			}
 
-			ListRadioButtonGroup {
-				//% "Phase type"
-				text: qsTrId("settings_cgwacs_phase_type")
-				dataItem.uid: root.devicePath + "/IsMultiphase"
-				interactive: dataItem.valid && !!multiPhaseSupport.value
+			ListItemComponent {
 				preferredVisible: !root.usePhaseCount
-				optionModel: [
-					//% "Single phase"
-					{ display: qsTrId("settings_single_phase"), value: 0},
-					//% "Multi phase"
-					{ display: qsTrId("settings_multi_phase"), value: 1},
-				]
+
+				ListRadioButtonGroup {
+					//% "Phase type"
+					text: qsTrId("settings_cgwacs_phase_type")
+					dataItem.uid: root.devicePath + "/IsMultiphase"
+					interactive: dataItem.valid && !!multiPhaseSupport.value
+					optionModel: [
+						//% "Single phase"
+						{ display: qsTrId("settings_single_phase"), value: 0},
+						//% "Multi phase"
+						{ display: qsTrId("settings_multi_phase"), value: 1},
+					]
+				}
 			}
 
-			ListRadioButtonGroup {
-				text: qsTrId("settings_cgwacs_phase_type")
-				dataItem.uid: root.devicePath + "/PhaseCount"
-				interactive: dataItem.valid && !!multiPhaseSupport.value
+			ListItemComponent {
 				preferredVisible: root.usePhaseCount
-				optionModel: [
-					{ display: qsTrId("settings_single_phase"), value: 1 },
-					//% "Split-phase"
-					{ display: qsTrId("settings_split_phase"), value: 2 },
-					//% "Three phase"
-					{ display: qsTrId("settings_three_phase"), value: 3 },
-				]
+
+				ListRadioButtonGroup {
+					text: qsTrId("settings_cgwacs_phase_type")
+					dataItem.uid: root.devicePath + "/PhaseCount"
+					interactive: dataItem.valid && !!multiPhaseSupport.value
+					optionModel: [
+						{ display: qsTrId("settings_single_phase"), value: 1 },
+						//% "Split-phase"
+						{ display: qsTrId("settings_split_phase"), value: 2 },
+						//% "Three phase"
+						{ display: qsTrId("settings_three_phase"), value: 3 },
+					]
+				}
 			}
 
-			ListSwitch {
+			ListItemComponent {
 				id: pvOnL2
-				//% "PV inverter on phase 2"
-				text: qsTrId("settings_pv_inverter_on_phase_2")
-				dataItem.uid: root.devicePath + "_S/Enabled"
+				dataItem: VeQuickItem { uid: root.devicePath + "_S/Enabled" }
 				preferredVisible: multiPhaseSupport.value
 						 && isMultiPhaseItem.valid
 						 && root.phaseCount === 1
 						 && root.serviceType === "grid"
+
+				ListSwitch {
+					//% "PV inverter on phase 2"
+					text: qsTrId("settings_pv_inverter_on_phase_2")
+					dataItem: listItemComponent.dataItem
+				}
 			}
 
-			ListRadioButtonGroup {
-				//% "PV inverter on phase 2 position"
-				text: qsTrId("settings_cgwacs_pv_inverter_l2_position")
-				dataItem.uid: root.devicePath + "_S/Position"
-				preferredVisible: pvOnL2.checked
-				optionModel: positions.optionModel
+			ListItemComponent {
+				preferredVisible: pvOnL2.dataItem.value === 1
+
+				ListPvInverterPositionRadioButtonGroup {
+					//% "PV inverter on phase 2 position"
+					text: qsTrId("settings_cgwacs_pv_inverter_l2_position")
+					dataItem.uid: root.devicePath + "_S/Position"
+				}
 			}
 		}
 	}

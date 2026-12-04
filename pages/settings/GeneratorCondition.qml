@@ -45,12 +45,11 @@ ListNavigation {
 	// Autocalculate step size based on number of decimals
 	readonly property real stepSize: Math.pow(10, -decimals)
 
-	secondaryText: dataItem.value === 1 ? CommonWords.enabled : CommonWords.disabled
+	secondaryText: enabledItem.value === 1 ? CommonWords.enabled : CommonWords.disabled
 	onClicked: Global.pageManager.pushPage(subpage)
 
 	VeQuickItem {
-		id: dataItem
-
+		id: enabledItem
 		uid: bindPrefix + "/Enabled"
 	}
 
@@ -62,26 +61,19 @@ ListNavigation {
 
 			GradientListView {
 
-				model: VisibleItemModel {
-
-					ListSwitch {
-						text: root.enableDescription
-						dataItem.uid: bindPrefix + "/Enabled"
+				model: ListItemComponentModel {
+					ListItemComponent {
+						ListSwitch {
+							text: root.enableDescription
+							dataItem.uid: bindPrefix + "/Enabled"
+						}
 					}
 
-					ListRadioButtonGroup {
+					ListItemComponent {
 						id: tankService
-						preferredVisible: showTankServices && dataItem.valid
 
-						//% "Tank service"
-						text: qsTrId("page_generator_conditions_tank_service")
-						//% "Unavailable tank service, set another"
-						defaultSecondaryText: qsTrId("page_generator_conditions_unavailable_tank_service_set_another")
-						dataItem.uid: bindPrefix + "/TankService"
-
-						VeQuickItem {
-							id: availableTankServices
-
+						property var optionModel: []
+						readonly property VeQuickItem availableTankServices: VeQuickItem {
 							uid: startStopBindPrefix + "/AvailableTankServices"
 							onValueChanged: {
 								if (value === undefined) {
@@ -95,111 +87,151 @@ ListNavigation {
 								}
 							}
 						}
+
+						dataItem: VeQuickItem { uid: bindPrefix + "/TankService" }
+						preferredVisible: showTankServices && dataItem.valid
+
+						ListRadioButtonGroup {
+							//% "Tank service"
+							text: qsTrId("page_generator_conditions_tank_service")
+							//% "Unavailable tank service, set another"
+							defaultSecondaryText: qsTrId("page_generator_conditions_unavailable_tank_service_set_another")
+							dataItem: listItemComponent.dataItem
+							optionModel: tankService.optionModel
+						}
 					}
 
-					ListSpinBox {
+					ListItemComponent {
 						id: startValue
 
-						text: startValueDescription
+						dataItem: VeQuickItem { uid: bindPrefix + "/StartValue" }
 						preferredVisible: dataItem.valid
-						dataItem.uid: bindPrefix + "/StartValue"
-						suffix: root.unit
-						decimals: root.decimals
-						stepSize: root.stepSize
-						from: stopValue.dataItem.valid && root.startValueIsGreater ? stopValue.value + stepSize : dataItem.defaultMin
-						to: stopValue.dataItem.valid && !root.startValueIsGreater ? stopValue.value - stepSize : dataItem.defaultMax
-						toErrorText: root.startValueIsGreater ? "" : CommonWords.value_must_be_lower_than_stop_value
-						fromErrorText: root.startValueIsGreater ? CommonWords.value_must_be_greater_than_stop_value : ""
+
+						ListSpinBox {
+							text: startValueDescription
+							dataItem: listItemComponent.dataItem
+							suffix: root.unit
+							decimals: root.decimals
+							stepSize: root.stepSize
+							from: stopValue.dataItem.valid && root.startValueIsGreater ? stopValue.dataItem.value + stepSize : dataItem.defaultMin
+							to: stopValue.dataItem.valid && !root.startValueIsGreater ? stopValue.dataItem.value - stepSize : dataItem.defaultMax
+							toErrorText: root.startValueIsGreater ? "" : CommonWords.value_must_be_lower_than_stop_value
+							fromErrorText: root.startValueIsGreater ? CommonWords.value_must_be_greater_than_stop_value : ""
+						}
 					}
 
-					ListSpinBox {
+					ListItemComponent {
 						id: quietHoursStartValue
 
-						text: CommonWords.start_value_during_quiet_hours
+						dataItem: VeQuickItem { uid: bindPrefix + "/QuietHoursStartValue" }
 						preferredVisible: dataItem.valid
-						dataItem.uid: bindPrefix + "/QuietHoursStartValue"
-						suffix: root.unit
-						decimals: root.decimals
-						stepSize: root.stepSize
-						from: quietHoursStopValue.dataItem.valid && root.startValueIsGreater ? quietHoursStopValue.value + stepSize : dataItem.defaultMin
-						to: quietHoursStopValue.dataItem.valid && !root.startValueIsGreater ? quietHoursStopValue.value - stepSize : dataItem.defaultMax
-						toErrorText: root.startValueIsGreater ? "" : CommonWords.value_must_be_lower_than_stop_value
-						fromErrorText: root.startValueIsGreater ? CommonWords.value_must_be_greater_than_stop_value : ""
+
+						ListSpinBox {
+							text: CommonWords.start_value_during_quiet_hours
+							dataItem: listItemComponent.dataItem
+							suffix: root.unit
+							decimals: root.decimals
+							stepSize: root.stepSize
+							from: quietHoursStopValue.dataItem.valid && root.startValueIsGreater ? quietHoursStopValue.dataItem.value + stepSize : dataItem.defaultMin
+							to: quietHoursStopValue.dataItem.valid && !root.startValueIsGreater ? quietHoursStopValue.dataItem.value - stepSize : dataItem.defaultMax
+							toErrorText: root.startValueIsGreater ? "" : CommonWords.value_must_be_lower_than_stop_value
+							fromErrorText: root.startValueIsGreater ? CommonWords.value_must_be_greater_than_stop_value : ""
+						}
 					}
 
-					ListSpinBox {
-						id: startTime
-
-						text: startTimeDescription
+					ListItemComponent {
+						dataItem: VeQuickItem { uid: bindPrefix + "/StartTimer" }
 						preferredVisible: dataItem.valid
-						dataItem.uid: bindPrefix + "/StartTimer"
-						suffix: root.timeUnit
+
+						ListSpinBox {
+							text: startTimeDescription
+							dataItem: listItemComponent.dataItem
+							suffix: root.timeUnit
+						}
 					}
 
-					ListSpinBox {
+					ListItemComponent {
 						id: stopValue
 
-						text: stopValueDescription
+						dataItem: VeQuickItem { uid: bindPrefix + "/StopValue" }
 						preferredVisible: dataItem.valid
-						dataItem.uid: bindPrefix + "/StopValue"
-						suffix: root.unit
-						decimals: root.decimals
-						stepSize: root.stepSize
-						to: startValue.dataItem.valid && root.startValueIsGreater ? startValue.value - stepSize : dataItem.defaultMax
-						from: startValue.dataItem.valid && !root.startValueIsGreater ? startValue.value + stepSize : dataItem.defaultMin
-						toErrorText: root.startValueIsGreater ? CommonWords.value_must_be_lower_than_start_value : ""
-						fromErrorText: root.startValueIsGreater ? "" : CommonWords.value_must_be_greater_than_start_value
+
+						ListSpinBox {
+							text: stopValueDescription
+							dataItem: listItemComponent.dataItem
+							suffix: root.unit
+							decimals: root.decimals
+							stepSize: root.stepSize
+							to: startValue.dataItem.valid && root.startValueIsGreater ? startValue.dataItem.value - stepSize : dataItem.defaultMax
+							from: startValue.dataItem.valid && !root.startValueIsGreater ? startValue.dataItem.value + stepSize : dataItem.defaultMin
+							toErrorText: root.startValueIsGreater ? CommonWords.value_must_be_lower_than_start_value : ""
+							fromErrorText: root.startValueIsGreater ? "" : CommonWords.value_must_be_greater_than_start_value
+						}
 					}
 
-					ListSpinBox {
+					ListItemComponent {
 						id: quietHoursStopValue
 
-						text: CommonWords.stop_value_during_quiet_hours
+						dataItem: VeQuickItem { uid: bindPrefix + "/QuietHoursStopValue" }
 						preferredVisible: dataItem.valid
-						dataItem.uid: bindPrefix + "/QuietHoursStopValue"
-						suffix: root.unit
-						decimals: root.decimals
-						stepSize: root.stepSize
-						to: quietHoursStartValue.dataItem.valid && root.startValueIsGreater ? quietHoursStartValue.value - stepSize : dataItem.defaultMax
-						from: quietHoursStartValue.dataItem.valid && !root.startValueIsGreater ? quietHoursStartValue.value + stepSize : dataItem.defaultMin
-						toErrorText: root.startValueIsGreater ? CommonWords.value_must_be_lower_than_start_value : ""
-						fromErrorText: root.startValueIsGreater ? "" : CommonWords.value_must_be_greater_than_start_value
+
+						ListSpinBox {
+							text: CommonWords.stop_value_during_quiet_hours
+							dataItem: listItemComponent.dataItem
+							suffix: root.unit
+							decimals: root.decimals
+							stepSize: root.stepSize
+							to: quietHoursStartValue.dataItem.valid && root.startValueIsGreater ? quietHoursStartValue.dataItem.value - stepSize : dataItem.defaultMax
+							from: quietHoursStartValue.dataItem.valid && !root.startValueIsGreater ? quietHoursStartValue.dataItem.value + stepSize : dataItem.defaultMin
+							toErrorText: root.startValueIsGreater ? CommonWords.value_must_be_lower_than_start_value : ""
+							fromErrorText: root.startValueIsGreater ? "" : CommonWords.value_must_be_greater_than_start_value
+						}
 					}
 
-					ListSpinBox {
-						id: stopTime
-
-						text: stopTimeDescription
+					ListItemComponent {
+						dataItem: VeQuickItem { uid: bindPrefix + "/StopTimer" }
 						preferredVisible: dataItem.valid
-						dataItem.uid: bindPrefix + "/StopTimer"
-						suffix: root.timeUnit
+
+						ListSpinBox {
+							text: stopTimeDescription
+							dataItem: listItemComponent.dataItem
+							suffix: root.timeUnit
+						}
 					}
 
-					ListSpinBox {
-						id: preventStartValue
-
-						text: preventStartValueDescription
+					ListItemComponent {
+						dataItem: VeQuickItem { uid: bindPrefix + "/PreventStartValue" }
 						preferredVisible: dataItem.valid
-						dataItem.uid: bindPrefix + "/PreventStartValue"
-						suffix: root.unit
-						decimals: root.decimals
-						stepSize: root.stepSize
-						from: stopValue.dataItem.valid && root.startValueIsGreater ? stopValue.value + stepSize : dataItem.defaultMin
-						to: stopValue.dataItem.valid && !root.startValueIsGreater ? stopValue.value - stepSize : dataItem.defaultMax
+
+						ListSpinBox {
+							text: preventStartValueDescription
+							dataItem: listItemComponent.dataItem
+							suffix: root.unit
+							decimals: root.decimals
+							stepSize: root.stepSize
+							from: stopValue.dataItem.valid && root.startValueIsGreater ? stopValue.dataItem.value + stepSize : dataItem.defaultMin
+							to: stopValue.dataItem.valid && !root.startValueIsGreater ? stopValue.dataItem.value - stepSize : dataItem.defaultMax
+						}
 					}
 
-					ListSwitch {
-						//% "Skip generator warm-up"
-						text: qsTrId("settings_generator_condition_skip_warmup")
-						dataItem.uid: bindPrefix + "/SkipWarmup"
+					ListItemComponent {
 						preferredVisible: root.supportsWarmup
+
+						ListSwitch {
+							//% "Skip generator warm-up"
+							text: qsTrId("settings_generator_condition_skip_warmup")
+							dataItem.uid: bindPrefix + "/SkipWarmup"
+						}
 					}
 
-					ListSwitch {
-						//% "Trigger warning when the generator is stopped"
-						text: qsTrId("settings_generator_condition_tank_level_enable_warning")
-						dataItem.uid: bindPrefix + "/WarningEnabled"
+					ListItemComponent {
 						preferredVisible: showTankServices
+
+						ListSwitch {
+							//% "Trigger warning when the generator is stopped"
+							text: qsTrId("settings_generator_condition_tank_level_enable_warning")
+							dataItem.uid: bindPrefix + "/WarningEnabled"
+						}
 					}
 				}
 			}

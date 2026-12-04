@@ -12,23 +12,31 @@ Page {
 	required property string bindPrefix
 
 	GradientListView {
-		model: VisibleItemModel {
-			ListAcInPositionRadioButtonGroup {
-				bindPrefix: root.bindPrefix
+		model: ListItemComponentModel {
+			ListItemComponent {
+				ListAcInPositionRadioButtonGroup {
+					bindPrefix: root.bindPrefix
+				}
 			}
 
-			ListSwitch {
-				//% "Autostart"
-				text: qsTrId("evcs_autostart")
-				dataItem.uid: root.bindPrefix + "/AutoStart"
+			ListItemComponent {
+				ListSwitch {
+					//% "Autostart"
+					text: qsTrId("evcs_autostart")
+					dataItem.uid: root.bindPrefix + "/AutoStart"
+				}
 			}
 
-			ListSwitch {
-				//% "Lock charger display"
-				text: qsTrId("evcs_lock_charger_display")
-				dataItem.uid: root.bindPrefix + "/EnableDisplay"
-				invertSourceValue: true
+			ListItemComponent {
 				preferredVisible: dataItem.valid
+				dataItem: VeQuickItem { uid: root.bindPrefix + "/EnableDisplay" }
+
+				ListSwitch {
+					//% "Lock charger display"
+					text: qsTrId("evcs_lock_charger_display")
+					dataItem: listItemComponent.dataItem
+					invertSourceValue: true
+				}
 			}
 		}
 	}

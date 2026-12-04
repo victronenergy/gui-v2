@@ -12,60 +12,81 @@ Page {
 	property string bindPrefix
 
 	GradientListView {
-		model: VisibleItemModel {
-
-			ListText {
+		model: ListItemComponentModel {
+			ListItemComponent {
 				id: status
-				text: CommonWords.status
-				secondaryText: CommonWords.onlineOrOffline(dataItem.value)
-				dataItem.uid: root.bindPrefix + "/Connected"
+				dataItem: VeQuickItem { uid: root.bindPrefix + "/Connected" }
+
+				ListText {
+					text: CommonWords.status
+					secondaryText: CommonWords.onlineOrOffline(dataItem.value)
+					dataItem: listItemComponent.dataItem
+				}
 			}
 
-			ListText {
-				text: CommonWords.model_name
-				dataItem.uid: root.bindPrefix + "/ModelName"
+			ListItemComponent {
+				ListText {
+					text: CommonWords.model_name
+					dataItem.uid: root.bindPrefix + "/ModelName"
+				}
 			}
 
-			ListText {
-				text: CommonWords.custom_name
-				dataItem.uid: root.bindPrefix + "/CustomName"
+			ListItemComponent {
+				ListText {
+					text: CommonWords.custom_name
+					dataItem.uid: root.bindPrefix + "/CustomName"
+				}
 			}
 
-			PrimaryListLabel {
-				//% "Careful, for ESS systems, as well as systems with a managed battery, the CAN-bus device instance must remain configured to 0. See GX manual for more information."
-				text: qsTrId("settings_vecan_instance_zero_warning")
+			ListItemComponent {
+				PrimaryListLabel {
+					//% "Careful, for ESS systems, as well as systems with a managed battery, the CAN-bus device instance must remain configured to 0. See GX manual for more information."
+					text: qsTrId("settings_vecan_instance_zero_warning")
+				}
 			}
 
-			ListSpinBox {
-				//% "VE.Can device instance"
-				text: qsTrId("settings_vecan_device_instance")
-				dataItem.uid: root.bindPrefix + "/DeviceInstance"
-				enabled: status.dataItem.value === 1
+			ListItemComponent {
+				ListSpinBox {
+					//% "VE.Can device instance"
+					text: qsTrId("settings_vecan_device_instance")
+					dataItem.uid: root.bindPrefix + "/DeviceInstance"
+					enabled: status.dataItem.value === 1
+				}
 			}
 
-			ListText {
-				text: CommonWords.manufacturer
-				dataItem.uid: root.bindPrefix + "/Manufacturer"
+			ListItemComponent {
+				ListText {
+					text: CommonWords.manufacturer
+					dataItem.uid: root.bindPrefix + "/Manufacturer"
+				}
 			}
 
-			ListText {
-				//% "Network address"
-				text: qsTrId("settings_vecan_nad")
-				dataItem.uid: root.bindPrefix + "/Nad"
+			ListItemComponent {
+				ListText {
+					//% "Network address"
+					text: qsTrId("settings_vecan_nad")
+					dataItem.uid: root.bindPrefix + "/Nad"
+				}
 			}
 
-			ListFirmwareVersion {
-				bindPrefix: root.bindPrefix
+			ListItemComponent {
+				ListFirmwareVersion {
+					bindPrefix: root.bindPrefix
+				}
 			}
 
-			ListText {
-				text: CommonWords.serial_number
-				dataItem.uid: root.bindPrefix + "/Serial"
+			ListItemComponent {
+				ListText {
+					text: CommonWords.serial_number
+					dataItem.uid: root.bindPrefix + "/Serial"
+				}
 			}
 
-			ListText {
-				text: CommonWords.unique_identity_number
-				dataItem.uid: root.bindPrefix + "/N2kUniqueNumber"
+			ListItemComponent {
+				ListText {
+					text: CommonWords.unique_identity_number
+					dataItem.uid: root.bindPrefix + "/N2kUniqueNumber"
+				}
 			}
 		}
 	}

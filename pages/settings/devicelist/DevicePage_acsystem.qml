@@ -30,82 +30,105 @@ Page {
 		serviceUid: root.serviceUid
 	}
 
+	AcInputSettingsModel {
+		id: inputSettingsModel
+		serviceUid: root.serviceUid
+	}
+
 	GradientListView {
-		model: VisibleItemModel {
-			ListInverterChargerModeButton {
-				serviceUid: root.serviceUid
+		model: ListItemComponentModel {
+			ListItemComponent {
+				ListInverterChargerModeButton {
+					serviceUid: root.serviceUid
+				}
 			}
 
-			ListText {
-				text: CommonWords.state
-				secondaryText: VenusOS.system_stateToText(dataItem.value)
-				dataItem.uid: root.serviceUid + "/State"
+			ListItemComponent {
+				ListText {
+					text: CommonWords.state
+					secondaryText: VenusOS.system_stateToText(dataItem.value)
+					dataItem.uid: root.serviceUid + "/State"
+				}
 			}
 
-			SettingsColumn {
-				width: parent ? parent.width : 0
+			ListItemComponent {
 				preferredVisible: inputSettingsModel.count > 0
 
-				Repeater {
-					model: AcInputSettingsModel {
-						id: inputSettingsModel
-						serviceUid: root.serviceUid
+				SettingsColumn {
+					width: parent ? parent.width : 0
+
+					Repeater {
+						model: inputSettingsModel
+						delegate: ListCurrentLimitButton {
+							required property AcInputSettings inputSettings
+
+							serviceUid: root.serviceUid
+							inputNumber: inputSettings.inputNumber
+							inputType: inputSettings.inputType
+						}
 					}
-					delegate: ListCurrentLimitButton {
-						required property AcInputSettings inputSettings
+				}
+			}
 
-						serviceUid: root.serviceUid
-						inputNumber: inputSettings.inputNumber
-						inputType: inputSettings.inputType
+			ListItemComponent {
+				ListActiveAcInput {
+					bindPrefix: root.serviceUid
+				}
+			}
+
+			ListItemComponent {
+				RsSystemAcIODisplay {
+					serviceUid: root.serviceUid
+				}
+			}
+
+			ListItemComponent {
+				ListNavigation {
+					//% "System alarms"
+					text: qsTrId("rssystem_system_alarms")
+					onClicked: {
+						Global.pageManager.pushPage("/pages/settings/devicelist/rs/PageRsSystemAlarms.qml",
+								{ "title": text, "bindPrefix": root.serviceUid })
 					}
 				}
 			}
 
-			ListActiveAcInput {
-				bindPrefix: root.serviceUid
-			}
-
-			RsSystemAcIODisplay {
-				serviceUid: root.serviceUid
-			}
-
-			ListNavigation {
-				//% "System alarms"
-				text: qsTrId("rssystem_system_alarms")
-				onClicked: {
-					Global.pageManager.pushPage("/pages/settings/devicelist/rs/PageRsSystemAlarms.qml",
-							{ "title": text, "bindPrefix": root.serviceUid })
+			ListItemComponent {
+				ListNavigation {
+					text: CommonWords.alarm_setup
+					onClicked: {
+						Global.pageManager.pushPage("/pages/settings/devicelist/rs/PageRsAlarmSettings.qml",
+								{ "title": text, "bindPrefix": root.serviceUid })
+					}
 				}
 			}
 
-			ListNavigation {
-				text: CommonWords.alarm_setup
-				onClicked: {
-					Global.pageManager.pushPage("/pages/settings/devicelist/rs/PageRsAlarmSettings.qml",
-							{ "title": text, "bindPrefix": root.serviceUid })
+			ListItemComponent {
+				ListNavigation {
+					text: CommonWords.ess
+					onClicked: {
+						Global.pageManager.pushPage("/pages/settings/devicelist/rs/PageRsSystemEss.qml",
+								{ "title": text, "bindPrefix": root.serviceUid })
+					}
 				}
 			}
 
-			ListNavigation {
-				text: CommonWords.ess
-				onClicked: {
-					Global.pageManager.pushPage("/pages/settings/devicelist/rs/PageRsSystemEss.qml",
-							{ "title": text, "bindPrefix": root.serviceUid })
+			ListItemComponent {
+				ListNavigation {
+					//% "Inverters"
+					text: qsTrId("settings_rssystem_inverters")
+					onClicked: {
+						Global.pageManager.pushPage("/pages/settings/devicelist/rs/PageRsSystemDevices.qml",
+								{ "title": text, "bindPrefix": root.serviceUid })
+					}
 				}
 			}
 
-			ListNavigation {
-				//% "Inverters"
-				text: qsTrId("settings_rssystem_inverters")
-				onClicked: {
-					Global.pageManager.pushPage("/pages/settings/devicelist/rs/PageRsSystemDevices.qml",
-							{ "title": text, "bindPrefix": root.serviceUid })
+			ListItemComponent {
+				ListTextField {
+					text: CommonWords.custom_name
+					dataItem.uid: root.serviceUid + "/CustomName"
 				}
-			}
-
-			ListTextField {
-				text: CommonWords.custom_name
-				dataItem.uid: root.serviceUid + "/CustomName"
 			}
 		}
 	}

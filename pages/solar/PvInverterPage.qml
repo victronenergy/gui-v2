@@ -79,36 +79,47 @@ Page {
 			}
 		}
 
-		model: VisibleItemModel {
-			ListPvInverterPositionRadioButtonGroup {
-				dataItem.uid: pvInverter.serviceUid + "/Position"
-				preferredVisible: (!positionIsAdjustable.valid || positionIsAdjustable.value === 1) ? dataItem.valid : false
-
+		model: ListItemComponentModel {
+			ListItemComponent {
 				// Datapoint will exist in VM-3P75CT energy meters, but usually will not exist.
 				// In cases where the data point does not exist, assume position IS adjustable.
 				// Value will be zero if the position setting is not adjustable via gui-v2.
-				VeQuickItem {
-					id: positionIsAdjustable
+				readonly property VeQuickItem positionIsAdjustable: VeQuickItem {
 					uid: pvInverter.serviceUid + "/PositionIsAdjustable"
+				}
+
+				dataItem: VeQuickItem { uid: pvInverter.serviceUid + "/Position" }
+				preferredVisible: (!positionIsAdjustable.valid || positionIsAdjustable.value === 1) ? dataItem.valid : false
+
+				ListPvInverterPositionRadioButtonGroup {
+					dataItem: listItemComponent.dataItem
 				}
 			}
 
-			ListQuantity {
-				text: CommonWords.dynamic_power_limit
-				unit: VenusOS.Units_Watt
-				dataItem.uid: pvInverter.serviceUid + "/Ac/PowerLimit"
+			ListItemComponent {
+				dataItem: VeQuickItem { uid: pvInverter.serviceUid + "/Ac/PowerLimit" }
 				preferredVisible: dataItem.valid
+
+				ListQuantity {
+					text: CommonWords.dynamic_power_limit
+					unit: VenusOS.Units_Watt
+					dataItem: listItemComponent.dataItem
+				}
 			}
 
-			ListAcInError {
-				text: CommonWords.error
-				bindPrefix: pvInverter.serviceUid
-				secondaryTextColor: pvInverter.errorCode > 0 ? Theme.color_critical : Theme.color_font_secondary
+			ListItemComponent {
+				ListAcInError {
+					text: CommonWords.error
+					bindPrefix: pvInverter.serviceUid
+					secondaryTextColor: pvInverter.errorCode > 0 ? Theme.color_critical : Theme.color_font_secondary
+				}
 			}
 
-			ListNavigation {
-				text: CommonWords.product_page
-				onClicked: Global.openDevicePage(pvInverter.serviceUid, { title: text })
+			ListItemComponent {
+				ListNavigation {
+					text: CommonWords.product_page
+					onClicked: Global.openDevicePage(pvInverter.serviceUid, { title: text })
+				}
 			}
 		}
 	}

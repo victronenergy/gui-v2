@@ -12,20 +12,23 @@ import Victron.VenusOS
 DevicePage {
 	id: root
 
-
-	settingsModel: VisibleItemModel {
-		ListQuantity {
-			//% "Aggregate"
-			text: qsTrId("pulsecounter_aggregate")
-			dataItem.uid: root.serviceUid + "/Aggregate"
-			unit: Services.settings.volumeUnit
+	settingsModel: ListItemComponentModel {
+		ListItemComponent {
+			ListQuantity {
+				//% "Aggregate"
+				text: qsTrId("pulsecounter_aggregate")
+				dataItem.uid: root.serviceUid + "/Aggregate"
+				unit: Services.settings.volumeUnit
+			}
 		}
 
-		ListNavigation {
-			text: CommonWords.setup
-			onClicked: {
-				Global.pageManager.pushPage("/pages/settings/devicelist/pulsemeter/PagePulseCounterSetup.qml",
-						{ "title": text, "bindPrefix": root.serviceUid, "inputNumber": device.deviceInstance })
+		ListItemComponent {
+			ListNavigation {
+				text: CommonWords.setup
+				onClicked: {
+					Global.pageManager.pushPage("/pages/settings/devicelist/pulsemeter/PagePulseCounterSetup.qml",
+							{ "title": text, "bindPrefix": root.serviceUid, "inputNumber": device.deviceInstance })
+				}
 			}
 		}
 	}
