@@ -63,7 +63,7 @@ LevelsTab {
 		id: expandedTanksComponent
 
 		ModalDialog {
-			id: root
+			id: expandedDialog
 
 			property TankModel tankModel
 
@@ -82,11 +82,13 @@ LevelsTab {
 
 				MouseArea {
 					anchors.fill: parent
-					onClicked: root.accept()
+					onClicked: expandedDialog.accept()
 				}
 			}
 
 			contentItem: ModalDialog.FocusableContentItem {
+				dialog: expandedDialog
+
 				// Don't use the default modal dialog content size; the dialog fills the screen.
 				implicitWidth: 0
 				implicitHeight: 0
@@ -106,9 +108,10 @@ LevelsTab {
 					Item {
 						anchors.fill: parent
 
+						focusPolicy: Qt.TabFocus
 						KeyNavigation.down: expandedTanksView
 						KeyNavigationHighlight.active: activeFocus
-						Keys.onSpacePressed: root.accept()
+						Keys.onSpacePressed: expandedDialog.accept()
 						Keys.enabled: Global.keyNavigationEnabled
 					}
 				}
@@ -130,12 +133,12 @@ LevelsTab {
 							: contentWidth > width
 								 ? Theme.geometry_levelsPage_gaugesView_horizontalMargin
 								 : 0
-					model: root.tankModel
+					model: expandedDialog.tankModel
 					animationEnabled: Global.animationEnabled
 					focus: Global.keyNavigationEnabled
 
 					onTankClicked: (tank) => {
-						root.accept()
+						expandedDialog.accept()
 						Global.openDevicePage(tank.serviceUid)
 					}
 				}

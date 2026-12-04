@@ -15,6 +15,8 @@ ModalDialog {
 	title: qsTrId("ess_card_minimum_soc")
 
 	contentItem: ModalDialog.FocusableContentItem {
+		dialog: root
+
 		implicitHeight: contentColumn.implicitHeight
 
 		Column {
