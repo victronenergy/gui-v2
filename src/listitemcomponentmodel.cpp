@@ -298,11 +298,16 @@ void ListItemComponentModel::entries_clear(QQmlListProperty<ListItemComponent> *
 	// Detach the whole map before emitting: a slot connected to destroyingItem may
 	// reenter and insert into objects, which would rehash under the iterator.
 	QList<QPointer<QObject>> createdObjects;
-	createdObjects.reserve(d->objects.count());
-	for (auto it = d->objects.constBegin(); it != d->objects.constEnd(); ++it) {
-		createdObjects.append(it->object);
+	for (auto it = d->objects.begin(); it != d->objects.end();) {
+		// Only destroy the object if the view is not still holding a reference to it, as per
+		// entries_removeLast().
+		if (it->refCount <= 0) {
+			createdObjects.append(it->object);
+			it = d->objects.erase(it);
+		} else {
+			++it;
+		}
 	}
-	d->objects.clear();
 
 	for (const QPointer<QObject> &object : createdObjects) {
 		if (object) {
