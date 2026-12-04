@@ -87,6 +87,8 @@ LevelsTab {
 			}
 
 			contentItem: ModalDialog.FocusableContentItem {
+				dialog: expandedDialog
+
 				// Don't use the default modal dialog content size; the dialog fills the screen.
 				implicitWidth: 0
 				implicitHeight: 0

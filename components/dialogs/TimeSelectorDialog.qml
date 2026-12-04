@@ -23,6 +23,8 @@ ModalDialog {
 	title: qsTrId("timeselectordialog_set_time")
 
 	contentItem: ModalDialog.FocusableContentItem {
+		dialog: root
+
 		implicitHeight: timeSelector.implicitHeight
 
 		TimeSelector {

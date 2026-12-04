@@ -183,7 +183,7 @@ Page {
 		id: editPointDialogComponent
 
 		ModalDialog {
-			id: root
+			id: editPointDialog
 
 			property alias sensorLevelMin: sensorLevelSpinBox.from
 			property alias sensorLevelMax: sensorLevelSpinBox.to
@@ -203,6 +203,8 @@ Page {
 				: qsTrId("devicelist_tankshape_edit_point").arg(modelIndex+1)
 
 			contentItem: ModalDialog.FocusableContentItem {
+				dialog: editPointDialog
+
 				implicitWidth: spinBoxLayout.implicitWidth + (2 * Theme.geometry_page_content_horizontalMargin)
 				implicitHeight: spinBoxLayout.implicitHeight
 
@@ -251,7 +253,7 @@ Page {
 							focus: true
 							KeyNavigation.priority: KeyNavigation.BeforeItem
 							KeyNavigation.up: sensorLevelSpinBox
-							KeyNavigation.down: root.footer
+							KeyNavigation.down: editPointDialog.footer
 							KeyNavigation.right: volumeSpinBox
 
 							Layout.alignment: Qt.AlignHCenter
@@ -288,7 +290,7 @@ Page {
 
 							KeyNavigation.priority: KeyNavigation.BeforeItem
 							KeyNavigation.up: volumeSpinBox
-							KeyNavigation.down: root.footer
+							KeyNavigation.down: editPointDialog.footer
 							KeyNavigation.left: sensorLevelSpinBox
 
 							Layout.alignment: Qt.AlignHCenter

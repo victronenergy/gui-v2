@@ -17,6 +17,8 @@ ModalDialog {
 	//% "ESS mode"
 	title: qsTrId("controlcard_inverter_charger_ess_mode")
 	contentItem: ModalDialog.FocusableContentItem {
+		dialog: root
+
 		implicitHeight: contentColumn.implicitHeight
 
 		SettingsColumn {
