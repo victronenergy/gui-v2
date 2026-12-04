@@ -87,6 +87,40 @@ The app name follows the same rule as a plugin name. Each plugin name should sta
 - `Example.zip`: the plugins, unchanged, in `gui-v2/`. With a branding plugin, it also holds `custom-branding/Example.json`, which names the branding plugin's file.
 - `LICENSE`, if given.
 
+### An app from installer details
+
+`tools/gui-v2-branding-gxapp-builder.py` builds a `.gxapp` file with installer details and, optionally, a brand color and start-up logos, without a plugin directory or a compile. It writes the Installer and Branding files itself. It also needs only Python 3, and the other scripts and `branding-properties.json` installed next to it:
+
+```
+python3 <gui-v2>/tools/gui-v2-branding-gxapp-builder.py --name AppName --title "Company Title" \
+    --icon icon.svg --logo logo.svg --wordmark wordmark.svg \
+    --contact-name "Alex Installer" --phone "+31 10 123 4567" \
+    --email service@example.com --website https://example.com \
+    --brand-color "#5A189A" --brand-icon splash_icon.svg --brand-wordmark splash_wordmark.svg
+```
+
+For example, you can run this from the gui-v2 source root:
+
+```
+python3 tools/gui-v2-branding-gxapp-builder.py \
+    --name "Example" \
+    --title "Example Pty Ltd" \
+    --icon "examples/InstallerExample/square.svg" \
+    --logo "examples/InstallerExample/logo.svg" \
+    --wordmark "examples/InstallerExample/wordmark.svg" \
+    --contact-name "Jane Doe" \
+    --phone "+31 123 456" \
+    --email "jane@example.com" \
+    --website "https://example.com" \
+    --brand-color "#5A189A" \
+    --brand-icon "examples/BrandingExample/logo.svg" \
+    --brand-wordmark "examples/BrandingExample/wordmark.svg"
+```
+
+`--name`, `--title`, `--icon` and `--logo` are required. The title is the [Installer](#installer) `title`, and the app title. `--icon`, `--logo` and `--wordmark` set the Installer's `icon`, `logo` and `wordmark`, and `--contact-name`, `--phone`, `--email` and `--website` its `contactName`, `phone`, `email` and `website`. Images are `.svg` or `.png` files. The app holds one branding plugin, `Example_Branding`, so the app name is at most 55 characters. `--version` sets the app and plugin version, `1.0` by default.
+
+The plugin always has an Installer integration. It also has a Branding integration if `--brand-color` is given, or both `--brand-icon` and `--brand-wordmark` are. `--brand-color` is `#RRGGBB`, and sets both `color_brand` and `color_info`. `--brand-icon` and `--brand-wordmark` set the start-up screen's `splash_logo_icon` and `splash_logo_text`, drawn in one color: see [Logos](branding-plugins.md#logos). One of those two without the other is ignored, with a warning. The script writes `Example.gxapp`.
+
 ## Rules for plugin pages
 
 The compiler does not check these rules. A page that breaks them may work today, and then break with any GUI update.

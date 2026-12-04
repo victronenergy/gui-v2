@@ -763,8 +763,8 @@ def b64_encode_rcc(name):
         print("    cannot open " + rccFile + " for reading!")
     return base64Str
 
-def write_compiled_json(name, version, minRequiredVersion, maxRequiredVersion, translations, integrations, resource,
-                        requiredGuiPluginsVersion='', requiredBrandingVersion=''):
+def compiled_json_text(name, version, minRequiredVersion, maxRequiredVersion, translations, integrations, resource,
+                       requiredGuiPluginsVersion='', requiredBrandingVersion=''):
     dataDict = {
         "name": name,
         "version": version,
@@ -780,9 +780,13 @@ def write_compiled_json(name, version, minRequiredVersion, maxRequiredVersion, t
         "integrations": integrations,
         "resource": resource
     })
+    return json.dumps(dataDict, indent=4) + '\n'
+
+def write_compiled_json(name, version, minRequiredVersion, maxRequiredVersion, translations, integrations, resource,
+                        requiredGuiPluginsVersion='', requiredBrandingVersion=''):
     with open(name+'.json', 'w', encoding='utf-8') as file:
-        json.dump(dataDict, file, indent=4)
-        file.write('\n')
+        file.write(compiled_json_text(name, version, minRequiredVersion, maxRequiredVersion, translations,
+                                      integrations, resource, requiredGuiPluginsVersion, requiredBrandingVersion))
 
 def strip_empty_sources(tsFiles):
     """
