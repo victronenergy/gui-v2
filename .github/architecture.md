@@ -332,6 +332,8 @@ Plugins are built with `tools/gui-v2-plugin-compiler.py`. `--branding` is passed
 
 A plugin with a Branding integration must not have any other integration. The compiler rejects that mix, and the loader does not enable a plugin whose JSON contains it. The loader logs `Ignoring plugin <name> at index <i> - a Branding integration cannot be combined with another integration`. A plugin without a Branding integration may still combine the other integration types.
 
+`tools/gui-v2-gxa-builder.py` packs compiled plugins without a Branding integration into a `.gxa` file, an app for a GX device. It needs only Python 3. `tst_gxabuilder` tests it. See [GUI plugins](gui-plugins.md#packing-an-app).
+
 ### Victron.Branding module
 
 The `Branding` type is in its own QML module, `Victron.Branding` (`src/branding/`, `cmake/ModuleBranding.cmake`), so that a custom branding plugin is checked against this one small module, and so that it has its own version. The module's `qmldir` and `qmltypes` are installed next to the plugin compiler, which runs `qmllint` against them.
