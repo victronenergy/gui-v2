@@ -669,6 +669,7 @@ private:
 int main(int argc, char **argv)
 {
 	BrandingTestHelper helper;
+	GuiPluginLoader::setAcceptExampleAndTestAppIds(true);
 
 	QTEST_SET_MAIN_SOURCE_PATH
 	return quick_test_main_with_setup(argc, argv, "tst_branding",

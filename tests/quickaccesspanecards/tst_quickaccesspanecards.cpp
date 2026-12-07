@@ -4,6 +4,7 @@
 */
 
 #include "backendconnection.h"
+#include "guiplugins.h"
 
 #include "testutils.h"
 
@@ -22,6 +23,7 @@ void useTestPlugins()
 			? buildDir
 			: QCoreApplication::applicationDirPath() + QStringLiteral("/tests/test-plugins");
 	qputenv("VENUS_GUI_PLUGINS_DIR", pluginsDir.toLocal8Bit());
+	Victron::VenusOS::GuiPluginLoader::setAcceptExampleAndTestAppIds(true);
 }
 }
 

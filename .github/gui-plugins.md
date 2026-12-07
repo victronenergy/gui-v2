@@ -13,45 +13,49 @@ This document is for OEM and third-party developers, and for AI agents that writ
 
 Six example plugins show the rules in practice:
 
-- `examples/SimpleExample`: a plugin settings page with one switch.
-- `examples/SimpleTrExample`: the same, with the switch text translated.
-- `examples/DeviceListExample`: device sub-pages.
-- `examples/NavigationExample`: a navigation page that draws tiles of live system values with `PluginPalette` colors and text sizes, and changes layout with `PluginPalette.orientation`.
-- `examples/FullApiExample`: a plugin settings page and a device sub-page that, between them, show every type in the [type reference](#type-reference).
-- `examples/CardExample`: a card in the Controls pane.
+- `examples/guiv2examples.SimpleExample`: a plugin settings page with one switch.
+- `examples/guiv2examples.SimpleTrExample`: the same, with the switch text translated.
+- `examples/guiv2examples.DeviceListExample`: device sub-pages.
+- `examples/guiv2examples.NavigationExample`: a navigation page that draws tiles of live system values with `PluginPalette` colors and text sizes, and changes layout with `PluginPalette.orientation`.
+- `examples/guiv2examples.FullApiExample`: a plugin settings page and a device sub-page that, between them, show every type in the [type reference](#type-reference).
+- `examples/guiv2examples.CardExample`: a card in the Controls pane.
+
+gui-v2 loads the examples only in a Debug build, or when it runs a UI test (`--ui-test`). Step 1 of the [quick start](#quick-start) says why.
 
 `Victron.GuiPlugins` is not finished yet. It has the types in the [type reference](#type-reference); more list item types will be added.
 
 ## Quick start
 
-1. Make a directory named after your plugin, for example `PluginName`. The compiler names the plugin after the directory. The name must start with a letter, then contain only letters, digits and underscores, and be at most 64 characters. A hyphen is not allowed. The compiler rejects any other name, and so does the GUI when it loads the plugin.
-2. Write the page, for example `PluginName/PluginNameSettings.qml`, following the [rules for plugin pages](#rules-for-plugin-pages). Start from one of the examples.
+1. Give the plugin a name. The name is your app ID, a dot, and the plugin's own name, for example `MyApp.PluginName`. Each of these two parts must start with a letter, then contain only letters and digits, and be at most 32 characters. A hyphen or an underscore is not allowed. The compiler rejects any other name, and so does gui-v2 when it loads the plugin. Pass the two parts as `--appid MyApp --pluginname PluginName`. The directory does not have to have the plugin's name. The app IDs `guiv2examples` and `guiv2tests` are for gui-v2's examples and tests: gui-v2 loads a plugin with one of these app IDs only in a Debug build, or when it runs a UI test (`--ui-test`).
+2. Write the page, for example `MyApp.PluginName/PluginNameSettings.qml`, following the [rules for plugin pages](#rules-for-plugin-pages). Start from one of the examples.
 3. Compile it, from that directory:
 
    ```
-   python3 <gui-v2>/tools/gui-v2-plugin-compiler.py --settings PluginNameSettings.qml
+   python3 <gui-v2>/tools/gui-v2-plugin-compiler.py --appid MyApp --pluginname PluginName --settings PluginNameSettings.qml
    ```
 
-   For a device sub-page, give the product id, the page file and the list item text instead: `--devicelist 0x106 PluginNameDevice.qml "Cell Voltages"`. The list item text can be a translation id instead, as for a navigation page below. `examples/DeviceListExample` passes the id of its page's `title`.
+   For a device sub-page, give the product id, the page file and the list item text instead: `--devicelist 0x106 PluginNameDevice.qml "Cell Voltages"`. The list item text can be a translation id instead, as for a navigation page below. `examples/guiv2examples.DeviceListExample` passes the id of its page's `title`.
 
-   For a navigation page, give the page, the icon and the bar title: `--navigation PluginNamePage.qml icon.svg "Title"`. The bar title is also shown in the status bar in portrait layout. To translate it, give the id of a `qsTrId()` in your plugin's QML instead, usually the id of the page's `title`, as `examples/NavigationExample` does. Other text is shown as written. The location, if given, must be the last argument and one of `BeforeBoat`, `BeforeBrief`, `BeforeOverview`, `BeforeLevels`, `BeforeNotifications`, `BeforeSettings` or `AfterSettings`. An integer is an error. If you omit the location, the page is inserted at `BeforeNotifications`. Boat and Levels are not always shown. A page at `BeforeBoat` stays first when Boat is hidden. A page at `BeforeLevels` sits after Overview when Levels is hidden. The compiler rejects a page named `BoatPage.qml`, `BriefPage.qml`, `OverviewPage.qml`, `LevelsPage.qml`, `NotificationsPage.qml` or `SettingsPage.qml`, and the GUI ignores that integration. gui-v2 sometimes selects a navigation page by file name, and then shows the first page with that name. Do not use the same file name for two navigation pages in one plugin: both pages would have the same URL. Another plugin may use the same file name. The page and the icons must be in the plugin directory, not in a subdirectory.
+   For a navigation page, give the page, the icon and the bar title: `--navigation PluginNamePage.qml icon.svg "Title"`. The bar title is also shown in the status bar in portrait layout. To translate it, give the id of a `qsTrId()` in your plugin's QML instead, usually the id of the page's `title`, as `examples/guiv2examples.NavigationExample` does. Other text is shown as written. If you leave the bar title out, the bar shows the plugin name, without the app ID. The location, if given, must be the last argument and one of `BeforeBoat`, `BeforeBrief`, `BeforeOverview`, `BeforeLevels`, `BeforeNotifications`, `BeforeSettings` or `AfterSettings`. An integer is an error. If you omit the location, the page is inserted at `BeforeNotifications`. Boat and Levels are not always shown. A page at `BeforeBoat` stays first when Boat is hidden. A page at `BeforeLevels` sits after Overview when Levels is hidden. The compiler rejects a page named `BoatPage.qml`, `BriefPage.qml`, `OverviewPage.qml`, `LevelsPage.qml`, `NotificationsPage.qml` or `SettingsPage.qml`, and the GUI ignores that integration. gui-v2 sometimes selects a navigation page by file name, and then shows the first page with that name. Do not use the same file name for two navigation pages in one plugin: both pages would have the same URL. Another plugin may use the same file name. The page and the icons must be in the plugin directory, not in a subdirectory.
 
    For a card, give the card file and the pane, `1` for Controls or `2` for Switches: `--card PluginNameCard.qml 1`.
 
    Alternatively, compile it on a GX device, using `/opt/victronenergy/gui-v2/gui-v2-plugin-compiler.py`. Since Venus OS v3.90-beta15 no image includes the compiler, so install it first. On a beta, run `/opt/victronenergy/swupdate-scripts/set-feed.sh candidate`, which also moves firmware updates to the beta channel; on an official release, run `/opt/victronenergy/swupdate-scripts/resize2fs.sh`. Then run `opkg update && opkg install gui-v2-plugin-compiler`.
 
-   The options can also be kept in a JSON file and given with `--options <file>`. Each key is an option's long name without `--`. An option that takes one value is a string, and a flag is `true` or `false`. An option that can be given more than once is a list of its arguments when it is given once, or a list with one list of arguments for each time. An option given on the command line replaces the one in the file. The file cannot be `PluginName.json`, which the compiler writes. For example:
+   The options can also be kept in a JSON file and given with `--options <file>`. Each key is an option's long name without `--`, in upper or lower case or both, so `"AppId"` and `"appid"` both give `--appid`. Two keys for the same option are an error. An option that takes one value is a string, and a flag is `true` or `false`. An option that can be given more than once is a list of its arguments when it is given once, or a list with one list of arguments for each time. An option given on the command line replaces the one in the file. The file cannot be `MyApp.PluginName.json`, which the compiler writes. For example:
 
    ```json
    {
+       "appid": "MyApp",
+       "pluginname": "PluginName",
        "version": "1.2",
        "settings": "PluginNameSettings.qml",
        "devicelist": ["0x106", "PluginNameDevice.qml", "Cell Voltages"],
        "navigation": [["PluginNamePage.qml", "PluginNameIcon.svg"], ["PluginNameOther.qml", "PluginNameOther.svg"]]
    }
    ```
-4. The compiler packs every `.qml` file in the directory, so subpages need no option of their own. It writes `PluginName.json`.
-5. To try it on a GX device, add `--install <gx-host> --ssh-key <private-key>` to the compile command. This is for testing only. The compiler connects as root with that key, copies `PluginName.json` to `/data/apps/available/PluginName/gui-v2/`, and symlinks that app directory to `/data/apps/enabled/PluginName`. A repeat install replaces that symlink. It will not replace a real directory. You can do the same copy and symlink by hand. On a desktop build of gui-v2, copy `PluginName.json` into the `plugins` directory next to the `venus-gui-v2` executable.
+4. The compiler packs every `.qml` file in the directory, so subpages need no option of their own. It writes `MyApp.PluginName.json`.
+5. To try it on a GX device, add `--install <gx-host> --ssh-key <private-key>` to the compile command. This is for testing only. The compiler connects as root with that key, copies `MyApp.PluginName.json` to `/data/apps/available/MyApp.PluginName/gui-v2/`, and symlinks that app directory to `/data/apps/enabled/MyApp.PluginName`. A repeat install replaces that symlink. It will not replace a real directory. You can do the same copy and symlink by hand. On a desktop build of gui-v2, copy `MyApp.PluginName.json` into the `plugins` directory next to the `venus-gui-v2` executable.
 
 ## Rules for plugin pages
 
@@ -64,8 +68,8 @@ The compiler does not check these rules. A page that breaks them may work today,
 5. **Backend data values.** Read and write values with a `PluginDataItem`, which every list item with a value has as `dataItem`. To find the devices on the system, use a `PluginDeviceModel`, and to find the paths on a device or service, use a `PluginDataPathModel`. See [Backend data values](#backend-data-values), [Devices](#devices) and [Paths on a device or service](#paths-on-a-device-or-service).
 6. **Access levels.** Use `PluginAccessLevel.User`, `.Installer`, `.SuperUser` and `.Service` for `showAccessLevel` and `writeAccessLevel`.
 7. **Key navigation.** The GUI can be used with keys or buttons, as well as touch. The list item types handle this, in a `PluginItemListView`, in a `PluginModelListView`, or directly inside a `PluginCard`. A `PluginCardListView` moves the key focus between its cards. Up from the navigation bar enters a navigation page when that page's `focusPolicy` includes `Qt.TabFocus`. A `PluginPage` sets `focusPolicy` to `Qt.TabFocus`. Set `Qt.NoFocus` when nothing on the page can take the key focus. Leaving `Qt.TabFocus` in that case makes Up enter the page and highlight nothing. List items in a `ListView`, a `Repeater` or a layout have no key navigation. In a `PluginListSetting`, handle key presses on the list item, for example with `Keys.onSpacePressed`. Those handlers run only while key navigation is active. Call `checkWriteAccessLevel()` before changing a setting.
-8. **Text.** For common words, such as "Status", "Voltage" or "On", use `PluginWords`: they are already translated, and change with the user's language. Translate other text with `qsTrId()`, with a `//% "Source text"` comment above it, and ship the translations in the plugin's own `.ts` files, as `examples/SimpleTrExample` does. See [Words and icons](#words-and-icons).
-9. **Colors and fonts.** Draw your own text with `PluginLabel`, and a number with its unit with `PluginQuantityLabel`. See [Text and numbers](#text-and-numbers). Plugins can read the main colors, the font families and the main text sizes from `PluginPalette`. The families and the colors change with custom branding. The colors also change with light and dark mode, and the text sizes with the screen size. Prefer the list item types for text: set the list item's `text`, and its `caption` where it has one, rather than adding your own label. A `PluginCard` draws its icon, title and status: set those, rather than drawing them yourself. `PluginListSetting` has no `caption`. When you draw your own component, use a `PluginPalette` color, not a fixed color. Draw icons with `PluginIconImage`, which colors them by purpose. Other images that your plugin ships must be visible on both light and dark backgrounds, as in `examples/DeviceListExample`.
+8. **Text.** For common words, such as "Status", "Voltage" or "On", use `PluginWords`: they are already translated, and change with the user's language. Translate other text with `qsTrId()`, with a `//% "Source text"` comment above it, and ship the translations in the plugin's own `.ts` files, as `examples/guiv2examples.SimpleTrExample` does. Name each `.ts` file after the plugin and the language, for example `MyApp.PluginName_fr.ts`: gui-v2 does not find translations in a file with another name. See [Words and icons](#words-and-icons).
+9. **Colors and fonts.** Draw your own text with `PluginLabel`, and a number with its unit with `PluginQuantityLabel`. See [Text and numbers](#text-and-numbers). Plugins can read the main colors, the font families and the main text sizes from `PluginPalette`. The families and the colors change with custom branding. The colors also change with light and dark mode, and the text sizes with the screen size. Prefer the list item types for text: set the list item's `text`, and its `caption` where it has one, rather than adding your own label. A `PluginCard` draws its icon, title and status: set those, rather than drawing them yourself. `PluginListSetting` has no `caption`. When you draw your own component, use a `PluginPalette` color, not a fixed color. Draw icons with `PluginIconImage`, which colors them by purpose. Other images that your plugin ships must be visible on both light and dark backgrounds, as in `examples/guiv2examples.DeviceListExample`.
 
 For example, a plugin settings page with a switch and a subpage:
 
@@ -183,7 +187,7 @@ It is a list model. Show it in a `PluginModelListView`, or read the child path a
 - `childPath`: the child path on the service, such as `/Pv/0`: the model's `path`, then `/`, then `childName`. Give it to the `path` of a `PluginDataItem` that has the same `serviceType` and `deviceInstance`. It is empty when you set `uid` yourself.
 - `childUid`: the full uid of the child path: the model's `uid`, then `/`, then `childName`.
 
-A path either has a value of its own, such as `Mode`, or has child paths, such as `Dc`. Read a value with a `PluginDataItem` that has the path's `childUid`, or the same `serviceType` and `deviceInstance` and the path's `childPath`. List the child paths of a path with another `PluginDataPathModel` that has the path's `childUid`, or its `childPath`; its `count` is more than `0` when the path has child paths. `examples/FullApiExample` uses this to show each path of a device, with its value.
+A path either has a value of its own, such as `Mode`, or has child paths, such as `Dc`. Read a value with a `PluginDataItem` that has the path's `childUid`, or the same `serviceType` and `deviceInstance` and the path's `childPath`. List the child paths of a path with another `PluginDataPathModel` that has the path's `childUid`, or its `childPath`; its `count` is more than `0` when the path has child paths. `examples/guiv2examples.FullApiExample` uses this to show each path of a device, with its value.
 
 For an index outside the list, `childNameAt()`, `childPathAt()` and `childUidAt()` return an empty string.
 
@@ -333,7 +337,7 @@ The text sizes are pixel sizes. `font_size_small` is the size of a list item's c
 
 These are not every color in the GUI. A computed color, such as a button color or the focus highlight, is not here. Use a color from this list, or let a list item, `PluginButton` or `PluginIconImage` draw it.
 
-For a fainter version of a color, such as the background of a bar, build it from the colors in this list, so that it still follows light and dark mode and custom branding. `Qt.alpha(color, 0.3)` gives the color at 30% opacity. `Qt.tint(background, color)` lays a see-through color over a background color, and gives a solid color, which looks the same regardless of what is behind it. `examples/FullApiExample` draws its battery bar this way:
+For a fainter version of a color, such as the background of a bar, build it from the colors in this list, so that it still follows light and dark mode and custom branding. `Qt.alpha(color, 0.3)` gives the color at 30% opacity. `Qt.tint(background, color)` lays a see-through color over a background color, and gives a solid color, which looks the same regardless of what is behind it. `examples/guiv2examples.FullApiExample` draws its battery bar this way:
 
 ```qml
 Rectangle {

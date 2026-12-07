@@ -361,6 +361,8 @@ void initBackend(bool *enableFpsCounter, bool *skipSplashScreen)
 		uiTestName = Victron::VenusOS::UiTestUtils::parseUiTestValueFromArgs(normalizedArgs);
 	}
 	if (!uiTestName.isEmpty()) {
+		// A UI test may load the example and test plugins, in any build.
+		Victron::VenusOS::GuiPluginLoader::setAcceptExampleAndTestAppIds(true);
 		if (Victron::VenusOS::UiTestConfiguration::exists(uiTestName)) {
 			if (parser.isSet(uiTestCapture)) {
 				// Test configurations choose their own captures.

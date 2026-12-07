@@ -176,75 +176,75 @@ TestCase {
 	}
 
 	function test_firstBrandingPluginInLoadOrderIsUsed() {
-		const refuseZebra = "Refusing to enable branding plugin Zebra as a prior branding plugin is already enabled"
+		const refuseZebra = "Refusing to enable branding plugin guiv2tests.Zebra as a prior branding plugin is already enabled"
 		ignoreWarning(refuseZebra)
 		// Apple sorts before Zebra, so a name-sorted last-writer merge would use Zebra.
 		const plugins = [
 			{
-				name: "Before",
-				integrations: [{ type: pluginSettingsPageType, url: "qrc:/Before/SettingsPage.qml" }],
+				name: "guiv2tests.Before",
+				integrations: [{ type: pluginSettingsPageType, url: "qrc:/guiv2tests.Before/SettingsPage.qml" }],
 			},
 			{
-				name: "Apple",
+				name: "guiv2tests.Apple",
 				integrations: [{ type: brandingIntegrationType, url: BrandingTestHelper.brandingFileUrl("valid") }],
 			},
 			{
-				name: "Zebra",
+				name: "guiv2tests.Zebra",
 				integrations: [
-					{ type: brandingIntegrationType, url: BrandingTestHelper.brandingFileUrl("BrandingMinimalExample") },
+					{ type: brandingIntegrationType, url: BrandingTestHelper.brandingFileUrl("guiv2examples.BrandingMinimalExample") },
 				],
 			},
 			{
-				name: "After",
-				integrations: [{ type: pluginSettingsPageType, url: "qrc:/After/SettingsPage.qml" }],
+				name: "guiv2tests.After",
+				integrations: [{ type: pluginSettingsPageType, url: "qrc:/guiv2tests.After/SettingsPage.qml" }],
 			},
 		]
 		const result = BrandingTestHelper.enableFirstBrandingPlugin(JSON.stringify(plugins))
 		compare(result.branding.length, 1)
-		compare(result.branding[0].pluginName, "Apple")
+		compare(result.branding[0].pluginName, "guiv2tests.Apple")
 		compare(result.branding[0].color_brand.toString(), "#003366")
-		compare(result.removed, ["Zebra"])
+		compare(result.removed, ["guiv2tests.Zebra"])
 		compare(result.remaining.length, 3)
-		compare(result.remaining[0].name, "Before")
+		compare(result.remaining[0].name, "guiv2tests.Before")
 		compare(result.remaining[0].types, [pluginSettingsPageType])
-		compare(result.remaining[1].name, "Apple")
+		compare(result.remaining[1].name, "guiv2tests.Apple")
 		compare(result.remaining[1].types, [brandingIntegrationType])
-		compare(result.remaining[2].name, "After")
+		compare(result.remaining[2].name, "guiv2tests.After")
 		compare(result.remaining[2].types, [pluginSettingsPageType])
 		compare(result.warnings, [refuseZebra])
 	}
 
 	function test_invalidBrandingPluginDoesNotBlockTheNextPlugin() {
-		ignoreWarning(/Cannot load branding for plugin BrokenOnly : /)
-		ignoreWarning(/Ignoring invalid branding integration in plugin "BrokenOnly"/)
-		ignoreWarning(/Ignoring plugin without valid integrations: "BrokenOnly"/)
+		ignoreWarning(/Cannot load branding for plugin guiv2tests\.BrokenOnly : /)
+		ignoreWarning(/Ignoring invalid branding integration in plugin "guiv2tests\.BrokenOnly"/)
+		ignoreWarning(/Ignoring plugin without valid integrations: "guiv2tests\.BrokenOnly"/)
 		const plugins = [
 			{
-				name: "BrokenOnly",
+				name: "guiv2tests.BrokenOnly",
 				integrations: [{ type: brandingIntegrationType, url: BrandingTestHelper.brandingFileUrl("syntax_error") }],
 			},
 			{
-				name: "Apple",
+				name: "guiv2tests.Apple",
 				integrations: [{ type: brandingIntegrationType, url: BrandingTestHelper.brandingFileUrl("valid") }],
 			},
 		]
 		const result = BrandingTestHelper.enableFirstBrandingPlugin(JSON.stringify(plugins))
-		compare(result.removed, ["BrokenOnly"])
+		compare(result.removed, ["guiv2tests.BrokenOnly"])
 		compare(result.remaining.length, 1)
-		compare(result.remaining[0].name, "Apple")
+		compare(result.remaining[0].name, "guiv2tests.Apple")
 		compare(result.remaining[0].types, [brandingIntegrationType])
 		compare(result.branding.length, 1)
-		compare(result.branding[0].pluginName, "Apple")
+		compare(result.branding[0].pluginName, "guiv2tests.Apple")
 		compare(result.branding[0].color_brand.toString(), "#003366")
 		verify(!warningListContains(result.warnings, "Refusing to enable"))
 		verify(warningListContains(result.warnings, "Ignoring invalid branding integration in plugin"))
 	}
 
 	function test_failedBrandingIntegrationDoesNotBlockTheNextOnTheSamePlugin() {
-		ignoreWarning(/Cannot load branding for plugin Apple : /)
-		ignoreWarning(/Ignoring invalid branding integration in plugin "Apple"/)
+		ignoreWarning(/Cannot load branding for plugin guiv2tests\.Apple : /)
+		ignoreWarning(/Ignoring invalid branding integration in plugin "guiv2tests\.Apple"/)
 		const plugins = [{
-			name: "Apple",
+			name: "guiv2tests.Apple",
 			integrations: [
 				{ type: brandingIntegrationType, url: BrandingTestHelper.brandingFileUrl("syntax_error") },
 				{ type: brandingIntegrationType, url: BrandingTestHelper.brandingFileUrl("valid") },
@@ -260,13 +260,13 @@ TestCase {
 	}
 
 	function test_extraBrandingIntegrationOnTheSamePluginIsNotUsed() {
-		const extra = "Ignoring extra branding integration in plugin Apple; only the first branding integration is used"
+		const extra = "Ignoring extra branding integration in plugin guiv2tests.Apple; only the first branding integration is used"
 		ignoreWarning(extra)
 		const plugins = [{
-			name: "Apple",
+			name: "guiv2tests.Apple",
 			integrations: [
 				{ type: brandingIntegrationType, url: BrandingTestHelper.brandingFileUrl("valid") },
-				{ type: brandingIntegrationType, url: BrandingTestHelper.brandingFileUrl("BrandingMinimalExample") },
+				{ type: brandingIntegrationType, url: BrandingTestHelper.brandingFileUrl("guiv2examples.BrandingMinimalExample") },
 			],
 		}]
 		const result = BrandingTestHelper.enableFirstBrandingPlugin(JSON.stringify(plugins))
@@ -783,10 +783,10 @@ TestCase {
 		sourceSize: Qt.size(285, 54)
 	}
 
-	// examples/BrandingExample loads without warnings, and gives the colors that its README describes.
+	// examples/guiv2examples.BrandingExample loads without warnings, and gives the colors that its README describes.
 	function test_brandingExample() {
 		failOnWarning(/./)
-		const result = BrandingTestHelper.loadBrandingFile("BrandingExample")
+		const result = BrandingTestHelper.loadBrandingFile("guiv2examples.BrandingExample")
 		verify(result.valid)
 		BrandingTestHelper.setThemeBranding([Object.assign({ pluginName: result.pluginName }, result.data)])
 
@@ -818,15 +818,15 @@ TestCase {
 			exampleLogo.source = logo
 			tryCompare(exampleLogo, "status", Image.Ready)
 		}
-		compare(exampleLogo.source.toString(), "qrc:/branding-test/BrandingExample/wordmark.svg")
-		compare(Theme.splash_gauge_animation.toString(), "qrc:/branding-test/BrandingExample/splash_gauge.gif")
+		compare(exampleLogo.source.toString(), "qrc:/branding-test/guiv2examples.BrandingExample/wordmark.svg")
+		compare(Theme.splash_gauge_animation.toString(), "qrc:/branding-test/guiv2examples.BrandingExample/splash_gauge.gif")
 		compare(Theme.splash_gauge_animation_light.toString(), "")
 	}
 
-	// examples/BrandingMinimalExample changes the brand color and nothing else.
+	// examples/guiv2examples.BrandingMinimalExample changes the brand color and nothing else.
 	function test_brandingMinimalExample() {
 		failOnWarning(/./)
-		const result = BrandingTestHelper.loadBrandingFile("BrandingMinimalExample")
+		const result = BrandingTestHelper.loadBrandingFile("guiv2examples.BrandingMinimalExample")
 		verify(result.valid)
 		compare(Object.keys(result.data), ["color_brand"])
 		BrandingTestHelper.setThemeBranding([Object.assign({ pluginName: result.pluginName }, result.data)])

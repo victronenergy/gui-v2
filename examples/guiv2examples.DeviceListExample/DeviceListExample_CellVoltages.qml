@@ -21,7 +21,7 @@ PluginDevicePage {
 
 			// The image has its own colors, which can be seen on both light and dark backgrounds.
 			Image {
-				source: "qrc:/DeviceListExample/customimage.svg"
+				source: "qrc:/guiv2examples.DeviceListExample/customimage.svg"
 			}
 		}
 	}

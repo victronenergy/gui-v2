@@ -20,17 +20,21 @@ UiTestCase {
 		return Global.allPagesLoaded && !UiConfig.splashScreenVisible
 	}
 
+	// A navigation plugin named "guiv2tests.<name>". Without a title, its bar title defaults to <name>.
 	function probePlugin(name, fileName, title) {
+		const integration = {
+			type: GuiPluginLoader.NavigationPage,
+			url: "qrc:/qt/qml/Victron/UiTest/tests/ui/plugins/" + fileName,
+			icon: "qrc:/images/levels.svg"
+		}
+		if (title !== undefined) {
+			integration.title = title
+		}
 		return {
-			name: name,
+			name: "guiv2tests." + name,
 			version: "1.0",
 			resource: root.dummyResource,
-			integrations: [ {
-				type: GuiPluginLoader.NavigationPage,
-				url: "qrc:/qt/qml/Victron/UiTest/tests/ui/plugins/" + fileName,
-				icon: "qrc:/images/levels.svg",
-				title: title ?? name
-			} ]
+			integrations: [ integration ]
 		}
 	}
 

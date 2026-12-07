@@ -4,8 +4,10 @@ A custom branding plugin lets an OEM change the GUI's colors, fonts, and start-u
 
 This document is for OEM developers, and for AI agents that write or check a custom branding plugin for an OEM. It is complete on its own: you do not need to read gui-v2's internals. Two example plugins show the rules in practice:
 
-- `examples/BrandingMinimalExample`: the smallest custom branding plugin, one color.
-- `examples/BrandingExample`: backgrounds, a warning color, a slightly darker success green, the Light scheme's background factor, both logos, and the start-up gauge animation. Its README says what the result looks like on a device.
+- `examples/guiv2examples.BrandingMinimalExample`: the smallest custom branding plugin, one color.
+- `examples/guiv2examples.BrandingExample`: backgrounds, a warning color, a slightly darker success green, the Light scheme's background factor, both logos, and the start-up gauge animation. Its README says what the result looks like on a device.
+
+gui-v2 loads these examples only in a Debug build, or when it runs a UI test (`--ui-test`), because their app ID, `guiv2examples`, is only for gui-v2's examples.
 
 ## What custom branding changes, and what it does not
 
@@ -27,20 +29,20 @@ Custom branding does not change:
 
 ## Quick start
 
-1. Make a directory named after your plugin, for example `OemName`. The compiler names the plugin after the directory.
-2. Write `OemName/Branding.qml`, following the rules below. Start from one of the examples.
+1. Give the plugin a name, for example `OemApp.Branding`. Pass `--appid OemApp --pluginname Branding`. The name follows the rules in [GUI plugins](gui-plugins.md#quick-start). The directory does not have to have the plugin's name.
+2. Write `Branding.qml`, following the rules below. Start from one of the examples.
 3. Compile it, from that directory:
 
    ```
-   python3 <gui-v2>/tools/gui-v2-plugin-compiler.py --branding Branding.qml
+   python3 <gui-v2>/tools/gui-v2-plugin-compiler.py --appid OemApp --pluginname Branding --branding Branding.qml
    ```
 
    On a GX device, the compiler is `/opt/victronenergy/gui-v2/gui-v2-plugin-compiler.py`, once installed as described in [GUI plugins](gui-plugins.md#quick-start). For a custom branding plugin, the compiler needs only Python 3, not Qt's tools.
-4. Fix every problem the compiler reports, and compile again, until it succeeds. It writes `OemName.json`.
-5. Install it on a GX device by adding `--install <gx-host> --ssh-key <private-key>` to the compile command, or by hand: copy `OemName.json` to `/data/apps/available/OemName/gui-v2/`, then `ln -s /data/apps/available/OemName /data/apps/enabled/OemName`.
+4. Fix every problem the compiler reports, and compile again, until it succeeds. It writes `OemApp.Branding.json`.
+5. Install it on a GX device by adding `--install <gx-host> --ssh-key <private-key>` to the compile command, or by hand: copy `OemApp.Branding.json` to `/data/apps/available/OemApp.Branding/gui-v2/`, then `ln -s /data/apps/available/OemApp.Branding /data/apps/enabled/OemApp.Branding`.
 6. Look at the device. The colors change straight away. The start-up logos and gauge animation show only when the GUI starts: restart it with `svc -d /service/start-gui && svc -u /service/start-gui`. Switch Settings -> General -> Display & Appearance -> GX display appearance between Dark and Light, and check both.
 
-To remove the custom branding, remove the link: `rm /data/apps/enabled/OemName`.
+To remove the custom branding, remove the link: `rm /data/apps/enabled/OemApp.Branding`.
 
 A custom branding plugin must not have any other integration, such as a settings page. The compiler rejects `--branding` together with another integration option, and the GUI does not enable a plugin that has both. Put other integrations in a separate plugin.
 
@@ -74,22 +76,22 @@ The GUI ignores, and logs, a `Branding.qml` that does not load. It also logs a w
 
 - **One set of colors, for the Dark scheme.** The `color_` properties are the Dark scheme's colors. The GUI computes the Light scheme from them. There are no Light-only properties.
 - **The brand, info, success, warning, and critical colors are the same in both schemes.** Choose colors that work on both the Dark and the Light background.
-- **The Light backgrounds** are the Dark backgrounds with their lightness inverted, keeping their hue. `light_mode_background_factor` adjusts this: 1.0 is the plain inversion, a lower value makes the Light backgrounds grayer (`BrandingExample` uses 0.45 for mid gray), and a higher value spreads them apart.
+- **The Light backgrounds** are the Dark backgrounds with their lightness inverted, keeping their hue. `light_mode_background_factor` adjusts this: 1.0 is the plain inversion, a lower value makes the Light backgrounds grayer (`guiv2examples.BrandingExample` uses 0.45 for mid gray), and a higher value spreads them apart.
 - **Set the backgrounds together.** The background factor, `color_background_secondary`, and `color_background_page` are chosen to suit one `color_background_primary`. They are read from the Branding whose `color_background_primary` is used. If your plugin sets `color_background_primary`, that is your plugin: set the factor and the other two colors in the same file, or the factor is 1.0 and the two colors are computed from `color_background_primary`, not taken from Victron. If your plugin sets `color_background_secondary` or `color_background_page` without setting `color_background_primary`, those two still replace Victron's. See [One custom branding plugin](#one-custom-branding-plugin).
 - **Text.** The Light scheme's text colors are computed from the Dark ones for contrast. `color_font_primary` on `color_background_primary` should have a contrast ratio of at least 4.5:1, or the GUI logs a warning. `color_font_secondary` is made darker or lighter, in each scheme, until it has at least 3:1 on the backgrounds.
 - **Text on colored fills**, such as a label on a brand-colored button, is chosen automatically: white if white has at least 3:1 contrast on every fill the text is drawn on, otherwise a dark text color. If that dark color is still under 3:1, it is darkened toward black until it is not. A toast's text and icon use one color, chosen for the dimmed background only. The icon on the status strip may be below 3:1, as on Victron's warning toast. An animated accept button is drawn on both its resting fill and its sliding fill, so a light status color can force dark text.
 - **Overview battery gauge.** The readings are drawn on both the filled part and the unfilled part. If those two are too close in brightness for one text color, the fill is made darker or lighter until the readings can be read on both. A white brand does not leave that fill white.
 - **The selected Off side of a switch** uses the label chosen for the full brand color. If that label cannot be read on the dimmed brand fill, the fill is made darker or lighter until it can.
-- **Keep success, warning, and critical distinct from the brand, and from each other.** Nothing checks this. If your brand color is orange or red, change `color_warning` or `color_critical` so that a warning does not look like a brand-colored button. `color_info` may be the brand color. `BrandingExample` sets `color_info` to its orange brand, and uses an amber warning so a warning does not look like a brand-colored button.
+- **Keep success, warning, and critical distinct from the brand, and from each other.** Nothing checks this. If your brand color is orange or red, change `color_warning` or `color_critical` so that a warning does not look like a brand-colored button. `color_info` may be the brand color. `guiv2examples.BrandingExample` sets `color_info` to its orange brand, and uses an amber warning so a warning does not look like a brand-colored button.
 - **The key navigation highlight** (shown when using keys or buttons, not touch) is drawn in the success color in the Dark scheme, and in the warning color in the Light scheme.
-- **Check the result in both schemes.** Nothing checks that a brand or status color stands out from the background. For example, a mid orange brand on a mid gray Light background is hard to see as a fill. The `BrandingExample` README lists the weak spots that this example has on purpose.
+- **Check the result in both schemes.** Nothing checks that a brand or status color stands out from the background. For example, a mid orange brand on a mid gray Light background is hard to see as a fill. The `guiv2examples.BrandingExample` README lists the weak spots that this example has on purpose.
 
 ## Logos
 
 - The start-up screen draws the icon and the wordmark on top of each other, both stretched to the same box. Victron's two images share a 285x54 canvas, with the icon at the left and the wordmark to its right, and transparency elsewhere. Draw yours on a 285x54 canvas, in the same places. Other sizes are stretched.
 - Set both `splash_logo_icon` and `splash_logo_text`. If you set only the icon, Victron's wordmark is still shown next to it.
 - With no custom branding plugin, Victron's icon and wordmark keep their design colors: white in Dark; in Light, a blue icon and a black wordmark.
-- A plugin logo is drawn in one color, the scheme's main text color: white in Dark, dark gray in Light, unless the plugin changes that text color. A Victron file the plugin does not replace is drawn the same way. Set `splash_logo_icon_preserve_colors` or `splash_logo_text_preserve_colors` to `true` to draw that logo in its own colors. One file serves both schemes, so a logo in its own colors must read on both the Dark and the Light background (`BrandingExample`'s icon has a dark outline for this).
+- A plugin logo is drawn in one color, the scheme's main text color: white in Dark, dark gray in Light, unless the plugin changes that text color. A Victron file the plugin does not replace is drawn the same way. Set `splash_logo_icon_preserve_colors` or `splash_logo_text_preserve_colors` to `true` to draw that logo in its own colors. One file serves both schemes, so a logo in its own colors must read on both the Dark and the Light background (`guiv2examples.BrandingExample`'s icon has a dark outline for this).
 - In SVG files, draw text as paths, not as SVG text: the device may not have the font.
 
 ## Gauge animation
@@ -152,7 +154,7 @@ This is the loop to follow, by hand or as an agent:
 
 - **Minor versions add properties.** The property reference says which version added each property ("Added in").
 - **The required version.** The compiler writes `requiredBrandingVersion` into the plugin's JSON file: the lowest `Victron.Branding` version that has every property it can see. It sees a property only when that property is written on its own line, as `name: value`, with nothing before the name except spaces or tabs. A plugin that sets only properties from 1.0 needs 1.0, even if the compiler was built for a newer version, so it still runs on older GX devices. A property set in any other way is not counted. If that property is newer than the version written here, an older GUI fails to load the file, instead of logging the version it needs.
-- **What the GUI does with it.** If the GUI's `Victron.Branding` has a different major version, or an older minor version, than `requiredBrandingVersion`, the GUI ignores the plugin's custom branding integration and logs why, for example `Ignoring the branding integration in plugin OemName - it needs Victron.Branding 1.2, but this GUI only has 1.1`. A plugin without `requiredBrandingVersion` is not checked.
+- **What the GUI does with it.** If the GUI's `Victron.Branding` has a different major version, or an older minor version, than `requiredBrandingVersion`, the GUI ignores the plugin's custom branding integration and logs why, for example `Ignoring the branding integration in plugin OemApp.Branding - it needs Victron.Branding 1.2, but this GUI only has 1.1`. A plugin without `requiredBrandingVersion` is not checked.
 - **Deprecation.** A property that is to be removed is first marked as deprecated in the property reference, and from then on the GUI logs a warning, once, when a plugin sets it. It is removed only in the next major version. No property is deprecated yet.
 - **Major versions** remove or change properties. When a new major version is announced, plugin authors must port their plugins to the new API.
 

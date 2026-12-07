@@ -173,10 +173,10 @@ class RequiredGuiPluginsVersionTest(unittest.TestCase):
         api = compiler.load_guiplugins_api()
         firstVersion = api['version'].split('.')[0] + '.0'
         expected = {
-            'DeviceListExample': firstVersion,
-            'FullApiExample': api['version'],
-            'SimpleExample': firstVersion,
-            'SimpleTrExample': firstVersion,
+            'guiv2examples.DeviceListExample': firstVersion,
+            'guiv2examples.FullApiExample': api['version'],
+            'guiv2examples.SimpleExample': firstVersion,
+            'guiv2examples.SimpleTrExample': firstVersion,
         }
         for name, version in expected.items():
             with self.subTest(example=name):
@@ -273,51 +273,56 @@ class RequiredGuiPluginsVersionTest(unittest.TestCase):
 
 class GxInstallCommandTest(unittest.TestCase):
     def test_connects_as_root_and_enables_the_app(self):
-        argv, remote_json = compiler.gx_install_command('OemName', 'root@gx.local', 'id_ed25519')
+        argv, remote_json = compiler.gx_install_command('OemApp.OemName', 'root@gx.local', 'id_ed25519')
         self.assertEqual(argv[0], 'ssh')
         self.assertEqual(argv[argv.index('-i') + 1], 'id_ed25519')
         self.assertIn('root@gx.local', argv)
         self.assertNotIn('root@root@gx.local', argv)
         self.assertIn('BatchMode=yes', argv)
         self.assertIn('IdentitiesOnly=yes', argv)
-        self.assertEqual(remote_json, '/data/apps/available/OemName/gui-v2/OemName.json')
+        self.assertEqual(remote_json, '/data/apps/available/OemApp.OemName/gui-v2/OemApp.OemName.json')
         script = argv[-1]
         self.assertIn('mkdir -p', script)
-        self.assertIn('/data/apps/available/OemName/gui-v2', script)
+        self.assertIn('/data/apps/available/OemApp.OemName/gui-v2', script)
         self.assertIn('ln -sfn', script)
-        self.assertIn('/data/apps/available/OemName', script)
-        self.assertIn('/data/apps/enabled/OemName', script)
+        self.assertIn('/data/apps/available/OemApp.OemName', script)
+        self.assertIn('/data/apps/enabled/OemApp.OemName', script)
         self.assertIn('is not a symlink', script)
 
     def test_plugin_name_rule(self):
-        self.assertIsNone(compiler.plugin_name_error('PluginName'))
-        self.assertIsNone(compiler.plugin_name_error('Plugin_Name'))
-        self.assertIsNone(compiler.plugin_name_error('A'))
-        self.assertIsNone(compiler.plugin_name_error('A' + 'b' * 63))
-        for name in ('', 'Plugin-Name', '1Plugin', 'Plugin.Name', 'Plugin Name', 'A' + 'b' * 64, '_Plugin', '../Plugin'):
+        part = 'A' + 'b' * 31
+        for name in ('App.PluginName', 'A.B', 'App1.Plugin2', part + '.' + part):
+            with self.subTest(name=name):
+                self.assertIsNone(compiler.plugin_name_error(name))
+        for name in ('', 'PluginName', 'App.Plugin-Name', '1App.Plugin', 'App.1Plugin', 'App.Plugin.Name',
+                     'App..Plugin', '.Plugin', 'App.', 'App.Plugin Name', part + 'c.Plugin', 'App.' + part + 'c',
+                     'My_App.Plugin', 'App.Plugin_Name', '_App.Plugin', 'App._Plugin', '../App.Plugin',
+                     'App.Plugin\n'):
             with self.subTest(name=name):
                 self.assertIsNotNone(compiler.plugin_name_error(name))
 
     def test_rejects_another_user_or_an_unsafe_name(self):
         with self.assertRaises(ValueError):
-            compiler.gx_install_command('OemName', 'user@gx.local', 'key')
+            compiler.gx_install_command('OemApp.OemName', 'user@gx.local', 'key')
         with self.assertRaises(ValueError):
-            compiler.gx_install_command('OemName', 'gx.local;rm -rf /', 'key')
+            compiler.gx_install_command('OemApp.OemName', 'gx.local;rm -rf /', 'key')
         with self.assertRaises(ValueError):
-            compiler.gx_install_command('../OemName', 'gx.local', 'key')
+            compiler.gx_install_command('../OemApp.OemName', 'gx.local', 'key')
         with self.assertRaises(ValueError):
-            compiler.gx_install_command('Plugin-Name', 'gx.local', 'key')
-        argv, remote_json = compiler.gx_install_command('Plugin_Name', 'gx.local', 'key')
-        self.assertEqual(remote_json, '/data/apps/available/Plugin_Name/gui-v2/Plugin_Name.json')
+            compiler.gx_install_command('App.Plugin-Name', 'gx.local', 'key')
+        with self.assertRaises(ValueError):
+            compiler.gx_install_command('PluginName', 'gx.local', 'key')
+        argv, remote_json = compiler.gx_install_command('MyApp.PluginName', 'gx.local', 'key')
+        self.assertEqual(remote_json, '/data/apps/available/MyApp.PluginName/gui-v2/MyApp.PluginName.json')
         self.assertIn('root@gx.local', argv)
 
     def test_sends_the_json_on_stdin(self):
-        payload = b'{"name":"OemName"}\n'
+        payload = b'{"name":"OemApp.OemName"}\n'
         with mock.patch.object(compiler.os.path, 'isfile', return_value=True), \
                 mock.patch('builtins.open', mock.mock_open(read_data=payload)), \
                 mock.patch.object(compiler.subprocess, 'run', return_value=mock.Mock(stderr=b'')) as run, \
                 contextlib.redirect_stdout(io.StringIO()):
-            compiler.install_on_gx('OemName', 'gx.local', 'id_test', 'OemName.json')
+            compiler.install_on_gx('OemApp.OemName', 'gx.local', 'id_test', 'OemApp.OemName.json')
         run.assert_called_once()
         self.assertEqual(run.call_args.kwargs['input'], payload)
         self.assertEqual(run.call_args.args[0][0], 'ssh')
@@ -480,6 +485,31 @@ class WriteQrcTest(unittest.TestCase):
         self.assertEqual(files, ['A&B.qml', '<Card>.qml', 'Plugin_en.qm', 'logo.svg'])
 
 
+class PluginNameArgumentsTest(unittest.TestCase):
+    """--appid and --pluginname name the plugin. The working directory does not."""
+
+    def run_compiler(self, args, work):
+        script = os.path.join(TOOLS_DIR, 'gui-v2-plugin-compiler.py')
+        env = dict(os.environ, PYTHONUNBUFFERED='1')
+        return subprocess.run([sys.executable, '-B', script] + args, cwd=work, env=env,
+                              capture_output=True, text=True)
+
+    def test_missing_app_id_fails_before_lupdate(self):
+        with tempfile.TemporaryDirectory() as work:
+            result = self.run_compiler(['--pluginname', 'OemName'], work)
+        output = result.stdout + result.stderr
+        self.assertNotEqual(result.returncode, 0, output)
+        self.assertIn('--appid is required', output)
+        self.assertNotIn('running lupdate', output)
+
+    def test_directory_name_is_not_an_error(self):
+        with tempfile.TemporaryDirectory() as work:
+            result = self.run_compiler(['--appid', 'OemApp', '--pluginname', 'OemName'], work)
+        output = result.stdout + result.stderr
+        self.assertNotIn('working directory', output)
+        self.assertIn('running lupdate', output)
+
+
 @unittest.skipIf(sys.platform == 'win32', 'uses shell scripts in place of lupdate and lrelease')
 class OptionsFileTest(unittest.TestCase):
     """Runs the compiler with an --options file and checks the plugin it writes.
@@ -507,7 +537,7 @@ class OptionsFileTest(unittest.TestCase):
             with open(path, 'w') as script:
                 script.write('#!/bin/sh\nexit 0\n')
             os.chmod(path, 0o755)
-        work = os.path.join(tmp, 'OemName')
+        work = os.path.join(tmp, 'OemApp.OemName')
         os.mkdir(work)
         for name, contents in files.items():
             with open(os.path.join(work, name), 'w' if isinstance(contents, str) else 'wb') as file:
@@ -519,6 +549,7 @@ class OptionsFileTest(unittest.TestCase):
             args = args + ['--options', optionsPath]
         env = dict(os.environ, PATH=tools + os.pathsep + os.environ.get('PATH', ''))
         result = subprocess.run([sys.executable, '-B', os.path.join(TOOLS_DIR, 'gui-v2-plugin-compiler.py'),
+                                 '--appid', 'OemApp', '--pluginname', 'OemName',
                                  '--rcc', 'skip', '--qml-import-path', tmp] + args,
                                 cwd=work, env=env, capture_output=True, text=True)
         return result, work
@@ -529,10 +560,10 @@ class OptionsFileTest(unittest.TestCase):
 
     def test_options_from_an_options_file(self):
         work = self.compile(
-            {'Settings.qml': self.SETTINGS, 'Device.qml': self.SETTINGS, 'OemName.rcc': b'plugin'},
+            {'Settings.qml': self.SETTINGS, 'Device.qml': self.SETTINGS, 'OemApp.OemName.rcc': b'plugin'},
             [], {'version': '2.1', 'settings': 'Settings.qml', 'devicelist': [['0x106', 'Device.qml', 'Cells']],
                  'filter-empty-sources': True})
-        plugin = self.read(work, 'OemName.json')
+        plugin = self.read(work, 'OemApp.OemName.json')
         self.assertEqual(plugin['version'], '2.1')
         self.assertEqual([(i['type'], i.get('productId')) for i in plugin['integrations']],
                          [(1, None), (2, '0x106')])
@@ -540,33 +571,33 @@ class OptionsFileTest(unittest.TestCase):
     def test_an_option_given_once_is_a_list_of_its_arguments(self):
         for devicelist in (['0x106', 'Device.qml', 'Cells'], [['0x106', 'Device.qml', 'Cells']]):
             with self.subTest(devicelist=devicelist):
-                work = self.compile({'Device.qml': self.SETTINGS, 'OemName.rcc': b'plugin'},
+                work = self.compile({'Device.qml': self.SETTINGS, 'OemApp.OemName.rcc': b'plugin'},
                                     [], {'devicelist': devicelist})
-                plugin = self.read(work, 'OemName.json')
+                plugin = self.read(work, 'OemApp.OemName.json')
                 self.assertEqual([(i['type'], i['productId'], i['title']) for i in plugin['integrations']],
                                  [(2, '0x106', 'Cells')])
 
     def test_an_option_given_more_than_once_is_a_list_of_argument_lists(self):
-        work = self.compile({'Device.qml': self.SETTINGS, 'Other.qml': self.SETTINGS, 'OemName.rcc': b'plugin'},
+        work = self.compile({'Device.qml': self.SETTINGS, 'Other.qml': self.SETTINGS, 'OemApp.OemName.rcc': b'plugin'},
                             [], {'devicelist': [['0x106', 'Device.qml', 'Cells'], ['0x107', 'Other.qml', 'Other']]})
-        plugin = self.read(work, 'OemName.json')
+        plugin = self.read(work, 'OemApp.OemName.json')
         self.assertEqual([i['productId'] for i in plugin['integrations']], ['0x106', '0x107'])
 
     def test_command_line_replaces_the_options_file(self):
-        work = self.compile({'Settings.qml': self.SETTINGS, 'Other.qml': self.SETTINGS, 'OemName.rcc': b'plugin'},
+        work = self.compile({'Settings.qml': self.SETTINGS, 'Other.qml': self.SETTINGS, 'OemApp.OemName.rcc': b'plugin'},
                             ['--settings', 'Other.qml', '--version', '3.0'],
                             {'version': '2.1', 'settings': 'Settings.qml'})
-        plugin = self.read(work, 'OemName.json')
+        plugin = self.read(work, 'OemApp.OemName.json')
         self.assertEqual(plugin['version'], '3.0')
-        self.assertEqual(plugin['integrations'], [{'type': 1, 'url': 'qrc:/OemName/Other.qml'}])
+        self.assertEqual(plugin['integrations'], [{'type': 1, 'url': 'qrc:/OemApp.OemName/Other.qml'}])
 
     def test_options_file_cannot_be_the_plugin_file(self):
         options = json.dumps({'settings': 'Settings.qml'})
-        result, work = self.run_compiler({'Settings.qml': self.SETTINGS, 'OemName.rcc': b'plugin',
-                                          'OemName.json': options}, ['--options', 'OemName.json'])
+        result, work = self.run_compiler({'Settings.qml': self.SETTINGS, 'OemApp.OemName.rcc': b'plugin',
+                                          'OemApp.OemName.json': options}, ['--options', 'OemApp.OemName.json'])
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn('the --options file cannot be OemName.json', result.stdout)
-        with open(os.path.join(work, 'OemName.json'), encoding='utf-8') as file:
+        self.assertIn('the --options file cannot be OemApp.OemName.json', result.stdout)
+        with open(os.path.join(work, 'OemApp.OemName.json'), encoding='utf-8') as file:
             self.assertEqual(file.read(), options)
 
     def test_options_file_errors(self):
@@ -797,18 +828,18 @@ class BrandingCheckTest(unittest.TestCase):
     def test_packed_paths_are_relative_to_the_working_directory(self):
         self.assertEqual(branding.branding_packed_paths('Branding.qml', ['logo.svg', 'fonts/a.ttf']),
                          ['logo.svg', 'fonts/a.ttf'])
-        self.assertEqual(branding.branding_packed_paths('examples/BrandingExample/Branding.qml',
+        self.assertEqual(branding.branding_packed_paths('examples/guiv2examples.BrandingExample/Branding.qml',
                                                         ['logo.svg']),
-                         ['examples/BrandingExample/logo.svg'])
+                         ['examples/guiv2examples.BrandingExample/logo.svg'])
 
 
 class BrandingCompilerDelegationTest(unittest.TestCase):
     def test_plugin_compiler_runs_the_branding_compiler_for_branding(self):
         script = os.path.join(TOOLS_DIR, 'gui-v2-plugin-compiler.py')
-        directory = os.path.join(EXAMPLES_DIR, 'BrandingExample')
+        directory = os.path.join(EXAMPLES_DIR, 'guiv2examples.BrandingExample')
         completed = subprocess.run(
-            [sys.executable, script, '--name', 'BrandingExample', '--branding', 'Branding.qml',
-             '--settings', 'Page.qml'],
+            [sys.executable, script, '--appid', 'guiv2examples', '--pluginname', 'BrandingExample',
+             '--branding', 'Branding.qml', '--settings', 'Page.qml'],
             cwd=directory, capture_output=True, text=True)
         output = completed.stdout + completed.stderr
         self.assertNotEqual(completed.returncode, 0, output)
@@ -826,7 +857,7 @@ class BrandingOptionsFileTest(unittest.TestCase):
                 patch.object(branding, 'compile_branding_plugin') as compile_plugin, \
                 contextlib.redirect_stdout(io.StringIO()) as output:
             with self.assertRaises(SystemExit) as exited:
-                branding.main(['--name', 'OemName'] + args)
+                branding.main(['--appid', 'OemApp', '--pluginname', 'OemName'] + args)
         return exited.exception.code, compile_plugin, output.getvalue()
 
     def test_options_from_an_options_file(self):
@@ -844,9 +875,38 @@ class BrandingOptionsFileTest(unittest.TestCase):
         self.assertEqual(compile_plugin.call_args.args[0].version, '3.0')
 
     def test_options_file_cannot_be_the_plugin_file(self):
-        code, compile_plugin, output = self.run_main(['--options', 'OemName.json'], {'branding': 'Branding.qml'})
+        code, compile_plugin, output = self.run_main(['--options', 'OemApp.OemName.json'], {'branding': 'Branding.qml'})
         self.assertNotEqual(code, 0)
-        self.assertIn('the --options file cannot be OemName.json', output)
+        self.assertIn('the --options file cannot be OemApp.OemName.json', output)
+        compile_plugin.assert_not_called()
+
+    def test_options_file_sets_the_plugin_name(self):
+        branding.plugin_compiler()
+        for appIdKey, pluginNameKey in (('appid', 'pluginname'), ('AppId', 'PluginName')):
+            with self.subTest(appIdKey=appIdKey):
+                options = {appIdKey: 'OemApp', pluginNameKey: 'OemName', 'branding': 'Branding.qml'}
+                with patch('builtins.open', mock_open(read_data=json.dumps(options))), \
+                        patch.object(branding, 'compile_branding_plugin') as compile_plugin, \
+                        contextlib.redirect_stdout(io.StringIO()) as output:
+                    with self.assertRaises(SystemExit) as exited:
+                        branding.main(['--options', 'options.json'])
+                self.assertEqual(exited.exception.code, 0, output.getvalue())
+                self.assertEqual(compile_plugin.call_args.args[0].name, 'OemApp.OemName')
+
+    def test_options_file_key_given_twice(self):
+        code, compile_plugin, output = self.run_main(
+            ['--options', 'options.json'], {'appid': 'OemApp', 'AppId': 'Other', 'branding': 'Branding.qml'})
+        self.assertNotEqual(code, 0)
+        self.assertIn("'AppId' is given more than once", output)
+        compile_plugin.assert_not_called()
+
+    def test_missing_app_id_fails_before_compile(self):
+        with patch.object(branding, 'compile_branding_plugin') as compile_plugin, \
+                contextlib.redirect_stdout(io.StringIO()) as output:
+            with self.assertRaises(SystemExit) as exited:
+                branding.main(['--pluginname', 'OemName', '--branding', 'Branding.qml'])
+        self.assertEqual(exited.exception.code, 1)
+        self.assertIn('--appid is required', output.getvalue())
         compile_plugin.assert_not_called()
 
 
@@ -988,8 +1048,8 @@ class ExampleBrandingTest(unittest.TestCase):
 
     # Example directory: the image and font files, other than Branding.qml, that the compiler packs.
     EXAMPLES = {
-        'BrandingExample': ['logo.svg', 'splash_gauge.gif', 'wordmark.svg'],
-        'BrandingMinimalExample': [],
+        'guiv2examples.BrandingExample': ['logo.svg', 'splash_gauge.gif', 'wordmark.svg'],
+        'guiv2examples.BrandingMinimalExample': [],
     }
 
     def test_branding_check(self):
@@ -1030,13 +1090,13 @@ class RccTest(unittest.TestCase):
     # and does not compress: FullApiExample_Settings.qml compresses by 67% and FullApiExample_Device.qml
     # by 72%, either side of the 70% that rcc needs.
     FILES = [
-        'examples/BrandingExample/Branding.qml',
-        'examples/BrandingExample/logo.svg',
-        'examples/BrandingExample/splash_gauge.gif',
-        'examples/BrandingExample/wordmark.svg',
-        'examples/BrandingMinimalExample/Branding.qml',
-        'examples/FullApiExample/FullApiExample_Device.qml',
-        'examples/FullApiExample/FullApiExample_Settings.qml',
+        'examples/guiv2examples.BrandingExample/Branding.qml',
+        'examples/guiv2examples.BrandingExample/logo.svg',
+        'examples/guiv2examples.BrandingExample/splash_gauge.gif',
+        'examples/guiv2examples.BrandingExample/wordmark.svg',
+        'examples/guiv2examples.BrandingMinimalExample/Branding.qml',
+        'examples/guiv2examples.FullApiExample/FullApiExample_Device.qml',
+        'examples/guiv2examples.FullApiExample/FullApiExample_Settings.qml',
         'tools/branding-properties.json',
     ]
 

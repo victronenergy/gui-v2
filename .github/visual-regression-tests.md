@@ -311,6 +311,7 @@ tests/ui/
 - **Stabilization**: pages with asynchronous content (Repeaters, Loaders) may take multiple frames to stabilize. The system retries captures until the image is stable (consecutive captures are identical)
 - **RecursivePageCapture limitations**: it does not click buttons or radio buttons (only `ListNavigation` items), because buttons may have write side-effects that alter the UI state
 - **Debug logging**: set `"Logging": "debug"` in the test JSON to see detailed output when `findItem()` calls fail
+- **Plugins**: a test that sets `GuiPluginLoader.pluginsJson`, such as `tests/ui/plugins` and `tests/ui/start-page`, names its plugins with the app ID `guiv2tests`. gui-v2 loads a plugin with that app ID in any build when it runs a UI test
 
 ## C++ infrastructure
 

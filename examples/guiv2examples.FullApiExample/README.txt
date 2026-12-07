@@ -1,4 +1,8 @@
-FullApiExample: a plugin that uses every type in Victron.GuiPlugins
+guiv2examples.FullApiExample: a plugin that uses every type in Victron.GuiPlugins
+
+gui-v2 loads this example only in a Debug build, or when it runs a UI
+test, because its app ID, guiv2examples, is only for examples. See
+../README.md.
 
 It adds a settings page with seven subpages, and a page on the page of a
 Skylla-i charger (product id 0x106), with a subpage of its own:
@@ -31,7 +35,7 @@ share, such as preferredVisible, showAccessLevel, writeAccessLevel, click()
 and checkWriteAccessLevel(), works the same way on each type, so it is shown
 on one of them. Apart from the
 common words in PluginWords, the text is not translated, to keep the pages
-short: SimpleTrExample shows how to translate a plugin. The rules that
+short: guiv2examples.SimpleTrExample shows how to translate a plugin. The rules that
 plugin pages must follow, and a reference for each type, are in
 .github/gui-plugins.md in the gui-v2 source.
 
@@ -40,26 +44,32 @@ plugin pages must follow, and a reference for each type, are in
 Either: run the following in a terminal which has sourced the Venus OS SDK environment:
 
 python3 ../../tools/gui-v2-plugin-compiler.py \
+    --appid guiv2examples \
+    --pluginname FullApiExample \
     --min-required-version v1.4.1 \
     --settings FullApiExample_Main.qml \
     --devicelist 0x106 FullApiExample_Device.qml 'Full API example'
 
 Alternatively: copy the contents of this directory to the device, ssh in, and compile it on device (first install the compiler on the device, see .github/gui-plugins.md):
 
-rsync -avc . root@gx.device.ip.address:/tmp/FullApiExample/
+rsync -avc . root@gx.device.ip.address:/tmp/guiv2examples.FullApiExample/
 ssh root@gx.device.ip.address
-cd /tmp/FullApiExample/
+cd /tmp/guiv2examples.FullApiExample/
 python3 /opt/victronenergy/gui-v2/gui-v2-plugin-compiler.py \
+    --appid guiv2examples \
+    --pluginname FullApiExample \
     --min-required-version v1.4.1 \
     --settings FullApiExample_Main.qml \
     --devicelist 0x106 FullApiExample_Device.qml 'Full API example'
 
+To run it on a GX device, compile it with your own app ID in place of guiv2examples, and use that app ID in the names below too: gui-v2 loads the guiv2examples app ID only in a Debug build.
+
 For a testing install on a GX device, add `--install <gx-host> --ssh-key <private-key>` to the command above. It connects as root and does steps 2 and 3. Or do them by hand:
 
-2) Copy the output file `FullApiExample.json` to /data/apps/available/FullApiExample/gui-v2/FullApiExample.json on device: `mkdir -p /data/apps/available/FullApiExample/gui-v2/ && cp FullApiExample.json /data/apps/available/FullApiExample/gui-v2/FullApiExample.json`
-3) Symlink the `FullApiExample` directory as follows: `ln -s /data/apps/available/FullApiExample /data/apps/enabled/FullApiExample` on device
+2) Copy the output file `guiv2examples.FullApiExample.json` to /data/apps/available/guiv2examples.FullApiExample/gui-v2/guiv2examples.FullApiExample.json on device: `mkdir -p /data/apps/available/guiv2examples.FullApiExample/gui-v2/ && cp guiv2examples.FullApiExample.json /data/apps/available/guiv2examples.FullApiExample/gui-v2/guiv2examples.FullApiExample.json`
+3) Symlink the `guiv2examples.FullApiExample` directory as follows: `ln -s /data/apps/available/guiv2examples.FullApiExample /data/apps/enabled/guiv2examples.FullApiExample` on device
 4) Run gui-v2 to test it. Mock mode is not required, but it is useful during testing: the mock backend includes a Skylla-i, and Reset to defaults can create the example's settings. For example: `/opt/victronenergy/venus-gui-v2 --mock --no-mock-timers`
-5) Navigate to Settings -> Integrations -> UI Plugins -> FullApiExample to see the settings page
+5) Navigate to Settings -> Integrations -> UI Plugins -> guiv2examples.FullApiExample to see the settings page
 6) In mock mode, open the Settings subpage and click Reset to defaults to create the example's settings. On a GX device, create them with the dbus command below.
 7) Open a Skylla-i (product id 0x106) from Settings -> Device List, then Full API example, to see the device page. In mock mode that device is Skylla-i 24/100.
 
