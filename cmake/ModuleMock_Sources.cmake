@@ -55,6 +55,7 @@ SET(VictronMock_QML_MODULE_RESOURCES
     data/mock/conf/services/fronius.json
     data/mock/conf/services/gioextender.json
     data/mock/conf/services/gps.json
+    data/mock/conf/services/installer-information.json
     data/mock/conf/services/inverter-rs.json
     data/mock/conf/services/lynxbms.json
     data/mock/conf/services/lynxparallel.json

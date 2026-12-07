@@ -146,6 +146,9 @@ def build_gxb(app_id, app_name, license_data, version='1.0', branding_plugin=Non
         given, missing = ('--brand-icon', '--brand-wordmark') if brand_icon else ('--brand-wordmark', '--brand-icon')
         warnings.append('%s is ignored without %s: the start-up screen shows both or neither' % (given, missing))
         brand_icon = brand_wordmark = None
+    if logo and not optional.get('company'):
+        warnings.append('--logo is not shown without --company: gui-v2 shows the installer\'s details only '
+                        'when both are given')
     build_branding = bool(brand_color or brand_icon)
 
     if not branding_plugin and not build_branding and not logo and not ssh_key:
@@ -206,7 +209,8 @@ def main(argv=None):
         'installer details', 'The installer\'s details are the details of the app\'s maker, --company, '
                              '--company-address, --contact, --email, --website and --phone, with the '
                              'company logo.')
-    installer.add_argument('--logo', metavar='FILE', default='', help='The company logo')
+    installer.add_argument('--logo', metavar='FILE', default='',
+                           help='The company logo, drawn for a dark background. Give --company too')
     args = parser.parse_args(argv)
 
     try:

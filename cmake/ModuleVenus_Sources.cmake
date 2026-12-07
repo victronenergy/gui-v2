@@ -70,6 +70,8 @@ set (VictronVenusOS_QML_MODULE_SOURCES
     components/ColorButton.qml
     components/IconButton.qml
     components/InputPanel.qml
+    components/InstallerButton.qml
+    components/InstallerLogo.qml
     components/InverterAcOutSettings.qml
     components/IOChannelQuantityLabel.qml
     components/Led.qml
@@ -199,6 +201,7 @@ set (VictronVenusOS_QML_MODULE_SOURCES
     components/dialogs/GeneratorStartDialog.qml
     components/dialogs/GeneratorStopDialog.qml
     components/dialogs/GeneratorDisableAutoStartDialog.qml
+    components/dialogs/InstallerDialog.qml
     components/dialogs/InverterChargerModeDialog.qml
     components/dialogs/InverterChargerEssModeDialog.qml
     components/dialogs/ModalDialog.qml
@@ -345,6 +348,7 @@ set (VictronVenusOS_QML_MODULE_SOURCES
     data/Ess.qml
     data/EvChargers.qml
     data/Generators.qml
+    data/InstallerInformation.qml
     data/InverterChargers.qml
     data/IOChannels.qml
     data/Notifications.qml

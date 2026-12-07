@@ -3,5 +3,6 @@ set(VictronVenusOSShaders_QML_MODULE_SOURCES
 )
 
 set(VictronVenusOSShaders_QML_MODULE_SHADERS
+    components/shaders/invertlightness.frag
     components/shaders/presseffect.frag
 )

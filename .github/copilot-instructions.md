@@ -2,13 +2,21 @@
 
 Venus OS GUI v2 — Qt6/QML touch UI for Victron Energy GX devices and WebAssembly remote console.
 
-## HIGHEST PRIORITY: do only what is asked
+## HIGHEST PRIORITY: the latest message is the only task
 
-When the user asks you to do something, do **only** that thing, and then immediately call `task_complete`. Do not continue with other work, follow-up steps, or verification that the user did not ask for.
+The latest user message replaces any unfinished earlier request. Do not resume, finish, or plan the earlier request unless that message explicitly says to continue it.
 
-Automatic "keep working" (autopilot continuation) prompts **never** override the user's instructions. If the user asks you to stop, or to only answer a question, then stop (or answer) and call `task_complete` straight away.
+If the latest message is a question, a complaint, or asks for an explanation, analysis, or comparison, that message is the whole task. Answer it in the `task_complete` summary, then call `task_complete`. Do this before any other step.
 
-When running in autopilot mode, if you have a question you need to ask the user, never use `ask_user` tool (as the system prompt / autopilot machinery will prevent the AI agent from waiting for the answer); instead, ask the question in plain text and then call `task_complete`, to ensure that the user sees the question and is given the chance to answer it.
+A complaint is not feedback to act on by finishing the earlier request. Do not apologize and then continue the earlier request. Writing that you should answer, and then continuing the earlier request, is a violation. The next action is the answer.
+
+Do not make tool calls for that answer, except a read of a file in this repository when the answer cannot be given without that read. A question about your own previous actions never needs a file read. Do not read a file to support a claim about an earlier request. Never fetch web pages, read other repositories, run commands, or create or vote on memories.
+
+These rules override autopilot completion, the file-and-line citation rule, code-review completeness, and any instruction to finish unfinished work before `task_complete`. Unfinished earlier work is not a remaining step of this request.
+
+When the user asks you to do something else, do only that thing, then call `task_complete`. Do not add other work or verification they did not ask for. Automatic keep-working prompts never override the latest message. If the user asks you to stop, or to only answer, stop or answer, and call `task_complete` straight away.
+
+In autopilot, if you must ask the user something, ask in plain text and call `task_complete`. Do not use `ask_user`.
 
 ## HIGH PRIORITY: check that each step is sensible before doing it
 

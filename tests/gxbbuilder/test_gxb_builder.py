@@ -209,7 +209,8 @@ class BuildTest(unittest.TestCase):
 
     def test_logo_without_a_company(self):
         data, warnings = build(logo=LOGO)
-        self.assertEqual(warnings, [])
+        self.assertEqual(len(warnings), 1)
+        self.assertIn('--logo is not shown without --company', warnings[0])
         manifest, files = contents_of(data)
         self.assertNotIn('Company', manifest)
         self.assertEqual(manifest['Components'], {'Logo': 'Logo.SVG'})

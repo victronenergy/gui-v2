@@ -22,6 +22,7 @@ Item {
 	readonly property EnvironmentInputs environment: environmentLoader.item
 	readonly property EvChargers evChargers: evchargerLoader.item
 	readonly property Generators generators: generatorsLoader.item
+	readonly property InstallerInformation installerInformation: installerInformationLoader.item
 	readonly property InverterChargers inverterChargers: inverterChargersLoader.item
 	readonly property IOChannels ioChannels: ioChannelsLoader.item
 	readonly property Notifications notifications: notificationsLoader.item
@@ -49,6 +50,7 @@ Item {
 			&& environmentLoader.status === Loader.Ready
 			&& evchargerLoader.status === Loader.Ready
 			&& generatorsLoader.status === Loader.Ready
+			&& installerInformationLoader.status === Loader.Ready
 			&& inverterChargersLoader.status === Loader.Ready
 			&& ioChannelsLoader.status === Loader.Ready
 			&& notificationsLoader.status === Loader.Ready
@@ -128,6 +130,13 @@ Item {
 		asynchronous: true
 		sourceComponent: Generators {}
 		onStatusChanged: root._checkLoaderStatus(status, "generators")
+	}
+	Loader {
+		id: installerInformationLoader
+		active: BackendConnection.readyLatched
+		asynchronous: true
+		sourceComponent: InstallerInformation {}
+		onStatusChanged: root._checkLoaderStatus(status, "installerInformation")
 	}
 	Loader {
 		id: inverterChargersLoader

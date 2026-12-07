@@ -57,3 +57,5 @@ The functions are listed and described in `tools/themeparser.py`. These are ofte
 ## Images
 
 Images must not have brand or status colors baked in. Tint single-color art with a Theme color: `CP.ColorImage` or `IconImage` for an image, and for a `BorderImage` the `image://tinted/<rrggbb>/<resource path>` image provider (`src/tintedimageprovider.cpp`), as `GlobalKeyNavigationHighlight` does with `color_focus_highlight`.
+
+The one exception is the installer's logo (`components/InstallerLogo.qml`), which is the installer's own art and keeps its own colors. It is made for a dark background, so in the Light color scheme its lightness is inverted with `components/shaders/invertlightness.frag`: dark becomes light and light becomes dark, and each color keeps its hue.
