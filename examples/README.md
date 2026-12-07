@@ -16,7 +16,9 @@ deploy instructions.
 A quick access pane (type 4) is not supported yet.
 
 A single plugin can combine multiple integration types (e.g. a settings
-page and a navigation page in one JSON file).
+page and a navigation page in one JSON file). A custom branding plugin
+cannot: the compiler rejects a Branding integration together with
+another integration, and gui-v2 does not enable a plugin that has both.
 
 ## Building Plugins
 

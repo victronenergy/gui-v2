@@ -42,7 +42,7 @@ Custom branding does not change:
 
 To remove the custom branding, remove the link: `rm /data/apps/enabled/OemName`.
 
-A custom branding plugin must not have any other integration, such as a settings page. The compiler rejects `--branding` together with another integration option. Put other integrations in a separate plugin.
+A custom branding plugin must not have any other integration, such as a settings page. The compiler rejects `--branding` together with another integration option, and the GUI does not enable a plugin that has both. Put other integrations in a separate plugin.
 
 ## Rules for Branding.qml
 
