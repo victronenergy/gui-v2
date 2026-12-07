@@ -41,6 +41,7 @@ Custom branding does not change:
 4. Fix every problem the compiler reports, and compile again, until it succeeds. It writes `OemApp.Branding.json`.
 5. Install it on a GX device by adding `--install <gx-host> --ssh-key <private-key>` to the compile command, or by hand: copy `OemApp.Branding.json` to `/data/apps/available/OemApp.Branding/gui-v2/`, then `ln -s /data/apps/available/OemApp.Branding /data/apps/enabled/OemApp.Branding`.
 6. Look at the device. The colors change straight away. The start-up logos and gauge animation show only when the GUI starts: restart it with `svc -d /service/start-gui && svc -u /service/start-gui`. Switch Settings -> General -> Display & Appearance -> GX display appearance between Dark and Light, and check both.
+7. To ship the plugin, pack it into a `.gxb` file. See [Packing a branding package](#packing-a-branding-package).
 
 To remove the custom branding, remove the link: `rm /data/apps/enabled/OemApp.Branding`.
 
@@ -147,6 +148,58 @@ This is the loop to follow, by hand or as an agent:
 4. Install the plugin with `--install <gx-host> --ssh-key <private-key>`, and look at the device in both the Dark and the Light scheme: the start-up screen, the Overview page, a settings page with switches and buttons, and the notifications.
 5. Check the GUI's log for warnings that name your plugin.
 6. To compare your plugin with the Victron colors on a desktop build, capture the same pages with and without it, as described in [Capturing with a custom branding plugin](visual-regression-tests.md#capturing-with-a-custom-branding-plugin).
+
+## Packing a branding package
+
+A `.gxb` file is a branding package for a GX device. It holds a custom branding plugin, an installer's logo, a file of SSH keys, or any of these. Build it with `tools/gui-v2-gxb-builder.py`. It needs only Python 3, and these files next to it, which are installed with it: `gui-v2-gxa-builder.py`, `gui-v2-branding-plugin-compiler.py`, `gui-v2-plugin-compiler.py` and `branding-properties.json`. It writes only the `.gxb` file.
+
+`--appid`, `--appname`, `--description`, `--min-venus-os`, `--company`, `--company-address`, `--contact`, `--email`, `--website`, `--phone` and `--license` are as for a `.gxa` file: see [Packing an app](gui-plugins.md#packing-an-app). The version, `--version`, defaults to `1.0`, and is also the version of a plugin that the builder writes. The builder writes `<AppId>.gxb`, or the file given with `--output`. A file given with `--output` must end in `.gxb`. If its name has no extension, the builder adds `.gxb`.
+
+The custom branding plugin is either:
+
+- a compiled custom branding plugin, given with `-b FILE` (`--branding-plugin`). Its name must start with the app ID and a dot. It must have a Branding integration, and no other integration; or
+- a plugin that the builder writes, named `<AppId>.Branding`, so you do not write a `Branding.qml`. `--brand-color` (`#RRGGBB`) sets `color_brand` and `color_info`. `--brand-icon` and `--brand-wordmark` (`.svg` or `.png`) set `splash_logo_icon` and `splash_logo_text`, as described in [Logos](#logos). Give both, or neither: if only one is given, the builder warns and leaves it out.
+
+`-b` cannot be combined with `--brand-color`, `--brand-icon` or `--brand-wordmark`.
+
+The installer's details are the details of the app's maker, `--company`, `--company-address`, `--contact`, `--email`, `--website` and `--phone`, with the company's logo, `--logo`, an `.svg` or `.png` file.
+
+`--ssh-key` is a file of SSH keys, which the builder packs unchanged. It must be at most 64 KiB.
+
+The `--logo` and `--ssh-key` files are packed under their own names. venus-app-manager refuses a name with a character other than the letters A to Z and a to z, the digits, `.`, `_` and `-`, and the builder refuses it too: rename the file.
+
+The builder needs a custom branding plugin, `--logo` or `--ssh-key`, or more than one of these.
+
+For example, from the gui-v2 source directory, with the installer's logo in `company-logo.svg`:
+
+```
+python3 tools/gui-v2-gxb-builder.py \
+    --appid ExampleSolar \
+    --appname "Example Solar" \
+    --brand-color "#5A189A" \
+    --brand-icon examples/guiv2examples.BrandingExample/logo.svg \
+    --brand-wordmark examples/guiv2examples.BrandingExample/wordmark.svg \
+    --company "Example Solar Ltd" \
+    --phone "+31 10 123 4567" \
+    --contact "Jo Example" \
+    --email "support@example.com" \
+    --website "https://www.example.com" \
+    --logo company-logo.svg \
+    --license LICENSE.txt
+```
+
+This writes `ExampleSolar.gxb`. It is a zip file with the same files as a `.gxa` file, in the same order: `gxapp.json`, `LICENSE`, `ExampleSolar.zip` and `SHA256SUMS`. In `gxapp.json`, `Components` holds:
+
+- `Gui`, a list that holds the name of the custom branding plugin, if there is one;
+- `Logo`, the file name of the logo, if it is given;
+- `Sshkey`, the file name of the file of SSH keys, if it is given.
+
+`ExampleSolar.zip` holds:
+
+- `gui-v2/ExampleSolar.Branding.json`: the custom branding plugin;
+- `logos/company-logo.svg`: the logo.
+
+With `--ssh-key`, it also holds `ssh/<file name>`, the file of SSH keys.
 
 ## Versioning
 

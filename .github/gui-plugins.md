@@ -60,7 +60,7 @@ gui-v2 loads the examples only in a Debug build, or when it runs a UI test (`--u
 
 ## Packing an app
 
-A `.gxa` file is an app for a GX device. It holds one or more compiled plugins, and none of them may have a Branding integration. Compile the plugins first, then pack them with `tools/gui-v2-gxa-builder.py`, which needs only Python 3:
+A `.gxa` file is an app for a GX device. It holds one or more compiled plugins, and none of them may have a Branding integration. A custom branding plugin is packed into a `.gxb` file instead: see [Custom branding plugins](branding-plugins.md#packing-a-branding-package). Compile the plugins first, then pack them with `tools/gui-v2-gxa-builder.py`, which needs only Python 3:
 
 ```
 python3 <gui-v2>/tools/gui-v2-gxa-builder.py \
