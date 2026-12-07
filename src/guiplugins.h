@@ -118,8 +118,9 @@ public:
 	static QString checkPluginName(const QString &name);
 
 	// Reads plugin entries from a compiled-plugins JSON array. Skips an entry
-	// that cannot be used, including one whose name is not valid. Does not load
-	// the plugin resources.
+	// that cannot be used, including one whose name is not valid, and one that
+	// has a Branding integration together with another integration.
+	// Does not load the plugin resources.
 	static QVector<GuiPlugin> pluginsFromJson(const QString &json);
 
 	// Creates the Branding object at url, copies the properties that it set,
@@ -257,6 +258,7 @@ There are currently 6 supported types of integrations:
 		  built-in ones. The loader reads it once and destroys it.
 		  Only the first custom branding plugin in load order is enabled.
 		  A later plugin that has a custom branding integration is not enabled.
+		  A plugin that also has another integration is not enabled.
 
 ** TODO: actually support 4. **
 Types 1, 2, 3 (navigation page), 5 (quick access pane card) and 6 (custom branding) are supported.
