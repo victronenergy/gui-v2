@@ -1,4 +1,8 @@
-BrandingExample: a custom branding plugin
+guiv2examples.BrandingExample: a custom branding plugin
+
+gui-v2 loads this example only in a Debug build, or when it runs a UI
+test, because its app ID, guiv2examples, is only for examples. See
+../README.md.
 
 This plugin changes the GUI's colors, splash logos, and the start-up gauge
 animation: a mid orange brand and info color, very dark grey Dark backgrounds,
@@ -8,7 +12,7 @@ of its own.
 
 The rules that a Branding file must follow, and the list of Branding
 properties, are in .github/branding-plugins.md in the gui-v2 source.
-examples/BrandingMinimalExample shows the smallest custom branding plugin: one color.
+examples/guiv2examples.BrandingMinimalExample shows the smallest custom branding plugin: one color.
 
 Files:
 - Branding.qml: the custom branding values
@@ -28,14 +32,16 @@ Files:
 
 Either: run the following in a terminal which has sourced the Venus OS SDK environment:
 
-python3 ../../tools/gui-v2-plugin-compiler.py --branding Branding.qml
+python3 ../../tools/gui-v2-plugin-compiler.py --appid guiv2examples --pluginname BrandingExample --branding Branding.qml
 
 Alternatively: copy the contents of this directory to the device, ssh in, and compile it on device (first install the compiler on the device, see .github/gui-plugins.md):
 
-rsync -avc . root@gx.device.ip.address:/tmp/BrandingExample/
+rsync -avc . root@gx.device.ip.address:/tmp/guiv2examples.BrandingExample/
 ssh root@gx.device.ip.address
-cd /tmp/BrandingExample/
-python3 /opt/victronenergy/gui-v2/gui-v2-plugin-compiler.py --branding Branding.qml
+cd /tmp/guiv2examples.BrandingExample/
+python3 /opt/victronenergy/gui-v2/gui-v2-plugin-compiler.py --appid guiv2examples --pluginname BrandingExample --branding Branding.qml
+
+To run it on a GX device, compile it with your own app ID in place of guiv2examples, and use that app ID in the names below too: gui-v2 loads the guiv2examples app ID only in a Debug build.
 
 The compiler first checks Branding.qml: the imports, and a few names that
 must not appear (see .github/branding-plugins.md). It does not check the
@@ -49,8 +55,8 @@ splash_gauge.gif.
 `--install gx.device.ip.address --ssh-key <private-key>` to the compile command
 in step 1, which connects as root, copies the plugin to the device and enables
 it, or do that by hand:
-- Copy the output file `BrandingExample.json` to /data/apps/available/BrandingExample/gui-v2/BrandingExample.json on device: `mkdir -p /data/apps/available/BrandingExample/gui-v2/ && cp BrandingExample.json /data/apps/available/BrandingExample/gui-v2/BrandingExample.json`
-- Symlink the `BrandingExample` directory as follows: `ln -s /data/apps/available/BrandingExample /data/apps/enabled/BrandingExample` on device
+- Copy the output file `guiv2examples.BrandingExample.json` to /data/apps/available/guiv2examples.BrandingExample/gui-v2/guiv2examples.BrandingExample.json on device: `mkdir -p /data/apps/available/guiv2examples.BrandingExample/gui-v2/ && cp guiv2examples.BrandingExample.json /data/apps/available/guiv2examples.BrandingExample/gui-v2/guiv2examples.BrandingExample.json`
+- Symlink the `guiv2examples.BrandingExample` directory as follows: `ln -s /data/apps/available/guiv2examples.BrandingExample /data/apps/enabled/guiv2examples.BrandingExample` on device
 
 3) The GUI reloads its plugins when /data/apps/enabled/ changes, so the colors
 change straight away. The splash logos and gauge animation show only when the
@@ -58,7 +64,7 @@ GUI starts, so restart it to see them: `svc -d /service/start-gui && svc -u /ser
 4) Switch Settings -> General -> Display & Appearance -> GX display appearance
 between Dark and Light, and compare with the expected result below.
 5) To go back to Victron's colors, logos, and gauge animation, remove the link:
-`rm /data/apps/enabled/BrandingExample`
+`rm /data/apps/enabled/guiv2examples.BrandingExample`
 
 Expected result:
 - Splash: the orange hexagon and "EXAMPLE", not Victron's logos. The gauge is

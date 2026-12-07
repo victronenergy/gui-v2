@@ -199,7 +199,8 @@ ObjectModel {
 				property bool contentFailed: false
 
 				// The compiler title may be a translation id from the plugin's own translations.
-				title: sourceTitle !== "" ? qsTrId(sourceTitle) : pluginName
+				// Without one, the title is the plugin name without its app ID.
+				title: sourceTitle !== "" ? qsTrId(sourceTitle) : pluginName.slice(pluginName.indexOf(".") + 1)
 				view: root.view
 				topLeftButton: VenusOS.StatusBar_LeftButton_ControlsInactive
 				iconSource: pluginPage.SwipeView.isCurrentItem && String(iconActive).length > 0

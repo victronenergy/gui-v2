@@ -472,13 +472,6 @@ def reimpl_qt_rcc(prefix, file_paths, base_dir='.'):
 def compile_branding_plugin(args):
     """Checks the Branding file, then packs the plugin JSON."""
     compiler = plugin_compiler()
-    name_error = compiler.plugin_name_error(args.name)
-    if name_error:
-        print("\n\nERROR:", name_error)
-        sys.exit(1)
-    if args.name != os.path.basename(os.getcwd()):
-        print("\n\nERROR: plugin name does not match working directory name!")
-        sys.exit(1)
 
     mix_error = mixed_integration_error(
         len(args.branding) > 0,
@@ -543,8 +536,11 @@ def main(argv=None):
         prog='gui-v2-branding-plugin-compiler',
         description='Compiles a Branding plugin for gui-v2')
     parser.add_argument('--rcc', default='')
-    parser.add_argument('-n', '--name', default=os.path.basename(os.getcwd()),
-                        help='Plugin name: a letter, then letters, digits and underscores, at most 64 characters')
+    parser.add_argument('--appid', default='',
+                        help='The app ID: a letter, then letters and digits, at most 32 characters')
+    parser.add_argument('-n', '--pluginname', default='',
+                        help='The plugin\'s own name: a letter, then letters and digits, at most 32 '
+                             'characters. The plugin name is the app ID, a dot, and this name')
     parser.add_argument('-v', '--version', default='1.0', help='The version of your plugin')
     parser.add_argument('-z', '--min-required-version', default='', help='The minimum gui-v2 version required for the plugin')
     parser.add_argument('-x', '--max-required-version', default='', help='The maximum gui-v2 version compatible with this plugin')
@@ -567,8 +563,9 @@ def main(argv=None):
     parser.add_argument('--ssh-key', metavar='FILE', default='',
                         help='Private key for --install. Required with --install')
     parser.add_argument('--options', metavar='FILE', default='',
-                        help='A JSON file of options, keyed by their long names without "--", for example '
-                             '{"branding": "Branding.qml", "version": "1.1"}. '
+                        help='A JSON file of options, keyed by their long names without "--", in any '
+                             'case, for example '
+                             '{"appid": "OemApp", "pluginname": "Branding", "branding": "Branding.qml"}. '
                              'An option given on the command line replaces the one in the file')
     args = parser.parse_args(argv)
     plugin_compiler().apply_options_file(args, parser)
@@ -578,6 +575,7 @@ def main(argv=None):
     if not args.branding:
         print("\n\nERROR: --branding is required")
         sys.exit(1)
+    plugin_compiler().set_plugin_name(args)
     if args.options and os.path.abspath(args.options) == os.path.abspath(args.name + '.json'):
         print("\n\nERROR: the --options file cannot be %s.json, which the compiler writes" % args.name)
         sys.exit(1)

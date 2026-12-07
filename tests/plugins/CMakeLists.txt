@@ -43,7 +43,7 @@ set(test_plugin_jsons "")
 # Cards for the Controls and Switches panes. Each pane gets a card that is taller than the screen,
 # then a short card, so that a test can move the focus back into the tall card from the next card.
 # TestCards_CardThatCannotBeCreated.qml is packed, but is not a card integration: a test adds it.
-add_test_plugin(TestCards
+add_test_plugin(guiv2tests.TestCards
 	SOURCES
 		TestCards_TallControlsCard.qml
 		TestCards_ControlsCard.qml

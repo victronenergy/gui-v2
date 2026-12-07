@@ -27,24 +27,47 @@ TestCase {
 	}
 
 	function test_pluginName_data() {
-		const problem = "plugin name must start with a letter, contain only letters, digits and underscores, and be at most 64 characters"
+		const problem = "plugin name must be <AppId>.<PluginName>, where each part starts with a letter, contains only letters and digits, and is at most 32 characters"
 		return [
-			{ tag: "letters and digits", name: "PluginName2", problem: "" },
-			{ tag: "underscore", name: "Plugin_Name", problem: "" },
-			{ tag: "one letter", name: "A", problem: "" },
-			{ tag: "64 characters", name: "A" + "b".repeat(63), problem: "" },
+			{ tag: "letters and digits", name: "App2.PluginName2", problem: "" },
+			{ tag: "one letter each", name: "A.B", problem: "" },
+			{ tag: "32 characters each", name: "A" + "b".repeat(31) + ".C" + "d".repeat(31), problem: "" },
+			{ tag: "test app ID", name: "guiv2tests.Plugin", problem: "" },
+			{ tag: "example app ID", name: "guiv2examples.Plugin", problem: "" },
 			{ tag: "empty", name: "", problem: problem },
-			{ tag: "hyphen", name: "Plugin-Name", problem: problem },
-			{ tag: "leading digit", name: "1Plugin", problem: problem },
-			{ tag: "dot", name: "Plugin.Name", problem: problem },
-			{ tag: "space", name: "Plugin Name", problem: problem },
-			{ tag: "65 characters", name: "A" + "b".repeat(64), problem: problem },
-			{ tag: "leading underscore", name: "_Plugin", problem: problem },
+			{ tag: "no app ID", name: "PluginName", problem: problem },
+			{ tag: "two dots", name: "App.Plugin.Name", problem: problem },
+			{ tag: "empty app ID", name: ".Plugin", problem: problem },
+			{ tag: "empty plugin name", name: "App.", problem: problem },
+			{ tag: "hyphen", name: "App.Plugin-Name", problem: problem },
+			{ tag: "underscore in app ID", name: "My_App.Plugin", problem: problem },
+			{ tag: "underscore in plugin name", name: "App.Plugin_Name", problem: problem },
+			{ tag: "leading digit in app ID", name: "1App.Plugin", problem: problem },
+			{ tag: "leading digit in plugin name", name: "App.1Plugin", problem: problem },
+			{ tag: "space", name: "App.Plugin Name", problem: problem },
+			{ tag: "33 character app ID", name: "A" + "b".repeat(32) + ".Plugin", problem: problem },
+			{ tag: "33 character plugin name", name: "App.A" + "b".repeat(32), problem: problem },
 		]
 	}
 
 	function test_pluginName(data) {
 		compare(GuiPluginLoaderTestHelper.checkPluginName(data.name), data.problem)
+	}
+
+	// Unless it runs a test, a build that is not a Debug build does not load the example and test
+	// plugins.
+	function test_exampleAndTestAppIdsAreRejected() {
+		GuiPluginLoaderTestHelper.setAcceptExampleAndTestAppIds(false)
+		try {
+			compare(GuiPluginLoaderTestHelper.checkPluginName("guiv2tests.Plugin"),
+					"the app ID guiv2tests is only for example and test plugins, which only a Debug build or a test loads")
+			compare(GuiPluginLoaderTestHelper.checkPluginName("guiv2examples.Plugin"),
+					"the app ID guiv2examples is only for example and test plugins, which only a Debug build or a test loads")
+			compare(GuiPluginLoaderTestHelper.checkPluginName("guiv2testsX.Plugin"), "")
+			compare(GuiPluginLoaderTestHelper.checkPluginName("MyApp.guiv2tests"), "")
+		} finally {
+			GuiPluginLoaderTestHelper.setAcceptExampleAndTestAppIds(true)
+		}
 	}
 
 	function test_invalidPluginNameIsSkipped() {
@@ -56,14 +79,21 @@ TestCase {
 				integrations: [{ type: root.settingsPageType, url: "qrc:/PluginName/Settings.qml" }]
 			},
 			{
-				name: "GoodName",
+				name: "NoAppId",
 				version: "1.0.0",
 				resource: "YQ==",
-				integrations: [{ type: root.settingsPageType, url: "qrc:/GoodName/Settings.qml" }]
+				integrations: [{ type: root.settingsPageType, url: "qrc:/NoAppId/Settings.qml" }]
+			},
+			{
+				name: "guiv2tests.GoodName",
+				version: "1.0.0",
+				resource: "YQ==",
+				integrations: [{ type: root.settingsPageType, url: "qrc:/guiv2tests.GoodName/Settings.qml" }]
 			}
 		])
 		ignoreWarning(/^Ignoring plugin with invalid name at index 0 : Plugin-Name -/)
-		compare(GuiPluginLoaderTestHelper.pluginNamesFromJson(json), ["GoodName"])
+		ignoreWarning(/^Ignoring plugin with invalid name at index 1 : NoAppId -/)
+		compare(GuiPluginLoaderTestHelper.pluginNamesFromJson(json), ["guiv2tests.GoodName"])
 	}
 
 	function test_requiredGuiPluginsVersion_data() {
@@ -187,23 +217,23 @@ TestCase {
 	// pluginsFromJson() rejects the mix before it reads integrations, so a bad branding version
 	// cannot leave the other integration loaded.
 	function test_brandingCannotBeCombinedWithAnotherIntegration() {
-		const oldBrandPage = pluginWithIntegrations("OldBrandPage", [root.brandingType, root.settingsPageType])
+		const oldBrandPage = pluginWithIntegrations("guiv2tests.OldBrandPage", [root.brandingType, root.settingsPageType])
 		oldBrandPage.requiredBrandingVersion = "99.0"
 		const plugins = [
-			pluginWithIntegrations("BrandSettings", [root.brandingType, root.settingsPageType]),
-			pluginWithIntegrations("BrandDevices", [root.brandingType, root.deviceListSettingsPageType]),
-			pluginWithIntegrations("BrandNav", [root.navigationPageType, root.brandingType]),
-			pluginWithIntegrations("BrandPane", [root.brandingType, root.quickAccessPaneType]),
-			pluginWithIntegrations("BrandCard", [root.brandingType, root.quickAccessPaneCardType]),
+			pluginWithIntegrations("guiv2tests.BrandSettings", [root.brandingType, root.settingsPageType]),
+			pluginWithIntegrations("guiv2tests.BrandDevices", [root.brandingType, root.deviceListSettingsPageType]),
+			pluginWithIntegrations("guiv2tests.BrandNav", [root.navigationPageType, root.brandingType]),
+			pluginWithIntegrations("guiv2tests.BrandPane", [root.brandingType, root.quickAccessPaneType]),
+			pluginWithIntegrations("guiv2tests.BrandCard", [root.brandingType, root.quickAccessPaneCardType]),
 			oldBrandPage,
-			pluginWithIntegrations("BrandOnly", [root.brandingType]),
-			pluginWithIntegrations("SettingsNav", [root.settingsPageType, root.navigationPageType])
+			pluginWithIntegrations("guiv2tests.BrandOnly", [root.brandingType]),
+			pluginWithIntegrations("guiv2tests.SettingsNav", [root.settingsPageType, root.navigationPageType])
 		]
 		for (let i = 0; i < 6; ++i) {
-			ignoreWarning(new RegExp("^Ignoring plugin " + plugins[i].name + " at index " + i
+			ignoreWarning(new RegExp("^Ignoring plugin " + plugins[i].name.replace(".", "\\.") + " at index " + i
 					+ " - a Branding integration cannot be combined with another integration$"))
 		}
 		compare(GuiPluginLoaderTestHelper.pluginNamesFromJson(JSON.stringify(plugins)),
-				["BrandOnly", "SettingsNav"])
+				["guiv2tests.BrandOnly", "guiv2tests.SettingsNav"])
 	}
 }

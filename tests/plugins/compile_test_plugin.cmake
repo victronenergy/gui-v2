@@ -9,8 +9,9 @@
 #         -DRCC=<rcc> -DSOURCE_DIR=<plugin sources> -DWORK_DIR=<folder> -DOUTPUT=<json>
 #         -P compile_test_plugin.cmake -- <compiler arguments>
 #
-# The compiler packs every file in its working folder, and the folder must have the plugin's name.
-# So WORK_DIR is emptied, and SOURCE_DIR's files are copied into it.
+# The compiler packs every file in its working folder. It writes <AppId>.<PluginName>.json from
+# --appid and --pluginname. These test plugins use that name as the folder name, and this script
+# passes it. WORK_DIR is emptied, and SOURCE_DIR's files are copied into it.
 
 file(REMOVE_RECURSE "${WORK_DIR}")
 file(COPY "${SOURCE_DIR}/" DESTINATION "${WORK_DIR}")
@@ -39,8 +40,15 @@ foreach(i RANGE ${lastArg})
 	endif()
 endforeach()
 
+get_filename_component(pluginName "${WORK_DIR}" NAME)
+if (NOT pluginName MATCHES "^([A-Za-z][A-Za-z0-9]*)\\.([A-Za-z][A-Za-z0-9]*)$")
+	message(FATAL_ERROR "Test plugin folder ${pluginName} is not <AppId>.<PluginName>")
+endif()
+set(appId "${CMAKE_MATCH_1}")
+set(pluginOwnName "${CMAKE_MATCH_2}")
+
 execute_process(
-	COMMAND "${PYTHON}" "${COMPILER}" ${compilerArgs}
+	COMMAND "${PYTHON}" "${COMPILER}" --appid "${appId}" --pluginname "${pluginOwnName}" ${compilerArgs}
 	WORKING_DIRECTORY "${WORK_DIR}"
 	RESULT_VARIABLE result
 )
@@ -48,7 +56,6 @@ if (NOT result EQUAL 0)
 	message(FATAL_ERROR "The plugin compiler failed in ${WORK_DIR}")
 endif()
 
-get_filename_component(pluginName "${WORK_DIR}" NAME)
 get_filename_component(outputDir "${OUTPUT}" DIRECTORY)
 file(MAKE_DIRECTORY "${outputDir}")
 file(COPY_FILE "${WORK_DIR}/${pluginName}.json" "${OUTPUT}")

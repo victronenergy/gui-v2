@@ -37,6 +37,14 @@
 using namespace Victron::VenusOS;
 
 namespace {
+	// Whether checkPluginName() accepts the example and test app IDs. Qt defines QT_NO_DEBUG in
+	// every build that is not a Debug build.
+#ifdef QT_NO_DEBUG
+	bool s_acceptExampleAndTestAppIds = false;
+#else
+	bool s_acceptExampleAndTestAppIds = true;
+#endif
+
 	// Checks the value of fieldName, a required version of moduleName from a compiled plugin,
 	// against the module's version in this build, moduleMajor.moduleMinor.
 	// Returns an empty string if the value is missing or this build has that version,
@@ -822,12 +830,24 @@ QString GuiPluginLoader::checkPluginName(const QString &name)
 {
 	// The compiler uses the same rule. See plugin_name_error() in gui-v2-plugin-compiler.py.
 	static const QRegularExpression re(QRegularExpression::anchoredPattern(
-			QStringLiteral("[A-Za-z][A-Za-z0-9_]{0,63}")));
-	if (re.match(name).hasMatch()) {
-		return QString();
+			QStringLiteral("([A-Za-z][A-Za-z0-9]{0,31})\\.[A-Za-z][A-Za-z0-9]{0,31}")));
+	const QRegularExpressionMatch match = re.match(name);
+	if (!match.hasMatch()) {
+		return QStringLiteral("plugin name must be <AppId>.<PluginName>, where each part starts with a "
+				"letter, contains only letters and digits, and is at most 32 characters");
 	}
-	return QStringLiteral("plugin name must start with a letter, contain only letters, digits and "
-			"underscores, and be at most 64 characters");
+	const QString appId = match.captured(1);
+	if (!s_acceptExampleAndTestAppIds
+			&& (appId == QLatin1String("guiv2examples") || appId == QLatin1String("guiv2tests"))) {
+		return QStringLiteral("the app ID %1 is only for example and test plugins, which only a Debug "
+				"build or a test loads").arg(appId);
+	}
+	return QString();
+}
+
+void GuiPluginLoader::setAcceptExampleAndTestAppIds(bool accept)
+{
+	s_acceptExampleAndTestAppIds = accept;
 }
 
 QString GuiPluginLoader::checkRequiredBrandingVersion(const QJsonValue &value)
@@ -1022,14 +1042,14 @@ QVector<GuiPlugin> GuiPluginLoader::pluginsFromJson(const QString &pluginsJson)
 
 	// each entry in the array looks like:
 	// {
-	//   name: "AppName",
+	//   name: "AppId.PluginName",
 	//   version: "version",
 	//   minRequiredVersion: "version",
-	//   maxRequiredVersion: "version,
+	//   maxRequiredVersion: "version",
 	//   requiredGuiPluginsVersion: "major.minor", // optional, only if the plugin uses Victron.GuiPlugins
 	//   requiredBrandingVersion: "major.minor", // optional, only for custom branding plugins
 	//   resource: "base64-encoded-rcc-file",
-	//   translations: [ "qrc:/AppName/translations_en.qm", ... ]
+	//   translations: [ "qrc:/AppId.PluginName/AppId.PluginName_en.qm", ... ]
 	//   integrations: [ ... ]
 	// }
 

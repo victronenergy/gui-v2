@@ -35,6 +35,12 @@ public:
 		return GuiPluginLoader::checkPluginName(name);
 	}
 
+	// Sets whether the loader accepts the example and test app IDs, as a Debug build does.
+	Q_INVOKABLE void setAcceptExampleAndTestAppIds(bool accept) const
+	{
+		GuiPluginLoader::setAcceptExampleAndTestAppIds(accept);
+	}
+
 	// The names of the plugins that pluginsFromJson() keeps from a JSON array.
 	Q_INVOKABLE QVariantList pluginNamesFromJson(const QString &json) const
 	{
@@ -89,6 +95,7 @@ public slots:
 int main(int argc, char **argv)
 {
 	GuiPluginLoaderTestHelper helper;
+	GuiPluginLoader::setAcceptExampleAndTestAppIds(true);
 
 	QTEST_SET_MAIN_SOURCE_PATH
 	return quick_test_main_with_setup(argc, argv, "tst_guipluginloader",

@@ -33,7 +33,7 @@ UiTestCase {
 	// A nav plugin whose page is StartPageNavPage.qml. `resource` is a minimal rcc, because the
 	// loader ignores a plugin without one.
 	readonly property var navPlugin: ({
-		name: "StartPageNav",
+		name: "guiv2tests.StartPageNav",
 		version: "1.0",
 		resource: "cXJlcwAAAAMAAABfAAAAGAAAAC8AAAAAAAAAE3N0YXJ0LXBhZ2UgVUkgdGVzdAoADA0ot6YAUwB0AGEAcgB0AFAAYQBnAGUATgBhAHYABgVpWRUAUgBFAEEARABNAEUAAAAAAAIAAAABAAAAAQAAAAAAAAAAAAAAAAACAAAAAQAAAAIAAAAAAAAAAAAAAB4AAAAAAAEAAAAAAAABoRUTDYM=",
 		integrations: [ {
@@ -160,7 +160,8 @@ UiTestCase {
 		runSteps()
 	}
 
-	// A navigation plugin page. `location` is omitted when undefined, which defaults to BeforeNotifications.
+	// A navigation plugin page, in the plugin "guiv2tests.<name>". `location` is omitted when
+	// undefined, which defaults to BeforeNotifications.
 	// There is no file at the page URL, so the test must not load the page.
 	function navPluginAt(name, fileName, location) {
 		const integration = {
@@ -173,7 +174,7 @@ UiTestCase {
 			integration.location = location
 		}
 		return {
-			name: name,
+			name: "guiv2tests." + name,
 			version: "1.0",
 			resource: root.navPlugin.resource,
 			integrations: [ integration ]

@@ -112,10 +112,17 @@ public:
 	static QString checkRequiredGuiPluginsVersion(const QJsonValue &value);
 
 	// Checks a plugin name from a compiled plugin. Returns an empty string if
-	// the name is valid, or the reason it is not. A valid name starts with a
-	// letter, then contains only letters, digits and underscores, and is at
-	// most 64 characters. The plugin compiler uses the same rule.
+	// the name is valid, or the reason it is not. A valid name is
+	// "<AppId>.<PluginName>", where each part starts with a letter, then
+	// contains only letters and digits, and is at most 32 characters.
+	// The plugin compiler uses the same rule. The app IDs of the
+	// example and test plugins, guiv2examples and guiv2tests, are valid only
+	// in a Debug build, or after setAcceptExampleAndTestAppIds(true).
 	static QString checkPluginName(const QString &name);
+
+	// Lets a test load the example and test plugins in any build: a unit test
+	// program, or gui-v2 when it runs a UI test (--ui-test).
+	static void setAcceptExampleAndTestAppIds(bool accept);
 
 	// Reads plugin entries from a compiled-plugins JSON array. Skips an entry
 	// that cannot be used, including one whose name is not valid, and one that
