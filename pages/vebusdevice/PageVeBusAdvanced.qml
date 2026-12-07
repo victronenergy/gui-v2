@@ -189,7 +189,12 @@ Page {
 						readOnly: false
 					}
 				]
-				currentIndex: 3 // do not interrupt state is always selected
+				// Do not select an option by default, as an already-selected option cannot be
+				// clicked. The option list essentially presents a list of actions, rather than a
+				// passive configuration, so the user must be able to explicitly select any of the
+				// available options to trigger that action (including the "Do not interrupt" option
+				// which is a no-op).
+				currentIndex: -1
 				preferredVisible: false
 				onOptionClicked: function(index) {
 					const localValue = optionModel[index].value
@@ -202,8 +207,8 @@ Page {
 				}
 
 				onAboutToPop: function() {
-					// Return back to do not interrupt selected
-					currentIndex = 3
+					// Return to an unselected option
+					currentIndex = -1
 				}
 			}
 
