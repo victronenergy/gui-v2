@@ -9,7 +9,7 @@
       <translation>Wyłączone</translation>
     </message>
     <message id="common_words_inverter_overload">
-      <location filename="../../components/CommonWords.qml" line="308"/>
+      <location filename="../../components/CommonWords.qml" line="311"/>
       <source>Inverter overload</source>
       <translation>Przeciążenie inwertera</translation>
     </message>
@@ -29,7 +29,7 @@
       <translation>Auto</translation>
     </message>
     <message id="common_words_high_battery_voltage">
-      <location filename="../../components/CommonWords.qml" line="266"/>
+      <location filename="../../components/CommonWords.qml" line="269"/>
       <source>High battery voltage</source>
       <translation>Wysokie napięcie akumulatora</translation>
     </message>
@@ -39,7 +39,7 @@
       <translation>Inwerter / Ładowarka</translation>
     </message>
     <message id="common_words_low_battery_voltage">
-      <location filename="../../components/CommonWords.qml" line="333"/>
+      <location filename="../../components/CommonWords.qml" line="336"/>
       <source>Low battery voltage</source>
       <translation>Niskie napięcie akumulatora</translation>
     </message>
@@ -54,7 +54,7 @@
       <translation>Brak</translation>
     </message>
     <message id="common_words_position_ac">
-      <location filename="../../components/CommonWords.qml" line="467"/>
+      <location filename="../../components/CommonWords.qml" line="470"/>
       <source>Position</source>
       <extracomment>AC input or output position</extracomment>
       <translation>Pozycja</translation>
@@ -65,7 +65,7 @@
       <translation>Prędkość</translation>
     </message>
     <message id="common_words_state">
-      <location filename="../../components/CommonWords.qml" line="561"/>
+      <location filename="../../components/CommonWords.qml" line="572"/>
       <source>State</source>
       <translation>Stan</translation>
     </message>
@@ -86,12 +86,12 @@
       <translation>Minimalny SOC</translation>
     </message>
     <message id="common_words_enter_password">
-      <location filename="../../components/CommonWords.qml" line="218"/>
+      <location filename="../../components/CommonWords.qml" line="221"/>
       <source>Enter password</source>
       <translation>Wprowadź hasło</translation>
     </message>
     <message id="common_words_grid">
-      <location filename="../../components/CommonWords.qml" line="257"/>
+      <location filename="../../components/CommonWords.qml" line="260"/>
       <source>Grid</source>
       <translation>Sieć</translation>
     </message>
@@ -131,7 +131,7 @@
       <translation>DVCC</translation>
     </message>
     <message id="common_words_ess">
-      <location filename="../../components/CommonWords.qml" line="233"/>
+      <location filename="../../components/CommonWords.qml" line="236"/>
       <source>ESS</source>
       <translation>ESS</translation>
     </message>
@@ -157,12 +157,12 @@
       <translation>Pompa zbiornika</translation>
     </message>
     <message id="controlcard_generator_subcard_button_manual_stop">
-      <location filename="../../components/GeneratorManualControlButton.qml" line="36"/>
+      <location filename="../../components/GeneratorManualControlButton.qml" line="34"/>
       <source>Manual Stop</source>
       <translation>Ręczne Zatrzymanie</translation>
     </message>
     <message id="controlcard_generator_subcard_button_manual_start">
-      <location filename="../../components/GeneratorManualControlButton.qml" line="39"/>
+      <location filename="../../components/GeneratorManualControlButton.qml" line="37"/>
       <source>Manual Start</source>
       <translation>Ręczny Start</translation>
     </message>
@@ -317,7 +317,7 @@
       <translation>Pracuje</translation>
     </message>
     <message id="common_words_manual_start">
-      <location filename="../../components/CommonWords.qml" line="358"/>
+      <location filename="../../components/CommonWords.qml" line="361"/>
       <source>Manual start</source>
       <translation>Start ręczny</translation>
     </message>
@@ -332,12 +332,12 @@
       <translation>Dzienny czas pracy</translation>
     </message>
     <message id="common_words_value_must_be_greater_than_stop_value">
-      <location filename="../../components/CommonWords.qml" line="636"/>
+      <location filename="../../components/CommonWords.qml" line="647"/>
       <source>Value must be greater than stop value</source>
       <translation>Wartość musi być większa niż wartość zatrzymania</translation>
     </message>
     <message id="common_words_value_must_be_lower_than_start_value">
-      <location filename="../../components/CommonWords.qml" line="639"/>
+      <location filename="../../components/CommonWords.qml" line="650"/>
       <source>Value must be lower than start value</source>
       <translation>Wartość musi być niższa niż wartość uruchomienia</translation>
     </message>
@@ -698,7 +698,7 @@
       <translation>OK: Żadne inne urządzenie nie jest połączone z tym unikalnym numerem.</translation>
     </message>
     <message id="common_words_network_status">
-      <location filename="../../components/CommonWords.qml" line="402"/>
+      <location filename="../../components/CommonWords.qml" line="405"/>
       <source>Network status</source>
       <translation>Status sieci</translation>
     </message>
@@ -944,7 +944,7 @@
       <translation>Aktualizacja kanału</translation>
     </message>
     <message id="common_words_image_type">
-      <location filename="../../components/CommonWords.qml" line="291"/>
+      <location filename="../../components/CommonWords.qml" line="294"/>
       <source>Image type</source>
       <translation>Typ obrazu</translation>
     </message>
@@ -954,7 +954,7 @@
       <translation>Normalna</translation>
     </message>
     <message id="common_words_firmware_type_large">
-      <location filename="../../components/CommonWords.qml" line="241"/>
+      <location filename="../../components/CommonWords.qml" line="244"/>
       <source>Large</source>
       <extracomment>The firmware type for large images</extracomment>
       <translation>Duża</translation>
@@ -1422,7 +1422,7 @@ Jeśli to nie zadziała, sprawdź kartę sim w telefonie, aby upewnić się, że
       <translation>IMEI</translation>
     </message>
     <message id="dess_strategy_scheduled_selfconsume">
-      <location filename="../../src/enums.cpp" line="990"/>
+      <location filename="../../src/enums.cpp" line="1080"/>
       <source>Self-consumption</source>
       <translation>Zużycie własne</translation>
     </message>
@@ -1902,23 +1902,23 @@ Używać, o ile nie jest to zabronione przez dostawcę mediów.</translation>
       <source>Function</source>
       <translation>Funkcja</translation>
     </message>
-    <message id="settings_relay_alarm_relay">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="56"/>
+    <message id="switchable_output_function_alarm">
+      <location filename="../../src/enums.cpp" line="614"/>
       <source>Alarm relay</source>
       <translation>Przekaźnik alarmowy</translation>
     </message>
     <message id="settings_relay_normally_open">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="83"/>
+      <location filename="../../pages/settings/PageSettingsRelay.qml" line="77"/>
       <source>Normally open</source>
       <translation>Normalnie otwarty</translation>
     </message>
     <message id="settings_relay_normally_closed">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="85"/>
+      <location filename="../../pages/settings/PageSettingsRelay.qml" line="79"/>
       <source>Normally closed</source>
       <translation>Normalnie zamknięty</translation>
     </message>
     <message id="settings_relay_temp_control_rules">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="119"/>
+      <location filename="../../pages/settings/PageSettingsRelay.qml" line="111"/>
       <source>Temperature control rules</source>
       <translation>Zasady kontroli temperatury</translation>
     </message>
@@ -2300,25 +2300,25 @@ Używać, o ile nie jest to zabronione przez dostawcę mediów.</translation>
       <translation>Alarm wysokiego napięcia akumulatora</translation>
     </message>
     <message id="common_words_last_error">
-      <location filename="../../components/CommonWords.qml" line="734"/>
+      <location filename="../../components/CommonWords.qml" line="745"/>
       <source>Last error</source>
       <extracomment>Details of last error</extracomment>
       <translation>Ostatni błąd</translation>
     </message>
     <message id="common_words_2nd_last_error">
-      <location filename="../../components/CommonWords.qml" line="737"/>
+      <location filename="../../components/CommonWords.qml" line="748"/>
       <source>2nd last error</source>
       <extracomment>Details of 2nd last error</extracomment>
       <translation>2. ostatni błąd</translation>
     </message>
     <message id="common_words_3rd_last_error">
-      <location filename="../../components/CommonWords.qml" line="740"/>
+      <location filename="../../components/CommonWords.qml" line="751"/>
       <source>3rd last error</source>
       <extracomment>Details of 3rd last error</extracomment>
       <translation>3. ostatni błąd</translation>
     </message>
     <message id="common_words_4th_last_error">
-      <location filename="../../components/CommonWords.qml" line="743"/>
+      <location filename="../../components/CommonWords.qml" line="754"/>
       <source>4th last error</source>
       <extracomment>Details of 4th last error</extracomment>
       <translation>4. ostatni błąd</translation>
@@ -2416,7 +2416,7 @@ Używać, o ile nie jest to zabronione przez dostawcę mediów.</translation>
       <translation>Napięcie ładowania</translation>
     </message>
     <message id="common_words_reset">
-      <location filename="../../components/CommonWords.qml" line="493"/>
+      <location filename="../../components/CommonWords.qml" line="496"/>
       <source>Reset</source>
       <translation>Resetuj</translation>
     </message>
@@ -2494,7 +2494,7 @@ Używać, o ile nie jest to zabronione przez dostawcę mediów.</translation>
       <translation>Sesja</translation>
     </message>
     <message id="common_words_locale_time">
-      <location filename="../../components/CommonWords.qml" line="319"/>
+      <location filename="../../components/CommonWords.qml" line="322"/>
       <source>Time</source>
       <extracomment>The time setting for the locale</extracomment>
       <translation>Godzina</translation>
@@ -2588,7 +2588,7 @@ Używać, o ile nie jest to zabronione przez dostawcę mediów.</translation>
       <translation>Włącz wizualizator liczby klatek na sekundę</translation>
     </message>
     <message id="common_words_unsupported">
-      <location filename="../../components/CommonWords.qml" line="630"/>
+      <location filename="../../components/CommonWords.qml" line="641"/>
       <source>Unsupported</source>
       <translation>Nieobsługiwany</translation>
     </message>
@@ -2634,7 +2634,7 @@ Używać, o ile nie jest to zabronione przez dostawcę mediów.</translation>
       <translation type="unfinished">Przepalony bezpiecznik</translation>
     </message>
     <message id="common_words_manual_control">
-      <location filename="../../components/CommonWords.qml" line="355"/>
+      <location filename="../../components/CommonWords.qml" line="358"/>
       <source>Manual control</source>
       <translation>Sterowanie ręczne</translation>
     </message>
@@ -2670,7 +2670,7 @@ Używać, o ile nie jest to zabronione przez dostawcę mediów.</translation>
       <translation>Grzejnik</translation>
     </message>
     <message id="common_words_switch">
-      <location filename="../../components/CommonWords.qml" line="588"/>
+      <location filename="../../components/CommonWords.qml" line="599"/>
       <source>Switch</source>
       <extracomment>Change the mode value</extracomment>
       <translation>Przełącznik</translation>
@@ -2900,39 +2900,39 @@ Używać, o ile nie jest to zabronione przez dostawcę mediów.</translation>
       <translation>Najniższe napięcie celi</translation>
     </message>
     <message id="batterydetails_highest_cell_voltage">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="29"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="30"/>
       <source>Highest cell voltage</source>
       <translation>Najwyższe napięcie celi</translation>
     </message>
     <message id="batterydetails_minimum_cell_temperature">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="39"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="41"/>
       <source>Minimum cell temperature</source>
       <translation>Minimalna temperatura celi</translation>
     </message>
     <message id="batterydetails_maximum_cell_temperature">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="49"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="52"/>
       <source>Maximum cell temperature</source>
       <translation>Maksymalna temperatura celi</translation>
     </message>
     <message id="batterydetails_modules">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="69"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="73"/>
       <source>Battery modules</source>
       <translation>Moduły baterii</translation>
     </message>
     <message id="devicelist_batterydetails_modules_online">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="62"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="66"/>
       <source>%1 online</source>
       <extracomment>%1 = number of battery modules that are online</extracomment>
       <translation>%1 online</translation>
     </message>
     <message id="devicelist_batterydetails_modules_offline">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="66"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="70"/>
       <source>%1 offline</source>
       <extracomment>%1 = number of battery modules that are offline</extracomment>
       <translation>%1 offline</translation>
     </message>
     <message id="batterydetails_number_of_modules_blocking_charge_discharge">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="79"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="83"/>
       <source>Number of modules blocking charge / discharge</source>
       <translation>Liczba modułów blokujących ładowanie/rozładowanie</translation>
     </message>
@@ -3419,24 +3419,24 @@ Używać, o ile nie jest to zabronione przez dostawcę mediów.</translation>
       <translation>Dodaj punkt</translation>
     </message>
     <message id="devicelist_tankshape_sensor_level">
-      <location filename="../../pages/settings/devicelist/tank/PageTankShape.qml" line="234"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankShape.qml" line="236"/>
       <source>Sensor level</source>
       <extracomment>The sensor level (as a percentage) for this tank shape point</extracomment>
       <translation>Poziom czujnika</translation>
     </message>
     <message id="devicelist_tankshape_volume">
-      <location filename="../../pages/settings/devicelist/tank/PageTankShape.qml" line="273"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankShape.qml" line="275"/>
       <source>Volume</source>
       <extracomment>The volume (as a percentage) for this tank shape point</extracomment>
       <translation type="unfinished">Objętość</translation>
     </message>
     <message id="devicelist_tankshape_duplicate_sensor_level">
-      <location filename="../../pages/settings/devicelist/tank/PageTankShape.qml" line="349"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankShape.qml" line="351"/>
       <source>Duplicate sensor level values are not allowed.</source>
       <translation>Zduplikowane wartości poziomu czujnika są niedozwolone.</translation>
     </message>
     <message id="devicelist_tankshape_volume_not_increasing">
-      <location filename="../../pages/settings/devicelist/tank/PageTankShape.qml" line="355"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankShape.qml" line="357"/>
       <source>Volume values must be increasing.</source>
       <translation>Wartości wolumenu muszą rosnąć.</translation>
     </message>
@@ -3503,7 +3503,7 @@ Używać, o ile nie jest to zabronione przez dostawcę mediów.</translation>
       <translation>AC</translation>
     </message>
     <message id="common_words_engine">
-      <location filename="../../components/CommonWords.qml" line="211"/>
+      <location filename="../../components/CommonWords.qml" line="214"/>
       <source>Engine</source>
       <translation>Silnik</translation>
     </message>
@@ -3606,12 +3606,12 @@ Używać, o ile nie jest to zabronione przez dostawcę mediów.</translation>
       <translation>Urządzenia magistrali Smappee</translation>
     </message>
     <message id="common_words_setting_disabled_when_dmc_connected">
-      <location filename="../../components/CommonWords.qml" line="760"/>
+      <location filename="../../components/CommonWords.qml" line="771"/>
       <source>This setting is disabled when a Digital Multi Control is connected.</source>
       <translation>To ustawienie jest wyłączone, gdy podłączone jest cyfrowe urządzenie Multi Control.</translation>
     </message>
     <message id="common_words_setting_disabled_when_bms_connected">
-      <location filename="../../components/CommonWords.qml" line="749"/>
+      <location filename="../../components/CommonWords.qml" line="760"/>
       <source>This setting is disabled when a VE.Bus BMS is connected.</source>
       <translation>To ustawienie jest wyłączone, gdy podłączony jest VE.Bus BMS.</translation>
     </message>
@@ -3742,7 +3742,7 @@ Używać, o ile nie jest to zabronione przez dostawcę mediów.</translation>
       <translation>Napięcie czujnika</translation>
     </message>
     <message id="common_words_product_page">
-      <location filename="../../components/CommonWords.qml" line="473"/>
+      <location filename="../../components/CommonWords.qml" line="476"/>
       <source>Product page</source>
       <translation>Strona produktu</translation>
     </message>
@@ -3906,47 +3906,47 @@ Czy chcesz kontynuować?</translation>
       <translation>Nie przerywać</translation>
     </message>
     <message id="vebus_device_redectect_vebus_system">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="212"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="217"/>
       <source>Redetect VE.Bus system</source>
       <translation>Wykryj ponownie system VE.Bus</translation>
     </message>
     <message id="vebus_device_redetecting">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="215"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="220"/>
       <source>Redetecting...</source>
       <translation>Ponowne wykrywanie...</translation>
     </message>
     <message id="vebus_device_restart_vebus_system">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="223"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="228"/>
       <source>Restart VE.Bus system</source>
       <translation>Zrestartuj system VE.Bus</translation>
     </message>
     <message id="vebus_device_restarting">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="226"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="231"/>
       <source>Restarting...</source>
       <translation>Restartowanie...</translation>
     </message>
     <message id="vebus_device_ac_input_1_ignored">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="248"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="253"/>
       <source>AC input 1 ignored</source>
       <translation>Wejście AC 1 ignorowane</translation>
     </message>
     <message id="vebus_device_ac_input_2_ignored">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="256"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="261"/>
       <source>AC input 2 ignored</source>
       <translation>Wejście AC 2 ignorowane</translation>
     </message>
     <message id="vebus_device_ess_relay_test">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="264"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="269"/>
       <source>ESS Relay test</source>
       <translation>Badanie przekaźnika ESS</translation>
     </message>
     <message id="vebus_device_ess_relay_test_completed">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="268"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="273"/>
       <source>Completed</source>
       <translation type="unfinished">Zakończono</translation>
     </message>
     <message id="vebus_device_ess_relay_test_pending">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="270"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="275"/>
       <source>Pending</source>
       <translation type="unfinished">W oczekiwaniu...</translation>
     </message>
@@ -3956,17 +3956,17 @@ Czy chcesz kontynuować?</translation>
       <translation>Zakończono</translation>
     </message>
     <message id="common_words_pending">
-      <location filename="../../components/CommonWords.qml" line="453"/>
+      <location filename="../../components/CommonWords.qml" line="456"/>
       <source>Pending</source>
       <translation>W oczekiwaniu...</translation>
     </message>
     <message id="vebus_diagnostics">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="316"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="321"/>
       <source>VE.Bus diagnostics</source>
       <translation>Diagnostyka VE.Bus</translation>
     </message>
     <message id="vebus_veice_network_quality_counter">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="335"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="340"/>
       <source>Network quality counter Phase L%1, device %2 (%3)</source>
       <translation>Licznik jakości sieci Faza L%1, urządzenie %2 (%3)</translation>
     </message>
@@ -4057,7 +4057,7 @@ Czy chcesz kontynuować?</translation>
       <translation>Nieudany krok: %1</translation>
     </message>
     <message id="common_words_vebus_device_phase_x_device_x_index_x">
-      <location filename="../../components/CommonWords.qml" line="649"/>
+      <location filename="../../components/CommonWords.qml" line="660"/>
       <source>Phase L%1, device %2 (%3)</source>
       <extracomment>eg. 'Phase L1, device 3 (6)', where '(6)' is the index into the list of reported values</extracomment>
       <translation>Faza L%1, urządzenie %2 (%3)</translation>
@@ -4191,7 +4191,7 @@ Czy chcesz kontynuować?</translation>
       <translation type="unfinished">Minimalny SOC</translation>
     </message>
     <message id="ess_unless_grid_fails">
-      <location filename="../../components/dialogs/ESSMinimumSOCDialog.qml" line="37"/>
+      <location filename="../../components/dialogs/ESSMinimumSOCDialog.qml" line="39"/>
       <source>Unless grid fails</source>
       <extracomment>Shown below the minimum state of charge, as configured by the user</extracomment>
       <translation>O ile sieć nie zawiedzie</translation>
@@ -4371,17 +4371,17 @@ Czy chcesz kontynuować?</translation>
       <translation>Odłączone</translation>
     </message>
     <message id="common_words_enable">
-      <location filename="../../components/CommonWords.qml" line="205"/>
+      <location filename="../../components/CommonWords.qml" line="208"/>
       <source>Enable</source>
       <translation>Włącz</translation>
     </message>
     <message id="common_words_enabled">
-      <location filename="../../components/CommonWords.qml" line="208"/>
+      <location filename="../../components/CommonWords.qml" line="211"/>
       <source>Enabled</source>
       <translation>Włączone</translation>
     </message>
     <message id="common_words_energy">
-      <location filename="../../components/CommonWords.qml" line="215"/>
+      <location filename="../../components/CommonWords.qml" line="218"/>
       <source>Energy</source>
       <extracomment>Amount of charged energy</extracomment>
       <translation>Energia</translation>
@@ -4393,17 +4393,17 @@ Czy chcesz kontynuować?</translation>
       <translation>Błąd</translation>
     </message>
     <message id="common_words_error_colon">
-      <location filename="../../components/CommonWords.qml" line="224"/>
+      <location filename="../../components/CommonWords.qml" line="227"/>
       <source>Error:</source>
       <translation>Błąd:</translation>
     </message>
     <message id="common_words_error_code">
-      <location filename="../../components/CommonWords.qml" line="227"/>
+      <location filename="../../components/CommonWords.qml" line="230"/>
       <source>Error code</source>
       <translation>Kod błędu</translation>
     </message>
     <message id="common_words_firmware_version">
-      <location filename="../../components/CommonWords.qml" line="244"/>
+      <location filename="../../components/CommonWords.qml" line="247"/>
       <source>Firmware version</source>
       <translation>Wersja oprogramowania</translation>
     </message>
@@ -4413,38 +4413,38 @@ Czy chcesz kontynuować?</translation>
       <translation>Generator</translation>
     </message>
     <message id="common_words_high_battery_temperature">
-      <location filename="../../components/CommonWords.qml" line="263"/>
+      <location filename="../../components/CommonWords.qml" line="266"/>
       <source>High battery temperature</source>
       <translation>Wysoka temperatura akumulatora</translation>
     </message>
     <message id="common_words_high_level_alarm">
-      <location filename="../../components/CommonWords.qml" line="270"/>
+      <location filename="../../components/CommonWords.qml" line="273"/>
       <source>High level alarm</source>
       <extracomment>An alarm that triggers when the level is too high</extracomment>
       <translation>Alarm wysokiego poziomu</translation>
     </message>
     <message id="common_words_high_starter_battery_voltage">
-      <location filename="../../components/CommonWords.qml" line="273"/>
+      <location filename="../../components/CommonWords.qml" line="276"/>
       <source>High starter battery voltage</source>
       <translation>Wysokie napięcie akumulatora rozruchowego</translation>
     </message>
     <message id="common_words_high_temperature">
-      <location filename="../../components/CommonWords.qml" line="276"/>
+      <location filename="../../components/CommonWords.qml" line="279"/>
       <source>High temperature</source>
       <translation>Wysoka temperatura</translation>
     </message>
     <message id="common_words_high_voltage_alarms">
-      <location filename="../../components/CommonWords.qml" line="279"/>
+      <location filename="../../components/CommonWords.qml" line="282"/>
       <source>High voltage alarms</source>
       <translation>Alarmy wysokiego napięcia</translation>
     </message>
     <message id="common_words_history">
-      <location filename="../../components/CommonWords.qml" line="282"/>
+      <location filename="../../components/CommonWords.qml" line="285"/>
       <source>History</source>
       <translation>Historia</translation>
     </message>
     <message id="common_words_x_hours">
-      <location filename="../../components/CommonWords.qml" line="285"/>
+      <location filename="../../components/CommonWords.qml" line="288"/>
       <source>%1 Hour(s)</source>
       <translation>%1 Godzina(y)</translation>
     </message>
@@ -4460,73 +4460,73 @@ Czy chcesz kontynuować?</translation>
       <translation>Nieaktywny</translation>
     </message>
     <message id="common_words_ip_address">
-      <location filename="../../components/CommonWords.qml" line="311"/>
+      <location filename="../../components/CommonWords.qml" line="314"/>
       <source>IP address</source>
       <translation>Adres IP</translation>
     </message>
     <message id="common_words_low_battery_temperature">
-      <location filename="../../components/CommonWords.qml" line="330"/>
+      <location filename="../../components/CommonWords.qml" line="333"/>
       <source>Low battery temperature</source>
       <translation>Niska temperatura akumulatora</translation>
     </message>
     <message id="common_words_low_level_alarm">
-      <location filename="../../components/CommonWords.qml" line="337"/>
+      <location filename="../../components/CommonWords.qml" line="340"/>
       <source>Low level alarm</source>
       <extracomment>An alarm that triggers when the level is too low</extracomment>
       <translation>Alarm niskiego poziomu</translation>
     </message>
     <message id="common_words_low_starter_battery_voltage">
-      <location filename="../../components/CommonWords.qml" line="340"/>
+      <location filename="../../components/CommonWords.qml" line="343"/>
       <source>Low starter battery voltage</source>
       <translation>Niskie napięcie akumulatora rozruchowego</translation>
     </message>
     <message id="common_words_low_state_of_charge">
-      <location filename="../../components/CommonWords.qml" line="343"/>
+      <location filename="../../components/CommonWords.qml" line="346"/>
       <source>Low state-of-charge</source>
       <translation>Niski stan naładowania</translation>
     </message>
     <message id="common_words_low_temperature">
-      <location filename="../../components/CommonWords.qml" line="346"/>
+      <location filename="../../components/CommonWords.qml" line="349"/>
       <source>Low temperature</source>
       <translation>Niska temperatura</translation>
     </message>
     <message id="common_words_low_voltage_alarms">
-      <location filename="../../components/CommonWords.qml" line="349"/>
+      <location filename="../../components/CommonWords.qml" line="352"/>
       <source>Low voltage alarms</source>
       <translation>Alarmy niskiego napięcia</translation>
     </message>
     <message id="common_words_manufacturer">
-      <location filename="../../components/CommonWords.qml" line="364"/>
+      <location filename="../../components/CommonWords.qml" line="367"/>
       <source>Manufacturer</source>
       <translation>Producent</translation>
     </message>
     <message id="common_words_maximum_temperature">
-      <location filename="../../components/CommonWords.qml" line="377"/>
+      <location filename="../../components/CommonWords.qml" line="380"/>
       <source>Maximum temperature</source>
       <translation>Temperatura maksymalna</translation>
     </message>
     <message id="common_words_maximum_voltage">
-      <location filename="../../components/CommonWords.qml" line="380"/>
+      <location filename="../../components/CommonWords.qml" line="383"/>
       <source>Maximum voltage</source>
       <translation>Napięcie maksymalne</translation>
     </message>
     <message id="common_words_minimum_temperature">
-      <location filename="../../components/CommonWords.qml" line="390"/>
+      <location filename="../../components/CommonWords.qml" line="393"/>
       <source>Minimum temperature</source>
       <translation>Temperatura minimalna</translation>
     </message>
     <message id="common_words_minimum_voltage">
-      <location filename="../../components/CommonWords.qml" line="393"/>
+      <location filename="../../components/CommonWords.qml" line="396"/>
       <source>Minimum voltage</source>
       <translation>Minimalne napięcie</translation>
     </message>
     <message id="common_words_mode">
-      <location filename="../../components/CommonWords.qml" line="396"/>
+      <location filename="../../components/CommonWords.qml" line="399"/>
       <source>Mode</source>
       <translation>Tryb</translation>
     </message>
     <message id="common_words_model_name">
-      <location filename="../../components/CommonWords.qml" line="399"/>
+      <location filename="../../components/CommonWords.qml" line="402"/>
       <source>Model name</source>
       <translation>Nazwa modelu</translation>
     </message>
@@ -4536,7 +4536,7 @@ Czy chcesz kontynuować?</translation>
       <translation>Nie</translation>
     </message>
     <message id="dess_error_none">
-      <location filename="../../src/enums.cpp" line="1097"/>
+      <location filename="../../src/enums.cpp" line="1187"/>
       <source>No error</source>
       <translation>Brak błędu</translation>
     </message>
@@ -4546,12 +4546,12 @@ Czy chcesz kontynuować?</translation>
       <translation>Niedostępne</translation>
     </message>
     <message id="common_words_not_connected">
-      <location filename="../../components/CommonWords.qml" line="421"/>
+      <location filename="../../components/CommonWords.qml" line="424"/>
       <source>Not connected</source>
       <translation>Nie podłączony</translation>
     </message>
     <message id="common_words_offline">
-      <location filename="../../components/CommonWords.qml" line="431"/>
+      <location filename="../../components/CommonWords.qml" line="434"/>
       <source>Offline</source>
       <translation>Offline</translation>
     </message>
@@ -4566,7 +4566,7 @@ Czy chcesz kontynuować?</translation>
       <translation>Wł.</translation>
     </message>
     <message id="common_words_online">
-      <location filename="../../components/CommonWords.qml" line="440"/>
+      <location filename="../../components/CommonWords.qml" line="443"/>
       <source>Online</source>
       <translation>Online</translation>
     </message>
@@ -4576,44 +4576,44 @@ Czy chcesz kontynuować?</translation>
       <translation>Otwórz</translation>
     </message>
     <message id="common_words_password">
-      <location filename="../../components/CommonWords.qml" line="456"/>
+      <location filename="../../components/CommonWords.qml" line="459"/>
       <source>Password</source>
       <translation>Hasło</translation>
     </message>
     <message id="common_words_phase">
-      <location filename="../../components/CommonWords.qml" line="463"/>
+      <location filename="../../components/CommonWords.qml" line="466"/>
       <source>Phase</source>
       <translation>Faza</translation>
     </message>
     <message id="common_words_pv_inverter">
-      <location filename="../../components/CommonWords.qml" line="476"/>
+      <location filename="../../components/CommonWords.qml" line="479"/>
       <source>PV Inverter</source>
       <translation>Inwerter PV</translation>
     </message>
     <message id="common_words_pv_power">
-      <location filename="../../components/CommonWords.qml" line="480"/>
+      <location filename="../../components/CommonWords.qml" line="483"/>
       <source>PV Power</source>
       <extracomment>Photovoltaic power (for a solar charger or tracker)</extracomment>
       <translation>Moc PV</translation>
     </message>
     <message id="common_words_quiet_hours">
-      <location filename="../../components/CommonWords.qml" line="483"/>
+      <location filename="../../components/CommonWords.qml" line="486"/>
       <source>Quiet hours</source>
       <translation>Ciche godziny</translation>
     </message>
     <message id="common_words_relay">
-      <location filename="../../components/CommonWords.qml" line="490"/>
+      <location filename="../../components/CommonWords.qml" line="493"/>
       <source>Relay</source>
       <extracomment>Relay switch</extracomment>
       <translation>Przekaźnik</translation>
     </message>
     <message id="common_words_reboot">
-      <location filename="../../components/CommonWords.qml" line="499"/>
+      <location filename="../../components/CommonWords.qml" line="502"/>
       <source>Reboot</source>
       <translation>Ponowne uruchomienie</translation>
     </message>
     <message id="common_words_remove">
-      <location filename="../../components/CommonWords.qml" line="502"/>
+      <location filename="../../components/CommonWords.qml" line="505"/>
       <source>Remove</source>
       <translation>Usuń</translation>
     </message>
@@ -4623,12 +4623,12 @@ Czy chcesz kontynuować?</translation>
       <translation>W toku</translation>
     </message>
     <message id="common_words_scanning">
-      <location filename="../../components/CommonWords.qml" line="513"/>
+      <location filename="../../components/CommonWords.qml" line="516"/>
       <source>Scanning %1%</source>
       <translation>Skanowanie %1%</translation>
     </message>
     <message id="common_words_serial_number">
-      <location filename="../../components/CommonWords.qml" line="516"/>
+      <location filename="../../components/CommonWords.qml" line="519"/>
       <source>Serial number</source>
       <translation>Numer seryjny</translation>
     </message>
@@ -4638,12 +4638,12 @@ Czy chcesz kontynuować?</translation>
       <translation>Ustawienia</translation>
     </message>
     <message id="common_words_setup">
-      <location filename="../../components/CommonWords.qml" line="522"/>
+      <location filename="../../components/CommonWords.qml" line="525"/>
       <source>Setup</source>
       <translation>Setup</translation>
     </message>
     <message id="common_words_signal_strength">
-      <location filename="../../components/CommonWords.qml" line="525"/>
+      <location filename="../../components/CommonWords.qml" line="528"/>
       <source>Signal strength</source>
       <translation>Siła sygnału</translation>
     </message>
@@ -4654,32 +4654,32 @@ Czy chcesz kontynuować?</translation>
       <translation>Czuwanie</translation>
     </message>
     <message id="common_words_start_after_condition_reached_for">
-      <location filename="../../components/CommonWords.qml" line="549"/>
+      <location filename="../../components/CommonWords.qml" line="556"/>
       <source>Start after the condition is reached for</source>
       <translation>Start po osiągnięciu warunku dla</translation>
     </message>
     <message id="common_words_start_time">
-      <location filename="../../components/CommonWords.qml" line="552"/>
+      <location filename="../../components/CommonWords.qml" line="559"/>
       <source>Start time</source>
       <translation>Godzina rozpoczęcia</translation>
     </message>
     <message id="common_words_start_value_during_quiet_hours">
-      <location filename="../../components/CommonWords.qml" line="555"/>
+      <location filename="../../components/CommonWords.qml" line="562"/>
       <source>Start value during quiet hours</source>
       <translation>Wartość startowa w godzinach ciszy</translation>
     </message>
     <message id="common_words_start_when_warning_is_active_for">
-      <location filename="../../components/CommonWords.qml" line="558"/>
+      <location filename="../../components/CommonWords.qml" line="565"/>
       <source>Start when warning is active for</source>
       <translation>Rozpocznij, gdy ostrzeżenie jest aktywne dla</translation>
     </message>
     <message id="common_words_state_of_charge">
-      <location filename="../../components/CommonWords.qml" line="564"/>
+      <location filename="../../components/CommonWords.qml" line="575"/>
       <source>State of charge</source>
       <translation>Stan naładowania</translation>
     </message>
     <message id="common_words_status">
-      <location filename="../../components/CommonWords.qml" line="567"/>
+      <location filename="../../components/CommonWords.qml" line="578"/>
       <source>Status</source>
       <translation>Status</translation>
     </message>
@@ -4690,12 +4690,12 @@ Czy chcesz kontynuować?</translation>
       <translation>Uruchomienie (%1)</translation>
     </message>
     <message id="common_words_stop_value_during_quiet_hours">
-      <location filename="../../components/CommonWords.qml" line="578"/>
+      <location filename="../../components/CommonWords.qml" line="589"/>
       <source>Stop value during quiet hours</source>
       <translation>Wartość zatrzymania w godzinach ciszy</translation>
     </message>
     <message id="common_words_stop_after_the_condition_is_reached_for">
-      <location filename="../../components/CommonWords.qml" line="581"/>
+      <location filename="../../components/CommonWords.qml" line="592"/>
       <source>Stop after the condition is reached for</source>
       <translation>Zatrzymaj po osiągnięciu warunku dla</translation>
     </message>
@@ -4710,22 +4710,22 @@ Czy chcesz kontynuować?</translation>
       <translation>Temperatura</translation>
     </message>
     <message id="common_words_temperature_sensor">
-      <location filename="../../components/CommonWords.qml" line="594"/>
+      <location filename="../../components/CommonWords.qml" line="605"/>
       <source>Temperature sensor</source>
       <translation>Czujnik temperatury</translation>
     </message>
     <message id="common_words_today">
-      <location filename="../../components/CommonWords.qml" line="600"/>
+      <location filename="../../components/CommonWords.qml" line="611"/>
       <source>Today</source>
       <translation>Dzisiaj</translation>
     </message>
     <message id="common_words_total">
-      <location filename="../../components/CommonWords.qml" line="603"/>
+      <location filename="../../components/CommonWords.qml" line="614"/>
       <source>Total</source>
       <translation>Razem</translation>
     </message>
     <message id="common_words_tracker">
-      <location filename="../../components/CommonWords.qml" line="610"/>
+      <location filename="../../components/CommonWords.qml" line="621"/>
       <source>Tracker</source>
       <extracomment>Solar tracker</extracomment>
       <translation>Traker</translation>
@@ -4736,7 +4736,7 @@ Czy chcesz kontynuować?</translation>
       <translation>Typ</translation>
     </message>
     <message id="common_words_unique_id_number">
-      <location filename="../../components/CommonWords.qml" line="620"/>
+      <location filename="../../components/CommonWords.qml" line="631"/>
       <source>Unique Identity Number</source>
       <translation>Unikalny Numer Identyfikacyjny</translation>
     </message>
@@ -4746,22 +4746,22 @@ Czy chcesz kontynuować?</translation>
       <translation>Nieznany</translation>
     </message>
     <message id="common_words_vebus_error">
-      <location filename="../../components/CommonWords.qml" line="645"/>
+      <location filename="../../components/CommonWords.qml" line="656"/>
       <source>VE.Bus Error</source>
       <translation>Błąd VE.Bus</translation>
     </message>
     <message id="common_words_voltage">
-      <location filename="../../components/CommonWords.qml" line="652"/>
+      <location filename="../../components/CommonWords.qml" line="663"/>
       <source>Voltage</source>
       <translation>Napięcie</translation>
     </message>
     <message id="common_words_vrm_instance">
-      <location filename="../../components/CommonWords.qml" line="658"/>
+      <location filename="../../components/CommonWords.qml" line="669"/>
       <source>VRM instance</source>
       <translation>Instancja VRM</translation>
     </message>
     <message id="common_words_when_warning_is_cleared_stop_after">
-      <location filename="../../components/CommonWords.qml" line="664"/>
+      <location filename="../../components/CommonWords.qml" line="675"/>
       <source>When warning is cleared stop after</source>
       <translation>Gdy ostrzeżenie zostanie skasowane, zatrzymaj po</translation>
     </message>
@@ -4771,12 +4771,12 @@ Czy chcesz kontynuować?</translation>
       <translation>Tak</translation>
     </message>
     <message id="common_words_yesterday">
-      <location filename="../../components/CommonWords.qml" line="670"/>
+      <location filename="../../components/CommonWords.qml" line="681"/>
       <source>Yesterday</source>
       <translation>Wczoraj</translation>
     </message>
     <message id="common_words_yield_kwh">
-      <location filename="../../components/CommonWords.qml" line="674"/>
+      <location filename="../../components/CommonWords.qml" line="685"/>
       <source>Yield</source>
       <extracomment>Solar charger yield, in kWh (kilowatt hours)</extracomment>
       <translation>Uzysk</translation>
@@ -4792,7 +4792,7 @@ Czy chcesz kontynuować?</translation>
       <translation>Zacznij teraz</translation>
     </message>
     <message id="controlcard_generator_startdialog_timed_run">
-      <location filename="../../components/dialogs/GeneratorStartDialog.qml" line="47"/>
+      <location filename="../../components/dialogs/GeneratorStartDialog.qml" line="49"/>
       <source>Timed run</source>
       <translation>Praca z pomiarem czasu</translation>
     </message>
@@ -4802,18 +4802,18 @@ Czy chcesz kontynuować?</translation>
       <translation>Zatrzymaj Teraz</translation>
     </message>
     <message id="controlcard_generator_stopdialog_total_run_time">
-      <location filename="../../components/dialogs/GeneratorStopDialog.qml" line="56"/>
+      <location filename="../../components/dialogs/GeneratorStopDialog.qml" line="58"/>
       <source>Total Run Time</source>
       <translation>Całkowity Czas Pracy</translation>
     </message>
     <message id="controlcard_generator_stopdialog_set_time">
-      <location filename="../../components/dialogs/GeneratorStopDialog.qml" line="75"/>
+      <location filename="../../components/dialogs/GeneratorStopDialog.qml" line="77"/>
       <source>Set Time %1</source>
       <extracomment>%1 = the total time (in hours, minutes, seconds) that the generator will run for, as set by the user</extracomment>
       <translation>Ustaw czas %1</translation>
     </message>
     <message id="controlcard_generator_stopdialog_description">
-      <location filename="../../components/dialogs/GeneratorStopDialog.qml" line="87"/>
+      <location filename="../../components/dialogs/GeneratorStopDialog.qml" line="89"/>
       <source>Generator will keep running if an autostart condition is met.</source>
       <translation>Generator będzie kontynuował pracę, jeśli spełniony zostanie warunek autostartu.</translation>
     </message>
@@ -4992,12 +4992,12 @@ Czy chcesz kontynuować?</translation>
       <translation>Nieprawidłowe hasło</translation>
     </message>
     <message id="welcome_brief_title">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="81"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="80"/>
       <source>Brief</source>
       <translation>Krótki</translation>
     </message>
     <message id="welcome_overview_title">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="90"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="89"/>
       <source>Overview</source>
       <translation>Przegląd</translation>
     </message>
@@ -5007,7 +5007,7 @@ Czy chcesz kontynuować?</translation>
       <translation>Poziomy</translation>
     </message>
     <message id="common_words_notifications">
-      <location filename="../../components/CommonWords.qml" line="425"/>
+      <location filename="../../components/CommonWords.qml" line="428"/>
       <source>Notifications</source>
       <extracomment>The 'Notifications' page</extracomment>
       <translation>Powiadomienia</translation>
@@ -5172,7 +5172,7 @@ Czy chcesz kontynuować?</translation>
       <translation>Stan przekaźnika</translation>
     </message>
     <message id="common_words_batteryhistory_reset_history_on_the_monitor_itself">
-      <location filename="../../components/CommonWords.qml" line="496"/>
+      <location filename="../../components/CommonWords.qml" line="499"/>
       <source>Reset history on the monitor itself</source>
       <translation>Resetowanie historii na monitorze</translation>
     </message>
@@ -5457,7 +5457,7 @@ Czy chcesz kontynuować?</translation>
       <translation>Błąd poziomu 5 protokołu MQTT</translation>
     </message>
     <message id="common_words_silence_alarm">
-      <location filename="../../components/CommonWords.qml" line="528"/>
+      <location filename="../../components/CommonWords.qml" line="531"/>
       <source>Silence alarm</source>
       <translation>Wyciszenie alarmu</translation>
     </message>
@@ -5924,7 +5924,7 @@ Czy chcesz kontynuować?</translation>
       <translation>Wejście DC</translation>
     </message>
     <message id="ess_recommended">
-      <location filename="../../components/dialogs/ESSMinimumSOCDialog.qml" line="69"/>
+      <location filename="../../components/dialogs/ESSMinimumSOCDialog.qml" line="71"/>
       <source>For Lithium batteries, below 10% charge is not recommended. For other battery types, check the datasheet for the minimum level recommended by the manufacturer.</source>
       <translation>W przypadku akumulatorów litowych nie zaleca się rozładowania poniżej 10%. W przypadku innych typów akumulatorów należy sprawdzić w arkuszu danych minimalny poziom zalecany przez producenta.</translation>
     </message>
@@ -5939,12 +5939,12 @@ Czy chcesz kontynuować?</translation>
       <translation>Start i stop generatora na podstawie skonfigurowanych warunków autostartu.</translation>
     </message>
     <message id="generator_dialog_disabled">
-      <location filename="../../components/GeneratorManualControlButton.qml" line="105"/>
+      <location filename="../../components/GeneratorManualControlButton.qml" line="103"/>
       <source>Generator start/stop disabled</source>
       <translation>Dezaktywacja start/stop generatora</translation>
     </message>
     <message id="generator_dialog_remote_start_disabled">
-      <location filename="../../components/GeneratorManualControlButton.qml" line="108"/>
+      <location filename="../../components/GeneratorManualControlButton.qml" line="106"/>
       <source>The remote start functionality is disabled on the genset. The GX will not be able to start or stop the genset now. Enable it on the genset control panel.</source>
       <translation>Funkcja zdalnego uruchamiania jest wyłączona w agregacie. GX nie będzie mógł teraz uruchomić ani zatrzymać agregatu. Włącz tę opcję na panelu sterowania agregatu.</translation>
     </message>
@@ -6102,7 +6102,7 @@ Czy chcesz kontynuować?</translation>
       <translation>Zły stycznik</translation>
     </message>
     <message id="batterydetails_connection_information">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="99"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="103"/>
       <source>Connection information</source>
       <translation>Informacje o połączeniu</translation>
     </message>
@@ -6895,7 +6895,7 @@ Czy chcesz kontynuować?</translation>
       <translation>Pełny</translation>
     </message>
     <message id="vebus_device_restart_vebus_system_restart_confirmation_title">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="237"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="242"/>
       <source>Are you sure?</source>
       <translation>Jesteś pewien?</translation>
     </message>
@@ -6929,13 +6929,13 @@ Czy chcesz kontynuować?</translation>
       <source>Connection status (MQTT RPC channel)</source>
       <translation>Status połączenia (kanał MQTT RPC)</translation>
     </message>
-    <message id="settings_relay_genset_start_stop">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="58"/>
+    <message id="switchable_output_function_generator_startstop">
+      <location filename="../../src/enums.cpp" line="617"/>
       <source>Genset start/stop</source>
       <translation>Start/stop agregatu</translation>
     </message>
-    <message id="settings_relay_genset_helper_relay">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="60"/>
+    <message id="switchable_output_function_genset_helper">
+      <location filename="../../src/enums.cpp" line="629"/>
       <source>Connected genset helper relay</source>
       <translation>Podłączony przekaźnik pomocniczy agregatu</translation>
     </message>
@@ -7050,7 +7050,7 @@ Czy chcesz kontynuować?</translation>
       <translation type="unfinished">Integracje</translation>
     </message>
     <message id="common_words_vrm">
-      <location filename="../../components/CommonWords.qml" line="655"/>
+      <location filename="../../components/CommonWords.qml" line="666"/>
       <source>VRM</source>
       <translation>VRM</translation>
     </message>
@@ -7179,12 +7179,12 @@ Czy chcesz kontynuować?</translation>
       <translation>Wyrównanie nie może zostać uruchomione w fazie ładowania Bulk</translation>
     </message>
     <message id="vebus_device_restart_vebus_system_restart_confirmation_description">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="239"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="244"/>
       <source>Restarting the VE.Bus system will reset any inverter on the bus, and result in a loss of power to their outputs.</source>
       <translation>Ponowne uruchomienie systemu VE.Bus spowoduje zresetowanie inwerterów na magistrali i utratę zasilania ich wyjść.</translation>
     </message>
     <message id="common_words_dynamic_power_limit">
-      <location filename="../../components/CommonWords.qml" line="681"/>
+      <location filename="../../components/CommonWords.qml" line="692"/>
       <source>Dynamic power limit</source>
       <translation>Dynamiczny limit mocy</translation>
     </message>
@@ -7220,6 +7220,12 @@ Czy chcesz kontynuować?</translation>
       <source>Charging</source>
       <extracomment>"Charging" state</extracomment>
       <translation type="unfinished">Ładowanie</translation>
+    </message>
+    <message id="common_words_clear_action">
+      <location filename="../../components/CommonWords.qml" line="143"/>
+      <source>Clear</source>
+      <extracomment>Trigger an action that clears a value</extracomment>
+      <translation type="unfinished">Wyczyść</translation>
     </message>
     <message id="common_words_closed_status">
       <location filename="../../components/CommonWords.qml" line="151"/>
@@ -7258,208 +7264,208 @@ Czy chcesz kontynuować?</translation>
       <translation type="unfinished">Odłączone</translation>
     </message>
     <message id="common_words_error">
-      <location filename="../../components/CommonWords.qml" line="221"/>
+      <location filename="../../components/CommonWords.qml" line="224"/>
       <source>Error</source>
       <translation type="unfinished">Błąd</translation>
     </message>
     <message id="common_words_error_not_a_number">
-      <location filename="../../components/CommonWords.qml" line="230"/>
+      <location filename="../../components/CommonWords.qml" line="233"/>
       <source>'%1' is not a number.</source>
       <translation>'%1' nie jest liczbą.</translation>
     </message>
     <message id="common_words_firmware_type_normal">
-      <location filename="../../components/CommonWords.qml" line="237"/>
+      <location filename="../../components/CommonWords.qml" line="240"/>
       <source>Normal</source>
       <extracomment>The firmware type for normal images</extracomment>
       <translation type="unfinished">Normalna</translation>
     </message>
     <message id="common_words_generator">
-      <location filename="../../components/CommonWords.qml" line="250"/>
+      <location filename="../../components/CommonWords.qml" line="253"/>
       <source>Generator</source>
       <translation type="unfinished">Generator</translation>
     </message>
     <message id="common_words_gx_device_relays">
-      <location filename="../../components/CommonWords.qml" line="260"/>
+      <location filename="../../components/CommonWords.qml" line="263"/>
       <source>GX device relays</source>
       <translation type="unfinished">Przekaźniki urządzenia GX</translation>
     </message>
     <message id="common_words_idle">
-      <location filename="../../components/CommonWords.qml" line="288"/>
+      <location filename="../../components/CommonWords.qml" line="291"/>
       <source>Idle</source>
       <translation type="unfinished">Bezczynność</translation>
     </message>
     <message id="common_words_inactive_status">
-      <location filename="../../components/CommonWords.qml" line="295"/>
+      <location filename="../../components/CommonWords.qml" line="298"/>
       <source>Inactive</source>
       <extracomment>Status is 'inactive'</extracomment>
       <translation type="unfinished">Nieaktywny</translation>
     </message>
     <message id="common_words_input_current_limit">
-      <location filename="../../components/CommonWords.qml" line="298"/>
+      <location filename="../../components/CommonWords.qml" line="301"/>
       <source>Input current limit</source>
       <translation>Ograniczenie prądu wejściowego</translation>
     </message>
     <message id="common_words_inverter_charger">
-      <location filename="../../components/CommonWords.qml" line="301"/>
+      <location filename="../../components/CommonWords.qml" line="304"/>
       <source>Inverter / Charger</source>
       <translation type="unfinished">Inwerter / Ładowarka</translation>
     </message>
     <message id="common_words_inverter_mode_eco">
-      <location filename="../../components/CommonWords.qml" line="305"/>
+      <location filename="../../components/CommonWords.qml" line="308"/>
       <source>Eco</source>
       <extracomment>Inverter 'Eco' mode</extracomment>
       <translation>Eco</translation>
     </message>
     <message id="common_words_manual">
-      <location filename="../../components/CommonWords.qml" line="352"/>
+      <location filename="../../components/CommonWords.qml" line="355"/>
       <source>Manual</source>
       <translation type="unfinished">Ręcznie</translation>
     </message>
     <message id="common_words_manual_stop">
-      <location filename="../../components/CommonWords.qml" line="361"/>
+      <location filename="../../components/CommonWords.qml" line="364"/>
       <source>Manual stop</source>
       <translation>Zatrzymanie ręczne</translation>
     </message>
     <message id="common_words_maximum_current">
-      <location filename="../../components/CommonWords.qml" line="371"/>
+      <location filename="../../components/CommonWords.qml" line="374"/>
       <source>Maximum current</source>
       <translation>Prąd maksymalny</translation>
     </message>
     <message id="common_words_maximum_power">
-      <location filename="../../components/CommonWords.qml" line="374"/>
+      <location filename="../../components/CommonWords.qml" line="377"/>
       <source>Maximum power</source>
       <translation>Maksymalna moc</translation>
     </message>
     <message id="common_words_minimum_current">
-      <location filename="../../components/CommonWords.qml" line="387"/>
+      <location filename="../../components/CommonWords.qml" line="390"/>
       <source>Minimum current</source>
       <translation>Minimalny prąd</translation>
     </message>
     <message id="common_words_no">
-      <location filename="../../components/CommonWords.qml" line="405"/>
+      <location filename="../../components/CommonWords.qml" line="408"/>
       <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="248"/>
       <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="430"/>
       <source>No</source>
       <translation type="unfinished">Nie</translation>
     </message>
     <message id="common_words_no_error">
-      <location filename="../../components/CommonWords.qml" line="408"/>
+      <location filename="../../components/CommonWords.qml" line="411"/>
       <source>No error</source>
       <translation type="unfinished">Brak błędu</translation>
     </message>
     <message id="common_words_none_option">
-      <location filename="../../components/CommonWords.qml" line="411"/>
+      <location filename="../../components/CommonWords.qml" line="414"/>
       <source>None</source>
       <translation type="unfinished">Brak</translation>
     </message>
     <message id="common_words_none_errors">
-      <location filename="../../components/CommonWords.qml" line="415"/>
+      <location filename="../../components/CommonWords.qml" line="418"/>
       <source>None</source>
       <extracomment>Indicates there are no errors</extracomment>
       <translation type="unfinished">Brak</translation>
     </message>
     <message id="common_words_not_available">
-      <location filename="../../components/CommonWords.qml" line="418"/>
+      <location filename="../../components/CommonWords.qml" line="421"/>
       <source>Not available</source>
       <translation type="unfinished">Niedostępne</translation>
     </message>
     <message id="common_words_off">
-      <location filename="../../components/CommonWords.qml" line="428"/>
+      <location filename="../../components/CommonWords.qml" line="431"/>
       <source>Off</source>
       <translation type="unfinished">Wył.</translation>
     </message>
     <message id="common_words_ok">
-      <location filename="../../components/CommonWords.qml" line="434"/>
+      <location filename="../../components/CommonWords.qml" line="437"/>
       <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="36"/>
       <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="40"/>
       <source>OK</source>
       <translation type="unfinished">OK</translation>
     </message>
     <message id="common_words_on">
-      <location filename="../../components/CommonWords.qml" line="437"/>
+      <location filename="../../components/CommonWords.qml" line="440"/>
       <source>On</source>
       <translation type="unfinished">Wł.</translation>
     </message>
     <message id="common_words_open_status">
-      <location filename="../../components/CommonWords.qml" line="444"/>
+      <location filename="../../components/CommonWords.qml" line="447"/>
       <source>Open</source>
       <extracomment>Status is 'open'</extracomment>
       <translation type="unfinished">Otwórz</translation>
     </message>
     <message id="common_words_open_circuit">
-      <location filename="../../components/CommonWords.qml" line="447"/>
+      <location filename="../../components/CommonWords.qml" line="450"/>
       <source>Open circuit</source>
       <translation>Obwód otwarty</translation>
     </message>
     <message id="common_words_overall_history">
-      <location filename="../../components/CommonWords.qml" line="450"/>
+      <location filename="../../components/CommonWords.qml" line="453"/>
       <source>Overall history</source>
       <translation>Historia ogólna</translation>
     </message>
     <message id="common_words_power_watts">
-      <location filename="../../components/CommonWords.qml" line="460"/>
+      <location filename="../../components/CommonWords.qml" line="463"/>
       <source>Power</source>
       <extracomment>Electric power, as measured in Watts</extracomment>
       <translation type="unfinished">Moc</translation>
     </message>
     <message id="common_words_running_status">
-      <location filename="../../components/CommonWords.qml" line="506"/>
+      <location filename="../../components/CommonWords.qml" line="509"/>
       <source>Running</source>
       <extracomment>Status = "running"</extracomment>
       <translation type="unfinished">W toku</translation>
     </message>
     <message id="common_words_settings">
-      <location filename="../../components/CommonWords.qml" line="519"/>
+      <location filename="../../components/CommonWords.qml" line="522"/>
       <source>Settings</source>
       <translation type="unfinished">Ustawienia</translation>
     </message>
     <message id="common_words_soc">
-      <location filename="../../components/CommonWords.qml" line="532"/>
+      <location filename="../../components/CommonWords.qml" line="539"/>
       <source>SOC %1</source>
       <extracomment>State of charge (as a percentage). %1 = the SOC value</extracomment>
       <translation>SOC %1</translation>
     </message>
     <message id="common_words_speed">
-      <location filename="../../components/CommonWords.qml" line="539"/>
+      <location filename="../../components/CommonWords.qml" line="546"/>
       <source>Speed</source>
       <extracomment>A speed measurement value</extracomment>
       <translation type="unfinished">Prędkość</translation>
     </message>
     <message id="common_words_standby">
-      <location filename="../../components/CommonWords.qml" line="542"/>
+      <location filename="../../components/CommonWords.qml" line="549"/>
       <source>Standby</source>
       <translation type="unfinished">Czuwanie</translation>
     </message>
     <message id="common_words_startup_status">
-      <location filename="../../components/CommonWords.qml" line="571"/>
+      <location filename="../../components/CommonWords.qml" line="582"/>
       <source>Startup (%1)</source>
       <extracomment>Status = "start up". %1 = the startup status number</extracomment>
       <translation type="unfinished">Uruchomienie (%1)</translation>
     </message>
     <message id="common_words_stopped">
-      <location filename="../../components/CommonWords.qml" line="584"/>
+      <location filename="../../components/CommonWords.qml" line="595"/>
       <source>Stopped</source>
       <translation type="unfinished">Zatrzymany</translation>
     </message>
     <message id="common_words_temperature">
-      <location filename="../../components/CommonWords.qml" line="591"/>
+      <location filename="../../components/CommonWords.qml" line="602"/>
       <source>Temperature</source>
       <translation type="unfinished">Temperatura</translation>
     </message>
     <message id="common_words_type">
-      <location filename="../../components/CommonWords.qml" line="613"/>
+      <location filename="../../components/CommonWords.qml" line="624"/>
       <source>Type</source>
       <translation type="unfinished">Typ</translation>
     </message>
     <message id="common_words_unknown_status">
-      <location filename="../../components/CommonWords.qml" line="624"/>
+      <location filename="../../components/CommonWords.qml" line="635"/>
       <location filename="../../src/enums.cpp" line="981"/>
       <source>Unknown</source>
       <extracomment>Status = "unknown"</extracomment>
       <translation type="unfinished">Nieznany</translation>
     </message>
     <message id="common_words_yes">
-      <location filename="../../components/CommonWords.qml" line="667"/>
+      <location filename="../../components/CommonWords.qml" line="678"/>
       <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="148"/>
       <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="248"/>
       <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="428"/>
@@ -7467,36 +7473,36 @@ Czy chcesz kontynuować?</translation>
       <translation type="unfinished">Tak</translation>
     </message>
     <message id="common_words_yield_today">
-      <location filename="../../components/CommonWords.qml" line="678"/>
+      <location filename="../../components/CommonWords.qml" line="689"/>
       <source>Yield Today</source>
       <extracomment>Solar charger yield for today, in kWh (kilowatt hours)</extracomment>
       <translation>Uzysk dziś</translation>
     </message>
     <message id="common_words_format_error">
-      <location filename="../../components/CommonWords.qml" line="728"/>
+      <location filename="../../components/CommonWords.qml" line="739"/>
       <source>#%1 %2</source>
       <extracomment>%1 = error number, %2 = text description of this error</extracomment>
       <translation>#%1 %2</translation>
     </message>
     <message id="common_words_bms_disabled_go_to_redetect">
-      <location filename="../../components/CommonWords.qml" line="754"/>
+      <location filename="../../components/CommonWords.qml" line="765"/>
       <source>%1 %2</source>
       <extracomment>%1 = the translated text of common_words_setting_disabled_when_bms_connected %2 = the translated text of common_words_go_to_redetect_system</extracomment>
       <translation type="unfinished">%1 %2</translation>
     </message>
     <message id="common_words_dmc_disabled_go_to_redetect">
-      <location filename="../../components/CommonWords.qml" line="765"/>
+      <location filename="../../components/CommonWords.qml" line="776"/>
       <source>%1 %2</source>
       <extracomment>%1 = the translated text of common_words_setting_disabled_when_dmc_connected %2 = the translated text of common_words_go_to_redetect_system</extracomment>
       <translation type="unfinished">%1 %2</translation>
     </message>
     <message id="generator_start_dialog_will_stop_in_x">
-      <location filename="../../components/dialogs/GeneratorStartDialog.qml" line="87"/>
+      <location filename="../../components/dialogs/GeneratorStartDialog.qml" line="89"/>
       <source>Generator will stop in %1 unless autostart conditions are enabled that keep it running.</source>
       <translation>Generator zatrzyma się w %1, chyba że włączone zostaną warunki autostartu, które utrzymają go w działaniu.</translation>
     </message>
     <message id="generator_start_dialog_will_run_until_manually_stopped">
-      <location filename="../../components/dialogs/GeneratorStartDialog.qml" line="89"/>
+      <location filename="../../components/dialogs/GeneratorStartDialog.qml" line="91"/>
       <source>Generator will run until manually stopped, unless autostart conditions are enabled that keep it running.</source>
       <translation>Generator będzie działał do momentu ręcznego zatrzymania, chyba że włączone zostaną warunki autostartu, które utrzymają go w działaniu.</translation>
     </message>
@@ -7963,7 +7969,7 @@ Należy pamiętać, że to menu pokazuje tylko liczniki Carlo Gavazzi podłączo
       <translation>Wyjście DC</translation>
     </message>
     <message id="common_words_solar">
-      <location filename="../../components/CommonWords.qml" line="535"/>
+      <location filename="../../components/CommonWords.qml" line="542"/>
       <source>Solar</source>
       <translation>Solar</translation>
     </message>
@@ -8250,18 +8256,19 @@ Należy pamiętać, że to menu pokazuje tylko liczniki Carlo Gavazzi podłączo
       <source>What's New</source>
       <translation>Con Nowego</translation>
     </message>
-    <message id="welcome_skip">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="44"/>
+    <message id="common_words_skip">
+      <location filename="../../components/CommonWords.qml" line="535"/>
       <source>Skip</source>
+      <extracomment>Skip a particular action</extracomment>
       <translation>Pomiń</translation>
     </message>
     <message id="welcome_landing_title">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="63"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="62"/>
       <source>Welcome!</source>
       <translation>Witamy!</translation>
     </message>
     <message id="welcome_landing_text">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="69"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="68"/>
       <source>We’re excited to introduce a completely redesigned interface that enhances both the usability and aesthetics of your GX.
 
 With streamlined navigation and a fresh look, everything you love is now even easier to access and more visually appealing.</source>
@@ -8270,73 +8277,73 @@ With streamlined navigation and a fresh look, everything you love is now even ea
 Dzięki usprawnionej nawigacji i świeżemu wyglądowi wszystko, co lubisz, jest teraz jeszcze łatwiej dostępne i bardziej atrakcyjne wizualnie.</translation>
     </message>
     <message id="welcome_colors_title">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="73"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="72"/>
       <source>Dark - light mode</source>
       <translation>Tryb ciemny - tryb jasny</translation>
     </message>
     <message id="welcome_colors_text">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="77"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="76"/>
       <source>Different environments call for different display settings. Dark and Light Modes ensure the best viewing experience no matter where you are.</source>
       <translation>Różne otoczenia wymagają różnych ustawień wyświetlania. Tryby ciemny i jasny zapewniają najlepsze wrażenia z oglądania bez względu na to, gdzie się znajdujesz.</translation>
     </message>
     <message id="welcome_brief_text">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="86"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="85"/>
       <source>All the key information you need, presented in a clean and simple layout. The centrepiece is a customisable widget featuring rings, giving you quick access to your system insights at a glance.</source>
       <translation>Wszystkie najważniejsze informacje w prostym, przejrzystym układzie. W centrum znajduje się konfigurowalny widżet z pierścieniami, który pozwala jednym rzutem oka sprawdzić stan systemu.</translation>
     </message>
     <message id="welcome_overview_text">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="94"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="93"/>
       <source>Gain greater control with our updated Overview panel, featuring real-time system data — all in one place for easy monitoring.</source>
       <translation>Zyskaj większą kontrolę dzięki ulepszonemu panelowi Overview, zawierającemu dane systemowe w czasie rzeczywistym - wszystko w jednym miejscu dla łatwego monitorowania.</translation>
     </message>
-    <message id="welcome_controls_title">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="98"/>
-      <source>Controls</source>
-      <translation type="unfinished">Kontrolery</translation>
-    </message>
     <message id="controlcards_empty_title">
-      <location filename="../../pages/ControlCardsPage.qml" line="176"/>
+      <location filename="../../pages/ControlCardsPage.qml" line="222"/>
       <source>Controls</source>
       <translation>Kontrolery</translation>
     </message>
+    <message id="welcome_controls_title">
+      <location filename="../../pages/welcome/WelcomeView.qml" line="97"/>
+      <source>Controls</source>
+      <translation type="unfinished">Kontrolery</translation>
+    </message>
     <message id="welcome_controls_text">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="101"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="100"/>
       <source>All the day to day controls are now combined together in the new Controls pane. Accessible from anywhere by tapping the dedicated button on top left of the display.</source>
       <translation>Wszystkie codzienne funkcje sterowania od teraz w nowym Panelu Sterowania. Otworzysz go jednym stuknięciem w przycisk w lewym górnym rogu wyświetlacza.</translation>
     </message>
     <message id="welcome_units_title">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="105"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="104"/>
       <source>Watts &amp; Amps</source>
       <translation>Waty i Ampery</translation>
     </message>
     <message id="welcome_units_text">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="109"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="108"/>
       <source>You can now switch between Watts and Amps. Choose the unit that best fits your preference.</source>
       <translation>Można teraz przełączać między watami i amperami. Wybierz jednostkę, która najlepiej odpowiada Twoim preferencjom.</translation>
     </message>
     <message id="welcome_more_title">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="113"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="112"/>
       <source>Learn more</source>
       <translation>Dowiedz się więcej</translation>
     </message>
     <message id="welcome_more_text_wasm">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="118"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="117"/>
       <source>Access the link below to find out more about the Renewed UI.&lt;br /&gt;&lt;br /&gt;&lt;a href="%1"&gt;%1&lt;/a&gt;</source>
       <extracomment>%1 = link to URL with more information</extracomment>
       <translation>Kliknij poniższy link, aby dowiedzieć się więcej o Nowym UI.&lt;br /&gt;&lt;br /&gt;&lt;a href="%1"&gt;%1&lt;/a&gt;</translation>
     </message>
     <message id="welcome_more_text">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="120"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="119"/>
       <source>Scan the QR code to find out more about the Renewed UI.</source>
       <translation>Zeskanuj kod QR, aby dowiedzieć się więcej o Nowym UI.</translation>
     </message>
     <message id="welcome_done">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="136"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="135"/>
       <source>Done</source>
       <translation>Gotowe</translation>
     </message>
     <message id="welcome_next">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="138"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="137"/>
       <source>Next</source>
       <translation>Następny</translation>
     </message>
@@ -8403,7 +8410,7 @@ Urządzenie GX może sterować tylko jednym podłączonym agregatem i wybiera te
       <translation>Nieobsługiwany typ: %1</translation>
     </message>
     <message id="common_words_press">
-      <location filename="../../components/CommonWords.qml" line="470"/>
+      <location filename="../../components/CommonWords.qml" line="473"/>
       <source>Press</source>
       <translation>Naciśnij</translation>
     </message>
@@ -8443,12 +8450,12 @@ Urządzenie GX może sterować tylko jednym podłączonym agregatem i wybiera te
       <translation>RPM</translation>
     </message>
     <message id="common_words_time_to_go">
-      <location filename="../../components/CommonWords.qml" line="597"/>
+      <location filename="../../components/CommonWords.qml" line="608"/>
       <source>Time To Go</source>
       <translation>Czas do końca</translation>
     </message>
     <message id="backup_and_restore">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="306"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="311"/>
       <source>Backup &amp; Restore</source>
       <translation>Kopia zapasowa i Przywracanie</translation>
     </message>
@@ -8791,18 +8798,18 @@ Urządzenie GX może sterować tylko jednym podłączonym agregatem i wybiera te
       <translation>Dokumentacja</translation>
     </message>
     <message id="common_words_ac_input_number">
-      <location filename="../../components/CommonWords.qml" line="690"/>
+      <location filename="../../components/CommonWords.qml" line="701"/>
       <source>AC input %1</source>
       <extracomment>%1 = number of the AC input</extracomment>
       <translation>Wejście AC %1</translation>
     </message>
     <message id="settings_security_profile_change_password_description">
-      <location filename="../../components/dialogs/SecurityProfilePasswordDialog.qml" line="69"/>
+      <location filename="../../components/dialogs/SecurityProfilePasswordDialog.qml" line="71"/>
       <source>Please enter a new GX password:</source>
       <translation>Wprowadź nowe hasło GX:</translation>
     </message>
     <message id="settings_security_profile_enter_new_password">
-      <location filename="../../components/dialogs/SecurityProfilePasswordDialog.qml" line="84"/>
+      <location filename="../../components/dialogs/SecurityProfilePasswordDialog.qml" line="86"/>
       <source>Enter new password</source>
       <translation>Wprowadź nowe hasło</translation>
     </message>
@@ -9330,7 +9337,7 @@ Urządzenie GX może sterować tylko jednym podłączonym agregatem i wybiera te
       <translation>Odśwież urządzenia</translation>
     </message>
     <message id="common_words_total_power">
-      <location filename="../../components/CommonWords.qml" line="606"/>
+      <location filename="../../components/CommonWords.qml" line="617"/>
       <source>Total power</source>
       <translation>Moc całkowita</translation>
     </message>
@@ -9362,13 +9369,13 @@ Urządzenie GX może sterować tylko jednym podłączonym agregatem i wybiera te
       <translation>Hasło zaktualizowane</translation>
     </message>
     <message id="common_words_max">
-      <location filename="../../components/CommonWords.qml" line="368"/>
+      <location filename="../../components/CommonWords.qml" line="371"/>
       <source>Max</source>
       <extracomment>Short for Maximum</extracomment>
       <translation>Maks.</translation>
     </message>
     <message id="common_words_min">
-      <location filename="../../components/CommonWords.qml" line="384"/>
+      <location filename="../../components/CommonWords.qml" line="387"/>
       <source>Min</source>
       <extracomment>Short for Minimum</extracomment>
       <translation>Min.</translation>
@@ -9577,7 +9584,7 @@ Urządzenie GX może sterować tylko jednym podłączonym agregatem i wybiera te
       <translation>Ominięty</translation>
     </message>
     <message id="common_words_auto_status">
-      <location filename="../../components/CommonWords.qml" line="696"/>
+      <location filename="../../components/CommonWords.qml" line="707"/>
       <source>Auto (%1)</source>
       <extracomment>%1 = status such as 'On' or 'Off'</extracomment>
       <translation>Auto (%1)</translation>
@@ -9603,12 +9610,12 @@ Urządzenie GX może sterować tylko jednym podłączonym agregatem i wybiera te
       <translation>Kolor</translation>
     </message>
     <message id="common_words_value_must_be_greater_than_start_value">
-      <location filename="../../components/CommonWords.qml" line="633"/>
+      <location filename="../../components/CommonWords.qml" line="644"/>
       <source>Value must be greater than start value</source>
       <translation>Wartość musi być większa niż wartość początkowa</translation>
     </message>
     <message id="common_words_value_must_be_lower_than_stop_value">
-      <location filename="../../components/CommonWords.qml" line="642"/>
+      <location filename="../../components/CommonWords.qml" line="653"/>
       <source>Value must be lower than stop value</source>
       <translation>Wartość musi być niższa niż wartość stop</translation>
     </message>
@@ -9810,17 +9817,17 @@ Urządzenie GX może sterować tylko jednym podłączonym agregatem i wybiera te
       <translation>Maks. limit wyjściowy</translation>
     </message>
     <message id="control_cards_title">
-      <location filename="../../pages/ControlCardsPage.qml" line="21"/>
+      <location filename="../../pages/ControlCardsPage.qml" line="23"/>
       <source>Controls</source>
       <translation type="unfinished">Kontrolery</translation>
     </message>
     <message id="controlcards_empty_desc1">
-      <location filename="../../pages/ControlCardsPage.qml" line="178"/>
+      <location filename="../../pages/ControlCardsPage.qml" line="224"/>
       <source>No compatible devices found</source>
       <translation>Nie znaleziono kompatybilnych urządzeń</translation>
     </message>
     <message id="controlcards_empty_desc2">
-      <location filename="../../pages/ControlCardsPage.qml" line="180"/>
+      <location filename="../../pages/ControlCardsPage.qml" line="226"/>
       <source>Connect devices that support this function</source>
       <translation>Podłącz urządzenia, które obsługują tę funkcję</translation>
     </message>
@@ -9830,7 +9837,7 @@ Urządzenie GX może sterować tylko jednym podłączonym agregatem i wybiera te
       <translation>Rejestracja Urządzenia VRM</translation>
     </message>
     <message id="common_words_go_to_redetect_system">
-      <location filename="../../components/CommonWords.qml" line="254"/>
+      <location filename="../../components/CommonWords.qml" line="257"/>
       <source>If it was recently disconnected, go to Settings → Devices → %1 → Advanced, and select 'Redetect VE.Bus system'.</source>
       <extracomment>%1 = name of the device</extracomment>
       <translation>Jeśli został niedawno odłączony, przejdź do Ustawień → Urządzenia → %1 → Zaawansowane i wybierz opcję „Wykryj ponownie system VE.Bus”.</translation>
@@ -10274,16 +10281,6 @@ Urządzenie GX może sterować tylko jednym podłączonym agregatem i wybiera te
       <source>Temperature indicator</source>
       <translation>Wskaźnik temperatury</translation>
     </message>
-    <message id="switchable_output_function_generator_startstop">
-      <location filename="../../src/enums.cpp" line="617"/>
-      <source>Generator start/stop</source>
-      <translation>Uruchomienie/zatrzymanie generatora</translation>
-    </message>
-    <message id="switchable_output_function_genset_helper">
-      <location filename="../../src/enums.cpp" line="629"/>
-      <source>Genset Helper</source>
-      <translation>Asystent agregatu prądotwórczego</translation>
-    </message>
     <message id="switchable_output_function_opportunity_load">
       <location filename="../../src/enums.cpp" line="632"/>
       <source>Opportunity load</source>
@@ -10374,12 +10371,12 @@ Zaktualizuj oprogramowanie do najnowszej wersji, aby móc dostosować te ustawie
       <translation>status nieznany</translation>
     </message>
     <message id="main_system_service_settings_offline_warning">
-      <location filename="../../data/Services.qml" line="210"/>
+      <location filename="../../data/Services.qml" line="219"/>
       <source>Warning: detected localsettings service offline; reloading UI when it becomes available again...</source>
       <translation>Ostrzeżenie: wykryto niedostępność usługi localsettings; interfejs użytkownika zostanie ponownie załadowany, gdy usługa będzie ponownie dostępna...</translation>
     </message>
     <message id="main_system_service_platform_offline_warning">
-      <location filename="../../data/Services.qml" line="230"/>
+      <location filename="../../data/Services.qml" line="239"/>
       <source>Warning: detected venus-platform service offline; reloading UI when it becomes available again...</source>
       <translation>Ostrzeżenie: wykryto niedostępność usługi venus-platform; interfejs użytkownika zostanie ponownie załadowany, gdy usługa będzie ponownie dostępna...</translation>
     </message>
@@ -10516,7 +10513,7 @@ Zaktualizuj oprogramowanie do najnowszej wersji, aby móc dostosować te ustawie
       <translation>Spowoduje to rozłączenie urządzenia i będzie wymagało ponownego sparowania, aby ponownie je podłączyć.</translation>
     </message>
     <message id="common_words_frequency">
-      <location filename="../../components/CommonWords.qml" line="247"/>
+      <location filename="../../components/CommonWords.qml" line="250"/>
       <source>Frequency</source>
       <translation>Częstotliwość</translation>
     </message>
@@ -10649,7 +10646,7 @@ Zaktualizuj oprogramowanie do najnowszej wersji, aby móc dostosować te ustawie
       <translation>Tych ustawień nie można obecnie zmienić, ponieważ automatyczne uruchamianie jest włączone.</translation>
     </message>
     <message id="common_words_local">
-      <location filename="../../components/CommonWords.qml" line="327"/>
+      <location filename="../../components/CommonWords.qml" line="330"/>
       <source>Local</source>
       <extracomment>Local, as in: not remote</extracomment>
       <translation>Lokalnie</translation>
@@ -10660,13 +10657,13 @@ Zaktualizuj oprogramowanie do najnowszej wersji, aby móc dostosować te ustawie
       <translation>Agregaty DC</translation>
     </message>
     <message id="common_words_locale_date">
-      <location filename="../../components/CommonWords.qml" line="315"/>
+      <location filename="../../components/CommonWords.qml" line="318"/>
       <source>Date</source>
       <extracomment>The date setting for the locale</extracomment>
       <translation>Data</translation>
     </message>
     <message id="common_words_locale_utc">
-      <location filename="../../components/CommonWords.qml" line="323"/>
+      <location filename="../../components/CommonWords.qml" line="326"/>
       <source>UTC</source>
       <extracomment>UTC date/time</extracomment>
       <translation>UTC</translation>
@@ -10764,7 +10761,7 @@ Zaktualizuj oprogramowanie do najnowszej wersji, aby móc dostosować te ustawie
       <translation>Spowoduje to odłączenie urządzenia od VRM, chyba że może ono połączyć się z VRM przez ethernet. Czy na pewno chcesz wyłączyć dostęp do internetu przez Wi-Fi?</translation>
     </message>
     <message id="vebus_device_restart">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="228"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="233"/>
       <source>Restart</source>
       <translation>Uruchom ponownie stronę</translation>
     </message>
@@ -10774,37 +10771,36 @@ Zaktualizuj oprogramowanie do najnowszej wersji, aby móc dostosować te ustawie
       <extracomment>Checks for a particular state</extracomment>
       <translation>Sprawdź teraz</translation>
     </message>
-    <message id="common_words_clear_action">
-      <location filename="../../components/CommonWords.qml" line="143"/>
+    <message id="weather_clearday">
+      <location filename="../../src/enums.cpp" line="993"/>
       <source>Clear</source>
-      <extracomment>Trigger an action that clears a value</extracomment>
       <translation>Wyczyść</translation>
     </message>
     <message id="common_words_redetect">
-      <location filename="../../components/CommonWords.qml" line="486"/>
+      <location filename="../../components/CommonWords.qml" line="489"/>
       <source>Redetect</source>
       <translation>Wykryj ponownie</translation>
     </message>
     <message id="common_words_scan_action">
-      <location filename="../../components/CommonWords.qml" line="510"/>
+      <location filename="../../components/CommonWords.qml" line="513"/>
       <source>Scan</source>
       <extracomment>Trigger a scanning-type action</extracomment>
       <translation>Skanuj</translation>
     </message>
     <message id="common_words_start">
-      <location filename="../../components/CommonWords.qml" line="546"/>
+      <location filename="../../components/CommonWords.qml" line="553"/>
       <source>Start</source>
       <extracomment>Start a particular action</extracomment>
       <translation>Start</translation>
     </message>
     <message id="common_words_stop_action">
-      <location filename="../../components/CommonWords.qml" line="575"/>
+      <location filename="../../components/CommonWords.qml" line="586"/>
       <source>Stop</source>
       <extracomment>Stop a particular action</extracomment>
       <translation>Przestań</translation>
     </message>
     <message id="common_words_update_to_version">
-      <location filename="../../components/CommonWords.qml" line="617"/>
+      <location filename="../../components/CommonWords.qml" line="628"/>
       <source>Update to %1</source>
       <extracomment>Update the firmware to a specific version</extracomment>
       <translation>Aktualizuj do %1</translation>
@@ -11140,7 +11136,7 @@ Zaktualizuj oprogramowanie do najnowszej wersji, aby móc dostosować te ustawie
       <translation>Ponowne wykrycie baterii</translation>
     </message>
     <message id="batterydetails_installed_available_capacity">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="89"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="93"/>
       <source>Installed / available capacity</source>
       <translation>Moc zainstalowana / dostępna</translation>
     </message>
@@ -11431,35 +11427,18 @@ UWAGA: Używać tylko wtedy, gdy jest to wymagane przez dostawcę mediów.</tran
       <source>Function</source>
       <translation type="unfinished">Funkcja</translation>
     </message>
-    <message id="settings_relay_disabled">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="54"/>
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="98"/>
-      <source>Disabled</source>
-      <translation type="unfinished">Wyłączone</translation>
-    </message>
-    <message id="settings_relay_tank_pump">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="62"/>
-      <source>Tank pump</source>
-      <translation type="unfinished">Pompa zbiornika</translation>
-    </message>
-    <message id="settings_relay_manual">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="64"/>
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="100"/>
-      <source>Manual</source>
-      <translation type="unfinished">Ręcznie</translation>
-    </message>
     <message id="settings_relay_polarity_relay1">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="76"/>
+      <location filename="../../pages/settings/PageSettingsRelay.qml" line="70"/>
       <source>Polarity (relay 1)</source>
       <translation>Polaryzacja (Przekaźnik 1)</translation>
     </message>
     <message id="settings_relay_polarity">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="78"/>
+      <location filename="../../pages/settings/PageSettingsRelay.qml" line="72"/>
       <source>Polarity</source>
       <translation type="unfinished">Polaryzacja</translation>
     </message>
     <message id="settings_relay_polarity_relay2">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="111"/>
+      <location filename="../../pages/settings/PageSettingsRelay.qml" line="103"/>
       <source>Polarity (relay 2)</source>
       <translation>Polaryzacja (Przekaźnik 2)</translation>
     </message>
@@ -11474,7 +11453,7 @@ UWAGA: Używać tylko wtedy, gdy jest to wymagane przez dostawcę mediów.</tran
       <translation>Menu Pompa zbiornika znajduje się teraz na liście Urządzenia</translation>
     </message>
     <message id="settings_relay_function_relay2">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="93"/>
+      <location filename="../../pages/settings/PageSettingsRelay.qml" line="87"/>
       <source>Function (relay 2)</source>
       <translation>Funkcja (Przekaźnik 2)</translation>
     </message>
@@ -11764,9 +11743,10 @@ UWAGA: Używać tylko wtedy, gdy jest to wymagane przez dostawcę mediów.</tran
       <source>Air quality</source>
       <translation>Jakość powietrza</translation>
     </message>
-    <message id="overview_widget_battery_starter_title">
-      <location filename="../../components/widgets/BatteryWidget.qml" line="402"/>
+    <message id="common_words_starter_battery">
+      <location filename="../../components/CommonWords.qml" line="569"/>
       <source>Starter</source>
+      <extracomment>Refers to a starter battery</extracomment>
       <translation>Uruchamianie</translation>
     </message>
     <message id="settings_dvcc_shared_current_sense">
@@ -11780,7 +11760,7 @@ UWAGA: Używać tylko wtedy, gdy jest to wymagane przez dostawcę mediów.</tran
       <translation>Uruchomienie trybu demo zmienia niektóre ustawienia i powoduje chwilowy brak reakcji ekranu.</translation>
     </message>
     <message id="common_words_watch_app">
-      <location filename="../../components/CommonWords.qml" line="661"/>
+      <location filename="../../components/CommonWords.qml" line="672"/>
       <source>Watch app</source>
       <translation>Aplikacja na zegarek</translation>
     </message>
@@ -11810,7 +11790,7 @@ UWAGA: Używać tylko wtedy, gdy jest to wymagane przez dostawcę mediów.</tran
       <source>Victron watch app</source>
       <translation>Aplikacja Victron na zegarek</translation>
     </message>
-    <message id="iochannel_showui_note">
+    <message id="iochannel_showui_output_note">
       <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="116"/>
       <source>Choose where this switch can be operated. The switch keeps working when its control is hidden.</source>
       <translation>Wybierz, skąd można sterować tym przełącznikiem. Przełącznik nadal działa, gdy jego element sterujący jest ukryty.</translation>
@@ -11873,138 +11853,143 @@ UWAGA: Używać tylko wtedy, gdy jest to wymagane przez dostawcę mediów.</tran
       <extracomment>%1 = how long ago, e.g. "2h 0m"</extracomment>
       <translation>Harmonogram z VRM nie był aktualizowany od co najmniej %1. Dynamic ESS nadal realizuje ostatnio odebrany harmonogram.</translation>
     </message>
+    <message id="settings_ess_dess_battery_capacity">
+      <location filename="../../pages/settings/PageSettingsDynamicEss.qml" line="169"/>
+      <source>Battery capacity</source>
+      <translation type="unfinished">Pojemność akumulatora</translation>
+    </message>
     <message id="digitalinputs_type_surge_protection_alarm">
       <location filename="../../src/enums.cpp" line="338"/>
       <source>Surge protection alarm</source>
       <translation>Alarm ochrony przeciwprzepięciowej</translation>
     </message>
     <message id="dess_strategy_scheduled_charge_allow_grid">
-      <location filename="../../src/enums.cpp" line="993"/>
+      <location filename="../../src/enums.cpp" line="1083"/>
       <source>Charging from grid to target SOC</source>
       <translation>Ładowanie z sieci do docelowego SoC</translation>
     </message>
     <message id="dess_strategy_scheduled_charge_enhanced">
-      <location filename="../../src/enums.cpp" line="996"/>
+      <location filename="../../src/enums.cpp" line="1086"/>
       <source>Charging from solar to target SOC</source>
       <translation>Ładowanie z fotowoltaiki do docelowego SoC</translation>
     </message>
     <message id="dess_strategy_selfconsume_accept_charge">
-      <location filename="../../src/enums.cpp" line="999"/>
+      <location filename="../../src/enums.cpp" line="1089"/>
       <source>Self-consumption, storing solar surplus</source>
       <translation>Autokonsumpcja, magazynowanie nadwyżki z PV</translation>
     </message>
     <message id="dess_strategy_idle_scheduled_feedin">
-      <location filename="../../src/enums.cpp" line="1002"/>
+      <location filename="../../src/enums.cpp" line="1092"/>
       <source>Idle, feeding solar surplus into the grid</source>
       <translation>Bezczynny, oddawanie nadwyżki z PV do sieci</translation>
     </message>
     <message id="dess_strategy_scheduled_discharge">
-      <location filename="../../src/enums.cpp" line="1005"/>
+      <location filename="../../src/enums.cpp" line="1095"/>
       <source>Discharging to target SOC</source>
       <translation>Rozładowywanie do docelowego SoC</translation>
     </message>
     <message id="dess_strategy_selfconsume_accept_discharge">
-      <location filename="../../src/enums.cpp" line="1008"/>
+      <location filename="../../src/enums.cpp" line="1098"/>
       <source>Self-consumption, supplying loads</source>
       <translation>Autokonsumpcja, zasilanie odbiorników</translation>
     </message>
     <message id="dess_strategy_idle_maintain_surplus">
-      <location filename="../../src/enums.cpp" line="1011"/>
+      <location filename="../../src/enums.cpp" line="1101"/>
       <source>Idle, maintaining surplus</source>
       <translation>Bezczynny, utrzymywanie nadwyżki</translation>
     </message>
     <message id="dess_strategy_idle_maintain_targetsoc">
-      <location filename="../../src/enums.cpp" line="1014"/>
+      <location filename="../../src/enums.cpp" line="1104"/>
       <source>Idle, maintaining target SOC</source>
       <translation>Bezczynny, utrzymywanie docelowego SoC</translation>
     </message>
     <message id="dess_strategy_scheduled_charge_smooth_transition">
-      <location filename="../../src/enums.cpp" line="1017"/>
+      <location filename="../../src/enums.cpp" line="1107"/>
       <source>Charging towards the next target SOC</source>
       <translation>Ładowanie w kierunku kolejnego docelowego SoC</translation>
     </message>
     <message id="dess_strategy_scheduled_charge_feedin">
-      <location filename="../../src/enums.cpp" line="1020"/>
+      <location filename="../../src/enums.cpp" line="1110"/>
       <source>Charging to target SOC, feeding in the rest</source>
       <translation>Ładowanie do docelowego SoC, oddawanie reszty</translation>
     </message>
     <message id="dess_strategy_scheduled_charge_no_grid">
-      <location filename="../../src/enums.cpp" line="1023"/>
+      <location filename="../../src/enums.cpp" line="1113"/>
       <source>Charging to target SOC without grid</source>
       <translation>Ładowanie do docelowego SoC bez sieci</translation>
     </message>
     <message id="dess_strategy_scheduled_minimum_discharge">
-      <location filename="../../src/enums.cpp" line="1026"/>
+      <location filename="../../src/enums.cpp" line="1116"/>
       <source>Discharging at minimum rate</source>
       <translation>Rozładowywanie z minimalną mocą</translation>
     </message>
     <message id="dess_strategy_selfconsume_no_grid">
-      <location filename="../../src/enums.cpp" line="1029"/>
+      <location filename="../../src/enums.cpp" line="1119"/>
       <source>Charging from solar only</source>
       <translation>Ładowanie wyłącznie z fotowoltaiki</translation>
     </message>
     <message id="dess_strategy_idle_no_opportunity">
-      <location filename="../../src/enums.cpp" line="1032"/>
+      <location filename="../../src/enums.cpp" line="1122"/>
       <source>Idle, no way to reach target SOC</source>
       <translation>Bezczynny, brak możliwości osiągnięcia docelowego SoC</translation>
     </message>
     <message id="dess_strategy_unscheduled_charge_catchup_targetsoc">
-      <location filename="../../src/enums.cpp" line="1035"/>
+      <location filename="../../src/enums.cpp" line="1125"/>
       <source>Catching up to target SOC</source>
       <translation>Wyrównywanie do docelowego SoC</translation>
     </message>
     <message id="dess_strategy_selfconsume_increased_discharge">
-      <location filename="../../src/enums.cpp" line="1038"/>
+      <location filename="../../src/enums.cpp" line="1128"/>
       <source>Self-consumption, increased discharge</source>
       <translation>Autokonsumpcja, zwiększone rozładowywanie</translation>
     </message>
     <message id="dess_strategy_keep_battery_charged">
-      <location filename="../../src/enums.cpp" line="1041"/>
+      <location filename="../../src/enums.cpp" line="1131"/>
       <source>Keeping battery charged</source>
       <translation>Utrzymywanie naładowania akumulatora</translation>
     </message>
     <message id="dess_strategy_scheduled_discharge_smooth_transition">
-      <location filename="../../src/enums.cpp" line="1044"/>
+      <location filename="../../src/enums.cpp" line="1134"/>
       <source>Discharging towards the next target SOC</source>
       <translation>Rozładowywanie w kierunku kolejnego docelowego SoC</translation>
     </message>
     <message id="dess_strategy_selfconsume_accept_below_targetsoc">
-      <location filename="../../src/enums.cpp" line="1047"/>
+      <location filename="../../src/enums.cpp" line="1137"/>
       <source>Self-consumption, below target SOC allowed</source>
       <translation>Autokonsumpcja, dozwolone poniżej docelowego SoC</translation>
     </message>
     <message id="dess_strategy_idle_no_discharge_opportunity">
-      <location filename="../../src/enums.cpp" line="1050"/>
+      <location filename="../../src/enums.cpp" line="1140"/>
       <source>Idle, battery discharge to grid not allowed</source>
       <translation>Bezczynny, rozładowywanie akumulatora do sieci niedozwolone</translation>
     </message>
     <message id="dess_strategy_controlled_discharge_evcs">
-      <location filename="../../src/enums.cpp" line="1053"/>
+      <location filename="../../src/enums.cpp" line="1143"/>
       <source>Discharging to supply EV charging</source>
       <translation>Rozładowywanie na potrzeby ładowania EV</translation>
     </message>
     <message id="dess_strategy_charge_to_minsoc">
-      <location filename="../../src/enums.cpp" line="1056"/>
+      <location filename="../../src/enums.cpp" line="1146"/>
       <source>Charging to minimum SOC</source>
       <translation>Ładowanie do minimalnego SoC</translation>
     </message>
     <message id="dess_strategy_error_code">
-      <location filename="../../src/enums.cpp" line="1059"/>
+      <location filename="../../src/enums.cpp" line="1149"/>
       <source>Paused because of an error</source>
       <translation>Wstrzymano z powodu błędu</translation>
     </message>
     <message id="dess_strategy_selfconsume_invalid_targetsoc">
-      <location filename="../../src/enums.cpp" line="1062"/>
+      <location filename="../../src/enums.cpp" line="1152"/>
       <source>Self-consumption, schedule has no valid target SOC</source>
       <translation>Autokonsumpcja, harmonogram bez prawidłowego docelowego SoC</translation>
     </message>
     <message id="dess_error_dess_disabled">
-      <location filename="../../src/enums.cpp" line="1115"/>
+      <location filename="../../src/enums.cpp" line="1205"/>
       <source>Dynamic ESS disabled</source>
       <translation>Dynamic ESS wyłączony</translation>
     </message>
     <message id="dess_strategy_selfconsume_unexpected_exception">
-      <location filename="../../src/enums.cpp" line="1068"/>
+      <location filename="../../src/enums.cpp" line="1158"/>
       <source>Self-consumption after an internal error</source>
       <translation>Autokonsumpcja po błędzie wewnętrznym</translation>
     </message>
@@ -12182,11 +12167,6 @@ UWAGA: Używać tylko wtedy, gdy jest to wymagane przez dostawcę mediów.</tran
       <source>Disabled</source>
       <translation type="unfinished">Wyłączone</translation>
     </message>
-    <message id="switchable_output_function_alarm">
-      <location filename="../../src/enums.cpp" line="614"/>
-      <source>Alarm</source>
-      <translation type="unfinished">Alarm</translation>
-    </message>
     <message id="switchable_output_function_temperature">
       <location filename="../../src/enums.cpp" line="626"/>
       <source>Temperature</source>
@@ -12274,103 +12254,103 @@ UWAGA: Używać tylko wtedy, gdy jest to wymagane przez dostawcę mediów.</tran
       <translation type="unfinished">Brak błędu</translation>
     </message>
     <message id="dess_strategy_dess_disabled">
-      <location filename="../../src/enums.cpp" line="1065"/>
+      <location filename="../../src/enums.cpp" line="1155"/>
       <source>Dynamic ESS disabled</source>
       <translation type="unfinished">Dynamic ESS wyłączony</translation>
     </message>
     <message id="dess_strategy_selfconsume_faulty_chargerate">
-      <location filename="../../src/enums.cpp" line="1071"/>
+      <location filename="../../src/enums.cpp" line="1161"/>
       <source>Self-consumption, no charge rate available</source>
       <translation>Autokonsumpcja, brak dostępnej mocy ładowania</translation>
     </message>
     <message id="dess_strategy_unknown_operating_mode">
-      <location filename="../../src/enums.cpp" line="1074"/>
+      <location filename="../../src/enums.cpp" line="1164"/>
       <source>Unknown operating mode</source>
       <translation>Nieznany tryb pracy</translation>
     </message>
     <message id="dess_strategy_ess_low_soc">
-      <location filename="../../src/enums.cpp" line="1077"/>
+      <location filename="../../src/enums.cpp" line="1167"/>
       <source>Battery below minimum SOC</source>
       <translation>Akumulator poniżej minimalnego SoC</translation>
     </message>
     <message id="dess_strategy_selfconsume_unexpected_situation">
-      <location filename="../../src/enums.cpp" line="1081"/>
+      <location filename="../../src/enums.cpp" line="1171"/>
       <source>Self-consumption, unexpected situation</source>
       <translation>Autokonsumpcja, nieoczekiwana sytuacja</translation>
     </message>
     <message id="dess_strategy_no_window">
-      <location filename="../../src/enums.cpp" line="1084"/>
+      <location filename="../../src/enums.cpp" line="1174"/>
       <source>Self-consumption, no schedule for now</source>
       <translation>Autokonsumpcja, brak harmonogramu na ten moment</translation>
     </message>
     <message id="dess_strategy_unknown">
-      <location filename="../../src/enums.cpp" line="1088"/>
+      <location filename="../../src/enums.cpp" line="1178"/>
       <source>Unknown (%1)</source>
       <extracomment>%1 = the reactive strategy number reported by Dynamic ESS</extracomment>
       <translation>Nieznany (%1)</translation>
     </message>
     <message id="dess_error_no_ess">
-      <location filename="../../src/enums.cpp" line="1100"/>
+      <location filename="../../src/enums.cpp" line="1190"/>
       <source>No ESS device found</source>
       <translation>Nie znaleziono urządzenia ESS</translation>
     </message>
     <message id="dess_error_ess_mode">
-      <location filename="../../src/enums.cpp" line="1103"/>
+      <location filename="../../src/enums.cpp" line="1193"/>
       <source>ESS mode not supported</source>
       <translation>Tryb ESS nieobsługiwany</translation>
     </message>
     <message id="dess_error_no_matching_schedule">
-      <location filename="../../src/enums.cpp" line="1106"/>
+      <location filename="../../src/enums.cpp" line="1196"/>
       <source>No schedule for the current time</source>
       <translation>Brak harmonogramu dla bieżącego czasu</translation>
     </message>
     <message id="dess_error_soc_low">
-      <location filename="../../src/enums.cpp" line="1109"/>
+      <location filename="../../src/enums.cpp" line="1199"/>
       <source>Battery SOC or minimum SOC not available</source>
       <translation>SoC akumulatora lub minimalny SoC niedostępny</translation>
     </message>
     <message id="dess_error_battery_capacity_unset">
-      <location filename="../../src/enums.cpp" line="1112"/>
+      <location filename="../../src/enums.cpp" line="1202"/>
       <source>Battery capacity not set</source>
       <translation>Nie ustawiono pojemności akumulatora</translation>
     </message>
     <message id="dess_error_charge_control_not_acquired">
-      <location filename="../../src/enums.cpp" line="1118"/>
+      <location filename="../../src/enums.cpp" line="1208"/>
       <source>Charge control not available</source>
       <translation>Kontrola ładowania niedostępna</translation>
     </message>
     <message id="dess_error_hint_no_ess">
-      <location filename="../../src/enums.cpp" line="1129"/>
+      <location filename="../../src/enums.cpp" line="1219"/>
       <source>Dynamic ESS needs an ESS-capable inverter/charger.</source>
       <translation>Dynamic ESS wymaga falownika/ładowarki obsługującej ESS.</translation>
     </message>
     <message id="dess_error_hint_ess_mode">
-      <location filename="../../src/enums.cpp" line="1132"/>
+      <location filename="../../src/enums.cpp" line="1222"/>
       <source>Set the ESS mode to Optimised. Keep batteries charged and External control are not supported.</source>
       <translation>Ustaw tryb ESS na Zoptymalizowany. Utrzymuj naładowane akumulatory i Sterowanie zewnętrzne nie są obsługiwane.</translation>
     </message>
     <message id="dess_error_hint_no_matching_schedule_node_red">
-      <location filename="../../src/enums.cpp" line="1136"/>
+      <location filename="../../src/enums.cpp" line="1226"/>
       <source>Node-RED has not written a schedule for now. Check the flow that sets the Dynamic ESS schedule.</source>
       <translation>Node-RED nie zapisał harmonogramu na ten moment. Sprawdź przepływ ustawiający harmonogram Dynamic ESS.</translation>
     </message>
     <message id="dess_error_hint_no_matching_schedule">
-      <location filename="../../src/enums.cpp" line="1139"/>
+      <location filename="../../src/enums.cpp" line="1229"/>
       <source>VRM has not sent a schedule for now. Check the internet connection of the GX device.</source>
       <translation>VRM nie przesłał harmonogramu na ten moment. Sprawdź połączenie internetowe urządzenia GX.</translation>
     </message>
     <message id="dess_error_hint_soc_low">
-      <location filename="../../src/enums.cpp" line="1142"/>
+      <location filename="../../src/enums.cpp" line="1232"/>
       <source>The battery SOC or the minimum SOC of the system is not known, for example during a firmware update or when the battery monitor is not reporting.</source>
       <translation>SoC akumulatora lub minimalny SoC systemu nie jest znany, na przykład podczas aktualizacji oprogramowania układowego lub gdy monitor akumulatora nie wysyła danych.</translation>
     </message>
     <message id="dess_error_hint_battery_capacity_unset">
-      <location filename="../../src/enums.cpp" line="1145"/>
+      <location filename="../../src/enums.cpp" line="1235"/>
       <source>Set the battery capacity in the Dynamic ESS settings on the VRM Portal.</source>
       <translation>Ustaw pojemność akumulatora w ustawieniach Dynamic ESS na Portalu VRM.</translation>
     </message>
     <message id="dess_error_hint_charge_control_not_acquired">
-      <location filename="../../src/enums.cpp" line="1148"/>
+      <location filename="../../src/enums.cpp" line="1238"/>
       <source>Another function controls battery charging: ESS scheduled charge levels or load shedding.</source>
       <translation>Inna funkcja steruje ładowaniem akumulatora: zaplanowane poziomy ładowania ESS lub redukcja obciążenia.</translation>
     </message>
@@ -12421,7 +12401,7 @@ UWAGA: Używać tylko wtedy, gdy jest to wymagane przez dostawcę mediów.</tran
       <translation>Pobierz obraz kontenera large, aby używać Node-RED lub Signal K</translation>
     </message>
     <message id="common_words_unavailable_running_in_container">
-      <location filename="../../components/CommonWords.qml" line="627"/>
+      <location filename="../../components/CommonWords.qml" line="638"/>
       <source>Unavailable - running in container</source>
       <translation>Niedostępne – uruchomiono w kontenerze</translation>
     </message>
@@ -12431,11 +12411,168 @@ UWAGA: Używać tylko wtedy, gdy jest to wymagane przez dostawcę mediów.</tran
       <extracomment>Seconds</extracomment>
       <translation>s</translation>
     </message>
+    <message id="settings_ess_dess_configured_in_vrm">
+      <location filename="../../pages/settings/PageSettingsDynamicEss.qml" line="164"/>
+      <source>Most of the Dynamic ESS configuration, such as the price formulas, is done on the VRM Portal. This needs a VRM user with Full control or Technician access to the installation.</source>
+      <translation>Większość konfiguracji Dynamic ESS, np. formuły cenowe, odbywa się w portalu VRM. Wymaga to użytkownika VRM z uprawnieniami Pełna kontrola lub Technik do instalacji.</translation>
+    </message>
+    <message id="common_words_emergency_charge">
+      <location filename="../../components/CommonWords.qml" line="205"/>
+      <source>Emergency charge</source>
+      <translation>Ładowanie awaryjne</translation>
+    </message>
     <message id="plugin_card_load_failed">
       <location filename="../../components/PluginCardLoader.qml" line="26"/>
       <source>Card from plugin %1 failed</source>
       <extracomment>%1 = the name of the plugin whose card could not be created</extracomment>
-      <translation type="unfinished"/>
+      <translation>Błąd karty z wtyczki %1</translation>
+    </message>
+    <message id="emergency_charge_waiting">
+      <location filename="../../components/dialogs/EmergencyChargeSkipDialog.qml" line="14"/>
+      <source>Waiting</source>
+      <translation>Oczekiwanie</translation>
+    </message>
+    <message id="emergency_charge_skip_explain_from_main">
+      <location filename="../../components/dialogs/EmergencyChargeSkipDialog.qml" line="35"/>
+      <source>The charger is disabled to reduce load on the starter battery.</source>
+      <translation>Ładowarka jest wyłączona, aby zmniejszyć obciążenie akumulatora rozruchowego.</translation>
+    </message>
+    <message id="emergency_charge_skip_explain_from_starter">
+      <location filename="../../components/dialogs/EmergencyChargeSkipDialog.qml" line="37"/>
+      <source>The charger is disabled to reduce load on the main battery.</source>
+      <translation>Ładowarka jest wyłączona, aby zmniejszyć obciążenie akumulatora głównego.</translation>
+    </message>
+    <message id="emergency_charge_skip_warning">
+      <location filename="../../components/dialogs/EmergencyChargeSkipDialog.qml" line="44"/>
+      <source>The vehicle may not start. Skip the countdown and restart the emergency charge if necessary.</source>
+      <translation>Pojazd może nie uruchomić się. Pomiń odliczanie i w razie potrzeby uruchom ponownie ładowanie awaryjne.</translation>
+    </message>
+    <message id="emergencychargestartdialog_start">
+      <location filename="../../components/dialogs/EmergencyChargeStartDialog.qml" line="15"/>
+      <source>Start emergency charge</source>
+      <translation>Uruchom ładowanie awaryjne</translation>
+    </message>
+    <message id="emergencychargestartdialog_start_explanation_from_main">
+      <location filename="../../components/dialogs/EmergencyChargeStartDialog.qml" line="47"/>
+      <source>The main battery will be used to charge the starter battery. This process takes 15 minutes, followed by a 5-minute waiting period.</source>
+      <translation>Akumulator główny posłuży do naładowania akumulatora rozruchowego. Proces ten trwa 15 minut, po czym następuje 5-minutowy czas oczekiwania.</translation>
+    </message>
+    <message id="emergencychargestartdialog_start_explanation_from_starter">
+      <location filename="../../components/dialogs/EmergencyChargeStartDialog.qml" line="49"/>
+      <source>The starter battery will be used to charge the main battery. This process takes 15 minutes, followed by a 5-minute waiting period.</source>
+      <translation>Akumulator rozruchowy posłuży do naładowania akumulatora głównego. Proces ten trwa 15 minut, po czym następuje 5-minutowy czas oczekiwania.</translation>
+    </message>
+    <message id="emergencychargestartdialog_start_conditions_from_main">
+      <location filename="../../components/dialogs/EmergencyChargeStartDialog.qml" line="57"/>
+      <source>Charging starts at 14.4V, max 2A, if main battery conditions permit.</source>
+      <translation>Ładowanie rozpoczyna się od 14.4V, maks. 2A, jeśli pozwalają na to warunki akumulatora głównego.</translation>
+    </message>
+    <message id="emergencychargestartdialog_start_conditions_from_starter">
+      <location filename="../../components/dialogs/EmergencyChargeStartDialog.qml" line="59"/>
+      <source>Charging starts at 14.4V, max 2A, if starter battery conditions permit.</source>
+      <translation>Ładowanie rozpoczyna się od 14.4V, maks. 2A, jeśli pozwalają na to warunki akumulatora rozruchowego.</translation>
+    </message>
+    <message id="emergencychargestartdialog_start_understand_check">
+      <location filename="../../components/dialogs/EmergencyChargeStartDialog.qml" line="75"/>
+      <source>I understand the feature.</source>
+      <translation>Rozumiem tę funkcję.</translation>
+    </message>
+    <message id="emergency_charge_stop_emergency_charge">
+      <location filename="../../components/dialogs/EmergencyChargeStopDialog.qml" line="12"/>
+      <source>Stop emergency charge</source>
+      <translation>Zatrzymaj ładowanie awaryjne</translation>
+    </message>
+    <message id="emergency_charge_stop_are_you_sure">
+      <location filename="../../components/dialogs/EmergencyChargeStopDialog.qml" line="24"/>
+      <source>The emergency charge is in progress. Do you want to stop it?</source>
+      <translation>Trwa ładowanie awaryjne. Czy chcesz je zatrzymać?</translation>
+    </message>
+    <message id="emergency_charge_battery_ready">
+      <location filename="../../pages/controlcards/EmergencyChargeCard.qml" line="49"/>
+      <source>Battery ready</source>
+      <translation>Akumulator gotowy</translation>
+    </message>
+    <message id="emergency_charge_card_main">
+      <location filename="../../pages/controlcards/EmergencyChargeCard.qml" line="151"/>
+      <source>Main</source>
+      <extracomment>The main battery</extracomment>
+      <translation>Główny</translation>
+    </message>
+    <message id="emergency_charge_card_battery_voltage_invalid">
+      <location filename="../../pages/controlcards/EmergencyChargeCard.qml" line="204"/>
+      <source>Set the input battery voltage using VictronConnect.</source>
+      <translation>Ustaw napięcie wejściowe akumulatora za pomocą VictronConnect.</translation>
+    </message>
+    <message id="emergency_charge_card_charging_detail_from_main">
+      <location filename="../../pages/controlcards/EmergencyChargeCard.qml" line="222"/>
+      <source>Charging starter battery from main.</source>
+      <translation>Ładowanie akumulatora rozruchowego z głównego.</translation>
+    </message>
+    <message id="emergency_charge_card_charging_detail_from_starter">
+      <location filename="../../pages/controlcards/EmergencyChargeCard.qml" line="224"/>
+      <source>Charging main battery from starter.</source>
+      <translation>Ładowanie akumulatora głównego z rozruchowego.</translation>
+    </message>
+    <message id="emergency_charge_card_blocked_detail">
+      <location filename="../../pages/controlcards/EmergencyChargeCard.qml" line="226"/>
+      <source>Battery ready to start engine. Device will resume operation soon.</source>
+      <translation>Akumulator gotowy do uruchomienia silnika. Urządzenie wkrótce wznowi pracę.</translation>
+    </message>
+    <message id="emergency_charge_card_remaining">
+      <location filename="../../pages/controlcards/EmergencyChargeCard.qml" line="253"/>
+      <source>remaining</source>
+      <translation>Pozostało</translation>
+    </message>
+    <message id="weather_partlycloudy">
+      <location filename="../../src/enums.cpp" line="997"/>
+      <source>Partly cloudy</source>
+      <translation>Częściowe zachmurzenie</translation>
+    </message>
+    <message id="weather_cloudy">
+      <location filename="../../src/enums.cpp" line="1001"/>
+      <source>Cloudy</source>
+      <translation>Chmury</translation>
+    </message>
+    <message id="weather_overcast">
+      <location filename="../../src/enums.cpp" line="1005"/>
+      <source>Overcast</source>
+      <translation>Pochmurno</translation>
+    </message>
+    <message id="weather_showers">
+      <location filename="../../src/enums.cpp" line="1009"/>
+      <source>Showers</source>
+      <translation>Natryski</translation>
+    </message>
+    <message id="weather_rain">
+      <location filename="../../src/enums.cpp" line="1013"/>
+      <source>Rain</source>
+      <translation>Deszcz</translation>
+    </message>
+    <message id="weather_thunderstorm">
+      <location filename="../../src/enums.cpp" line="1017"/>
+      <source>Thunderstorm</source>
+      <translation>Burza z piorunami</translation>
+    </message>
+    <message id="weather_snow">
+      <location filename="../../src/enums.cpp" line="1021"/>
+      <source>Snow</source>
+      <translation>Śnieg</translation>
+    </message>
+    <message id="weather_fog">
+      <location filename="../../src/enums.cpp" line="1025"/>
+      <source>Fog</source>
+      <translation>Mgła</translation>
+    </message>
+    <message id="weather_outside">
+      <location filename="../../components/BriefSidePanelWeather.qml" line="29"/>
+      <source>Outside</source>
+      <translation>Na zewnątrz</translation>
+    </message>
+    <message id="weather_from_vrm">
+      <location filename="../../components/BriefSidePanelWeather.qml" line="63"/>
+      <source>From VRM, %1</source>
+      <extracomment>%1 = date/time when the displayed weather information was received from the server</extracomment>
+      <translation>Z VRM, %1</translation>
     </message>
     <message id="dc_input">
       <location filename="../../components/listitems/ListDcInputQuantityGroup.qml" line="16"/>
@@ -12460,17 +12597,17 @@ UWAGA: Używać tylko wtedy, gdy jest to wymagane przez dostawcę mediów.</tran
       <translation type="unfinished">Nieznany</translation>
     </message>
     <message id="brief_dc_input">
-      <location filename="../../pages/BriefSidePanel.qml" line="209"/>
+      <location filename="../../pages/BriefSidePanel.qml" line="216"/>
       <source>DC input</source>
       <translation type="unfinished">Wejście DC</translation>
     </message>
     <message id="brief_ac_loads">
-      <location filename="../../pages/BriefSidePanel.qml" line="240"/>
+      <location filename="../../pages/BriefSidePanel.qml" line="247"/>
       <source>AC Loads</source>
       <translation type="unfinished">Obciążenia AC</translation>
     </message>
     <message id="brief_dc_loads">
-      <location filename="../../pages/BriefSidePanel.qml" line="271"/>
+      <location filename="../../pages/BriefSidePanel.qml" line="278"/>
       <source>DC Loads</source>
       <translation type="unfinished">Obciążenia DC</translation>
     </message>
