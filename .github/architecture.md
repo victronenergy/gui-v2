@@ -334,6 +334,8 @@ A plugin with a Branding integration must not have any other integration. The co
 
 `tools/gui-v2-gxa-builder.py` packs compiled plugins without a Branding integration into a `.gxa` file, an app for a GX device. It needs only Python 3. `tst_gxabuilder` tests it. See [GUI plugins](gui-plugins.md#packing-an-app).
 
+`tools/gui-v2-gxb-builder.py` builds a `.gxb` file, a branding package, with the same files as a `.gxa` file. It holds a custom branding plugin, an installer's logo, a file of SSH keys, or any of these. It packs a compiled custom branding plugin, or builds one in memory from a brand color and start-up logos: the branding compiler's `reimpl_qt_rcc_from_memory` returns the resource data, and the plugin compiler's `compiled_json_text` returns the plugin's JSON. The installer's details are the details of the app's maker in `gxapp.json`, with a logo, which it packs as an image file. It packs the file of SSH keys unchanged. It writes no file but the `.gxb`. `tst_gxbbuilder` tests it. See [Custom branding plugins](branding-plugins.md#packing-a-branding-package).
+
 ### Victron.Branding module
 
 The `Branding` type is in its own QML module, `Victron.Branding` (`src/branding/`, `cmake/ModuleBranding.cmake`), so that a custom branding plugin is checked against this one small module, and so that it has its own version. The module's `qmldir` and `qmltypes` are installed next to the plugin compiler, which runs `qmllint` against them.

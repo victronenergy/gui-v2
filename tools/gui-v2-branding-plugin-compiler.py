@@ -383,10 +383,12 @@ def _qt_hash(name):
 
 
 class _RccEntry:
-    """A directory, or a file read from path, in the resource tree."""
-    def __init__(self, name, path=None):
+    """A directory, or a file with its contents, in the resource tree."""
+    def __init__(self, name, path=None, content=b'', modified_ms=0):
         self.name = name
         self.path = path
+        self.content = content
+        self.modified_ms = modified_ms
         self.children = {}
         self.sorted_children = []
         self.first_child = 0
@@ -402,13 +404,27 @@ def reimpl_qt_rcc(prefix, file_paths, base_dir='.'):
     directories in the resource. Only what this compiler uses is supported: no aliases, no
     languages, and no other compression. As in rcc, when SOURCE_DATE_EPOCH is a whole number of
     seconds, it replaces the modification time of every entry, and 0 counts as not set."""
-    root = _RccEntry('')
+    files = []
     for path in file_paths:
+        full_path = os.path.join(base_dir, path)
+        with open(full_path, 'rb') as file:
+            content = file.read()
+        files.append((path, content, os.stat(full_path).st_mtime_ns // 1000000))
+    return reimpl_qt_rcc_from_memory(prefix, files)
+
+
+def reimpl_qt_rcc_from_memory(prefix, files):
+    """Returns the same resource data as reimpl_qt_rcc, for files that are not read from disk.
+
+    files is a list of (path, contents, modification time in milliseconds since the epoch). path
+    is as in reimpl_qt_rcc."""
+    root = _RccEntry('')
+    for path, content, modified_ms in files:
         parts = [part for part in (prefix + '/' + path).split('/') if part not in ('', '.')]
         directory = root
         for part in parts[:-1]:
             directory = directory.children.setdefault(part, _RccEntry(part))
-        directory.children[parts[-1]] = _RccEntry(parts[-1], path)
+        directory.children[parts[-1]] = _RccEntry(parts[-1], path, content, modified_ms)
 
     source_date = os.environ.get('SOURCE_DATE_EPOCH', '')
     source_date_ms = 1000 * int(source_date) if source_date.isascii() and source_date.isdigit() else 0
@@ -438,8 +454,7 @@ def reimpl_qt_rcc(prefix, file_paths, base_dir='.'):
     for entry in entries:
         if entry.path is None:
             continue
-        with open(os.path.join(base_dir, entry.path), 'rb') as file:
-            content = file.read()
+        content = entry.content
         if content:
             # The format of qCompress(): the uncompressed size, then a zlib stream.
             compressed = struct.pack('>I', len(content)) + zlib.compress(content)
@@ -459,7 +474,7 @@ def reimpl_qt_rcc(prefix, file_paths, base_dir='.'):
         else:
             tree += struct.pack('>IHHHI', name_offset, entry.flags, RCC_ANY_TERRITORY, RCC_LANGUAGE_C,
                                 entry.data_offset)
-            modified_ms = source_date_ms or os.stat(os.path.join(base_dir, entry.path)).st_mtime_ns // 1000000
+            modified_ms = source_date_ms or entry.modified_ms
         tree += struct.pack('>Q', modified_ms)
 
     names_offset = RCC_HEADER_SIZE + len(data)

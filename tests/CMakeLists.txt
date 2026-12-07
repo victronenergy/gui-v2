@@ -76,8 +76,8 @@ if (Python3_Interpreter_FOUND)
 endif()
 
 # Tests for the Python tools: the Victron.GuiPlugins API record, the plugin
-# compiler, the .gxa builder, the Branding property list, the module dependency rules, and the
-# theme pruner.
+# compiler, the .gxa and .gxb builders, the Branding property list, the module dependency rules,
+# and the theme pruner.
 if (Python3_Interpreter_FOUND)
     # -B: do not write __pycache__ directories into the source tree.
     add_test(NAME tst_guipluginsapi
@@ -86,6 +86,8 @@ if (Python3_Interpreter_FOUND)
         COMMAND ${Python3_EXECUTABLE} -B -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/plugincompiler -p "test_*.py")
     add_test(NAME tst_gxabuilder
         COMMAND ${Python3_EXECUTABLE} -B -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/gxabuilder -p "test_*.py")
+    add_test(NAME tst_gxbbuilder
+        COMMAND ${Python3_EXECUTABLE} -B -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/gxbbuilder -p "test_*.py")
     add_test(NAME tst_brandingproperties
         COMMAND ${Python3_EXECUTABLE} -B -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/brandingproperties -p "test_*.py")
     add_test(NAME tst_moduledependencies

@@ -335,13 +335,19 @@ def output_path(path, extension):
     return path
 
 
-def add_app_arguments(parser):
-    """Adds the options that every app file has."""
+def add_app_arguments(parser, version_default=None):
+    """Adds the options that every app file has. The version is required unless version_default
+    is given."""
     parser.add_argument('--appid', required=True,
                         help='The app ID: a letter, then letters and digits, at most 32 characters. '
                              'Each plugin name is the app ID, a dot and the plugin\'s own name')
     parser.add_argument('--appname', required=True, help='The app name, as shown to the user')
-    parser.add_argument('-v', '--version', required=True, help='The app version, like %s' % VERSION_EXAMPLES)
+    if version_default is None:
+        parser.add_argument('-v', '--version', required=True,
+                            help='The app version, like %s' % VERSION_EXAMPLES)
+    else:
+        parser.add_argument('-v', '--version', default=version_default,
+                            help='The app version, like %s (default: %s)' % (VERSION_EXAMPLES, version_default))
     parser.add_argument('-l', '--license', metavar='FILE', required=True, help='The license, packed as LICENSE')
     parser.add_argument('--description', default='', help='A description of the app')
     parser.add_argument('--company', default='', help='The name of the company that makes the app')
