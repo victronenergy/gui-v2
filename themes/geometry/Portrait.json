@@ -192,6 +192,8 @@
     "geometry_statusBar_spacing": 8,
     "geometry_statusBar_spacing_small": 2,
     "geometry_statusBar_clock_spacing": 12,
+    "geometry_statusBar_installerLogo_maximumWidth": 128,
+    "geometry_statusBar_installerLogo_maximumHeight": 32,
 
     "geometry_tabBar_width": 464,
     "geometry_tabBar_height": "geometry_button_height",
@@ -263,6 +265,8 @@
     "geometry_modalDialog_grabber_height": 4,
     "geometry_modalDialog_grabber_topMargin": 6,
     "geometry_modalDialog_grabber_bottomDragLimit": 24,
+    "geometry_installerDialog_logo_maximumWidth": 200,
+    "geometry_installerDialog_logo_maximumHeight": 48,
 
     "geometry_modalWarningDialog_description_spacing": 12,
 

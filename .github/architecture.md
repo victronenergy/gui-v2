@@ -336,6 +336,10 @@ A plugin with a Branding integration must not have any other integration. The co
 
 `tools/gui-v2-gxb-builder.py` builds a `.gxb` file, a branding package, with the same files as a `.gxa` file. It holds a custom branding plugin, an installer's logo, a file of SSH keys, or any of these. It packs a compiled custom branding plugin, or builds one in memory from a brand color and start-up logos: the branding compiler's `reimpl_qt_rcc_from_memory` returns the resource data, and the plugin compiler's `compiled_json_text` returns the plugin's JSON. The installer's details are the details of the app's maker in `gxapp.json`, with a logo, which it packs as an image file. It packs the file of SSH keys unchanged. It writes no file but the `.gxb`. `tst_gxbbuilder` tests it. See [Custom branding plugins](branding-plugins.md#packing-a-branding-package).
 
+### Installer information
+
+The installer's details are not a plugin integration. venus-app-manager publishes them under `/InstallerInformation` of `com.victronenergy.appmanager`, and `Services.installerInformation` (`data/InstallerInformation.qml`) reads them. The logo is published as a `data:` URL, which holds the whole image, so gui-v2 shows it in the same way on a GX device and in WebAssembly. While the company name and the logo are set, the status bar shows `InstallerButton`, which shows the logo. In landscape, it is shown on every main page, and it is the left-most button. In portrait, it is shown only on the Brief page, in place of the page's title. It is not shown while a page is open on top of the main pages. The button opens `InstallerDialog`, which shows the logo, the company name and the other details.
+
 ### Victron.Branding module
 
 The `Branding` type is in its own QML module, `Victron.Branding` (`src/branding/`, `cmake/ModuleBranding.cmake`), so that a custom branding plugin is checked against this one small module, and so that it has its own version. The module's `qmldir` and `qmltypes` are installed next to the plugin compiler, which runs `qmllint` against them.

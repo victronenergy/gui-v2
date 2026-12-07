@@ -63,6 +63,7 @@ Note also that a page may ask for paths that no real device publishes either - f
         - Networking: wifi, modem
         - ESS
         - Digital input, relays
+        - Installer information from venus-app-manager, with a logo, shown in the status bar
     - Temperature sensors: Ruuvi (incl. Ruuvi Air quality), generic
     - Tanks: generic
     - Switches: GIO Extender and ES SmartSwitch

@@ -14,7 +14,7 @@ import Victron.VenusOS
 	The UI is different on Wasm compared to other platforms.
 
 	On Wasm:
-	- Shows "Open link" on the right
+	- Shows linkText on the right, which is "Open link" by default.
 	- When the item is clicked, a new browser window is opened with the link.
 
 	On other platforms:
@@ -29,6 +29,8 @@ ListSetting {
 	property string url
 	readonly property string formattedUrl: "<font color=\"%1\">%2</font>".arg(Theme.color_font_primary).arg(url)
 	property string caption
+	//% "Open link"
+	property string linkText: qsTrId("listlink_open_link")
 
 	function click() {
 		if (root.clickable) {
@@ -64,8 +66,7 @@ ListSetting {
 				id: linkButtonComponent
 
 				SecondaryListLabel {
-					//% "Open link"
-					text: qsTrId("listlink_open_link")
+					text: root.linkText
 					rightPadding: arrowIcon.width + root.spacing
 
 					CP.ColorImage {

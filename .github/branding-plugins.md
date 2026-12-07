@@ -162,13 +162,15 @@ The custom branding plugin is either:
 
 `-b` cannot be combined with `--brand-color`, `--brand-icon` or `--brand-wordmark`.
 
-The installer's details are the details of the app's maker, `--company`, `--company-address`, `--contact`, `--email`, `--website` and `--phone`, with the company's logo, `--logo`, an `.svg` or `.png` file.
+The installer's details are the details of the app's maker, `--company`, `--company-address`, `--contact`, `--email`, `--website` and `--phone`, with the company's logo, `--logo`, an `.svg` or `.png` file. gui-v2 shows the installer's details only while the company name and the logo are both set. If `--logo` is given without `--company`, the builder warns, and still packs the logo.
 
 `--ssh-key` is a file of SSH keys, which the builder packs unchanged. It must be at most 64 KiB.
 
 The `--logo` and `--ssh-key` files are packed under their own names. venus-app-manager refuses a name with a character other than the letters A to Z and a to z, the digits, `.`, `_` and `-`, and the builder refuses it too: rename the file.
 
 The builder needs a custom branding plugin, `--logo` or `--ssh-key`, or more than one of these.
+
+On the GX device, venus-app-manager publishes the installer's details. While the company name and the logo are set, gui-v2 shows the logo in the status bar. In the landscape layout, the logo is shown on every page in the navigation bar, but not on the pages opened from them. In the portrait layout, it is shown only on the Brief page, in place of the page's title. A click on the logo shows the details, but not the company address. In the landscape layout, a QR code for the website is shown beside the details. In the portrait layout, there is no QR code. In the remote console in a web browser, there is no QR code, and the website is a link. The link opens only an `http://` or `https://` address, or a website with no scheme, such as `www.example.com`, which it opens with `https://`. gui-v2 draws the logo in its own colors. Draw it for a dark background: in the Light color scheme, gui-v2 inverts its lightness, so dark becomes light and light becomes dark, and each color keeps its hue.
 
 For example, from the gui-v2 source directory, with the installer's logo in `company-logo.svg`:
 

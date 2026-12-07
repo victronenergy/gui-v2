@@ -61,6 +61,7 @@ Item { // Doesn't need to be a FocusScope, as we don't need key navigation in po
 			Layout.alignment: Qt.AlignTop
 		}
 
+		// The page's title, hidden while the installer's button is shown in its place.
 		Label {
 			leftPadding: Theme.geometry_statusBar_horizontalMargin
 			rightPadding: Theme.geometry_statusBar_spacing
@@ -68,11 +69,32 @@ Item { // Doesn't need to be a FocusScope, as we don't need key navigation in po
 			font.pixelSize: Theme.font_size_body2
 			fontSizeMode: Text.HorizontalFit
 			text: Global.mainView?.currentPage?.title ?? ""
-			visible: !breadcrumbs.visible
+			visible: !breadcrumbs.visible && !installerButton.visible
 
 			Layout.fillWidth: true
 			Layout.alignment: Qt.AlignTop
 			Layout.preferredHeight: Theme.geometry_statusBar_button_height
+		}
+
+		InstallerButton {
+			id: installerButton
+
+			// Expand clickable area on left and bottom edges.
+			leftInset: Theme.geometry_statusBar_horizontalMargin
+			bottomInset: Theme.geometry_statusBar_spacing
+			// A plugin page with the same file name has a different URL.
+			enabled: !breadcrumbs.visible && (Services.installerInformation?.valid ?? false)
+					&& (Global.mainView?.swipeView?.currentItem?.url ?? "") === "qrc:/qt/qml/Victron/VenusOS/pages/BriefPage.qml"
+			visible: enabled
+
+			Layout.alignment: Qt.AlignTop
+			KeyNavigation.right: notificationButton
+		}
+
+		// Keeps the buttons on the right while the installer's button is shown in place of the title.
+		Item {
+			visible: installerButton.visible
+			Layout.fillWidth: true
 		}
 
 		StatusBarWeather {
