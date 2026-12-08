@@ -14,7 +14,7 @@ Page {
 	GradientListView {
 		model: ListItemComponentModel {
 			ListItemComponent {
-				dataItem: VeQuickItem { uid: root.device ? root.device.serviceUid + "/S2/0/RmSettings/PowerSetting" : "" }
+				dataItem: VeQuickItem { uid: root.device.serviceUid ? root.device.serviceUid + "/S2/0/RmSettings/PowerSetting" : "" }
 				preferredVisible: dataItem.valid
 
 				ListSpinBox {
@@ -26,7 +26,7 @@ Page {
 			}
 
 			ListItemComponent {
-				dataItem: VeQuickItem { uid: root.device ? root.device.serviceUid + "/S2/0/RmSettings/OffHysteresis" : "" }
+				dataItem: VeQuickItem { uid: root.device.serviceUid ? root.device.serviceUid + "/S2/0/RmSettings/OffHysteresis" : "" }
 				preferredVisible: dataItem.valid
 
 				ListTimeSelector {
@@ -38,7 +38,7 @@ Page {
 			}
 
 			ListItemComponent {
-				dataItem: VeQuickItem { uid: root.device ? root.device.serviceUid + "/S2/0/RmSettings/OnHysteresis" : "" }
+				dataItem: VeQuickItem { uid: root.device.serviceUid ? root.device.serviceUid + "/S2/0/RmSettings/OnHysteresis" : "" }
 				preferredVisible: dataItem.valid
 
 				ListTimeSelector {
