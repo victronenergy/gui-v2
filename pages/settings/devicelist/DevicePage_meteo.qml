@@ -45,22 +45,23 @@ DevicePage {
 		}
 
 		ListItemComponent {
-			dataItem: VeQuickItem { uid: root.serviceUid + "/CellTemperature" }
+			dataItem: TemperatureDataItem { uid: root.serviceUid + "/CellTemperature" }
 			preferredVisible: dataItem.valid
 
-			ListTemperature {
+			ListQuantity {
 				//% "Cell temperature"
 				text: qsTrId("page_meteo_cell_temperature")
 				decimals: 1
 				dataItem: listItemComponent.dataItem
+				unit: Services.settings.temperatureUnit
 			}
 		}
 
 		ListItemComponent {
-			dataItem: VeQuickItem { uid: root.serviceUid + "/ExternalTemperature" }
+			dataItem: TemperatureDataItem { uid: root.serviceUid + "/ExternalTemperature" }
 			preferredVisible: dataItem.valid
 
-			ListTemperature {
+			ListQuantity {
 				text: sensor2.dataItem.valid
 					//% "External temperature (1)"
 					? qsTrId("page_meteo_external_temperature_1")
@@ -68,20 +69,22 @@ DevicePage {
 					: qsTrId("page_meteo_external_temperature")
 				decimals: 1
 				dataItem: listItemComponent.dataItem
+				unit: Services.settings.temperatureUnit
 			}
 		}
 
 		ListItemComponent {
 			id: sensor2
 
-			dataItem: VeQuickItem { uid: root.serviceUid + "/ExternalTemperature2" }
+			dataItem: TemperatureDataItem { uid: root.serviceUid + "/ExternalTemperature2" }
 			preferredVisible: dataItem.valid
 
-			ListTemperature {
+			ListQuantity {
 				//% "External temperature (2)"
 				text: qsTrId("page_meteo_external_temperature_2")
 				decimals: 1
 				dataItem: listItemComponent.dataItem
+				unit: Services.settings.temperatureUnit
 			}
 		}
 

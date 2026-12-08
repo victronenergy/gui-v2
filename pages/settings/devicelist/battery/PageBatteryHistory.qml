@@ -205,18 +205,20 @@ Page {
 			ListItemComponent {
 				preferredVisible: root.history.allowsMinimumTemperature
 
-				ListTemperature {
+				ListQuantity {
 					text: CommonWords.minimum_temperature
 					value: root.history.minimumTemperature.value
+					unit: Services.settings.temperatureUnit
 				}
 			}
 
 			ListItemComponent {
 				preferredVisible: root.history.allowsMaximumTemperature
 
-				ListTemperature {
+				ListQuantity {
 					text: CommonWords.maximum_temperature
 					value: root.history.maximumTemperature.value
+					unit: Services.settings.temperatureUnit
 				}
 			}
 

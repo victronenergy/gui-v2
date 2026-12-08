@@ -65,15 +65,11 @@ QtObject {
 	readonly property VeQuickItem maximumStarterVoltage: VeQuickItem {
 		uid: root.bindPrefix + "/History/MaximumStarterVoltage"
 	}
-	readonly property VeQuickItem minimumTemperature: VeQuickItem {
+	readonly property VeQuickItem minimumTemperature: TemperatureDataItem {
 		uid: root.bindPrefix + "/History/MinimumTemperature"
-		sourceUnit: Units.unitToVeUnit(VenusOS.Units_Temperature_Celsius)
-		displayUnit: Units.unitToVeUnit(Services.settings.temperatureUnit)
 	}
-	readonly property VeQuickItem maximumTemperature: VeQuickItem {
+	readonly property VeQuickItem maximumTemperature: TemperatureDataItem {
 		uid: root.bindPrefix + "/History/MaximumTemperature"
-		sourceUnit: Units.unitToVeUnit(VenusOS.Units_Temperature_Celsius)
-		displayUnit: Units.unitToVeUnit(Services.settings.temperatureUnit)
 	}
 	readonly property VeQuickItem dischargedEnergy: VeQuickItem {
 		uid: root.bindPrefix + "/History/DischargedEnergy"

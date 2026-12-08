@@ -151,12 +151,13 @@ Page {
 			}
 
 			ListItemComponent {
-				dataItem: VeQuickItem { uid: root.bindPrefix + "/Battery/" + batteryRequestId.value + "/Temperature" }
+				dataItem: TemperatureDataItem { uid: root.bindPrefix + "/Battery/" + batteryRequestId.value + "/Temperature" }
 				preferredVisible: dataItem.valid
 
-				ListTemperature {
+				ListQuantity {
 					text: CommonWords.temperature
 					dataItem: listItemComponent.dataItem
+					unit: Services.settings.temperatureUnit
 				}
 			}
 

@@ -29,12 +29,13 @@ ListItemComponentModel {
 	}
 
 	ListItemComponent {
-		dataItem: VeQuickItem { uid: root.bindPrefix + "/Dc/0/Temperature" }
+		dataItem: TemperatureDataItem { uid: root.bindPrefix + "/Dc/0/Temperature" }
 		preferredVisible: dataItem.valid
 
-		ListTemperature {
+		ListQuantity {
 			text: CommonWords.temperature
 			dataItem: listItemComponent.dataItem
+			unit: Services.settings.temperatureUnit
 		}
 	}
 

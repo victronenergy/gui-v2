@@ -133,6 +133,7 @@ set (VictronVenusOS_QML_MODULE_SOURCES
     components/TabBar.qml
     components/TankGauge.qml
     components/TankGaugePanel.qml
+    components/TemperatureDataItem.qml
     components/TemperatureRelaySettings.qml
     components/ThreePhaseBarGauge.qml
     components/ThreePhaseDisplay.qml
@@ -286,7 +287,6 @@ set (VictronVenusOS_QML_MODULE_SOURCES
     components/listitems/core/ListSpinBox.qml
     components/listitems/core/ListSwitch.qml
     components/listitems/core/ListSwitchForced.qml
-    components/listitems/core/ListTemperature.qml
     components/listitems/core/ListText.qml
     components/listitems/core/ListTextField.qml
     components/listitems/core/ListTimeSelector.qml

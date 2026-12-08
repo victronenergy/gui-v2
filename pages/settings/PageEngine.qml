@@ -46,59 +46,62 @@ Page {
 			}
 
 			ListItemComponent {
-				dataItem: VeQuickItem { uid: root.bindPrefix + "/Engine/OilTemperature" }
+				dataItem: TemperatureDataItem { uid: root.bindPrefix + "/Engine/OilTemperature" }
 				preferredVisible: dataItem.valid
 
-				ListTemperature {
+				ListQuantity {
 					//% "Oil temperature"
 					text: qsTrId("page-engine_oil_temperature")
 					dataItem: listItemComponent.dataItem
-					decimals: 0
+					unit: Services.settings.temperatureUnit
 				}
 			}
 
 			ListItemComponent {
-				dataItem: VeQuickItem { uid: root.bindPrefix + "/Engine/CoolantTemperature" }
+				dataItem: TemperatureDataItem { uid: root.bindPrefix + "/Engine/CoolantTemperature" }
 				preferredVisible: dataItem.valid
 
-				ListTemperature {
+				ListQuantity {
 					//% "Coolant temperature"
 					text: qsTrId("page-engine_coolant_temperature")
 					dataItem: listItemComponent.dataItem
-					decimals: 0
+					unit: Services.settings.temperatureUnit
 				}
 			}
 
 			ListItemComponent {
-				dataItem: VeQuickItem { uid: root.bindPrefix + "/Engine/ExhaustTemperature" }
+				dataItem: TemperatureDataItem { uid: root.bindPrefix + "/Engine/ExhaustTemperature" }
 				preferredVisible: dataItem.valid
 
-				ListTemperature {
+				ListQuantity {
 					//% "Exhaust temperature"
 					text: qsTrId("page-engine_exhaust_temperature")
 					dataItem: listItemComponent.dataItem
+					unit: Services.settings.temperatureUnit
 				}
 			}
 
 			ListItemComponent {
-				dataItem: VeQuickItem { uid: root.bindPrefix + "/Engine/WindingTemperature" }
+				dataItem: TemperatureDataItem { uid: root.bindPrefix + "/Engine/WindingTemperature" }
 				preferredVisible: dataItem.valid
 
-				ListTemperature {
+				ListQuantity {
 					//% "Winding temperature"
 					text: qsTrId("page-engine_winding_temperature")
 					dataItem: listItemComponent.dataItem
+					unit: Services.settings.temperatureUnit
 				}
 			}
 
 			ListItemComponent {
-				dataItem: VeQuickItem { uid: root.bindPrefix + "/HeatsinkTemperature" }
+				dataItem: TemperatureDataItem { uid: root.bindPrefix + "/HeatsinkTemperature" }
 				preferredVisible: dataItem.valid
 
-				ListTemperature {
+				ListQuantity {
 					//% "Heatsink temperature"
 					text: qsTrId("genset_heatsink_temperature")
 					dataItem: listItemComponent.dataItem
+					unit: Services.settings.temperatureUnit
 				}
 			}
 

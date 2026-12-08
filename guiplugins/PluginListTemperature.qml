@@ -26,17 +26,18 @@ PluginListItem {
 
 	// The inner list item reads the value through its own data item, which converts it to the user's
 	// unit. Both data items have the same uid, so they share one backend value.
-	ListTemperature {
+	ListQuantity {
 		id: inner
 
 		flat: root.flat
 		text: root.text
 		decimals: root.decimals
-		dataItem.uid: root.dataItem.uid
+		dataItem: TemperatureDataItem { uid: root.dataItem.uid }
+		unit: Services.settings.temperatureUnit
 		preferredVisible: root.preferredVisible
 		showAccessLevel: root.showAccessLevel
 
-		// ListTemperature has no caption. Draw it under the content.
+		// ListQuantity has no caption. Draw it under the content.
 		ListCaptionAttachment {
 			caption: root.caption
 		}

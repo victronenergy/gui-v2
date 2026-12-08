@@ -176,12 +176,13 @@ DevicePage {
 		}
 
 		ListItemComponent {
-			dataItem: VeQuickItem { uid: root.serviceUid + "/BatteryTemperature" }
+			dataItem: TemperatureDataItem { uid: root.serviceUid + "/BatteryTemperature" }
 			preferredVisible: dataItem.valid
 
-			ListTemperature {
+			ListQuantity {
 				text: CommonWords.battery_temperature
 				dataItem: listItemComponent.dataItem
+				unit: Services.settings.temperatureUnit
 			}
 		}
 

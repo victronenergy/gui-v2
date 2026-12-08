@@ -61,10 +61,10 @@ DevicePage {
 		}
 
 		ListItemComponent {
-			ListTemperature {
+			ListQuantity {
 				text: CommonWords.temperature
-				dataItem.uid: root.serviceUid + "/Temperature"
-				decimals: 0
+				dataItem: TemperatureDataItem { uid: root.serviceUid + "/Temperature" }
+				unit: Services.settings.temperatureUnit
 			}
 		}
 

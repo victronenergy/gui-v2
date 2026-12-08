@@ -100,7 +100,6 @@ ListItem (base: focusable row with background and key navigation)
     ├── ListSlider       — continuous value edited via a slider control
     ├── ListTextField    — text value edited inline
     ├── ListRadioButtonGroup — opens a radio button page for option selection
-    ├── ListTemperature  — temperature display with unit conversion
     ├── ListRangeSlider  — dual-handle slider for min/max range
     ├── ListDateSelector — date picker
     ├── ListTimeSelector — time picker
