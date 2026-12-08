@@ -11,7 +11,7 @@ DeviceListDelegate {
 
 	readonly property bool isParallelBms: numberOfBmses.valid
 
-	quantityModel: !root.isParallelBms && state.valid && state.value === VenusOS.Battery_State_Pending
+	quantityModel: !root.isParallelBms && stateItem.valid && stateItem.value === VenusOS.Battery_State_Pending
 		   ? pendingModel
 		   : defaultModel
 
@@ -43,7 +43,7 @@ DeviceListDelegate {
 	}
 
 	VeQuickItem {
-		id: state
+		id: stateItem
 		uid: root.device.serviceUid + "/State"
 	}
 
