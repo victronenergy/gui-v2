@@ -53,6 +53,13 @@ public:
 	};
 	Q_ENUM(ProductId_Genset)
 
+	enum ProductId_Shelly {
+		ProductId_Shelly_Em = 0xB034,
+		ProductId_Shelly_Switch = 0xB075,
+		ProductId_Shelly_Input = 0xB0A0,
+	};
+	Q_ENUM(ProductId_Shelly)
+
 	enum ProductId_Misc {
 		ProductId_EnergyMeter_CarloGavazzi = 0xB002, // VE_PROD_ID_CARLO_GAVAZZI_EM
 		ProductId_EnergyMeter_Em24 = 0xB017,
@@ -101,6 +108,17 @@ public:
 		default:
 			return false;
 		};
+	}
+
+	Q_INVOKABLE bool isShellyProduct(int productId) {
+		switch (productId) {
+		case ProductId_Shelly_Em:
+		case ProductId_Shelly_Switch:
+		case ProductId_Shelly_Input:
+			return true;
+		default:
+			return false;
+		}
 	}
 };
 

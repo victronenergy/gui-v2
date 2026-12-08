@@ -84,17 +84,16 @@ Page {
 			}
 
 			ListNavigation {
-				id: ipListItem
-
 				text: CommonWords.ip_address
 				secondaryText: ipAddressItem.value ?? ""
 				preferredVisible: ipAddressItem.valid
 				iconSource: "qrc:/images/icon_open_link_32.svg"
 				// Link is clickable on local Wasm only, not on VRM.
-				interactive: text.length && Qt.platform.os === "wasm" && !BackendConnection.vrm
+				interactive: Qt.platform.os === "wasm" && !BackendConnection.vrm
+						&& secondaryText.length > 0
 
 				onClicked: {
-					BackendConnection.openUrl("http://" + ipAddressItem.value)
+					BackendConnection.openUrl("http://" + secondaryText)
 				}
 
 				VeQuickItem {

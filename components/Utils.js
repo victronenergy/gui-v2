@@ -374,3 +374,18 @@ function acceptsKeyNavigation(item) {
 			&& (item.focusPolicy & 0x1) // 0x1 = Qt.TabFocus
 			&& item.enabled
 }
+
+function validIpV4(text) {
+	// Do a simple IPv4 address validation: 4 groups of 3 digits, separated by a decimal.
+	if (!text.match(/^([0-9]{1,3}\.){3}[0-9]{1,3}$/)) {
+		return false
+	}
+	const groups = text.split(".")
+	for (let i = 0; i < groups.length; ++ i) {
+		const group = parseInt(groups[i])
+		if (group < 0 || group >= 256) {
+			return false
+		}
+	}
+	return true
+}
