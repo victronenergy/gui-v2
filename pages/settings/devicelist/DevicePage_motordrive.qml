@@ -64,35 +64,38 @@ DevicePage {
 		}
 
 		ListItemComponent {
-			dataItem: VeQuickItem { uid: root.serviceUid + "/Motor/Temperature" }
+			dataItem: TemperatureDataItem { uid: root.serviceUid + "/Motor/Temperature" }
 			preferredVisible: dataItem.valid
 
-			ListTemperature {
+			ListQuantity {
 				//% "Motor temperature"
 				text: qsTrId("devicelist_motordrive_motortemperature")
 				dataItem: listItemComponent.dataItem
+				unit: Services.settings.temperatureUnit
 			}
 		}
 
 		ListItemComponent {
-			dataItem: VeQuickItem { uid: root.serviceUid + "/Coolant/Temperature" }
+			dataItem: TemperatureDataItem { uid: root.serviceUid + "/Coolant/Temperature" }
 			preferredVisible: dataItem.valid
 
-			ListTemperature {
+			ListQuantity {
 				//% "Coolant temperature"
 				text: qsTrId("devicelist_motordrive_coolanttemperature")
 				dataItem: listItemComponent.dataItem
+				unit: Services.settings.temperatureUnit
 			}
 		}
 
 		ListItemComponent {
-			dataItem: VeQuickItem { uid: root.serviceUid + "/Controller/Temperature" }
+			dataItem: TemperatureDataItem { uid: root.serviceUid + "/Controller/Temperature" }
 			preferredVisible: dataItem.valid
 
-			ListTemperature {
+			ListQuantity {
 				//% "Controller temperature"
 				text: qsTrId("devicelist_motordrive_controllertemperature")
 				dataItem: listItemComponent.dataItem
+				unit: Services.settings.temperatureUnit
 			}
 		}
 

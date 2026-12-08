@@ -90,9 +90,10 @@ Page {
 			}
 
 			ListItemComponent {
-				ListTemperature {
+				ListQuantity {
 					text: "Temperature quantity display" + root.longPrimaryText
-					dataItem.uid: Services.system.serviceUid + "/Dc/Battery/Temperature"
+					dataItem: TemperatureDataItem { uid: Services.system.serviceUid + "/Dc/Battery/Temperature" }
+					unit: Services.settings.temperatureUnit
 				}
 			}
 

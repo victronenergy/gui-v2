@@ -201,10 +201,10 @@ DevicePage {
 		}
 
 		ListItemComponent {
-			dataItem: VeQuickItem { uid: root.serviceUid + "/Dc/0/Temperature" }
+			dataItem: TemperatureDataItem { uid: root.serviceUid + "/Dc/0/Temperature" }
 			preferredVisible: dataItem.valid
 
-			ListTemperature {
+			ListQuantity {
 				text: CommonWords.battery_temperature
 				dataItem: listItemComponent.dataItem
 				unit: Services.settings.temperatureUnit
@@ -212,13 +212,14 @@ DevicePage {
 		}
 
 		ListItemComponent {
-			dataItem: VeQuickItem { uid: root.serviceUid + "/AirTemperature" }
+			dataItem: TemperatureDataItem { uid: root.serviceUid + "/AirTemperature" }
 			preferredVisible: dataItem.valid
 
-			ListTemperature {
+			ListQuantity {
 				//% "Air temperature"
 				text: qsTrId("battery_air_temp")
 				dataItem: listItemComponent.dataItem
+				unit: Services.settings.temperatureUnit
 			}
 		}
 

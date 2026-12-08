@@ -116,21 +116,23 @@ Page {
 
 			ListItemComponent {
 				preferredVisible: root.showTemperature
-				dataItem: VeQuickItem { uid: root.bindPrefix + "/History/MinimumTemperature" }
+				dataItem: TemperatureDataItem { uid: root.bindPrefix + "/History/MinimumTemperature" }
 
-				ListTemperature {
+				ListQuantity {
 					text: CommonWords.minimum_temperature
 					dataItem: listItemComponent.dataItem
+					unit: Services.settings.temperatureUnit
 				}
 			}
 
 			ListItemComponent {
 				preferredVisible: root.showTemperature
-				dataItem: VeQuickItem { uid: root.bindPrefix + "/History/MaximumTemperature" }
+				dataItem: TemperatureDataItem { uid: root.bindPrefix + "/History/MaximumTemperature" }
 
-				ListTemperature {
+				ListQuantity {
 					text: CommonWords.maximum_temperature
 					dataItem: listItemComponent.dataItem
+					unit: Services.settings.temperatureUnit
 				}
 			}
 

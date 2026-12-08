@@ -44,12 +44,13 @@ DevicePage {
 		}
 
 		ListItemComponent {
-			dataItem: VeQuickItem { uid: root.serviceUid + "/Temperature" }
+			dataItem: TemperatureDataItem { uid: root.serviceUid + "/Temperature" }
 			preferredVisible: dataItem.valid
 
-			ListTemperature {
+			ListQuantity {
 				text: CommonWords.temperature
 				dataItem: listItemComponent.dataItem
+				unit: Services.settings.temperatureUnit
 			}
 		}
 

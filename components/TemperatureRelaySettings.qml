@@ -65,9 +65,7 @@ SettingsColumn {
 
 		//% "Activation value"
 		text: qsTrId("settings_relay_activation_value")
-		dataItem.uid: "%1/%2/SetValue".arg(root.settingsBindPrefix).arg(root.relayNumber)
-		dataItem.sourceUnit: Units.unitToVeUnit(VenusOS.Units_Temperature_Celsius)
-		dataItem.displayUnit: Units.unitToVeUnit(Services.settings.temperatureUnit)
+		dataItem: TemperatureDataItem { uid: "%1/%2/SetValue".arg(root.settingsBindPrefix).arg(root.relayNumber) }
 		from: Units.convert(-50, VenusOS.Units_Temperature_Celsius, Services.settings.temperatureUnit)
 		to: Units.convert(100, VenusOS.Units_Temperature_Celsius, Services.settings.temperatureUnit)
 		suffix: Services.settings.temperatureUnitSuffix
@@ -84,9 +82,7 @@ SettingsColumn {
 
 		//% "Deactivation value"
 		text: qsTrId("settings_relay_deactivation_value")
-		dataItem.uid: "%1/%2/ClearValue".arg(root.settingsBindPrefix).arg(root.relayNumber)
-		dataItem.sourceUnit: Units.unitToVeUnit(VenusOS.Units_Temperature_Celsius)
-		dataItem.displayUnit: Units.unitToVeUnit(Services.settings.temperatureUnit)
+		dataItem: TemperatureDataItem { uid: "%1/%2/ClearValue".arg(root.settingsBindPrefix).arg(root.relayNumber) }
 		from: cSet.from
 		to: cSet.to
 		suffix: cSet.suffix
