@@ -20,11 +20,25 @@ Page {
 	GradientListView {
 		model: ListItemComponentModel {
 			ListItemComponent {
-				ListText {
+				ListNavigation {
 					//% "Connection"
 					text: qsTrId("settings_deviceinfo_connection")
-					dataItem.uid: root.serviceUid + "/Mgmt/Connection"
-					dataItem.invalidate: false
+					secondaryText: connection.value ?? ""
+					iconSource: "qrc:/images/icon_open_link_32.svg"
+					// Link is clickable on local Wasm only, not on VRM.
+					interactive: Qt.platform.os === "wasm" && !BackendConnection.vrm
+							&& ProductInfo.isShellyProduct(productId.dataItem.value)
+							&& Utils.validIpV4(secondaryText) // IPv6 not supported
+
+					VeQuickItem {
+						id: connection
+						uid: root.serviceUid + "/Mgmt/Connection"
+						invalidate: false
+					}
+
+					onClicked: {
+						BackendConnection.openUrl("http://" + secondaryText)
+					}
 				}
 			}
 
@@ -55,12 +69,17 @@ Page {
 			}
 
 			ListItemComponent {
+				id: productId
+				dataItem: VeQuickItem {
+					uid: root.serviceUid + "/ProductId"
+					invalidate: false
+				}
+
 				ListText {
 					//% "Product ID"
 					text: qsTrId("settings_deviceinfo_product_id")
 					secondaryText: Utils.toHexFormat(dataItem.value)
-					dataItem.uid: root.serviceUid + "/ProductId"
-					dataItem.invalidate: false
+					dataItem: listItemComponent.dataItem
 				}
 			}
 

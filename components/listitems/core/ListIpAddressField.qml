@@ -9,27 +9,12 @@ import Victron.VenusOS
 ListTextField {
 	id: root
 
-	function _isValidIp(text) {
-		// Do a simple IPv4 aaddress validation: 4 groups of 3 digits, separated by a decimal.
-		if (!text.match(/^([0-9]{1,3}\.){3}[0-9]{1,3}$/)) {
-			return false
-		}
-		const groups = text.split(".")
-		for (let i = 0; i < groups.length; ++ i) {
-			const group = parseInt(groups[i])
-			if (group < 0 || group >= 256) {
-				return false
-			}
-		}
-		return true
-	}
-
 	text: CommonWords.ip_address
 	placeholderText: "000.000.000.000"
 	inputMethodHints: Qt.ImhDigitsOnly
 	validateInput: function() {
 		const trimmed = secondaryText.trim()
-		if (!_isValidIp(trimmed)) {
+		if (!Utils.validIpV4(trimmed)) {
 			//% "'%1' is not a valid IP address."
 			return Utils.validationResult(VenusOS.InputValidation_Result_Error, qsTrId("ip_address_input_not_valid").arg(trimmed))
 		}
