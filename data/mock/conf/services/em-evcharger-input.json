@@ -32,6 +32,8 @@
         "/Mgmt/ProcessVersion": "2.0.26",
         "/PhaseSequence": 1,
         "/Position": 1,
+        "/PowerGuard/Consumption/Active": 0,
+        "/PowerGuard/Production/Active": 0,
         "/ProductId": 45058,
         "/ProductName": "EVSE",
         "/RefreshTime": 600,
