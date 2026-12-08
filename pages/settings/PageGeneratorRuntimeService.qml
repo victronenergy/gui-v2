@@ -16,7 +16,7 @@ Page {
 	readonly property var _dates: historicalData.valid ? Object.keys(JSON.parse(historicalData.value)).reverse() : 0
 
 	VeQuickItem {
-		id: state
+		id: stateItem
 
 		uid: root.startStopBindPrefix ? root.startStopBindPrefix + "/State" : ""
 	}
@@ -60,7 +60,7 @@ Page {
 					value: Math.round(accumulatedTotalItem.value / 60 / 60) - Math.round(dataItem.value / 60 / 60)
 					unit: VenusOS.Units_Time_Hour
 					dataItem: listItemComponent.dataItem
-					interactive: dataItem.valid && state.value === 0
+					interactive: dataItem.valid && stateItem.value === 0
 					maximumLength: 6
 					saveInput: function() {
 						dataItem.setValue(accumulatedTotalItem.value - parseInt(secondaryText, 10) * 60 * 60)
@@ -97,14 +97,14 @@ Page {
 					secondaryText: CommonWords.reset
 					writeAccessLevel: VenusOS.User_AccessType_User
 					onClicked: {
-						if (state.value === 0) {
+						if (stateItem.value === 0) {
 							var now = new Date()
 							var today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()))
 							var todayInSeconds = today.getTime() / 1000
 							resetDaily.setValue('{"%1" : 0}'.arg(todayInSeconds.toString()))
 							//% "The daily runtime counter has been reset"
 							Global.showToastNotification(VenusOS.Notification_Info, qsTrId("page_settings_run_time_and_service_runtime_counter_reset"))
-						} else if (state.value === 1) {
+						} else if (stateItem.value === 1) {
 							//% "It is not possible to modify the counters while the generator is running"
 							Global.showToastNotification(VenusOS.Notification_Info, qsTrId("page_settings_run_time_and_service_runtime_counter_cant_reset_while_running"))
 						}

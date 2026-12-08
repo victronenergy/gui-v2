@@ -25,7 +25,7 @@ DevicePage {
 		ListItemComponent {
 			ListText {
 				text: CommonWords.state
-				secondaryText: VenusOS.system_stateToText(state.value)
+				secondaryText: VenusOS.system_stateToText(stateItem.value)
 			}
 		}
 
@@ -399,7 +399,7 @@ DevicePage {
 	}
 
 	VeQuickItem {
-		id: state
+		id: stateItem
 		uid: root.serviceUid + "/State"
 	}
 }
