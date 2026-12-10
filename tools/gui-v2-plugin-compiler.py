@@ -784,6 +784,7 @@ NAVIGATION_PAGE_LOCATIONS = {
 BUILTIN_NAV_PAGE_NAMES = {
     "BoatPage.qml",
     "BriefPage.qml",
+    "CamperPage.qml",
     "OverviewPage.qml",
     "LevelsPage.qml",
     "NotificationsPage.qml",
