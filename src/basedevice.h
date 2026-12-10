@@ -34,6 +34,11 @@ namespace VenusOS {
 	lifetime. However, when a service is disconnected and reconnected, the uid may have a different
 	suffix on a D-Bus backend if it is reconnected using a different port.
 
+	The service type is normally taken from the uid. It can also be set directly, so that a Device
+	can be found by its service type and device instance (see Device). It cannot be set to a
+	different type while a serviceUid set directly is in place: that write is ignored, with a
+	warning.
+
 	The isValid() method returns true if serviceUid and deviceInstance are set, as well as either
 	productName() or customName().
 */
@@ -43,7 +48,7 @@ class BaseDevice : public QObject
 	QML_ELEMENT
 	Q_PROPERTY(bool valid READ isValid NOTIFY validChanged)
 	Q_PROPERTY(QString serviceUid READ serviceUid WRITE setServiceUid NOTIFY serviceUidChanged)
-	Q_PROPERTY(QString serviceType READ serviceType NOTIFY serviceTypeChanged)
+	Q_PROPERTY(QString serviceType READ serviceType WRITE setServiceType NOTIFY serviceTypeChanged)
 	Q_PROPERTY(int deviceInstance READ deviceInstance WRITE setDeviceInstance NOTIFY deviceInstanceChanged)
 	Q_PROPERTY(int productId READ productId WRITE setProductId NOTIFY productIdChanged)
 	Q_PROPERTY(QString productName READ productName WRITE setProductName NOTIFY productNameChanged)
@@ -55,6 +60,7 @@ public:
 
 	bool isValid() const;
 	QString serviceType() const;
+	void setServiceType(const QString &serviceType);
 
 	QString serviceUid() const;
 	void setServiceUid(const QString &serviceUid);
@@ -85,6 +91,18 @@ Q_SIGNALS:
 	void customNameChanged();
 	void productIdChanged();
 	void nameChanged();
+
+protected:
+	// Sets the service uid without the warning that setServiceUid() shows when an existing uid is
+	// changed. Used when a subclass deliberately follows a device whose uid can change.
+	void assignServiceUid(const QString &serviceUid);
+
+	// Whether serviceType is kept when serviceUid is cleared. By default it is cleared with the uid.
+	virtual bool keepsServiceTypeWithoutUid() const { return false; }
+
+	// Whether serviceUid was set directly, rather than found by a lookup. While it is, serviceType
+	// comes from the uid and writes to serviceType are ignored.
+	virtual bool hasDirectServiceUid() const { return !m_serviceUid.isEmpty(); }
 
 private:
 	void maybeEmitValidChanged(const std::function<void()>& propertyChangeFunc);

@@ -3,8 +3,8 @@
 ** See LICENSE.txt for license information.
 */
 
-#ifndef VICTRON_GUIPLUGINS_DEVICEWATCHER_H
-#define VICTRON_GUIPLUGINS_DEVICEWATCHER_H
+#ifndef VICTRON_GUIV2_DEVICEWATCHER_H
+#define VICTRON_GUIV2_DEVICEWATCHER_H
 
 #include <QList>
 #include <QObject>
@@ -13,16 +13,13 @@
 
 namespace Victron {
 namespace VenusOS {
+
 class AllDevicesModel;
 class Device;
-}
-
-namespace GuiPlugins {
 
 /*
 	Finds the device with a service type and a device instance, and keeps its service uid current.
-	PluginDataItem and PluginDataPathModel use it to build a uid from serviceType and
-	deviceInstance. It is not part of the plugin API.
+	Device uses it when serviceType and deviceInstance are set instead of serviceUid
 */
 class DeviceWatcher : public QObject
 {
@@ -43,21 +40,21 @@ Q_SIGNALS:
 private:
 	void setActive(bool active);
 	void refresh();
-	bool isWatched(VenusOS::Device *device) const;
-	void watchDevice(VenusOS::Device *device);
-	void unwatchDevice(VenusOS::Device *device);
+	bool isWatched(Device *device) const;
+	void watchDevice(Device *device);
+	void unwatchDevice(Device *device);
 	void unwatchAll();
 
-	QPointer<VenusOS::AllDevicesModel> m_model;
-	QPointer<VenusOS::Device> m_device;
-	QList<QPointer<VenusOS::Device>> m_watched;
+	QPointer<AllDevicesModel> m_model;
+	QPointer<Device> m_device;
+	QList<QPointer<Device>> m_watched;
 	QString m_serviceType;
 	QString m_serviceUid;
 	int m_deviceInstance = -1;
 	bool m_active = false;
 };
 
-} // namespace GuiPlugins
+} // namespace VenusOS
 } // namespace Victron
 
-#endif // VICTRON_GUIPLUGINS_DEVICEWATCHER_H
+#endif // VICTRON_GUIV2_DEVICEWATCHER_H

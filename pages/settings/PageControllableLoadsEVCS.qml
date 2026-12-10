@@ -16,7 +16,7 @@ Page {
 			ListSpinBox {
 				//% "Maximum charging power"
 				text: qsTrId("pagecontrollableloads_evcs_maximum_charging_power")
-				dataItem.uid: root.device ? root.device.serviceUid + "/S2/0/RmSettings/MaxChargePower" : ""
+				dataItem.uid: root.device?.serviceUid ? root.device.serviceUid + "/S2/0/RmSettings/MaxChargePower" : ""
 				suffix: Units.defaultUnitString(VenusOS.Units_Watt)
 				preferredVisible: dataItem.valid
 			}
@@ -25,7 +25,7 @@ Page {
 				preferredVisible: dataItem.valid
 				//% "Remember detected EV phases"
 				text: qsTrId("pagecontrollableloads_evcs_remember_detected_ev_phases")
-				dataItem.uid: root.device ? root.device.serviceUid + "/S2/0/RmSettings/RememberEvPhases" : ""
+				dataItem.uid: root.device?.serviceUid ? root.device.serviceUid + "/S2/0/RmSettings/RememberEvPhases" : ""
 			}
 		}
 	}

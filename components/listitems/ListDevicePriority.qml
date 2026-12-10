@@ -17,11 +17,10 @@ ListSetting {
 
 	readonly property string pageSource: pageData.item?.pageSource || ""
 	readonly property ListModel _model: ListView.view.model
-	property Device _device: AllDevicesModel.findDeviceWithTypeAndInstance(serviceType, deviceInstance)
 
 	function click() {
 		if (interactive) {
-			Global.pageManager.pushPage(root.pageSource, { "title": root.text, "device": root._device })
+			Global.pageManager.pushPage(root.pageSource, { "title": root.text, "device": device })
 		}
 	}
 
@@ -60,15 +59,15 @@ ListSetting {
 
 		PageData {
 			property VeQuickItem powerSetting: VeQuickItem {
-				uid: root._device ? root._device.serviceUid + "/S2/0/RmSettings/PowerSetting" : ""
+				uid: device.serviceUid ? device.serviceUid + "/S2/0/RmSettings/PowerSetting" : ""
 			}
 
 			property VeQuickItem offHysteresis: VeQuickItem {
-				uid: root._device ? root._device.serviceUid + "/S2/0/RmSettings/OffHysteresis" : ""
+				uid: device.serviceUid ? device.serviceUid + "/S2/0/RmSettings/OffHysteresis" : ""
 			}
 
 			property VeQuickItem onHysteresis: VeQuickItem {
-				uid: root._device ? root._device.serviceUid + "/S2/0/RmSettings/OnHysteresis" : ""
+				uid: device.serviceUid ? device.serviceUid + "/S2/0/RmSettings/OnHysteresis" : ""
 			}
 
 			interactive: powerSetting.valid || offHysteresis.valid || onHysteresis.valid
@@ -81,11 +80,11 @@ ListSetting {
 
 		PageData {
 			property VeQuickItem maxChargePower: VeQuickItem {
-				uid: root._device? root._device.serviceUid + "/S2/0/RmSettings/MaxChargePower" : ""
+				uid: device.serviceUid ? device.serviceUid + "/S2/0/RmSettings/MaxChargePower" : ""
 			}
 
 			property VeQuickItem rememberEvPhases: VeQuickItem {
-				uid: root._device? root._device.serviceUid + "/S2/0/RmSettings/RememberEvPhases" : ""
+				uid: device.serviceUid ? device.serviceUid + "/S2/0/RmSettings/RememberEvPhases" : ""
 			}
 
 			interactive: maxChargePower.valid || rememberEvPhases.valid
@@ -94,7 +93,7 @@ ListSetting {
 	}
 
 	text: root.serviceType === "battery" ? CommonWords.battery
-			: root._device?.name || root.uniqueIdentifier || ""
+			: device.name || root.uniqueIdentifier || ""
 	interactive: pageData.item?.interactive ?? false
 
 	contentItem: Item {
@@ -162,17 +161,6 @@ ListSetting {
 	Keys.onSpacePressed: click()
 	Keys.onRightPressed: click()
 
-	Connections {
-		enabled: !root._device && root.deviceInstance >= 0
-		target: AllDevicesModel
-
-		function onDeviceAdded(device) {
-			if (device.serviceType === root.serviceType && device.deviceInstance === root.deviceInstance) {
-				root._device = device
-			}
-		}
-	}
-
 	Loader {
 		id: pageData
 		sourceComponent: {
@@ -190,6 +178,12 @@ ListSetting {
 	VeQuickItem {
 		id: deviceActive
 
-		uid: root._device ? root._device.serviceUid + "/S2/0/Active" : ""
+		uid: device.serviceUid ? device.serviceUid + "/S2/0/Active" : ""
+	}
+
+	Device {
+		id: device
+		serviceType: root.serviceType
+		deviceInstance: root.deviceInstance
 	}
 }
