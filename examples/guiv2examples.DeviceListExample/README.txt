@@ -17,6 +17,7 @@ Run the following in a terminal which has sourced the Venus OS SDK environment:
 python3 ../../tools/gui-v2-plugin-compiler.py \
     --appid guiv2examples \
     --pluginname DeviceListExample \
+    --plugintitle "Device List Example" \
     --min-required-version v1.4.1 \
     --devicelist 0x106 DeviceListExample_CellVoltages.qml devicelistexample_cellvoltages_title_cell_voltages \
     --devicelist 0x106 DeviceListExample_CellTemperatures.qml 'Cell Temperatures' \

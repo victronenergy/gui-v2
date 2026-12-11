@@ -11,7 +11,7 @@
 #
 # The compiler packs every file in its working folder. It writes <AppId>.<PluginName>.json from
 # --appid and --pluginname. These test plugins use that name as the folder name, and this script
-# passes it. WORK_DIR is emptied, and SOURCE_DIR's files are copied into it.
+# passes it, with the plugin's own name as its --plugintitle. WORK_DIR is emptied, and SOURCE_DIR's files are copied into it.
 
 file(REMOVE_RECURSE "${WORK_DIR}")
 file(COPY "${SOURCE_DIR}/" DESTINATION "${WORK_DIR}")
@@ -48,7 +48,8 @@ set(appId "${CMAKE_MATCH_1}")
 set(pluginOwnName "${CMAKE_MATCH_2}")
 
 execute_process(
-	COMMAND "${PYTHON}" "${COMPILER}" --appid "${appId}" --pluginname "${pluginOwnName}" ${compilerArgs}
+	COMMAND "${PYTHON}" "${COMPILER}" --appid "${appId}" --pluginname "${pluginOwnName}"
+			--plugintitle "${pluginOwnName}" ${compilerArgs}
 	WORKING_DIRECTORY "${WORK_DIR}"
 	RESULT_VARIABLE result
 )

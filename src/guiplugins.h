@@ -344,6 +344,7 @@ class GuiPlugin
 {
 	Q_GADGET
 	Q_PROPERTY(QString name READ name)
+	Q_PROPERTY(QString pluginTitle READ pluginTitle)
 	Q_PROPERTY(QString version READ version)
 	Q_PROPERTY(QString minRequiredVersion READ minRequiredVersion)
 	Q_PROPERTY(QString maxRequiredVersion READ maxRequiredVersion)
@@ -354,6 +355,7 @@ class GuiPlugin
 
 public:
 	QString name() const { return m_name; }
+	QString pluginTitle() const { return m_pluginTitle; }
 	QString version() const { return m_version; }
 	QString minRequiredVersion() const { return m_minRequiredVersion; }
 	QString maxRequiredVersion() const { return m_maxRequiredVersion; }
@@ -365,6 +367,7 @@ public:
 private:
 	friend class GuiPluginLoader;
 	QString m_name;
+	QString m_pluginTitle;
 	QString m_version;
 	QString m_minRequiredVersion;
 	QString m_maxRequiredVersion;
@@ -389,6 +392,7 @@ public:
 	enum RoleNames {
 		PluginRole = Qt::UserRole,
 		NameRole,
+		PluginTitleRole,
 		VersionRole,
 		MinRequiredVersionRole,
 		MaxRequiredVersionRole,
@@ -439,6 +443,7 @@ public:
 	enum RoleNames {
 		IntegrationRole = Qt::UserRole,
 		PluginNameRole,
+		PluginTitleRole,
 		PluginColorRole,
 		TitleRole,
 		ProductIdRole,

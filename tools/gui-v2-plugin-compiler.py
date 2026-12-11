@@ -735,13 +735,15 @@ def b64_encode_rcc(name):
     return base64Str
 
 def compiled_json_text(name, version, minRequiredVersion, maxRequiredVersion, translations, integrations, resource,
-                       requiredGuiPluginsVersion='', requiredBrandingVersion=''):
-    dataDict = {
-        "name": name,
+                       requiredGuiPluginsVersion='', requiredBrandingVersion='', pluginTitle=''):
+    dataDict = {"name": name}
+    if pluginTitle:
+        dataDict["plugintitle"] = pluginTitle
+    dataDict.update({
         "version": version,
         "minRequiredVersion": minRequiredVersion,
         "maxRequiredVersion": maxRequiredVersion,
-    }
+    })
     if requiredGuiPluginsVersion:
         dataDict["requiredGuiPluginsVersion"] = requiredGuiPluginsVersion
     if requiredBrandingVersion:
@@ -754,10 +756,11 @@ def compiled_json_text(name, version, minRequiredVersion, maxRequiredVersion, tr
     return json.dumps(dataDict, indent=4) + '\n'
 
 def write_compiled_json(name, version, minRequiredVersion, maxRequiredVersion, translations, integrations, resource,
-                        requiredGuiPluginsVersion='', requiredBrandingVersion=''):
+                        requiredGuiPluginsVersion='', requiredBrandingVersion='', pluginTitle=''):
     with open(name+'.json', 'w', encoding='utf-8') as file:
         file.write(compiled_json_text(name, version, minRequiredVersion, maxRequiredVersion, translations,
-                                      integrations, resource, requiredGuiPluginsVersion, requiredBrandingVersion))
+                                      integrations, resource, requiredGuiPluginsVersion, requiredBrandingVersion,
+                                      pluginTitle))
 
 def strip_empty_sources(tsFiles):
     """
@@ -831,6 +834,22 @@ def resolved_plugin_name(app_id, name):
     if errors:
         return None, '; '.join(errors)
     return app_id + '.' + name, None
+
+
+# The most characters in a plugin title, as for an app name in a .gxa file.
+PLUGIN_TITLE_MAX_LENGTH = 64
+
+
+def plugin_title_error(title):
+    """Returns an error if title cannot be a plugin title, or None. The plugin title is the name that
+    users see, so it may have spaces, but not line breaks."""
+    if not title.strip():
+        return '--plugintitle is required: the plugin\'s name as users see it, for example "Tank Pumps"'
+    if '\n' in title or '\r' in title:
+        return '--plugintitle must be one line'
+    if len(title) > PLUGIN_TITLE_MAX_LENGTH:
+        return '--plugintitle must be at most %d characters' % PLUGIN_TITLE_MAX_LENGTH
+    return None
 
 
 def set_plugin_name(args):
@@ -988,6 +1007,9 @@ if __name__ == '__main__':
     parser.add_argument('-n', '--pluginname', default='',
                         help='The plugin\'s own name: a letter, then letters and digits, at most 32 '
                              'characters. The plugin name is the app ID, a dot, and this name')
+    parser.add_argument('--plugintitle', default='',
+                        help='The plugin\'s name as users see it, for example "Tank Pumps": text, or a '
+                             'translation id. Required, one line, at most 64 characters')
     parser.add_argument('-v', '--version', default='1.0', help='The version of your plugin')
     parser.add_argument('-z', '--min-required-version', default='', help='The minimum gui-v2 version required for the plugin')
     parser.add_argument('-x', '--max-required-version', default='', help='The maximum gui-v2 version compatible with this plugin')
@@ -1020,7 +1042,7 @@ if __name__ == '__main__':
     parser.add_argument('--options', metavar='FILE', default='',
                         help='A JSON file of options, keyed by their long names without "--", in any '
                              'case, for example '
-                             '{"appid": "MyApp", "pluginname": "PluginName", "settings": "Page.qml"}. '
+                             '{"appid": "MyApp", "pluginname": "PluginName", "plugintitle": "Plugin Name", "settings": "Page.qml"}. '
                              'An option given on the command line replaces the one in the file')
 
     args = parser.parse_args()
@@ -1035,6 +1057,10 @@ if __name__ == '__main__':
         sys.exit(completed.returncode)
 
     set_plugin_name(args)
+    titleError = plugin_title_error(args.plugintitle)
+    if titleError:
+        print("\n\nERROR:", titleError)
+        sys.exit(1)
     if args.options and os.path.abspath(args.options) == os.path.abspath(args.name + '.json'):
         print("\n\nERROR: the --options file cannot be %s.json, which the compiler writes" % args.name)
         sys.exit(1)
@@ -1125,7 +1151,7 @@ if __name__ == '__main__':
 
     print("--- writing compiled json")
     write_compiled_json(args.name, args.version, args.min_required_version, args.max_required_version, translations,
-                        integrations, resource, requiredGuiPluginsVersion)
+                        integrations, resource, requiredGuiPluginsVersion, pluginTitle=args.plugintitle)
 
     if args.install:
         install_on_gx(args.name, args.install, args.ssh_key)

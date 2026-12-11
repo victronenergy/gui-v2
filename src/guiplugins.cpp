@@ -1147,16 +1147,19 @@ QVector<GuiPlugin> GuiPluginLoader::pluginsFromJson(const QString &pluginsJson)
 					<< "-" << nameProblem;
 			continue;
 		}
+		const QString pluginTitle = plugin.value(QStringLiteral("plugintitle")).toString().trimmed();
 		const QString pluginVersion = plugin.value(QStringLiteral("version")).toString();
 		const QString pluginResource = plugin.value(QStringLiteral("resource")).toString();
 		const QByteArray pluginDecodedResource = QByteArray::fromBase64(pluginResource.toUtf8());
 		if (pluginName.isEmpty()
+				|| pluginTitle.isEmpty()
 				|| pluginVersion.isEmpty()
 				|| pluginResource.isEmpty()
 				|| pluginDecodedResource.isEmpty()
 				|| !plugin.contains(QStringLiteral("integrations"))) {
 			qCWarning(venusGui) << "Ignoring invalid plugin at index" << i
 				<< "- name:" << (pluginName.isEmpty() ? QStringLiteral("<missing>") : pluginName)
+				<< "plugintitle:" << (pluginTitle.isEmpty() ? QStringLiteral("<missing>") : pluginTitle)
 				<< "version:" << (pluginVersion.isEmpty() ? QStringLiteral("<missing>") : pluginVersion)
 				<< "resource:" << (pluginResource.isEmpty() ? QStringLiteral("<missing>") : pluginDecodedResource.isEmpty() ? QStringLiteral("<base64 decode failed>") : QStringLiteral("<ok>"))
 				<< "integrations:" << (plugin.contains(QStringLiteral("integrations")) ? QStringLiteral("<present>") : QStringLiteral("<missing>"));
@@ -1197,6 +1200,7 @@ QVector<GuiPlugin> GuiPluginLoader::pluginsFromJson(const QString &pluginsJson)
 
 		GuiPlugin p;
 		p.m_name = pluginName;
+		p.m_pluginTitle = pluginTitle;
 		p.m_color = determineColor(pluginName, data);
 		p.m_version = pluginVersion;
 		p.m_minRequiredVersion = plugin.value(QStringLiteral("minRequiredVersion")).toString();
@@ -1800,6 +1804,8 @@ QVariant GuiPluginModel::data(const QModelIndex &index, int role) const
 		return QVariant::fromValue<GuiPlugin>(m_plugins.at(row));
 	case NameRole:
 		return QVariant(m_plugins.at(row).name());
+	case PluginTitleRole:
+		return QVariant(m_plugins.at(row).pluginTitle());
 	case VersionRole:
 		return QVariant(m_plugins.at(row).version());
 	case MinRequiredVersionRole:
@@ -1829,6 +1835,7 @@ QHash<int, QByteArray> GuiPluginModel::roleNames() const
 	static const QHash<int, QByteArray> roles {
 		{ PluginRole, "plugin" },
 		{ NameRole, "name" },
+		{ PluginTitleRole, "pluginTitle" },
 		{ VersionRole, "version" },
 		{ MinRequiredVersionRole, "minRequiredVersion" },
 		{ MaxRequiredVersionRole, "maxRequiredVersion" },
@@ -1902,6 +1909,8 @@ QVariant GuiPluginIntegrationModel::data(const QModelIndex &index, int role) con
 		return QVariant::fromValue<GuiPluginIntegration>(m_integrations.at(row));
 	case PluginNameRole:
 		return QVariant(m_integrations.at(row).pluginName());
+	case PluginTitleRole:
+		return QVariant(GuiPluginLoader::create()->plugin(m_integrations.at(row).pluginName()).pluginTitle());
 	case PluginColorRole:
 		return QVariant(GuiPluginLoader::create()->plugin(m_integrations.at(row).pluginName()).color());
 	case TitleRole:
@@ -1936,6 +1945,7 @@ QHash<int, QByteArray> GuiPluginIntegrationModel::roleNames() const
 	static const QHash<int, QByteArray> roles {
 		{ IntegrationRole, "integration" },
 		{ PluginNameRole, "pluginName" },
+		{ PluginTitleRole, "pluginTitle" },
 		{ PluginColorRole, "pluginColor" },
 		{ TitleRole, "title" },
 		{ ProductIdRole, "productId" },

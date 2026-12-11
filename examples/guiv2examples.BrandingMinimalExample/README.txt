@@ -19,7 +19,7 @@ logos.
 
 Run the following in a terminal which has sourced the Venus OS SDK environment:
 
-python3 ../../tools/gui-v2-plugin-compiler.py --appid guiv2examples --pluginname BrandingMinimalExample --branding Branding.qml
+python3 ../../tools/gui-v2-plugin-compiler.py --appid guiv2examples --pluginname BrandingMinimalExample --plugintitle "Branding Minimal Example" --branding Branding.qml
 
 To run it on a GX device, compile it with your own app ID in place of guiv2examples, and use that app ID in the names below too: gui-v2 loads the guiv2examples app ID only in a Debug build.
 

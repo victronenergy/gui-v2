@@ -332,7 +332,7 @@ Page {
 						delegate: ListNavigation {
 							id: switchNavigationItem
 
-							required property string name
+							required property string pluginTitle
 							required property color color
 							required property var integrations
 							readonly property var pluginSettingsPageIntegration: {
@@ -356,7 +356,7 @@ Page {
 								return false
 							}
 
-							text: switchNavigationItem.name
+							text: qsTrId(switchNavigationItem.pluginTitle)
 							secondaryText: hasDeviceListIntegration
 								   //% "Integrates with the device list"
 								? qsTrId("pagesettingsintegrations_uiplugin_integrates_with_devicelist")

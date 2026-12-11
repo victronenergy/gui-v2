@@ -35,12 +35,12 @@ Custom branding does not change:
 
 ## Quick start
 
-1. Give the plugin a name, for example `OemApp.Branding`. Pass `--appid OemApp --pluginname Branding`. The name follows the rules in [GUI plugins](gui-plugins.md#quick-start). The directory does not have to have the plugin's name.
+1. Give the plugin a name, for example `OemApp.Branding`. Pass `--appid OemApp --pluginname Branding`, and the plugin's title, the name that users see, as `--plugintitle "Oem Branding"`. The name follows the rules in [GUI plugins](gui-plugins.md#quick-start). The directory does not have to have the plugin's name.
 2. Write `Branding.qml`, following the rules below. Start from one of the examples.
 3. Compile it, from that directory:
 
    ```
-   python3 <gui-v2>/tools/gui-v2-plugin-compiler.py --appid OemApp --pluginname Branding --branding Branding.qml
+   python3 <gui-v2>/tools/gui-v2-plugin-compiler.py --appid OemApp --pluginname Branding --plugintitle "Oem Branding" --branding Branding.qml
    ```
 4. Fix every problem the compiler reports, and compile again, until it succeeds. It writes `OemApp.Branding.json`.
 5. Install it on a GX device by packing it into a branding package and adding it, as described in venus-app-manager's [Branding apps](https://github.com/victronenergy/venus-app-manager/blob/master/tools/README.md#branding-apps): build `OemApp.gxb` with `gx-app-build`, copy it to the GX device and run `vam add OemApp.gxb`. venus-app-manager turns branding on as it is added. On a desktop build of gui-v2, copy `OemApp.Branding.json` into the `plugins` directory next to the `venus-gui-v2` executable.
