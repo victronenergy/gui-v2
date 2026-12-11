@@ -147,7 +147,8 @@ Page {
 					  //% "Show QR code"
 					: qsTrId("settings_gxapps_show_qr_code")
 				writeAccessLevel: VenusOS.User_AccessType_User
-				preferredVisible: installAction.available
+				// One session at a time: another can't start until the open one ends.
+				preferredVisible: installAction.available && !FileExchange.active
 				contentItem: ListButtonCaptionContent {
 					listItem: addButton
 					caption: Qt.platform.os === "wasm" ? ""
@@ -155,6 +156,13 @@ Page {
 						: qsTrId("settings_gxapps_add_caption")
 				}
 				onClicked: installAction.start()
+			}
+
+			ListText {
+				text: qsTrId("settings_gxapps_add")
+				//% "Another upload is in progress"
+				secondaryText: qsTrId("settings_gxapps_upload_in_progress")
+				preferredVisible: installAction.available && FileExchange.active
 			}
 
 			ListText {

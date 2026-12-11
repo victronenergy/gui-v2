@@ -128,8 +128,15 @@ Page {
 				text: qsTrId("settings_gxapp_update")
 				secondaryText: updateAction.confirmButtonText
 				writeAccessLevel: VenusOS.User_AccessType_User
-				preferredVisible: updateAction.available && !root.corrupt && root.compatible
+				// One session at a time: another can't start until the open one ends.
+				preferredVisible: updateAction.available && !root.corrupt && root.compatible && !FileExchange.active
 				onClicked: updateAction.start()
+			}
+
+			ListText {
+				text: qsTrId("settings_gxapp_update")
+				secondaryText: qsTrId("settings_gxapps_upload_in_progress")
+				preferredVisible: updateAction.available && !root.corrupt && root.compatible && FileExchange.active
 			}
 
 			ListText {
