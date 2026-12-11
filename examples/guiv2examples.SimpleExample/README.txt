@@ -37,5 +37,4 @@ For a testing install on a GX device, add `--install <gx-host> --ssh-key <privat
 2) Copy the output file `guiv2examples.SimpleExample.json` to /data/apps/available/guiv2examples.SimpleExample/gui-v2/guiv2examples.SimpleExample.json on device: `mkdir -p /data/apps/available/guiv2examples.SimpleExample/gui-v2/ && cp guiv2examples.SimpleExample.json /data/apps/available/guiv2examples.SimpleExample/gui-v2/guiv2examples.SimpleExample.json`
 3) Symlink the `guiv2examples.SimpleExample` directory as follows: `ln -s /data/apps/available/guiv2examples.SimpleExample /data/apps/enabled/guiv2examples.SimpleExample` on device
 4) Run gui-v2 in mock mode, e.g. `/opt/victronenergy/venus-gui-v2 --mock --no-mock-timers`
-5) Navigate to Settings -> Integrations -> UI Plugins and confirm the guiv2examples.SimpleExample plugin exists
-6) Navigate to Settings -> Integrations -> UI Plugins -> guiv2examples.SimpleExample to see the settings page
+5) Navigate to Settings -> Integrations -> Apps -> gui-v2 examples. The mock backend lists the example plugins as that app. Select the App settings row marked SimpleExample to see the settings page.

@@ -69,7 +69,7 @@ For a testing install on a GX device, add `--install <gx-host> --ssh-key <privat
 2) Copy the output file `guiv2examples.FullApiExample.json` to /data/apps/available/guiv2examples.FullApiExample/gui-v2/guiv2examples.FullApiExample.json on device: `mkdir -p /data/apps/available/guiv2examples.FullApiExample/gui-v2/ && cp guiv2examples.FullApiExample.json /data/apps/available/guiv2examples.FullApiExample/gui-v2/guiv2examples.FullApiExample.json`
 3) Symlink the `guiv2examples.FullApiExample` directory as follows: `ln -s /data/apps/available/guiv2examples.FullApiExample /data/apps/enabled/guiv2examples.FullApiExample` on device
 4) Run gui-v2 to test it. Mock mode is not required, but it is useful during testing: the mock backend includes a Skylla-i, and Reset to defaults can create the example's settings. For example: `/opt/victronenergy/venus-gui-v2 --mock --no-mock-timers`
-5) Navigate to Settings -> Integrations -> UI Plugins -> guiv2examples.FullApiExample to see the settings page
+5) Navigate to Settings -> Integrations -> Apps -> gui-v2 examples. The mock backend lists the example plugins as that app. Select the App settings row marked FullApiExample to see the settings page.
 6) In mock mode, open the Settings subpage and click Reset to defaults to create the example's settings. On a GX device, create them with the dbus command below.
 7) Open a Skylla-i (product id 0x106) from Settings -> Device List, then Full API example, to see the device page. In mock mode that device is Skylla-i 24/100.
 
