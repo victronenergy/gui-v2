@@ -52,23 +52,17 @@ This produces a `.json` file containing the compiled QML resources.
 
 ## Deploying to Device
 
-```
-scp MyApp.MyPlugin.json root@venus.local:/tmp/
-ssh root@venus.local
-mkdir -p /data/apps/available/MyApp.MyPlugin/gui-v2/
-cp /tmp/MyApp.MyPlugin.json /data/apps/available/MyApp.MyPlugin/gui-v2/
-ln -sf /data/apps/available/MyApp.MyPlugin /data/apps/enabled/MyApp.MyPlugin
-svc -t /service/start-gui
-```
+On a GX device, gui-v2 loads only the plugins of the apps that
+venus-app-manager has turned on. To try a plugin, pack it into an app and add it, as
+described in venus-app-manager's [Building a GX app file](https://github.com/victronenergy/venus-app-manager/blob/master/tools/README.md):
+build `MyApp.gxa` with `gx-app-build`, copy it to the GX device and run `vam add MyApp.gxa`. An app is added turned off. Turn it
+on in the GUI, as described in [App management](https://github.com/victronenergy/venus-app-manager/blob/master/docs/app-management.md), or run
+`vam enable MyApp`.
+To remove it, see
+[App management](https://github.com/victronenergy/venus-app-manager/blob/master/docs/app-management.md), or run `vam remove MyApp`.
 
-To remove it, delete the symlink and restart. The files under
-`available/` can stay.
-
-```
-ssh root@venus.local
-rm /data/apps/enabled/MyApp.MyPlugin
-svc -t /service/start-gui
-```
+On a desktop build of gui-v2, copy the `.json` file into the `plugins`
+directory next to the `venus-gui-v2` executable.
 
 ## Examples
 
