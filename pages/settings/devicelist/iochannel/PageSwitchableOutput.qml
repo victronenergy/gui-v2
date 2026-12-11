@@ -380,9 +380,11 @@ Page {
 				}
 			}
 
-			ListOpportunityLoadsNavigation {
-				preferredVisible: dataItem.valid
-						&& switchableOutput.function === VenusOS.SwitchableOutput_Function_OpportunityLoad
+			ListItemComponent {
+				ListOpportunityLoadsNavigation {
+					preferredVisible: dataItem.valid
+							&& switchableOutput.function === VenusOS.SwitchableOutput_Function_OpportunityLoad
+				}
 			}
 		}
 	}
