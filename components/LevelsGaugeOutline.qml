@@ -78,7 +78,13 @@ Item {
 			right: parent.right
 			top: icon.bottom
 		}
-		height: text.length ? implicitHeight : 0
+		// Read implicitHeight even when there is no text. Without this read, a binding loop
+		// warning is given when the text changes from empty to non-empty, as when the screen
+		// changes from portrait to landscape (see CaptionLabel.qml).
+		height: {
+			const textHeight = implicitHeight
+			return text.length ? textHeight : 0
+		}
 		horizontalAlignment: Text.AlignHCenter
 		font.pixelSize: Theme.font_size_body2
 		text: Theme.screenSize === Theme.Portrait ? "" : root.unitText
