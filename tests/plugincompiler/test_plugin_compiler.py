@@ -504,10 +504,38 @@ class PluginNameArgumentsTest(unittest.TestCase):
 
     def test_directory_name_is_not_an_error(self):
         with tempfile.TemporaryDirectory() as work:
-            result = self.run_compiler(['--appid', 'OemApp', '--pluginname', 'OemName'], work)
+            result = self.run_compiler(['--appid', 'OemApp', '--pluginname', 'OemName',
+                                        '--plugintitle', 'Oem Name'], work)
         output = result.stdout + result.stderr
         self.assertNotIn('working directory', output)
         self.assertIn('running lupdate', output)
+
+    def test_missing_plugin_title_fails_before_lupdate(self):
+        for title in (None, '', '   '):
+            with self.subTest(title=title):
+                args = ['--appid', 'OemApp', '--pluginname', 'OemName']
+                if title is not None:
+                    args += ['--plugintitle', title]
+                with tempfile.TemporaryDirectory() as work:
+                    result = self.run_compiler(args, work)
+                output = result.stdout + result.stderr
+                self.assertNotEqual(result.returncode, 0, output)
+                self.assertIn('--plugintitle is required', output)
+                self.assertNotIn('running lupdate', output)
+
+
+class PluginTitleErrorTest(unittest.TestCase):
+    def test_valid_titles(self):
+        for title in ('Tank Pumps', 'pumps_title_id', 'x' * compiler.PLUGIN_TITLE_MAX_LENGTH):
+            with self.subTest(title=title):
+                self.assertIsNone(compiler.plugin_title_error(title))
+
+    def test_invalid_titles(self):
+        for title, message in (('', 'is required'), (' ', 'is required'),
+                               ('Tank\nPumps', 'one line'), ('Tank\rPumps', 'one line'),
+                               ('x' * (compiler.PLUGIN_TITLE_MAX_LENGTH + 1), 'at most 64')):
+            with self.subTest(title=title):
+                self.assertIn(message, compiler.plugin_title_error(title))
 
 
 @unittest.skipIf(sys.platform == 'win32', 'uses shell scripts in place of lupdate and lrelease')
@@ -550,6 +578,7 @@ class OptionsFileTest(unittest.TestCase):
         env = dict(os.environ, PATH=tools + os.pathsep + os.environ.get('PATH', ''))
         result = subprocess.run([sys.executable, '-B', os.path.join(TOOLS_DIR, 'gui-v2-plugin-compiler.py'),
                                  '--appid', 'OemApp', '--pluginname', 'OemName',
+                                 '--plugintitle', 'Oem Name',
                                  '--rcc', 'skip', '--qml-import-path', tmp] + args,
                                 cwd=work, env=env, capture_output=True, text=True)
         return result, work
@@ -557,6 +586,20 @@ class OptionsFileTest(unittest.TestCase):
     def read(self, work, name):
         with open(os.path.join(work, name), encoding='utf-8') as file:
             return json.load(file)
+
+    def test_plugin_title_is_written_after_the_name(self):
+        work = self.compile({'Settings.qml': self.SETTINGS, 'OemApp.OemName.rcc': b'plugin'},
+                            ['--settings', 'Settings.qml'])
+        plugin = self.read(work, 'OemApp.OemName.json')
+        self.assertEqual(list(plugin)[:2], ['name', 'plugintitle'])
+        self.assertEqual(plugin['plugintitle'], 'Oem Name')
+
+    def test_plugin_title_from_an_options_file(self):
+        for key in ('plugintitle', 'PluginTitle'):
+            with self.subTest(key=key):
+                work = self.compile({'Settings.qml': self.SETTINGS, 'OemApp.OemName.rcc': b'plugin'},
+                                    ['--plugintitle', ''], {key: 'Tank Pumps', 'settings': 'Settings.qml'})
+                self.assertEqual(self.read(work, 'OemApp.OemName.json')['plugintitle'], 'Tank Pumps')
 
     def test_options_from_an_options_file(self):
         work = self.compile(
@@ -839,7 +882,7 @@ class BrandingCompilerDelegationTest(unittest.TestCase):
         directory = os.path.join(EXAMPLES_DIR, 'guiv2examples.BrandingExample')
         completed = subprocess.run(
             [sys.executable, script, '--appid', 'guiv2examples', '--pluginname', 'BrandingExample',
-             '--branding', 'Branding.qml', '--settings', 'Page.qml'],
+             '--plugintitle', 'Branding Example', '--branding', 'Branding.qml', '--settings', 'Page.qml'],
             cwd=directory, capture_output=True, text=True)
         output = completed.stdout + completed.stderr
         self.assertNotEqual(completed.returncode, 0, output)
@@ -857,7 +900,7 @@ class BrandingOptionsFileTest(unittest.TestCase):
                 patch.object(branding, 'compile_branding_plugin') as compile_plugin, \
                 contextlib.redirect_stdout(io.StringIO()) as output:
             with self.assertRaises(SystemExit) as exited:
-                branding.main(['--appid', 'OemApp', '--pluginname', 'OemName'] + args)
+                branding.main(['--appid', 'OemApp', '--pluginname', 'OemName', '--plugintitle', 'Oem Name'] + args)
         return exited.exception.code, compile_plugin, output.getvalue()
 
     def test_options_from_an_options_file(self):
@@ -874,6 +917,21 @@ class BrandingOptionsFileTest(unittest.TestCase):
         self.assertEqual(code, 0, output)
         self.assertEqual(compile_plugin.call_args.args[0].version, '3.0')
 
+    def test_plugin_title_is_required_and_checked(self):
+        code, compile_plugin, output = self.run_main(['--branding', 'Branding.qml', '--plugintitle', ''], {})
+        self.assertNotEqual(code, 0)
+        self.assertIn('--plugintitle is required', output)
+        compile_plugin.assert_not_called()
+        code, compile_plugin, output = self.run_main(
+            ['--branding', 'Branding.qml', '--plugintitle', 'Oem Branding'], {})
+        self.assertEqual(code, 0, output)
+        self.assertEqual(compile_plugin.call_args.args[0].plugintitle, 'Oem Branding')
+        code, compile_plugin, output = self.run_main(
+            ['--branding', 'Branding.qml', '--plugintitle', 'Oem\nBranding'], {})
+        self.assertNotEqual(code, 0)
+        self.assertIn('--plugintitle must be one line', output)
+        compile_plugin.assert_not_called()
+
     def test_options_file_cannot_be_the_plugin_file(self):
         code, compile_plugin, output = self.run_main(['--options', 'OemApp.OemName.json'], {'branding': 'Branding.qml'})
         self.assertNotEqual(code, 0)
@@ -884,7 +942,8 @@ class BrandingOptionsFileTest(unittest.TestCase):
         branding.plugin_compiler()
         for appIdKey, pluginNameKey in (('appid', 'pluginname'), ('AppId', 'PluginName')):
             with self.subTest(appIdKey=appIdKey):
-                options = {appIdKey: 'OemApp', pluginNameKey: 'OemName', 'branding': 'Branding.qml'}
+                options = {appIdKey: 'OemApp', pluginNameKey: 'OemName', 'plugintitle': 'Oem Name',
+                           'branding': 'Branding.qml'}
                 with patch('builtins.open', mock_open(read_data=json.dumps(options))), \
                         patch.object(branding, 'compile_branding_plugin') as compile_plugin, \
                         contextlib.redirect_stdout(io.StringIO()) as output:

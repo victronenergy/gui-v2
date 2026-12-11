@@ -34,6 +34,7 @@ UiTestCase {
 	// loader ignores a plugin without one.
 	readonly property var navPlugin: ({
 		name: "guiv2tests.StartPageNav",
+		plugintitle: "StartPageNav",
 		version: "1.0",
 		resource: "cXJlcwAAAAMAAABfAAAAGAAAAC8AAAAAAAAAE3N0YXJ0LXBhZ2UgVUkgdGVzdAoADA0ot6YAUwB0AGEAcgB0AFAAYQBnAGUATgBhAHYABgVpWRUAUgBFAEEARABNAEUAAAAAAAIAAAABAAAAAQAAAAAAAAAAAAAAAAACAAAAAQAAAAIAAAAAAAAAAAAAAB4AAAAAAAEAAAAAAAABoRUTDYM=",
 		integrations: [ {
@@ -175,6 +176,7 @@ UiTestCase {
 		}
 		return {
 			name: "guiv2tests." + name,
+			plugintitle: name,
 			version: "1.0",
 			resource: root.navPlugin.resource,
 			integrations: [ integration ]

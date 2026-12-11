@@ -29,12 +29,12 @@ Custom branding does not change:
 
 ## Quick start
 
-1. Give the plugin a name, for example `OemApp.Branding`. Pass `--appid OemApp --pluginname Branding`. The name follows the rules in [GUI plugins](gui-plugins.md#quick-start). The directory does not have to have the plugin's name.
+1. Give the plugin a name, for example `OemApp.Branding`. Pass `--appid OemApp --pluginname Branding`, and the plugin's title, the name that users see, as `--plugintitle "Oem Branding"`. The name follows the rules in [GUI plugins](gui-plugins.md#quick-start). The directory does not have to have the plugin's name.
 2. Write `Branding.qml`, following the rules below. Start from one of the examples.
 3. Compile it, from that directory:
 
    ```
-   python3 <gui-v2>/tools/gui-v2-plugin-compiler.py --appid OemApp --pluginname Branding --branding Branding.qml
+   python3 <gui-v2>/tools/gui-v2-plugin-compiler.py --appid OemApp --pluginname Branding --plugintitle "Oem Branding" --branding Branding.qml
    ```
 
    On a GX device, the compiler is `/opt/victronenergy/gui-v2/gui-v2-plugin-compiler.py`, once installed as described in [GUI plugins](gui-plugins.md#quick-start). For a custom branding plugin, the compiler needs only Python 3, not Qt's tools.

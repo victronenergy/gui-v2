@@ -23,6 +23,7 @@ This example uses cardType 1 (Controls).
   python3 ../../tools/gui-v2-plugin-compiler.py \
     --appid guiv2examples \
     --pluginname CardExample \
+    --plugintitle "Card Example" \
     --card CardExample_BatteryCard.qml 1
 
 This produces guiv2examples.CardExample.json.

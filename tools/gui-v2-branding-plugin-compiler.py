@@ -538,7 +538,7 @@ def compile_branding_plugin(args):
     print("--- writing compiled json")
     compiler.write_compiled_json(
         args.name, args.version, args.min_required_version, args.max_required_version, [],
-        integrations, resource, required_guiplugins_version, required_version)
+        integrations, resource, required_guiplugins_version, required_version, args.plugintitle)
 
     if args.install:
         compiler.install_on_gx(args.name, args.install, args.ssh_key)
@@ -556,6 +556,9 @@ def main(argv=None):
     parser.add_argument('-n', '--pluginname', default='',
                         help='The plugin\'s own name: a letter, then letters and digits, at most 32 '
                              'characters. The plugin name is the app ID, a dot, and this name')
+    parser.add_argument('--plugintitle', default='',
+                        help='The plugin\'s name as users see it, for example "Oem Branding": text, or a '
+                             'translation id. Required, one line, at most 64 characters')
     parser.add_argument('-v', '--version', default='1.0', help='The version of your plugin')
     parser.add_argument('-z', '--min-required-version', default='', help='The minimum gui-v2 version required for the plugin')
     parser.add_argument('-x', '--max-required-version', default='', help='The maximum gui-v2 version compatible with this plugin')
@@ -580,7 +583,7 @@ def main(argv=None):
     parser.add_argument('--options', metavar='FILE', default='',
                         help='A JSON file of options, keyed by their long names without "--", in any '
                              'case, for example '
-                             '{"appid": "OemApp", "pluginname": "Branding", "branding": "Branding.qml"}. '
+                             '{"appid": "OemApp", "pluginname": "Branding", "plugintitle": "Oem Branding", "branding": "Branding.qml"}. '
                              'An option given on the command line replaces the one in the file')
     args = parser.parse_args(argv)
     plugin_compiler().apply_options_file(args, parser)
@@ -591,6 +594,10 @@ def main(argv=None):
         print("\n\nERROR: --branding is required")
         sys.exit(1)
     plugin_compiler().set_plugin_name(args)
+    title_error = plugin_compiler().plugin_title_error(args.plugintitle)
+    if title_error:
+        print("\n\nERROR:", title_error)
+        sys.exit(1)
     if args.options and os.path.abspath(args.options) == os.path.abspath(args.name + '.json'):
         print("\n\nERROR: the --options file cannot be %s.json, which the compiler writes" % args.name)
         sys.exit(1)
