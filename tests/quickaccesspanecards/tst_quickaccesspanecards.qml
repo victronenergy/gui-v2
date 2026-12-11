@@ -336,7 +336,7 @@ TestCase {
 		const view = page.flickableView
 		view.cacheBuffer = 100000
 		tryCompare(view, "count", 3)
-		const failedText = failedCardText("guiv2tests.TestCards")
+		const failedText = failedCardText("TestCards")
 		let gaps = []
 		tryVerify(function() {
 			view.positionViewAtIndex(0, ListView.Beginning)
@@ -401,7 +401,7 @@ TestCase {
 		GuiPluginLoader.pluginsJson = JSON.stringify(plugins)
 
 		const page = createPane("controls")
-		const failedText = failedCardText("guiv2tests.TestCards")
+		const failedText = failedCardText("TestCards")
 		tryCompare(page.flickableView, "count", 1)
 		tryVerify(function() {
 			const delegate = page.flickableView.itemAtIndex(0)
