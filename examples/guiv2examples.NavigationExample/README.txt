@@ -51,15 +51,18 @@ To run it on a GX device, compile it with your own app ID in place of
 guiv2examples, and use that app ID in the names below too: gui-v2 loads
 the guiv2examples app ID only in a Debug build.
 
-  scp guiv2examples.NavigationExample.json root@venus.local:/tmp/
-  ssh root@venus.local
-  mkdir -p /data/apps/available/guiv2examples.NavigationExample/gui-v2/
-  cp /tmp/guiv2examples.NavigationExample.json /data/apps/available/guiv2examples.NavigationExample/gui-v2/
-  ln -sf /data/apps/available/guiv2examples.NavigationExample /data/apps/enabled/guiv2examples.NavigationExample
-  svc -t /service/start-gui
-
-Or add --install <gx-host> --ssh-key <private-key> to the compile
-command. That is for testing only.
+To try it on a GX device, pack it into an app and add it, as
+described in venus-app-manager's Building a GX app file:
+https://github.com/victronenergy/venus-app-manager/blob/master/tools/README.md
+Build it with gx-app-build, copy it to the GX device and run `vam add <your app ID>.gxa`. An app is
+added turned off. Turn it on in the GUI, as described in App management,
+https://github.com/victronenergy/venus-app-manager/blob/master/docs/app-management.md,
+or run `vam enable <your app ID>`.
+To remove it, see App
+management, https://github.com/victronenergy/venus-app-manager/blob/master/docs/app-management.md, or run
+`vam remove <your app ID>`. On a desktop
+build of gui-v2, copy guiv2examples.NavigationExample.json into the plugins directory next to
+the venus-gui-v2 executable instead.
 
 3) Verify
 

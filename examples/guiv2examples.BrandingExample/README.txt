@@ -30,41 +30,33 @@ Files:
 
 1) Compile this plugin for gui-v2 using the gui-v2-plugin-compiler
 
-Either: run the following in a terminal which has sourced the Venus OS SDK environment:
+Run the following in a terminal which has sourced the Venus OS SDK environment:
 
 python3 ../../tools/gui-v2-plugin-compiler.py --appid guiv2examples --pluginname BrandingExample --branding Branding.qml
-
-Alternatively: copy the contents of this directory to the device, ssh in, and compile it on device (first install the compiler on the device, see .github/gui-plugins.md):
-
-rsync -avc . root@gx.device.ip.address:/tmp/guiv2examples.BrandingExample/
-ssh root@gx.device.ip.address
-cd /tmp/guiv2examples.BrandingExample/
-python3 /opt/victronenergy/gui-v2/gui-v2-plugin-compiler.py --appid guiv2examples --pluginname BrandingExample --branding Branding.qml
 
 To run it on a GX device, compile it with your own app ID in place of guiv2examples, and use that app ID in the names below too: gui-v2 loads the guiv2examples app ID only in a Debug build.
 
 The compiler first checks Branding.qml: the imports, and a few names that
 must not appear (see .github/branding-plugins.md). It does not check the
 values. Fix each problem that it reports at file:line:column, and compile
-again. Then it runs qmllint, if qmllint is installed. On the device it is
-not; the compiler says that it skipped it. It also packs every .svg, .png,
+again. Then it runs qmllint, if qmllint is installed. If it is not, the
+compiler says that it skipped it. It also packs every .svg, .png,
 .gif, .ttf and .otf file in this directory, here logo.svg, wordmark.svg and
 splash_gauge.gif.
 
-2) Install the plugin. Either add
-`--install gx.device.ip.address --ssh-key <private-key>` to the compile command
-in step 1, which connects as root, copies the plugin to the device and enables
-it, or do that by hand:
-- Copy the output file `guiv2examples.BrandingExample.json` to /data/apps/available/guiv2examples.BrandingExample/gui-v2/guiv2examples.BrandingExample.json on device: `mkdir -p /data/apps/available/guiv2examples.BrandingExample/gui-v2/ && cp guiv2examples.BrandingExample.json /data/apps/available/guiv2examples.BrandingExample/gui-v2/guiv2examples.BrandingExample.json`
-- Symlink the `guiv2examples.BrandingExample` directory as follows: `ln -s /data/apps/available/guiv2examples.BrandingExample /data/apps/enabled/guiv2examples.BrandingExample` on device
+2) Install the plugin. To try it on a GX device, pack it into a branding
+package and add it, as described in venus-app-manager's Branding apps:
+https://github.com/victronenergy/venus-app-manager/blob/master/tools/README.md#branding-apps
+Build it with gx-app-build, copy it to the GX device and run `vam add <your app ID>.gxb`.
+venus-app-manager turns branding on as it is added.
 
-3) The GUI reloads its plugins when /data/apps/enabled/ changes, so the colors
-change straight away. The splash logos and gauge animation show only when the
+3) The colors change straight away. The splash logos and gauge animation show only when the
 GUI starts, so restart it to see them: `svc -d /service/start-gui && svc -u /service/start-gui`
 4) Switch Settings -> General -> Display & Appearance -> GX display appearance
 between Dark and Light, and compare with the expected result below.
-5) To go back to Victron's colors, logos, and gauge animation, remove the link:
-`rm /data/apps/enabled/guiv2examples.BrandingExample`
+5) To go back to Victron's colors, logos, and gauge animation, remove its app, as described in App
+management, https://github.com/victronenergy/venus-app-manager/blob/master/docs/app-management.md,
+or run `vam remove <your app ID>` on the device.
 
 Expected result:
 - Splash: the orange hexagon and "EXAMPLE", not Victron's logos. The gauge is

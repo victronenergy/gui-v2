@@ -15,6 +15,7 @@
 #include <QCoreApplication>
 #include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QFileSystemWatcher>
 #include <QCryptographicHash>
 #include <QRegularExpression>
@@ -177,58 +178,26 @@ namespace {
 		return true;
 	}
 
-	QString enabledAppsDir() {
-#if defined(VENUS_GX_BUILD)
-		// Custom Applications available on the GX are in:
-		// /data/apps/available/[app-name]
-		// and when enabled the folder will be symlinked into:
-		// /data/apps/enabled/[app-name]
-		// Each application may consist of a variety of different parts,
-		// including Node-RED plugins, system services, and gui-v2 plugins.
-		// The gui-v2 plugins will be found under a `gui-v2` subdirectory,
-		// e.g.: /data/apps/enabled/[app-name]/gui-v2/
-		const QString path = QStringLiteral("/data/apps/enabled/");
-		QDir dir;
-		if (!dir.exists(path)) {
-			if (!dir.mkpath(path)) {
-				qCWarning(venusGui) << "/data/apps/enabled/ does not exist and could not be created!";
-				return QString();
-			}
-		}
-		return path;
-#else
-		return QString();
-#endif
+	// Where venus-app-manager installs apps. An app's gui-v2 plugins are in gui-v2/ in its folder.
+	const QString gxAppsDir = QStringLiteral("/run/gx-apps/apps");
+
+	// An app's ID: a letter, then letters and digits, at most 32 characters, as venus-app-manager
+	// requires. It names the app's folder and starts the name of each of its plugins.
+	bool isGxAppId(const QString &appId) {
+		static const QRegularExpression re(QRegularExpression::anchoredPattern(
+				QStringLiteral("[A-Za-z][A-Za-z0-9]{0,31}")));
+		return re.match(appId).hasMatch();
 	}
 
-	QStringList guiPluginDirs(const QString &appsDirPath) {
-#if defined(VENUS_GX_BUILD)
-		// enumerate the enabled appsDirPath for application subdirectories.
-		QDir appsDir = QDir::root();
-		if (appsDir.cd(appsDirPath)) {
-			const QStringList appDirs = appsDir.entryList(QDir::Dirs | QDir::NoDotAndDotDot);
+	// The file of the plugin named pluginName, which venus-app-manager installs for the app appId.
+	QString gxAppPluginFile(const QString &appId, const QString &pluginName) {
+		return gxAppsDir + QLatin1Char('/') + appId + QStringLiteral("/gui-v2/") + pluginName + QStringLiteral(".json");
+	}
 
-			// for each application subdirectory, find those which include a `gui-v2` plugins subdirectory.
-			// each such directory should be appended to the list of directories to watch.
-			QStringList pluginDirs;
-			for (const QString &appDirPath : appDirs) {
-				QDir appDir = appsDir;
-				if (!appDir.cd(appDirPath)) {
-					qCWarning(venusGui) << "Cannot cd into application directory:" << appDir.filePath(appDirPath);
-					continue;
-				}
-				qCInfo(venusGui) << "Checking application directory:" << appDir.absolutePath() << "for gui-v2 plugins directory...";
-				if (!appDir.cd(QStringLiteral("gui-v2"))) {
-					qCWarning(venusGui) << "Application" << appDir.absolutePath() << "does not contain a gui-v2 plugins directory.";
-				} else {
-					qCInfo(venusGui) << "Found gui-v2 plugin directory:" << appDir.absolutePath();
-					pluginDirs.append(appDir.absolutePath());
-				}
-			}
-			return pluginDirs;
-		}
-		return QStringList();
-#elif defined(VENUS_DESKTOP_BUILD)
+	// The folders whose plugins are loaded, and watched, on a desktop build. The GX display loads
+	// the plugin file of each enabled app instead, and a browser fetches the plugins over MQTT.
+	QStringList guiPluginDirs() {
+#if defined(VENUS_DESKTOP_BUILD)
 		const QByteArray overrideDir = qgetenv("VENUS_GUI_PLUGINS_DIR");
 		if (!overrideDir.isEmpty()) {
 			return QStringList { QString::fromLocal8Bit(overrideDir) };
@@ -316,18 +285,17 @@ GuiPluginLoader::GuiPluginLoader(QQmlEngine *engine, QObject *parent)
 		return;
 	}
 
-	// Set up a filesystem watcher on the enabled applications dir (if it exists).
-	connect(&m_invokeOnceTimer, &QTimer::timeout, this, &GuiPluginLoader::initPlugins);
-	const QString appsDir = enabledAppsDir();
-	if (!appsDir.isEmpty()) {
-		m_enabledAppsDirWatcher = new QFileSystemWatcher(QStringList { appsDir }, this);
-		connect(m_enabledAppsDirWatcher, &QFileSystemWatcher::directoryChanged,
-			this, &GuiPluginLoader::watchPluginDirs);
-	}
-
+#if defined(VENUS_GX_BUILD)
+	// Load only the plugins of the apps that venus-app-manager has enabled.
+	connect(&m_invokeOnceTimer, &QTimer::timeout, this, &GuiPluginLoader::updateEnabledGxApps);
+	watchGxApps();
+	updateEnabledGxApps();
+#else
 	// Set up filesystem watchers on all of the plugin dirs (if they exist),
 	// and read in plugin data from those plugin dirs.
-	watchPluginDirs(appsDir);
+	connect(&m_invokeOnceTimer, &QTimer::timeout, this, &GuiPluginLoader::initPlugins);
+	watchPluginDirs();
+#endif
 
 	// Now force initialisation of plugins immediately rather than waiting
 	// for the invoke-once timer to complete.
@@ -751,7 +719,117 @@ void GuiPluginMqttFetcher::checkFinished()
 	Q_EMIT succeeded();
 }
 
-void GuiPluginLoader::watchPluginDirs(const QString &appsDir)
+void GuiPluginLoader::watchGxApps()
+{
+	// Only com.victronenergy.appmanager's /GxApps/<name>/Enable is followed, so no app's
+	// plugin is loaded while venus-app-manager isn't running.
+	BackendConnection *backend = BackendConnection::create();
+	if (backend->type() == BackendConnection::UnknownSource) {
+		return;
+	}
+	m_gxAppsItem = VeQItems::getRoot()->itemGetOrCreate(
+			backend->serviceUidForType(QStringLiteral("appmanager")) + QStringLiteral("/GxApps"));
+	connect(m_gxAppsItem.data(), &VeQItem::childAdded, this, &GuiPluginLoader::watchGxApp);
+	connect(m_gxAppsItem.data(), &VeQItem::childAboutToBeRemoved, &m_invokeOnceTimer, qOverload<>(&QTimer::start));
+	for (VeQItem *appItem : m_gxAppsItem->itemChildren()) {
+		watchGxApp(appItem);
+	}
+}
+
+void GuiPluginLoader::watchGxApp(VeQItem *appItem)
+{
+	for (const QString &path : { QStringLiteral("Enable"), QStringLiteral("GuiV2Plugins") }) {
+		VeQItem *item = appItem->itemGetOrCreate(path);
+		connect(item, &VeQItem::valueChanged, &m_invokeOnceTimer, qOverload<>(&QTimer::start), Qt::UniqueConnection);
+		connect(item, &VeQItem::stateChanged, &m_invokeOnceTimer, qOverload<>(&QTimer::start), Qt::UniqueConnection);
+	}
+	m_invokeOnceTimer.start();
+}
+
+QStringList GuiPluginLoader::enabledGxAppPlugins() const
+{
+	QStringList files;
+	if (!m_gxAppsItem) {
+		return files;
+	}
+	for (VeQItem *appItem : m_gxAppsItem->itemChildren()) {
+		VeQItem *enableItem = appItem->itemGet(QStringLiteral("Enable"));
+		if (!enableItem || enableItem->getValue().toInt() != 1) {
+			continue;
+		}
+		// The path's <AppId> is the app's folder in /run/gx-apps/apps/.
+		const QString appId = appItem->id();
+		if (!isGxAppId(appId)) {
+			qCWarning(venusGui) << "Ignoring the enabled app" << appId << ": its ID is not valid";
+			continue;
+		}
+		// The app's plugins are those it lists, each named <AppId>.<Name>, in a file of that name.
+		VeQItem *pluginsItem = appItem->itemGet(QStringLiteral("GuiV2Plugins"));
+		const QStringList plugins = pluginsItem ? pluginsItem->getValue().toStringList() : QStringList();
+		const QRegularExpression pluginExpression(QRegularExpression::anchoredPattern(
+				QRegularExpression::escape(appId) + QStringLiteral("\\.[A-Za-z][A-Za-z0-9_]*")));
+		for (const QString &plugin : plugins) {
+			if (!pluginExpression.match(plugin).hasMatch()) {
+				qCWarning(venusGui) << "Ignoring the plugin" << plugin << "of app" << appId
+						<< ": its name is not" << appId + QStringLiteral(".<Name>");
+				continue;
+			}
+			files.append(gxAppPluginFile(appId, plugin));
+		}
+	}
+	files.sort();
+	files.removeDuplicates();
+	return files;
+}
+
+void GuiPluginLoader::updateEnabledGxApps()
+{
+	const QStringList files = enabledGxAppPlugins();
+	if (files == m_enabledGxAppPlugins) {
+		return;
+	}
+	qCInfo(venusGui) << "Enabled GX app plugins:" << files;
+
+	// Drop each plugin no longer listed by an enabled app, and read the file of each newly listed
+	// one. The app manager installs the files before it enables the app, and disables the app
+	// while it is updated, so nothing needs watching, and no other file is read again.
+	for (const QString &file : std::as_const(m_enabledGxAppPlugins)) {
+		if (!files.contains(file)) {
+			m_pluginDirData.remove(file);
+		}
+	}
+	for (const QString &file : files) {
+		if (!m_enabledGxAppPlugins.contains(file)) {
+			readGxAppPlugin(file);
+		}
+	}
+	m_enabledGxAppPlugins = files;
+
+	// populatePlugins() follows only if the plugins' JSON changed.
+	initPlugins();
+}
+
+void GuiPluginLoader::readGxAppPlugin(const QString &path)
+{
+	QFile file(path);
+	if (!file.open(QIODevice::ReadOnly)) {
+		qCWarning(venusGui) << "Cannot read the gui-v2 plugin file" << path;
+		return;
+	}
+	const QByteArray data = file.readAll();
+	// A plugin is listed by its name, which is also its file's name, so a plugin in a file of
+	// another name is not the one listed.
+	const QString listedName = QFileInfo(path).completeBaseName();
+	const QString name = QJsonDocument::fromJson(data).object().value(QStringLiteral("name")).toString();
+	if (name != listedName) {
+		qCWarning(venusGui) << "Ignoring the gui-v2 plugin file" << path << ": its plugin name is" << name
+				<< "not" << listedName;
+		return;
+	}
+	m_pluginDirData.insert(path, QStringList() << QString::fromUtf8(data));
+}
+
+void GuiPluginLoader::watchPluginDirs()
 {
 	// first, clear the previously read plugin data.
 	m_pluginDirData.clear();
@@ -763,7 +841,7 @@ void GuiPluginLoader::watchPluginDirs(const QString &appsDir)
 	}
 
 	// third, construct the watcher if required.
-	const QStringList pluginDirs = guiPluginDirs(appsDir);
+	const QStringList pluginDirs = guiPluginDirs();
 	if (!pluginDirs.isEmpty()) {
 		m_guiPluginDirsWatcher = new QFileSystemWatcher(pluginDirs, this);
 		connect(m_guiPluginDirsWatcher, &QFileSystemWatcher::directoryChanged,
