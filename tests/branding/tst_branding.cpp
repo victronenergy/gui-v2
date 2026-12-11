@@ -351,7 +351,7 @@ public:
 	// Fonts registered by an accepted snapshot are removed before this returns.
 	Q_INVOKABLE QVariantMap enableFirstBrandingPlugin(const QString &pluginsJson)
 	{
-		// pluginsFromJson() parses a compiled plugin, so it requires a version and a
+		// pluginsFromJson() parses a compiled plugin, so it requires a title, a version and a
 		// resource. These tests only describe integrations, so fill those in.
 		QJsonArray array = QJsonDocument::fromJson(pluginsJson.toUtf8()).array();
 		for (qsizetype i = 0; i < array.size(); ++i) {
@@ -359,6 +359,9 @@ public:
 				continue;
 			}
 			QJsonObject plugin = array.at(i).toObject();
+			if (plugin.value(QStringLiteral("plugintitle")).toString().isEmpty()) {
+				plugin.insert(QStringLiteral("plugintitle"), QStringLiteral("Test"));
+			}
 			if (plugin.value(QStringLiteral("version")).toString().isEmpty()) {
 				plugin.insert(QStringLiteral("version"), QStringLiteral("1.0.0"));
 			}

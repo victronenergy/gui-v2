@@ -16,6 +16,7 @@ Either: run the following in a terminal which has sourced the Venus OS SDK envir
 python3 ../../tools/gui-v2-plugin-compiler.py \
     --appid guiv2examples \
     --pluginname SimpleTrExample \
+    --plugintitle "Simple Translation Example" \
     --min-required-version v1.4.1 \
     --settings SimpleTrExample_PageSettingsSimple.qml
 
@@ -27,6 +28,7 @@ cd /tmp/guiv2examples.SimpleTrExample/
 python3 /opt/victronenergy/gui-v2/gui-v2-plugin-compiler.py \
     --appid guiv2examples \
     --pluginname SimpleTrExample \
+    --plugintitle "Simple Translation Example" \
     --min-required-version v1.4.1 \
     --settings SimpleTrExample_PageSettingsSimple.qml
 

@@ -46,6 +46,7 @@ Either: run the following in a terminal which has sourced the Venus OS SDK envir
 python3 ../../tools/gui-v2-plugin-compiler.py \
     --appid guiv2examples \
     --pluginname FullApiExample \
+    --plugintitle "Full API Example" \
     --min-required-version v1.4.1 \
     --settings FullApiExample_Main.qml \
     --devicelist 0x106 FullApiExample_Device.qml 'Full API example'
@@ -58,6 +59,7 @@ cd /tmp/guiv2examples.FullApiExample/
 python3 /opt/victronenergy/gui-v2/gui-v2-plugin-compiler.py \
     --appid guiv2examples \
     --pluginname FullApiExample \
+    --plugintitle "Full API Example" \
     --min-required-version v1.4.1 \
     --settings FullApiExample_Main.qml \
     --devicelist 0x106 FullApiExample_Device.qml 'Full API example'
