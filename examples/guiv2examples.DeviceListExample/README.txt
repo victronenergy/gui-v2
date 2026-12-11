@@ -39,7 +39,6 @@ build of gui-v2, copy guiv2examples.DeviceListExample.json into the plugins dire
 the venus-gui-v2 executable instead.
 
 3) Run gui-v2 in mock mode, e.g. `/opt/victronenergy/venus-gui-v2 --mock --no-mock-timers`
-4) Navigate to Settings -> Integrations -> UI Plugins and confirm the guiv2examples.DeviceListExample plugin exists
-5) Navigate to Settings -> Device List -> Skylla-i 24/100 and find the plugin-provided entries there
+4) Navigate to Settings -> Device List -> Skylla-i 24/100 and find the plugin-provided entries there
 
 Note that the custom entries provided by the guiv2examples.DeviceListExample plugin will only be displayed in the Device List page for "Skylla-i 24/100" devices which have product id "0x106".

@@ -62,6 +62,7 @@ BaseListView {
 			text: breadcrumb.index === 0
 					? Global.pageManager?.navBar?.currentTitle ?? "" // eg: "Settings"
 					: root.pageStack.get(breadcrumb.index - 1).title // eg: "Device list"
+			textFormat: Text.PlainText
 		}
 		background: Rectangle {
 			color: breadcrumb.iconColor

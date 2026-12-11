@@ -2,6 +2,7 @@ set(VictronMock_QML_MODULE_SOURCES
     data/mock/BatteriesImpl.qml
     data/mock/DevicesImpl.qml
     data/mock/EvChargersImpl.qml
+    data/mock/ExtensionManagerImpl.qml
     data/mock/FirmwareImpl.qml
     data/mock/GeneratorsImpl.qml
     data/mock/InverterChargersImpl.qml
@@ -31,6 +32,7 @@ SET(VictronMock_QML_MODULE_RESOURCES
     data/mock/conf/split-phase.json
     data/mock/conf/switch-pane.json
     data/mock/conf/services/alternator.json
+    data/mock/conf/services/apps.json
     data/mock/conf/services/ble-sensors.json
     data/mock/conf/services/canbus-rvc.json
     data/mock/conf/services/cgwacs-energy-meters.json

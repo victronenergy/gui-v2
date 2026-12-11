@@ -249,8 +249,9 @@ which is identified by the pluginName property.
 
 There are currently 6 supported types of integrations:
 	1) a plugin settings page
-		- causes the plugin entry in Settings/Integrations/UI Plugins
-		  to become a drill-down to the custom settings page.
+		- adds an "App settings" entry, which opens the custom
+		  settings page, to the page of the plugin's app in
+		  Settings/Integrations/Manage apps.
 	2) a device list settings page
 		- causes a new navigation list item to be injected into
 		  the device list settings page associated with any
@@ -379,52 +380,6 @@ private:
 	// A hash of the plugin's JSON other than its resource. With the resource, it tells whether a
 	// plugin of the same name has changed.
 	QByteArray m_sourceHash;
-};
-
-class GuiPluginModel : public QAbstractListModel, public QQmlParserStatus
-{
-	Q_OBJECT
-	QML_ELEMENT
-	Q_INTERFACES(QQmlParserStatus)
-
-	Q_PROPERTY(int count READ count NOTIFY countChanged)
-
-public:
-	enum RoleNames {
-		PluginRole = Qt::UserRole,
-		NameRole,
-		PluginTitleRole,
-		VersionRole,
-		MinRequiredVersionRole,
-		MaxRequiredVersionRole,
-		ColorRole,
-		ResourceRole,
-		TranslationsRole,
-		IntegrationsRole
-	};
-
-	explicit GuiPluginModel(QObject *parent = nullptr);
-
-	int rowCount(const QModelIndex &parent) const override;
-	QVariant data(const QModelIndex& index, int role) const override;
-
-	int count() const;
-	Q_INVOKABLE GuiPlugin pluginAt(int index) const;
-
-Q_SIGNALS:
-	void countChanged();
-
-protected:
-	QHash<int, QByteArray> roleNames() const override;
-
-	// QQmlParserStatus
-	void classBegin() override;
-	void componentComplete() override;
-
-private:
-	void updatePlugins();
-	QVector<GuiPlugin> m_plugins;
-	bool m_complete = false;
 };
 
 class GuiPluginIntegrationModel : public QAbstractListModel, public QQmlParserStatus

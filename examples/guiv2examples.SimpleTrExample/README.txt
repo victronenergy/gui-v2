@@ -36,6 +36,5 @@ build of gui-v2, copy guiv2examples.SimpleTrExample.json into the plugins direct
 the venus-gui-v2 executable instead.
 
 3) Run gui-v2 in mock mode, e.g. `/opt/victronenergy/venus-gui-v2 --mock --no-mock-timers`
-4) Navigate to Settings -> Integrations -> UI Plugins and confirm the guiv2examples.SimpleTrExample plugin exists
-5) Navigate to Settings -> Integrations -> UI Plugins -> guiv2examples.SimpleTrExample to see the settings page
-6) Navigate to Settings -> General -> Language and change to French language, before navigating back to Settings -> Integrations -> UI Plugins -> guiv2examples.SimpleTrExample to see the text has changed from "Battery" to "Batterie".
+4) Navigate to Settings -> Integrations -> Manage apps, and select the plugin's app. In mock mode, the guiv2examples app is named "gui-v2 examples". Select App settings to see the settings page. If more than one example with a settings page is installed, each App settings row shows its plugin's title: select the one showing "Simple Translation Example".
+5) Navigate to Settings -> General -> Language and change to French language, before opening that settings page again to see the text has changed from "Battery" to "Batterie".

@@ -69,6 +69,7 @@ Item { // Doesn't need to be a FocusScope, as we don't need key navigation in po
 			font.pixelSize: Theme.font_size_body2
 			fontSizeMode: Text.HorizontalFit
 			text: Global.mainView?.currentPage?.title ?? ""
+			textFormat: Text.PlainText
 			visible: !breadcrumbs.visible && !installerButton.visible
 
 			Layout.fillWidth: true

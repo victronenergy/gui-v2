@@ -31,6 +31,120 @@ QString Enums::statusText_unknown() const
 	return qtTrId("status_text_unknown");
 }
 
+QString Enums::extensionManager_errorToText(int error) const
+{
+	switch (error) {
+	case ExtensionManager_Error_None:
+		return QString();
+	case ExtensionManager_Error_Busy:
+		//% "Another file is being received. Try again later."
+		return qtTrId("extensionmanager_error_busy");
+	case ExtensionManager_Error_InvalidState:
+		//% "This cannot be done now."
+		return qtTrId("extensionmanager_error_invalid_state");
+	case ExtensionManager_Error_InvalidValue:
+	case ExtensionManager_Error_InvalidRequest:
+	case ExtensionManager_Error_RequestTooLarge:
+	case ExtensionManager_Error_SessionMismatch:
+	case ExtensionManager_Error_UnsupportedCommand:
+	case ExtensionManager_Error_UnknownAction:
+	case ExtensionManager_Error_InvalidParameters:
+		//% "The request was refused."
+		return qtTrId("extensionmanager_error_request_refused");
+	case ExtensionManager_Error_ActionUnavailable:
+		//% "Apps cannot be added or updated now."
+		return qtTrId("extensionmanager_error_action_unavailable");
+	case ExtensionManager_Error_Expired:
+		//% "Timed out. Try again."
+		return qtTrId("extensionmanager_error_expired");
+	case ExtensionManager_Error_IncompleteBody:
+		//% "The upload stopped before the whole file arrived. Try again."
+		return qtTrId("extensionmanager_error_incomplete_body");
+	case ExtensionManager_Error_InvalidArchive:
+	case ExtensionManager_Error_UnsafeStructure:
+	case ExtensionManager_Error_ChecksumCatalogueMissing:
+	case ExtensionManager_Error_ChecksumCatalogueInvalid:
+	case ExtensionManager_Error_ChecksumCoverageInvalid:
+	case ExtensionManager_Error_ChecksumMismatch:
+		//% "The app file could not be read or verified. Get the file again, or contact its publisher."
+		return qtTrId("extensionmanager_error_file_check_failed");
+	case ExtensionManager_Error_ManifestMissing:
+	case ExtensionManager_Error_ManifestInvalid:
+	case ExtensionManager_Error_ComponentMissing:
+	case ExtensionManager_Error_ComponentInvalid:
+		//% "This is not a valid app file."
+		return qtTrId("extensionmanager_error_invalid_app");
+	case ExtensionManager_Error_UnsupportedSchemaVersion:
+		//% "This app file needs a newer version of Venus OS."
+		return qtTrId("extensionmanager_error_unsupported_schema_version");
+	case ExtensionManager_Error_UnknownComponent:
+		//% "This kind of file cannot be added."
+		return qtTrId("extensionmanager_error_unknown_component");
+	case ExtensionManager_Error_UnknownFileType:
+		//% "This is not an app file. An app file ends in .gx-app or .gx-partner-pack."
+		return qtTrId("extensionmanager_error_unknown_file_type");
+	case ExtensionManager_Error_AlreadyInstalled:
+		//% "This app is already installed. To update it, open it in the list of apps."
+		return qtTrId("extensionmanager_error_already_installed");
+	case ExtensionManager_Error_NameMismatch:
+		//% "The file is a different app."
+		return qtTrId("extensionmanager_error_name_mismatch");
+	case ExtensionManager_Error_SameVersion:
+		//% "This version is already installed."
+		return qtTrId("extensionmanager_error_same_version");
+	case ExtensionManager_Error_OlderVersion:
+		//% "The file has an older version than the one installed."
+		return qtTrId("extensionmanager_error_older_version");
+	case ExtensionManager_Error_NotFound:
+		//% "The app is not installed."
+		return qtTrId("extensionmanager_error_not_found");
+	case ExtensionManager_Error_Corrupt:
+		//% "The installed app could not be read. Remove it, then add it again."
+		return qtTrId("extensionmanager_error_corrupt");
+	case ExtensionManager_Error_VenusOsTooOld:
+		//% "This app needs a newer version of Venus OS."
+		return qtTrId("extensionmanager_error_venus_os_too_old");
+	case ExtensionManager_Error_NoStorage:
+		//% "No storage for apps is available."
+		return qtTrId("extensionmanager_error_no_storage");
+	case ExtensionManager_Error_NoSettings:
+		//% "The settings service is not running."
+		return qtTrId("extensionmanager_error_no_settings");
+	case ExtensionManager_Error_UnsupportedFilesystem:
+		//% "The storage for apps has an unsupported file system."
+		return qtTrId("extensionmanager_error_unsupported_filesystem");
+	case ExtensionManager_Error_SafeMode:
+		//% "Apps cannot be added or updated in safe mode."
+		return qtTrId("extensionmanager_error_safe_mode");
+	case ExtensionManager_Error_ChangeInProgress:
+		//% "The app is already being changed."
+		return qtTrId("extensionmanager_error_change_in_progress");
+	case ExtensionManager_Error_SetupFailed:
+		//% "The app could not be set up, so nothing was changed."
+		return qtTrId("extensionmanager_error_setup_failed");
+	case ExtensionManager_Error_NoSpace:
+		//% "There is not enough storage space."
+		return qtTrId("extensionmanager_error_no_space");
+	case ExtensionManager_Error_IoError:
+		//% "Reading or writing the storage failed."
+		return qtTrId("extensionmanager_error_io_error");
+	case ExtensionManager_Error_NotWritable:
+		//% "The storage cannot be written to."
+		return qtTrId("extensionmanager_error_not_writable");
+	case ExtensionManager_Error_Internal:
+		//% "An internal error occurred."
+		return qtTrId("extensionmanager_error_internal");
+	case ExtensionManager_Error_ServiceUnavailable:
+		//% "The app manager is not running."
+		return qtTrId("extensionmanager_error_service_unavailable");
+	case ExtensionManager_Error_UnknownOutcome:
+		//% "The app manager did not reply."
+		return qtTrId("extensionmanager_error_unknown_outcome");
+	default:
+		return QString();
+	}
+}
+
 QString Enums::battery_modeToText(Battery_Mode mode) const
 {
 	switch (mode) {

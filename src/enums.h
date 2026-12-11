@@ -1192,8 +1192,103 @@ public:
 	};
 	Q_ENUM(WeatherCondition)
 
+	// com.victronenergy.extensionmanager /Mode
+	enum ExtensionManager_Mode {
+		ExtensionManager_Mode_Normal = 1,
+		ExtensionManager_Mode_SafeMode = 2, // apps can only be removed
+		ExtensionManager_Mode_Locked = 3 // apps cannot be added, updated or removed
+	};
+	Q_ENUM(ExtensionManager_Mode)
+
+	// The bits of com.victronenergy.extensionmanager /GxApps/<AppId>/Components and
+	// /GxPartnerPack/<AppId>/Components
+	enum ExtensionManager_Component {
+		ExtensionManager_Component_GuiV2 = 1,
+		ExtensionManager_Component_Branding = 2,
+		ExtensionManager_Component_SshKey = 4,
+		ExtensionManager_Component_Logo = 8 // the installer's logo and details
+	};
+	Q_ENUM(ExtensionManager_Component)
+
+	// com.victronenergy.extensionmanager /FileExchange/Session/State
+	enum FileExchange_State {
+		FileExchange_State_Idle = 0,
+		FileExchange_State_Preparing = 1,
+		FileExchange_State_Waiting = 2,
+		FileExchange_State_Receiving = 3,
+		FileExchange_State_Review = 4,
+		FileExchange_State_Processing = 5,
+		FileExchange_State_Validating = 6,
+		FileExchange_State_Complete = 7,
+		FileExchange_State_Failed = 8,
+		FileExchange_State_Cancelled = 9
+	};
+	Q_ENUM(FileExchange_State)
+
+	// com.victronenergy.extensionmanager /FileExchange/Actions/<key>/UnavailableReason
+	enum FileExchange_UnavailableReason {
+		FileExchange_UnavailableReason_None = 0,
+		FileExchange_UnavailableReason_BackendUnavailable = 2 // no storage for apps
+	};
+	Q_ENUM(FileExchange_UnavailableReason)
+
+	// The error codes of venus-extension-manager, in /FileExchange/Session/ErrorCode and in the
+	// replies to file exchange requests.
+	enum ExtensionManager_Error {
+		ExtensionManager_Error_None = 0,
+		ExtensionManager_Error_Busy = 100,
+		ExtensionManager_Error_InvalidState = 101,
+		ExtensionManager_Error_InvalidValue = 102,
+		ExtensionManager_Error_InvalidRequest = 103,
+		ExtensionManager_Error_RequestTooLarge = 104,
+		ExtensionManager_Error_SessionMismatch = 106,
+		ExtensionManager_Error_UnsupportedCommand = 107,
+		ExtensionManager_Error_UnknownAction = 108,
+		ExtensionManager_Error_ActionUnavailable = 109,
+		ExtensionManager_Error_Expired = 202,
+		ExtensionManager_Error_IncompleteBody = 205,
+		ExtensionManager_Error_InvalidParameters = 306,
+		ExtensionManager_Error_InvalidArchive = 310,
+		ExtensionManager_Error_UnsafeStructure = 311,
+		ExtensionManager_Error_ChecksumCatalogueMissing = 312,
+		ExtensionManager_Error_ChecksumCatalogueInvalid = 313,
+		ExtensionManager_Error_ChecksumCoverageInvalid = 314,
+		ExtensionManager_Error_ChecksumMismatch = 315,
+		ExtensionManager_Error_ManifestMissing = 316,
+		ExtensionManager_Error_ManifestInvalid = 317,
+		ExtensionManager_Error_UnsupportedSchemaVersion = 318,
+		ExtensionManager_Error_ComponentMissing = 319,
+		ExtensionManager_Error_ComponentInvalid = 320,
+		ExtensionManager_Error_UnknownComponent = 321,
+		ExtensionManager_Error_UnknownFileType = 322, // not a .gx-app or .gx-partner-pack file
+		ExtensionManager_Error_AlreadyInstalled = 330,
+		ExtensionManager_Error_NameMismatch = 331,
+		ExtensionManager_Error_SameVersion = 332,
+		ExtensionManager_Error_OlderVersion = 333,
+		ExtensionManager_Error_NotFound = 335,
+		ExtensionManager_Error_Corrupt = 336,
+		ExtensionManager_Error_VenusOsTooOld = 337,
+		ExtensionManager_Error_NoStorage = 400,
+		ExtensionManager_Error_NoSettings = 402,
+		ExtensionManager_Error_UnsupportedFilesystem = 403,
+		ExtensionManager_Error_SafeMode = 404,
+		ExtensionManager_Error_ChangeInProgress = 405,
+		ExtensionManager_Error_SetupFailed = 406,
+		ExtensionManager_Error_NoSpace = 500,
+		ExtensionManager_Error_IoError = 502,
+		ExtensionManager_Error_NotWritable = 503,
+		ExtensionManager_Error_Internal = 505,
+		ExtensionManager_Error_ServiceUnavailable = 600,
+		ExtensionManager_Error_UnknownOutcome = 601
+	};
+	Q_ENUM(ExtensionManager_Error)
+
 	Q_INVOKABLE QString statusText_off() const;
 	Q_INVOKABLE QString statusText_unknown() const;
+
+	// Returns the text for an ExtensionManager_Error. Returns an empty string for ExtensionManager_Error_None,
+	// and for a code that is not an ExtensionManager_Error.
+	Q_INVOKABLE QString extensionManager_errorToText(int error) const;
 
 	Q_INVOKABLE QString battery_modeToText(Battery_Mode mode) const;
 	Q_INVOKABLE Battery_Mode battery_modeFromPower(qreal power) const;

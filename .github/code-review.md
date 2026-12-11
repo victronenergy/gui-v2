@@ -9,6 +9,7 @@ Structured checklist for reviewing changes to gui-v2. Items are ordered by prior
   - [1.b. Cross-file verification](#1b-cross-file-verification)
   - [1.c. Temporal reasoning](#1c-temporal-reasoning)
   - [1.d. Feature interaction analysis](#1d-feature-interaction-analysis)
+  - [1.e. Recording each check](#1e-recording-each-check)
 - [2. Correctness (highest priority)](#2-correctness-highest-priority)
   - [2.a. Invariant consistency](#2a-invariant-consistency)
   - [2.b. Data flow and path correctness](#2b-data-flow-and-path-correctness)
@@ -65,17 +66,21 @@ For each function or property setter that is new or modified:
 
 1.a.v. **Simulate with edge-case inputs.** Mentally execute the function with: empty strings, empty collections, NaN, zero, negative numbers, null/undefined, maximum values, and the value it had on the previous call (no-change case).
 
+1.a.vi. **Treat outside values as untrusted.** Values from backends, devices, plugins, apps, files, the network or the user can contain anything. Check every place each one is interpreted (shown as text, parsed, or used as a number, size, path, URL or command) and verify that unexpected content cannot change behaviour. For example, Qt shows text as rich text if it looks like markup, unless `textFormat: Text.PlainText` is set.
+
 ### 1.b. Cross-file verification
 
 1.b.i. **Cross-reference constructed paths against data sources.** For every UID/path string built in code, find the JSON config file, D-Bus definition, or backend documentation that defines that path and verify character-by-character that they match. Do not assume a path is correct because it "looks right."
 
 1.b.ii. **Verify consistency between sibling implementations.** If multiple files implement the same pattern (e.g., several QML mock files each using `Global.system.serviceUid`), check ALL of them — not just the one being changed. Inconsistency between siblings usually means at least one is wrong.
 
+1.b.iii. **Verify what each value means.** For every value the code reads and every label it shows, find the definition at the source (backend documentation, spec, issue). Confirm that the code uses it for exactly that meaning, not a similar or neighbouring value.
+
 ### 1.c. Temporal reasoning
 
 1.c.i. **Trace the full lifecycle.** For any object or subsystem: what happens at creation → first use → reconfiguration → deactivation → reactivation → destruction? Verify each transition is handled and leaves the system in a valid state.
 
-1.c.ii. **Consider ordering between async operations.** When code posts multiple queued invocations or emits multiple signals, reason about what happens if other events interleave between them. Verify correctness doesn't depend on the assumption that queued calls execute atomically as a group.
+1.c.ii. **Consider every order of events.** Events from different sources can happen in any order and with any delay. These include backend value updates (each path is updated separately), user actions, replies to requests, timers, animations, page changes, and queued calls and signals. For each handler, reason about every order in which these can arrive. Include states that exist only briefly between two updates, and results that arrive after their operation was cancelled or replaced.
 
 1.c.iii. **Ask "what if this is called twice?"** For setup/teardown operations, registrations, timer starts, and config posts — what happens if the same operation is triggered redundantly? It should be idempotent or properly guarded.
 
@@ -86,6 +91,10 @@ For each function or property setter that is new or modified:
 1.d.ii. **Trace shared resource contention.** If the change introduces caches, timers, or background work, identify what else uses the same resources (memory on embedded, CPU budget, scene graph batches). Verify the new usage doesn't push aggregate consumption past acceptable limits under realistic combinations.
 
 1.d.iii. **Verify visual regression test coverage.** When a change alters the rendering pipeline (reparenting, layer changes, opacity handling, scene graph structure), check whether existing visual regression tests cover the affected area. Rendering changes that produce mathematically equivalent coordinates can still introduce visible differences (subpixel positioning, antialiasing, batch boundaries). If coverage is missing, note it.
+
+### 1.e. Recording each check
+
+1.e.i. **Record each check.** For each changed file, list every checklist item that applies, and what was checked, with file:line. "Looks fine" is not a result. An item that was not traced is reported as not checked.
 
 ---
 

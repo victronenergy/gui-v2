@@ -37,6 +37,10 @@ An AI agent pushes only a branch to the developer's own fork, and only when aske
 
 When asked to review code, you **must** immediately re-read the **entire** [Code Review](.github/code-review.md) document without skipping any sections, and **then** follow the process step-by-step to perform the review. Do not substitute your own ad-hoc review heuristics or skip sections you judge to be irrelevant — apply every section of the checklist systematically.
 
+## Comments, documentation and commit messages
+
+Before you write or change a code comment, documentation or a commit message, you **must** re-read the "Code Comments and Documentation" section of [CONTRIBUTIONS.md](CONTRIBUTIONS.md), and follow it.
+
 ## Topic guides
 
 > **Keep documentation current.** When making changes that affect any of the topics below, update the relevant documentation file(s) as part of the same change.
