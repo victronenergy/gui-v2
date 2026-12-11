@@ -31,6 +31,117 @@ QString Enums::statusText_unknown() const
 	return qtTrId("status_text_unknown");
 }
 
+QString Enums::appManager_errorToText(int error) const
+{
+	switch (error) {
+	case AppManager_Error_None:
+		return QString();
+	case AppManager_Error_Busy:
+		//% "Another file is being received. Try again later."
+		return qtTrId("appmanager_error_busy");
+	case AppManager_Error_InvalidState:
+		//% "This cannot be done now."
+		return qtTrId("appmanager_error_invalid_state");
+	case AppManager_Error_InvalidValue:
+	case AppManager_Error_InvalidRequest:
+	case AppManager_Error_RequestTooLarge:
+	case AppManager_Error_SessionMismatch:
+	case AppManager_Error_UnsupportedCommand:
+	case AppManager_Error_UnknownAction:
+	case AppManager_Error_InvalidParameters:
+		//% "The request was refused."
+		return qtTrId("appmanager_error_request_refused");
+	case AppManager_Error_ActionUnavailable:
+		//% "Apps cannot be added or updated now."
+		return qtTrId("appmanager_error_action_unavailable");
+	case AppManager_Error_Expired:
+		//% "Timed out. Try again."
+		return qtTrId("appmanager_error_expired");
+	case AppManager_Error_IncompleteBody:
+		//% "The upload stopped before the whole file arrived. Try again."
+		return qtTrId("appmanager_error_incomplete_body");
+	case AppManager_Error_InvalidArchive:
+	case AppManager_Error_UnsafeStructure:
+	case AppManager_Error_ChecksumCatalogueMissing:
+	case AppManager_Error_ChecksumCatalogueInvalid:
+	case AppManager_Error_ChecksumCoverageInvalid:
+	case AppManager_Error_ChecksumMismatch:
+		//% "The app file could not be read or verified. Get the file again, or contact its publisher."
+		return qtTrId("appmanager_error_file_check_failed");
+	case AppManager_Error_ManifestMissing:
+	case AppManager_Error_ManifestInvalid:
+	case AppManager_Error_ComponentMissing:
+	case AppManager_Error_ComponentInvalid:
+		//% "This is not a valid app file."
+		return qtTrId("appmanager_error_invalid_app");
+	case AppManager_Error_UnsupportedSchemaVersion:
+		//% "This app file needs a newer version of Venus OS."
+		return qtTrId("appmanager_error_unsupported_schema_version");
+	case AppManager_Error_UnknownComponent:
+		//% "This kind of file cannot be added."
+		return qtTrId("appmanager_error_unknown_component");
+	case AppManager_Error_AlreadyInstalled:
+		//% "This app is already installed. To update it, open it in the list of apps."
+		return qtTrId("appmanager_error_already_installed");
+	case AppManager_Error_NameMismatch:
+		//% "The file is a different app."
+		return qtTrId("appmanager_error_name_mismatch");
+	case AppManager_Error_SameVersion:
+		//% "This version is already installed."
+		return qtTrId("appmanager_error_same_version");
+	case AppManager_Error_OlderVersion:
+		//% "The file has an older version than the one installed."
+		return qtTrId("appmanager_error_older_version");
+	case AppManager_Error_ComponentsChanged:
+		//% "The new version adds different things to the installed version."
+		return qtTrId("appmanager_error_components_changed");
+	case AppManager_Error_NotFound:
+		//% "The app is not installed."
+		return qtTrId("appmanager_error_not_found");
+	case AppManager_Error_Corrupt:
+		//% "The installed app could not be read. Remove it, then add it again."
+		return qtTrId("appmanager_error_corrupt");
+	case AppManager_Error_NoStorage:
+		//% "No storage for apps is available."
+		return qtTrId("appmanager_error_no_storage");
+	case AppManager_Error_NoSettings:
+		//% "The settings service is not running."
+		return qtTrId("appmanager_error_no_settings");
+	case AppManager_Error_UnsupportedFilesystem:
+		//% "The storage for apps has an unsupported file system."
+		return qtTrId("appmanager_error_unsupported_filesystem");
+	case AppManager_Error_SafeMode:
+		//% "Apps cannot be added or updated in safe mode."
+		return qtTrId("appmanager_error_safe_mode");
+	case AppManager_Error_ChangeInProgress:
+		//% "The app is already being changed."
+		return qtTrId("appmanager_error_change_in_progress");
+	case AppManager_Error_SetupFailed:
+		//% "The app could not be set up, so nothing was changed."
+		return qtTrId("appmanager_error_setup_failed");
+	case AppManager_Error_NoSpace:
+		//% "There is not enough storage space."
+		return qtTrId("appmanager_error_no_space");
+	case AppManager_Error_IoError:
+		//% "Reading or writing the storage failed."
+		return qtTrId("appmanager_error_io_error");
+	case AppManager_Error_NotWritable:
+		//% "The storage cannot be written to."
+		return qtTrId("appmanager_error_not_writable");
+	case AppManager_Error_Internal:
+		//% "An internal error occurred."
+		return qtTrId("appmanager_error_internal");
+	case AppManager_Error_ServiceUnavailable:
+		//% "The app manager is not running."
+		return qtTrId("appmanager_error_service_unavailable");
+	case AppManager_Error_UnknownOutcome:
+		//% "The app manager did not reply."
+		return qtTrId("appmanager_error_unknown_outcome");
+	default:
+		return QString();
+	}
+}
+
 QString Enums::battery_modeToText(Battery_Mode mode) const
 {
 	switch (mode) {

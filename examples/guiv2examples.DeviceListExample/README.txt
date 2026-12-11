@@ -42,7 +42,6 @@ For a testing install on a GX device, add `--install <gx-host> --ssh-key <privat
 2) Copy the output file `guiv2examples.DeviceListExample.json` to /data/apps/available/guiv2examples.DeviceListExample/gui-v2/guiv2examples.DeviceListExample.json on device: `mkdir -p /data/apps/available/guiv2examples.DeviceListExample/gui-v2/ && cp guiv2examples.DeviceListExample.json /data/apps/available/guiv2examples.DeviceListExample/gui-v2/guiv2examples.DeviceListExample.json`
 3) Symlink the `guiv2examples.DeviceListExample` directory as follows: `ln -s /data/apps/available/guiv2examples.DeviceListExample /data/apps/enabled/guiv2examples.DeviceListExample` on device
 4) Run gui-v2 in mock mode, e.g. `/opt/victronenergy/venus-gui-v2 --mock --no-mock-timers`
-5) Navigate to Settings -> Integrations -> UI Plugins and confirm the guiv2examples.DeviceListExample plugin exists
-6) Navigate to Settings -> Device List -> Skylla-i 24/100 and find the plugin-provided entries there
+5) Navigate to Settings -> Device List -> Skylla-i 24/100 and find the plugin-provided entries there
 
 Note that the custom entries provided by the guiv2examples.DeviceListExample plugin will only be displayed in the Device List page for "Skylla-i 24/100" devices which have product id "0x106".

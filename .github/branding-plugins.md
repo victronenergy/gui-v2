@@ -39,7 +39,7 @@ Custom branding does not change:
 
    On a GX device, the compiler is `/opt/victronenergy/gui-v2/gui-v2-plugin-compiler.py`, once installed as described in [GUI plugins](gui-plugins.md#quick-start). For a custom branding plugin, the compiler needs only Python 3, not Qt's tools.
 4. Fix every problem the compiler reports, and compile again, until it succeeds. It writes `OemApp.Branding.json`.
-5. Install it on a GX device by adding `--install <gx-host> --ssh-key <private-key>` to the compile command, or by hand: copy `OemApp.Branding.json` to `/data/apps/available/OemApp.Branding/gui-v2/`, then `ln -s /data/apps/available/OemApp.Branding /data/apps/enabled/OemApp.Branding`.
+5. Install it on a GX device by adding `--install <gx-host> --ssh-key <private-key>` to the compile command, or by hand: copy `OemApp.Branding.json` to `/data/apps/available/OemApp.Branding/gui-v2/`, then `ln -s /data/apps/available/OemApp.Branding /data/apps/enabled/OemApp.Branding`. gui-v2 loads the plugin only while venus-app-manager has an app with the ID `OemApp` installed and turned on.
 6. Look at the device. The colors change straight away. The start-up logos and gauge animation show only when the GUI starts: restart it with `svc -d /service/start-gui && svc -u /service/start-gui`. Switch Settings -> General -> Display & Appearance -> GX display appearance between Dark and Light, and check both.
 7. To ship the plugin, pack it into a `.gxb` file. See [Packing a branding package](#packing-a-branding-package).
 

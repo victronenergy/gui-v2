@@ -6,6 +6,7 @@
 #include "guiplugins.h"
 #include "logging.h"
 #include "language.h"
+#include "allservicesmodel.h"
 #include "backendconnection.h"
 #include "colorderivation.h"
 #include "themeobjects.h"
@@ -267,7 +268,7 @@ GuiPluginLoader* GuiPluginLoader::create(QQmlEngine *engine, QJSEngine *)
 }
 
 GuiPluginLoader::GuiPluginLoader(QQmlEngine *engine, QObject *parent)
-	: QObject(parent), m_invokeOnceTimer(this), m_timeoutTimer(this), m_qmlEngine(engine)
+	: QObject(parent), m_appsTimeoutTimer(this), m_appsChangedTimer(this), m_invokeOnceTimer(this), m_timeoutTimer(this), m_qmlEngine(engine)
 {
 	Language *languageSingleton = Language::create();
 	connect(languageSingleton, &Language::currentLanguageChanged,
@@ -289,6 +290,65 @@ GuiPluginLoader::GuiPluginLoader(QQmlEngine *engine, QObject *parent)
 		BackendConnection::create()->type() == BackendConnection::MqttSource;
 #endif
 	qCInfo(venusGui).noquote() << "Gui plugins will be loaded from" << (loadFromMqtt ? "MQTT" : "filesystem");
+
+	// Follow which apps venus-app-manager has enabled. Several values can change at once, such as
+	// when an app is added, so the plugins are reloaded once they have all changed.
+	m_appsChangedTimer.setSingleShot(true);
+	m_appsChangedTimer.setInterval(100);
+	connect(&m_appsChangedTimer, &QTimer::timeout, this, [this] {
+		if (!m_appsKnown) {
+			if (!appsPending()) {
+				stopWaitingForApps();
+			}
+			return;
+		}
+		// Reloading the plugins reloads the UI, so only do it if an app that has plugins was
+		// enabled or disabled. Until the plugins are first populated, there are none to reload.
+		// While the backend is not ready, its values are not current.
+		if (m_busy || BackendConnection::create()->state() != BackendConnection::Ready) {
+			return;
+		}
+		QSet<QString> enabled = enabledAppIds();
+		enabled.intersect(m_pluginAppIds);
+		if (enabled != m_loadedAppIds) {
+			populatePlugins();
+		}
+	});
+	// If venus-app-manager does not publish its apps, load the plugins that do not need it.
+	m_appsTimeoutTimer.setSingleShot(true);
+	m_appsTimeoutTimer.setInterval(15000);
+	connect(&m_appsTimeoutTimer, &QTimer::timeout, this, [this] {
+		if (!m_appsKnown) {
+			qCWarning(venusGui) << "Timed out waiting for venus-app-manager to publish its apps."
+					<< "Loading the plugins of the apps that are known to be enabled.";
+			stopWaitingForApps();
+		}
+	});
+	AllServicesModel *allServicesModel = AllServicesModel::create();
+	const auto findAppManagerService = [allServicesModel] {
+		const QString uid = BackendConnection::create()->serviceUidForType(QStringLiteral("appmanager"));
+		return allServicesModel->itemAt(allServicesModel->indexOf(uid));
+	};
+	connect(allServicesModel, &AllServicesModel::serviceAdded, this, [this](VeQItem *serviceItem) {
+		if (serviceItem->uniqueId() == BackendConnection::create()->serviceUidForType(QStringLiteral("appmanager"))) {
+			setAppManagerServiceItem(serviceItem);
+		}
+	});
+	connect(allServicesModel, &AllServicesModel::serviceAboutToBeRemoved, this, [this](VeQItem *serviceItem) {
+		if (serviceItem->uniqueId() == BackendConnection::create()->serviceUidForType(QStringLiteral("appmanager"))) {
+			setAppManagerServiceItem(nullptr);
+		}
+	});
+	connect(allServicesModel, &QAbstractItemModel::modelReset, this, [this, findAppManagerService] {
+		setAppManagerServiceItem(findAppManagerService());
+	});
+	setAppManagerServiceItem(findAppManagerService());
+	connect(BackendConnection::create(), &BackendConnection::stateChanged,
+			this, &GuiPluginLoader::backendStateChanged);
+	backendStateChanged();
+	if (!appsPending()) {
+		m_appsKnown = true;
+	}
 
 	// Initialise a single-shot timer for invoke-once behaviour related to plugin loading.
 	// This ensures that even if multiple plugins are changed at the same time, we only
@@ -820,6 +880,145 @@ void GuiPluginLoader::initPlugins()
 	setPluginsJson(QStringLiteral("[ %1 ]").arg(allPlugins.join(QChar(','))));
 }
 
+void GuiPluginLoader::setAppManagerServiceItem(VeQItem *serviceItem)
+{
+	if (serviceItem == m_appManagerItem) {
+		return;
+	}
+	if (m_appManagerItem) {
+		m_appManagerItem->disconnect(this);
+		for (VeQItem *valueItem : m_appManagerItem->itemChildren()) {
+			valueItem->disconnect(this);
+		}
+	}
+	if (m_gxAppsItem) {
+		m_gxAppsItem->disconnect(this);
+		for (VeQItem *appItem : m_gxAppsItem->itemChildren()) {
+			appItem->disconnect(this);
+			for (VeQItem *valueItem : appItem->itemChildren()) {
+				valueItem->disconnect(this);
+			}
+		}
+	}
+	m_appManagerItem = serviceItem;
+	m_gxAppsItem = serviceItem ? serviceItem->itemGetOrCreate(QStringLiteral("GxApps"), false) : nullptr;
+	if (!serviceItem) {
+		// venus-app-manager has stopped, so no app is in use.
+		m_waitForAppManager = false;
+	}
+	if (m_appManagerItem) {
+		for (VeQItem *valueItem : m_appManagerItem->itemChildren()) {
+			watchAppManagerValue(valueItem);
+		}
+		connect(m_appManagerItem, &VeQItem::childAdded, this, &GuiPluginLoader::watchAppManagerValue);
+	}
+	if (m_gxAppsItem) {
+		for (VeQItem *appItem : m_gxAppsItem->itemChildren()) {
+			watchApp(appItem);
+		}
+		connect(m_gxAppsItem, &VeQItem::childAdded, this, &GuiPluginLoader::watchApp);
+		connect(m_gxAppsItem, &VeQItem::childRemoved, this, &GuiPluginLoader::appsChanged);
+	}
+	appsChanged();
+}
+
+void GuiPluginLoader::watchAppManagerValue(VeQItem *valueItem)
+{
+	// venus-app-manager publishes /Mode with its apps.
+	if (valueItem->id() == QLatin1String("Mode")) {
+		connect(valueItem, &VeQItem::valueChanged, this, &GuiPluginLoader::appsChanged, Qt::UniqueConnection);
+		appsChanged();
+	}
+}
+
+void GuiPluginLoader::watchApp(VeQItem *appItem)
+{
+	for (VeQItem *valueItem : appItem->itemChildren()) {
+		watchAppValue(valueItem);
+	}
+	connect(appItem, &VeQItem::childAdded, this, &GuiPluginLoader::watchAppValue, Qt::UniqueConnection);
+	connect(appItem, &VeQItem::childRemoved, this, &GuiPluginLoader::appsChanged, Qt::UniqueConnection);
+	appsChanged();
+}
+
+void GuiPluginLoader::watchAppValue(VeQItem *valueItem)
+{
+	if (valueItem->id() == QLatin1String("Name") || valueItem->id() == QLatin1String("Enable")) {
+		connect(valueItem, &VeQItem::valueChanged, this, &GuiPluginLoader::appsChanged, Qt::UniqueConnection);
+		appsChanged();
+	}
+}
+
+void GuiPluginLoader::appsChanged()
+{
+	m_appsChangedTimer.start();
+}
+
+void GuiPluginLoader::backendStateChanged()
+{
+	if (!m_backendWasReady && BackendConnection::create()->state() == BackendConnection::Ready) {
+		m_backendWasReady = true;
+		// The ready backend has the services that are running, but venus-app-manager might not
+		// have published its apps yet, such as while its D-Bus values are fetched. Until it
+		// publishes /Mode, the plugins are not loaded. The mock backend sets its values at once.
+		// If venus-app-manager starts later, its apps are followed as they are published.
+		m_waitForAppManager = m_appManagerItem
+				&& BackendConnection::create()->type() != BackendConnection::MockSource;
+		// Time the wait from now, not from start-up, so that a backend that is slow to become
+		// ready does not use up the wait.
+		if (m_waitForAppManager && !m_appsKnown) {
+			m_appsTimeoutTimer.start();
+		}
+	}
+	appsChanged();
+}
+
+bool GuiPluginLoader::appsPending() const
+{
+	if (!m_backendWasReady) {
+		return true;
+	}
+	if (!m_waitForAppManager) {
+		return false;
+	}
+	VeQItem *modeItem = m_appManagerItem ? m_appManagerItem->itemGet(QStringLiteral("Mode")) : nullptr;
+	return !modeItem || !modeItem->getValue().isValid();
+}
+
+void GuiPluginLoader::stopWaitingForApps()
+{
+	m_appsKnown = true;
+	m_appsTimeoutTimer.stop();
+	if (m_populatePending) {
+		populatePlugins();
+	}
+}
+
+QSet<QString> GuiPluginLoader::enabledAppIds() const
+{
+	QSet<QString> appIds;
+	if (!m_gxAppsItem) {
+		return appIds;
+	}
+	for (VeQItem *appItem : m_gxAppsItem->itemChildren()) {
+		// An app is listed once it has a Name, which is all that a corrupt app has. Its Enable is
+		// 1 while it is in use. It is 0 while the app is turned off, updated or removed, or
+		// corrupt, and is not published in safe mode.
+		VeQItem *nameItem = appItem->itemGet(QStringLiteral("Name"));
+		VeQItem *enableItem = appItem->itemGet(QStringLiteral("Enable"));
+		if (nameItem && nameItem->getValue().isValid()
+				&& enableItem && enableItem->getValue().toInt() == 1) {
+			appIds.insert(appItem->id());
+		}
+	}
+	return appIds;
+}
+
+bool GuiPluginLoader::isExampleOrTestAppId(const QString &appId)
+{
+	return appId == QLatin1String("guiv2examples") || appId == QLatin1String("guiv2tests");
+}
+
 QString GuiPluginLoader::checkRequiredGuiPluginsVersion(const QJsonValue &value)
 {
 	return checkRequiredModuleVersion(value, QStringLiteral("requiredGuiPluginsVersion"),
@@ -837,8 +1036,7 @@ QString GuiPluginLoader::checkPluginName(const QString &name)
 				"letter, contains only letters and digits, and is at most 32 characters");
 	}
 	const QString appId = match.captured(1);
-	if (!s_acceptExampleAndTestAppIds
-			&& (appId == QLatin1String("guiv2examples") || appId == QLatin1String("guiv2tests"))) {
+	if (!s_acceptExampleAndTestAppIds && isExampleOrTestAppId(appId)) {
 		return QStringLiteral("the app ID %1 is only for example and test plugins, which only a Debug "
 				"build or a test loads").arg(appId);
 	}
@@ -892,7 +1090,7 @@ QVector<GuiPluginIntegration> GuiPluginLoader::parseIntegrations(const QJsonObje
 
 		// each entry in the integrations array looks like one of the following:
 		// {
-		//     type: 1, // new settings page under Settings/Integrations/UI Plugins
+		//     type: 1, // settings page, opened from the plugin's app under Settings/Integrations/Apps
 		//     url: "qrc:/AppName/SettingsPage.qml"
 		// },
 		// {
@@ -1150,8 +1348,35 @@ QVector<GuiPlugin> GuiPluginLoader::pluginsFromJson(const QString &pluginsJson)
 
 void GuiPluginLoader::populatePlugins()
 {
+	// Until the apps that are in use are known, the plugins are not loaded.
+	if (!m_appsKnown) {
+		m_populatePending = true;
+		return;
+	}
+	m_populatePending = false;
+
 	// then, load the new data.
 	QVector<GuiPlugin> data = pluginsFromJson(m_pluginsJson);
+
+	// Only the plugins of an enabled app, or of the example and test apps, are loaded. The name
+	// of a plugin from pluginsFromJson() is "<AppId>.<PluginName>".
+	const QSet<QString> enabled = enabledAppIds();
+	m_pluginAppIds.clear();
+	data.removeIf([this, &enabled](const GuiPlugin &p) {
+		const QString appId = p.m_name.section(QLatin1Char('.'), 0, 0);
+		if (isExampleOrTestAppId(appId)) {
+			return false;
+		}
+		m_pluginAppIds.insert(appId);
+		if (!enabled.contains(appId)) {
+			qCInfo(venusGui) << "Not loading plugin" << p.m_name << "as venus-app-manager does not list"
+					<< "its app" << appId << "as enabled";
+			return true;
+		}
+		return false;
+	});
+	m_loadedAppIds = enabled;
+	m_loadedAppIds.intersect(m_pluginAppIds);
 
 	bool firstTimeInit = m_busy;
 	if (!m_busy) {
@@ -1694,108 +1919,6 @@ QColor GuiPluginLoader::determineColor(const QString &pluginName, const QVector<
 	}
 
 	return QColorConstants::Svg::yellow; // final fallback
-}
-
-GuiPluginModel::GuiPluginModel(QObject *parent)
-	: QAbstractListModel(parent)
-{
-	GuiPluginLoader *singleton = GuiPluginLoader::create();
-	connect(singleton, &GuiPluginLoader::pluginsChanged,
-		this, &GuiPluginModel::updatePlugins);
-}
-
-int GuiPluginModel::count() const
-{
-	return static_cast<int>(m_plugins.count());
-}
-
-QVariant GuiPluginModel::data(const QModelIndex &index, int role) const
-{
-	const int row = index.row();
-
-	if(row < 0 || row >= m_plugins.count()) {
-		return QVariant();
-	}
-	switch (role)
-	{
-	case PluginRole:
-		return QVariant::fromValue<GuiPlugin>(m_plugins.at(row));
-	case NameRole:
-		return QVariant(m_plugins.at(row).name());
-	case VersionRole:
-		return QVariant(m_plugins.at(row).version());
-	case MinRequiredVersionRole:
-		return QVariant(m_plugins.at(row).minRequiredVersion());
-	case MaxRequiredVersionRole:
-		return QVariant(m_plugins.at(row).maxRequiredVersion());
-	case ColorRole:
-		return QVariant(m_plugins.at(row).color());
-	case ResourceRole:
-		return QVariant(m_plugins.at(row).resource());
-	case TranslationsRole:
-		return QVariant::fromValue<QVector<QUrl> >(m_plugins.at(row).translations());
-	case IntegrationsRole:
-		return QVariant::fromValue<QVector<GuiPluginIntegration> >(m_plugins.at(row).integrations());
-	default:
-		return QVariant();
-	}
-}
-
-int GuiPluginModel::rowCount(const QModelIndex &) const
-{
-	return static_cast<int>(m_plugins.count());
-}
-
-QHash<int, QByteArray> GuiPluginModel::roleNames() const
-{
-	static const QHash<int, QByteArray> roles {
-		{ PluginRole, "plugin" },
-		{ NameRole, "name" },
-		{ VersionRole, "version" },
-		{ MinRequiredVersionRole, "minRequiredVersion" },
-		{ MaxRequiredVersionRole, "maxRequiredVersion" },
-		{ ColorRole, "color" },
-		{ ResourceRole, "resource" },
-		{ TranslationsRole, "translations" },
-		{ IntegrationsRole, "integrations" }
-	};
-	return roles;
-}
-
-void GuiPluginModel::classBegin()
-{
-	m_complete = false;
-}
-
-void GuiPluginModel::componentComplete()
-{
-	m_complete = true;
-	updatePlugins();
-}
-
-void GuiPluginModel::updatePlugins()
-{
-	if (!m_complete) {
-		return;
-	}
-
-	GuiPluginLoader *singleton = GuiPluginLoader::create();
-	const QVector<GuiPlugin> data = singleton->plugins();
-
-	// grab all data from the singleton
-	// perform a model reset
-	beginResetModel();
-	m_plugins = data;
-	endResetModel();
-	Q_EMIT countChanged();
-}
-
-GuiPlugin GuiPluginModel::pluginAt(int index) const
-{
-	if (index < 0 || index >= m_plugins.count()) {
-		return GuiPlugin();
-	}
-	return m_plugins.at(index);
 }
 
 GuiPluginIntegrationModel::GuiPluginIntegrationModel(QObject *parent)

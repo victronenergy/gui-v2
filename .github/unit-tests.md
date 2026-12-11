@@ -30,6 +30,8 @@ tests/
 ├── (many more...)
 ├── plugins/                    — test plugins, compiled at build time (see below)
 ├── installerinformation/       — the status bar's installer button and logo, and the installer's details dialog
+├── appmanager/                 — AppManager: the apps, the file exchange session and its review
+├── appplugins/                 — only the plugins of the apps that venus-app-manager has enabled, and of the test app, are loaded
 ├── quickaccesspanecards/       — built-in and plugin cards in the Controls and Switches panes
 ├── plugincompiler/             — Python tests for tools/gui-v2-plugin-compiler.py (not a QML test)
 ├── themepruner/                — Python tests for tools/themepruner.py (not a QML test)
@@ -46,7 +48,7 @@ Without ctest, the comparison with `rcc` is skipped unless `GUI_V2_RCC` is set t
 
 When a Python 3 interpreter is found, `tests/plugins` also compiles test plugins at build time, with the plugin compiler, into the `test-plugins` folder of the build directory (`TEST_PLUGINS_DIR`). A test that loads them depends on the `test_plugins` target, and sets `VENUS_GUI_PLUGINS_DIR` to that folder before the plugins are loaded, as `tst_quickaccesspanecards.cpp` does. On Windows, the plugins are also installed with the tests, into `tests/test-plugins` next to the test executables, and the test uses that copy when the build directory is not there. To add a test plugin, add a folder named after the plugin, such as `guiv2tests.TestCards`, with its files to `tests/plugins`, and an `add_test_plugin()` call with that name and its compiler arguments to `tests/plugins/CMakeLists.txt`.
 
-A plugin's name starts with an app ID (see [GUI plugins](gui-plugins.md#quick-start)). Test plugins use the app ID `guiv2tests`, and the example plugins use `guiv2examples`. The loader accepts these app IDs only in a Debug build, unless the program calls `GuiPluginLoader::setAcceptExampleAndTestAppIds(true)`, and the unit tests run in Release builds too. So a test program that loads test or example plugins makes that call before it loads them, as `tst_guipluginloader.cpp`, `tst_branding.cpp` and `tst_quickaccesspanecards.cpp` do.
+A plugin's name starts with an app ID (see [GUI plugins](gui-plugins.md#quick-start)). Test plugins use the app ID `guiv2tests`, and the example plugins use `guiv2examples`. The loader accepts these app IDs only in a Debug build, unless the program calls `GuiPluginLoader::setAcceptExampleAndTestAppIds(true)`, and the unit tests run in Release builds too. So a test program that loads test or example plugins makes that call before it loads them, as `tst_guipluginloader.cpp`, `tst_branding.cpp`, `tst_quickaccesspanecards.cpp` and `tst_appplugins.cpp` do.
 
 ## Creating a new unit test
 

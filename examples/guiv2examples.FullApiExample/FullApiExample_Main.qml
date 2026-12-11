@@ -1,8 +1,8 @@
 import QtQuick
 import Victron.GuiPlugins
 
-// The plugin settings page, under Settings -> Integrations -> UI Plugins. Each subpage shows one
-// group of the Victron.GuiPlugins types.
+// The plugin settings page, opened from the page of the plugin's app, under Settings ->
+// Integrations -> Apps. Each subpage shows one group of the Victron.GuiPlugins types.
 PluginPage {
 	id: root
 

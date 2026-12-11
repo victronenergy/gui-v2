@@ -2,7 +2,7 @@
 
 A GUI plugin adds pages to gui-v2, without changing gui-v2. A plugin can add a:
 
-- **plugin settings page**, opened from Settings -> Integrations -> UI Plugins
+- **plugin settings page**, opened from the page of the plugin's app, under Settings -> Integrations -> Apps
 - **device sub-page**, opened from the page of a device in the Devices list
 - **navigation page**, added to the main navigation bar at a named location
 - **card in the Controls or Switches pane**, shown after gui-v2's own cards
@@ -55,7 +55,7 @@ gui-v2 loads the examples only in a Debug build, or when it runs a UI test (`--u
    }
    ```
 4. The compiler packs every `.qml` file in the directory, so subpages need no option of their own. It writes `MyApp.PluginName.json`.
-5. To try it on a GX device, add `--install <gx-host> --ssh-key <private-key>` to the compile command. This is for testing only. The compiler connects as root with that key, copies `MyApp.PluginName.json` to `/data/apps/available/MyApp.PluginName/gui-v2/`, and symlinks that app directory to `/data/apps/enabled/MyApp.PluginName`. A repeat install replaces that symlink. It will not replace a real directory. You can do the same copy and symlink by hand. On a desktop build of gui-v2, copy `MyApp.PluginName.json` into the `plugins` directory next to the `venus-gui-v2` executable.
+5. To try it on a GX device, add `--install <gx-host> --ssh-key <private-key>` to the compile command. This is for testing only. The compiler connects as root with that key, copies `MyApp.PluginName.json` to `/data/apps/available/MyApp.PluginName/gui-v2/`, and symlinks that app directory to `/data/apps/enabled/MyApp.PluginName`. A repeat install replaces that symlink. It will not replace a real directory. You can do the same copy and symlink by hand. gui-v2 loads a plugin only while venus-app-manager has the plugin's app in use (see [Packing an app](#packing-an-app)), so it loads a plugin installed this way only while an app with the ID `MyApp` is installed and turned on. On a desktop build of gui-v2, copy `MyApp.PluginName.json` into the `plugins` directory next to the `venus-gui-v2` executable. In mock mode, the mock lists an app named after the app ID, `MyApp`, under Settings -> Integrations -> Apps, as installed and turned on. So gui-v2 loads the plugin, and the plugin settings page opens from that app's page.
 6. To ship the plugin, pack it into a `.gxa` file. See [Packing an app](#packing-an-app).
 
 ## Packing an app
@@ -77,6 +77,8 @@ python3 <gui-v2>/tools/gui-v2-gxa-builder.py \
 - `LICENSE`: the license.
 - `MyApp.zip`: each plugin, unchanged, as `gui-v2/<plugin name>.json`, for example `gui-v2/MyApp.PluginName.json`.
 - `SHA256SUMS`: the SHA-256 of `gxapp.json`, `LICENSE` and `MyApp.zip`.
+
+To install the app, add the `.gxa` file under Settings -> Integrations -> Apps. An app is turned off when it is added. gui-v2 loads the app's plugins only while venus-app-manager has the app in use, which it does while the app is turned on, except in safe mode. Turning the app on or off loads or unloads its plugins, and that reloads gui-v2's UI. gui-v2 does not load a plugin whose app venus-app-manager does not list, apart from gui-v2's own examples and tests.
 
 ## Rules for plugin pages
 

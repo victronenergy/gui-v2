@@ -16,6 +16,7 @@
 #include <QVector>
 #include <QPointer>
 #include <QMap>
+#include <QSet>
 
 #include <QTimer>
 
@@ -199,6 +200,21 @@ private:
 	void readFromFilesystem(const QString &path);
 	void initPlugins();
 	void populatePlugins();
+	void setAppManagerServiceItem(VeQItem *serviceItem);
+	void watchAppManagerValue(VeQItem *valueItem);
+	void watchApp(VeQItem *appItem);
+	void watchAppValue(VeQItem *valueItem);
+	void appsChanged();
+	void backendStateChanged();
+	// Whether the apps that are in use are not known yet: the backend is not ready, or
+	// venus-app-manager was running when the backend became ready, and has not published its apps.
+	bool appsPending() const;
+	void stopWaitingForApps();
+	// The IDs of the apps that venus-app-manager lists, and has enabled.
+	QSet<QString> enabledAppIds() const;
+	// Whether appId is guiv2examples or guiv2tests, whose plugins are loaded whether or not
+	// venus-app-manager lists their app.
+	static bool isExampleOrTestAppId(const QString &appId);
 	static QColor determineColor(const QString &pluginName, const QVector<GuiPlugin> &otherPlugins);
 	bool loadPluginData(const GuiPlugin &plugin);
 	void unloadSinglePluginData(const GuiPlugin &plugin);
@@ -226,6 +242,26 @@ private:
 	QHash<QString, MqttPlugin> m_mqttPlugins;
 	// Initialises the plugins from those fetched over MQTT that are enabled.
 	void initMqttPlugins(const QStringList &enabled);
+	// venus-app-manager's service, and the apps that it publishes under its /GxApps. Only the
+	// plugins of an app that it lists, and has enabled, are loaded, apart from those of the
+	// example and test apps.
+	QPointer<VeQItem> m_appManagerItem;
+	QPointer<VeQItem> m_gxAppsItem;
+	// The app IDs of the plugins in m_pluginsJson, apart from the example and test apps,
+	// including those of the apps that are not enabled.
+	QSet<QString> m_pluginAppIds;
+	// The app IDs in m_pluginAppIds whose apps were enabled when the plugins were last loaded.
+	QSet<QString> m_loadedAppIds;
+	// The plugins are first loaded once the apps that are in use are known, so that the plugins of
+	// an app in use are not left out at start-up. If venus-app-manager has not published its apps
+	// when m_appsTimeoutTimer, which starts when the backend first becomes ready, times out, the
+	// plugins are loaded anyway.
+	bool m_backendWasReady = false;
+	bool m_waitForAppManager = false;
+	bool m_appsKnown = false;
+	bool m_populatePending = false;
+	QTimer m_appsTimeoutTimer;
+	QTimer m_appsChangedTimer;
 	QTimer m_invokeOnceTimer;
 	QTimer m_timeoutTimer;
 	bool m_busy = true;
@@ -241,8 +277,9 @@ which is identified by the pluginName property.
 
 There are currently 6 supported types of integrations:
 	1) a plugin settings page
-		- causes the plugin entry in Settings/Integrations/UI Plugins
-		  to become a drill-down to the custom settings page.
+		- adds an "App settings" entry, which opens the custom
+		  settings page, to the page of the plugin's app in
+		  Settings/Integrations/Apps.
 	2) a device list settings page
 		- causes a new navigation list item to be injected into
 		  the device list settings page associated with any
@@ -368,51 +405,6 @@ private:
 	// A hash of the plugin's JSON other than its resource. With the resource, it tells whether a
 	// plugin of the same name has changed.
 	QByteArray m_sourceHash;
-};
-
-class GuiPluginModel : public QAbstractListModel, public QQmlParserStatus
-{
-	Q_OBJECT
-	QML_ELEMENT
-	Q_INTERFACES(QQmlParserStatus)
-
-	Q_PROPERTY(int count READ count NOTIFY countChanged)
-
-public:
-	enum RoleNames {
-		PluginRole = Qt::UserRole,
-		NameRole,
-		VersionRole,
-		MinRequiredVersionRole,
-		MaxRequiredVersionRole,
-		ColorRole,
-		ResourceRole,
-		TranslationsRole,
-		IntegrationsRole
-	};
-
-	explicit GuiPluginModel(QObject *parent = nullptr);
-
-	int rowCount(const QModelIndex &parent) const override;
-	QVariant data(const QModelIndex& index, int role) const override;
-
-	int count() const;
-	Q_INVOKABLE GuiPlugin pluginAt(int index) const;
-
-Q_SIGNALS:
-	void countChanged();
-
-protected:
-	QHash<int, QByteArray> roleNames() const override;
-
-	// QQmlParserStatus
-	void classBegin() override;
-	void componentComplete() override;
-
-private:
-	void updatePlugins();
-	QVector<GuiPlugin> m_plugins;
-	bool m_complete = false;
 };
 
 class GuiPluginIntegrationModel : public QAbstractListModel, public QQmlParserStatus
