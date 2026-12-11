@@ -207,6 +207,17 @@ TestCase {
 		}
 	}
 
+	// A caption that is set after the row is created makes the row taller, without a binding loop.
+	function test_captionSetAfterCreation() {
+		failOnWarning(/Binding loop/)
+		const row = createTemporaryObject(listSwitchComponent, root, { text: "Label", width: 400 })
+		verify(row)
+		tryVerify(function() { return row.implicitHeight > 0 })
+		const heightWithoutCaption = row.implicitHeight
+		row.caption = "Caption under the label"
+		tryVerify(function() { return row.implicitHeight > heightWithoutCaption })
+	}
+
 	// The gui-v2 list item that a Plugin* list item wraps.
 	function innerListItem(pluginListItem) {
 		for (let i = 0; i < pluginListItem.children.length; ++i) {
