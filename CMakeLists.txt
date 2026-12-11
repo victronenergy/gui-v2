@@ -100,6 +100,7 @@ if ("${GUI_V2_BUILD}" STREQUAL "ON")
         qzxing
     )
     qt_import_qml_plugins(${PROJECT_NAME})
+    include(cmake/CheckQmlImports.cmake)
     add_dependencies(generate_translation_sources_file theme_parser)
     add_dependencies(${PROJECT_NAME} theme_parser)
     # Note: ${PROJECT_NAME} depends on ${BUILD_DIR_QM_FILES} via the qt_add_resources() in GuiV2.cmake
