@@ -8,7 +8,7 @@ deploy instructions.
 
 | Type | Name                       | Where it appears                                     | Example                              |
 | ---- | -------------------------- | ---------------------------------------------------- | ------------------------------------ |
-| 1    | **PluginSettingsPage**     | Settings > Integrations > UI Plugins > *your plugin* | `guiv2examples.SimpleExample/`, `guiv2examples.SimpleTrExample/` |
+| 1    | **PluginSettingsPage**     | Settings > Integrations > Manage apps > *your app* > App settings | `guiv2examples.SimpleExample/`, `guiv2examples.SimpleTrExample/` |
 | 2    | **DeviceListSettingsPage** | Device list settings for a specific product ID       | `guiv2examples.DeviceListExample/`   |
 | 3    | **NavigationPage**         | Main navigation bar, at a named location (default: `BeforeNotifications`). The location name is the last compiler argument; an integer is an error. | `guiv2examples.NavigationExample/`   |
 | 5    | **QuickAccessPaneCard**    | Card injected into the Controls or Switches pane     | `guiv2examples.CardExample/`         |
@@ -70,7 +70,7 @@ directory next to the `venus-gui-v2` executable.
 ### guiv2examples.SimpleExample (Type 1)
 
 Minimal plugin with a single settings page. Appears under
-Settings > Integrations > UI Plugins.
+Settings > Integrations > Manage apps, on the page of the plugin's app.
 
 ### guiv2examples.SimpleTrExample (Type 1)
 

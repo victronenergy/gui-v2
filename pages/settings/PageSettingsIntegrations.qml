@@ -314,66 +314,27 @@ Page {
 			}
 
 			ListItemComponent {
-				preferredVisible: GuiPluginLoader.plugins.length > 0
+				dataItem: VeQuickItem { uid: BackendConnection.serviceUidForType("extensionmanager") + "/Mode" }
+				preferredVisible: dataItem.valid
 
 				SettingsColumn {
 					width: parent ? parent.width : 0
 
 					SettingsListHeader {
-						id: guiPluginsHeader
+						id: appsHeader
 
-						//% "UI plugins"
-						text: qsTrId("pagesettingsintegrations_ui_plugins")
-						preferredVisible: GuiPluginLoader.plugins.length > 0
+						//% "Apps"
+						text: qsTrId("pagesettingsintegrations_apps")
 					}
 
-					Repeater {
-						model: GuiPluginModel { id: pluginModel }
-						delegate: ListNavigation {
-							id: switchNavigationItem
-
-							required property string pluginTitle
-							required property color color
-							required property var integrations
-							readonly property var pluginSettingsPageIntegration: {
-								if (integrations !== null && integrations.length > 0) {
-									for (let i = 0; i < integrations.length; ++i) {
-										if (integrations[i].type === GuiPluginLoader.PluginSettingsPage) {
-											return integrations[i]
-										}
-									}
-								}
-								return null
-							}
-							readonly property bool hasDeviceListIntegration: {
-								if (integrations !== null && integrations.length > 0) {
-									for (let i = 0; i < integrations.length; ++i) {
-										if (integrations[i].type === GuiPluginLoader.DeviceListSettingsPage) {
-											return true
-										}
-									}
-								}
-								return false
-							}
-
-							text: qsTrId(switchNavigationItem.pluginTitle)
-							secondaryText: hasDeviceListIntegration
-								   //% "Integrates with the device list"
-								? qsTrId("pagesettingsintegrations_uiplugin_integrates_with_devicelist")
-								: ""
-							indicatorColor: switchNavigationItem.color
-							interactive: switchNavigationItem.pluginSettingsPageIntegration !== null
-
-							onClicked: {
-								const url = switchNavigationItem.pluginSettingsPageIntegration?.url ?? ""
-								if (url) {
-									// The list item text is the default title. The page's own title
-									// replaces it when that title is not empty. Do not pass title in
-									// the page properties: that replaces the page's title binding.
-									Global.pageManager.pushPluginPage(url, undefined, text)
-								}
-							}
-						}
+					ListNavigation {
+						//% "Manage apps"
+						text: qsTrId("pagesettingsintegrations_manage_apps")
+						//: %1 = the number of apps that are enabled
+						//% "%1 enabled"
+						secondaryText: qsTrId("pagesettingsintegrations_apps_enabled")
+								.arg(Services.extensionManager ? Services.extensionManager.enabledAppCount : 0)
+						onClicked: Global.pageManager.pushPage("/pages/settings/PageSettingsApps.qml", {"title": appsHeader.text})
 					}
 				}
 			}

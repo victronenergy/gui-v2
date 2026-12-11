@@ -26,6 +26,9 @@ QtObject {
 	//% "Add Modbus TCP/UDP device"
 	readonly property string add_modbus_device: qsTrId("common_words_add_modbus_device")
 
+	//% "Add app"
+	readonly property string add_app: qsTrId("common_words_add_app")
+
 	//: The role for an AC input (grid, genset, acload, etc.)
 	//% "Role"
 	readonly property string ac_input_role: qsTrId("common_words_ac_input_role")
@@ -127,6 +130,9 @@ QtObject {
 	//% "Cancel"
 	readonly property string cancel: qsTrId("common_words_cancel")
 
+	//% "Cannot update this app"
+	readonly property string cannot_update_app: qsTrId("common_words_cannot_update_app")
+
 	//% "Charge current"
 	readonly property string charge_current: qsTrId("common_words_charge_current")
 
@@ -148,7 +154,7 @@ QtObject {
 
 	//: Action to close a dialog
 	//% "Close"
-	readonly property string close_action: qsTrId("settings_vrm_device_instances_close")
+	readonly property string close_action: qsTrId("common_words_close_action")
 
 	//: Status is 'closed'
 	//% "Closed"
@@ -156,6 +162,14 @@ QtObject {
 
 	//% "Colour"
 	readonly property string color: qsTrId("common_words_color")
+
+	//: The company that made something, such as an app
+	//% "Company"
+	readonly property string company: qsTrId("common_words_company")
+
+	//: Shown under the company that made an app
+	//% "Not a Victron Energy app. For help, contact this company."
+	readonly property string company_not_victron_caption: qsTrId("common_words_company_not_victron_caption")
 
 	//% "Connected"
 	readonly property string connected: qsTrId("common_words_connected");
@@ -241,6 +255,10 @@ QtObject {
 
 	//% "ESS"
 	readonly property string ess: qsTrId("common_words_ess")
+
+	//: Status is 'failed', such as for an app that is damaged
+	//% "Failed"
+	readonly property string failed: qsTrId("common_words_failed")
 
 	//% "Beta release"
 	readonly property string firmware_beta_release: qsTrId("settings_firmware_beta_release")
@@ -534,6 +552,10 @@ QtObject {
 	//% "Remove"
 	readonly property string remove: qsTrId("common_words_remove")
 
+	//: %1 = a Venus OS version, such as 3.90
+	//% "Requires Venus OS %1 or later."
+	readonly property string requires_venus_os_version: qsTrId("common_words_requires_venus_os_version")
+
 	//: Status = "running"
 	//% "Running"
 	readonly property string running_status: qsTrId("common_words_running_status")
@@ -657,9 +679,20 @@ QtObject {
 	//% "Type"
 	readonly property string type: qsTrId("common_words_type")
 
+	//: Action to update something, such as an app
+	//% "Update"
+	readonly property string update: qsTrId("common_words_update")
+
+	//% "Update app"
+	readonly property string update_app: qsTrId("common_words_update_app")
+
 	//: Update the firmware to a specific version
 	//% "Update to %1"
 	readonly property string update_to_version: qsTrId("common_words_update_to_version")
+
+	//: Action to send a file from this device
+	//% "Upload"
+	readonly property string upload: qsTrId("common_words_upload")
 
 	//% "Unique Identity Number"
 	readonly property string unique_identity_number: qsTrId("common_words_unique_id_number")
@@ -693,6 +726,9 @@ QtObject {
 	//% "Phase L%1, device %2 (%3)"
 	readonly property string vebus_phase_device: qsTrId("common_words_vebus_device_phase_x_device_x_index_x")
 
+	//% "Version"
+	readonly property string version: qsTrId("common_words_version")
+
 	//% "Voltage"
 	readonly property string voltage: qsTrId("common_words_voltage")
 
@@ -705,8 +741,19 @@ QtObject {
 	//% "Watch app"
 	readonly property string watch_app: qsTrId("common_words_watch_app")
 
+	//% "Website"
+	readonly property string website: qsTrId("common_words_website")
+
 	//% "When warning is cleared stop after"
 	readonly property string when_warning_is_cleared_stop_after: qsTrId("common_words_when_warning_is_cleared_stop_after")
+
+	//: The Venus OS versions that an app runs on
+	//% "Works with"
+	readonly property string works_with: qsTrId("common_words_works_with")
+
+	//: %1 = a Venus OS version, such as 3.90
+	//% "Venus OS %1 and later"
+	readonly property string works_with_venus_os_version: qsTrId("common_words_works_with_venus_os_version")
 
 	//% "Yes"
 	readonly property string yes: qsTrId("common_words_yes")

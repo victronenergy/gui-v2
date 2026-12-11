@@ -67,7 +67,7 @@ build of gui-v2, copy guiv2examples.FullApiExample.json into the plugins directo
 the venus-gui-v2 executable instead.
 
 3) Run gui-v2 to test it. Mock mode is not required, but it is useful during testing: the mock backend includes a Skylla-i, and Reset to defaults can create the example's settings. For example: `/opt/victronenergy/venus-gui-v2 --mock --no-mock-timers`
-4) Navigate to Settings -> Integrations -> UI Plugins -> guiv2examples.FullApiExample to see the settings page
+4) Navigate to Settings -> Integrations -> Manage apps, and select the plugin's app. In mock mode, the guiv2examples app is named "gui-v2 examples". Select App settings to see the settings page. If more than one example with a settings page is installed, each App settings row shows its plugin's title: select the one showing "Full API Example".
 5) In mock mode, open the Settings subpage and click Reset to defaults to create the example's settings. On a GX device, create them with the dbus command below.
 6) Open a Skylla-i (product id 0x106) from Settings -> Device List, then Full API example, to see the device page. In mock mode that device is Skylla-i 24/100.
 

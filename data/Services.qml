@@ -21,6 +21,7 @@ Item {
 	readonly property DcInputs dcInputs: dcInputsLoader.item
 	readonly property EnvironmentInputs environment: environmentLoader.item
 	readonly property EvChargers evChargers: evchargerLoader.item
+	readonly property ExtensionManager extensionManager: extensionManagerLoader.item
 	readonly property Generators generators: generatorsLoader.item
 	readonly property InstallerInformation installerInformation: installerInformationLoader.item
 	readonly property InverterChargers inverterChargers: inverterChargersLoader.item
@@ -49,6 +50,7 @@ Item {
 			&& dcInputsLoader.status === Loader.Ready
 			&& environmentLoader.status === Loader.Ready
 			&& evchargerLoader.status === Loader.Ready
+			&& extensionManagerLoader.status === Loader.Ready
 			&& generatorsLoader.status === Loader.Ready
 			&& installerInformationLoader.status === Loader.Ready
 			&& inverterChargersLoader.status === Loader.Ready
@@ -123,6 +125,16 @@ Item {
 		asynchronous: true
 		sourceComponent: EvChargers {}
 		onStatusChanged: root._checkLoaderStatus(status, "evcharger")
+	}
+	Loader {
+		id: extensionManagerLoader
+		// ExtensionManager reads values of the settings and platform services.
+		active: BackendConnection.readyLatched
+				&& settingsLoader.status === Loader.Ready
+				&& platformLoader.status === Loader.Ready
+		asynchronous: true
+		sourceComponent: ExtensionManager {}
+		onStatusChanged: root._checkLoaderStatus(status, "extensionManager")
 	}
 	Loader {
 		id: generatorsLoader
