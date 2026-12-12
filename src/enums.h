@@ -876,6 +876,15 @@ public:
 	};
 	Q_ENUM(Evcs_Mode)
 
+	enum Evcs_GxAutoModeSource {
+		Evcs_GxAutoModeSource_OpportunityLoads = 1,
+		Evcs_GxAutoModeSource_DynamicEss,
+		Evcs_GxAutoModeSource_Ocpp,
+		Evcs_GxAutoModeSource_OtherS2 = 100,
+		Evcs_GxAutoModeSource_OtherDbus
+	};
+	Q_ENUM(Evcs_GxAutoModeSource)
+
 	enum AcPosition {
 		AcPosition_AcOutput,
 		AcPosition_AcInput,

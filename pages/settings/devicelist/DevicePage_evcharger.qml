@@ -139,10 +139,26 @@ DevicePage {
 			ListText {
 				//% "Auto mode source"
 				text: qsTrId("evcs_auto_mode_source")
-				readonly property string externalSourceName: (gxAutoModeSource.value ?? "")
+				readonly property string externalSourceName: {
+					switch (gxAutoModeSource.value) {
+					case VenusOS.Evcs_GxAutoModeSource_OpportunityLoads:
+						//% "Opportunity Loads"
+						return qsTrId("pagesettingssystem_opportunity_loads")
+					case VenusOS.Evcs_GxAutoModeSource_DynamicEss:
+						//% "Dynamic ESS"
+						return qsTrId("settings_ess_dynamic")
+					case VenusOS.Evcs_GxAutoModeSource_Ocpp:
+						//% "OCPP"
+						return qsTrId("evcs_auto_mode_source_ocpp")
+					case VenusOS.Evcs_GxAutoModeSource_OtherDbus:
+						//% "Other"
+						return gxAutoModeSourceName.value || qsTrId("evcs_auto_mode_source_other")
+					default:
 						//% "GX device"
-						|| qsTrId("gx_device")
-				//: %1 = source string from /GxAutoMode/Source, or "GX device" when not available
+						return gxAutoModeSourceName.value || qsTrId("gx_device")
+					}
+				}
+				//: %1 = what controls GX Auto mode, such as "Dynamic ESS", or "GX device" when not known
 				//% "External (%1)"
 				secondaryText: dataItem.value === 1
 							   ? qsTrId("evcs_auto_mode_source_external_with_source").arg(externalSourceName)
@@ -153,6 +169,11 @@ DevicePage {
 				VeQuickItem {
 					id: gxAutoModeSource
 					uid: evCharger.serviceUid + "/GxAutoMode/Source"
+				}
+
+				VeQuickItem {
+					id: gxAutoModeSourceName
+					uid: evCharger.serviceUid + "/GxAutoMode/SourceName"
 				}
 			}
 		}
