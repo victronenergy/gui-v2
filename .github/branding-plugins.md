@@ -43,7 +43,7 @@ Custom branding does not change:
    python3 <gui-v2>/tools/gui-v2-plugin-compiler.py --appid OemApp --pluginname Branding --branding Branding.qml
    ```
 4. Fix every problem the compiler reports, and compile again, until it succeeds. It writes `OemApp.Branding.json`.
-5. Install it on a GX device by packing it into a branding package and adding it, as described in venus-app-manager's [Branding apps](https://github.com/victronenergy/venus-app-manager/blob/master/tools/README.md#branding-apps): build `OemApp.gxb` with `gx-app-build`, copy it to the GX device and run `vam add OemApp.gxb`. venus-app-manager turns branding on as it is added. On a desktop build of gui-v2, copy `OemApp.Branding.json` into the `plugins` directory next to the `venus-gui-v2` executable.
+5. Install it on a GX device by packing it into a partner pack and adding it, as described in venus-app-manager's [Partner packs](https://github.com/victronenergy/venus-app-manager/blob/master/tools/README.md#partner-packs): build `OemApp.gx-partner-pack` with `gx-app-build`, copy it to the GX device and run `vam add OemApp.gx-partner-pack`. venus-app-manager turns branding on as it is added. On a desktop build of gui-v2, copy `OemApp.Branding.json` into the `plugins` directory next to the `venus-gui-v2` executable.
 6. Look at the device. The colors change straight away. The start-up logos and gauge animation show only when the GUI starts: restart it with `svc -d /service/start-gui && svc -u /service/start-gui`. Switch Settings -> General -> Display & Appearance -> GX display appearance between Dark and Light, and check both.
 7. To ship the plugin, pack it into a `.gxb` file. See [Packing a branding package](#packing-a-branding-package).
 
@@ -149,7 +149,7 @@ This is the loop to follow, by hand or as an agent:
 
 2. Fix every reported problem, and run the compiler again, until it passes.
 3. The compiler then runs `qmllint` on the file, if it can find `qmllint` and the `Victron.Branding` module. If it cannot, it says that it skipped it. Fix anything `qmllint` reports.
-4. Install the plugin as a branding package (see step 5 above), and look at the device in both the Dark and the Light scheme: the start-up screen, the Overview page, a settings page with switches and buttons, and the notifications.
+4. Install the plugin as a partner pack (see step 5 above), and look at the device in both the Dark and the Light scheme: the start-up screen, the Overview page, a settings page with switches and buttons, and the notifications.
 5. Check the GUI's log for warnings that name your plugin.
 6. To compare your plugin with the Victron colors on a desktop build, capture the same pages with and without it, as described in [Capturing with a custom branding plugin](visual-regression-tests.md#capturing-with-a-custom-branding-plugin).
 

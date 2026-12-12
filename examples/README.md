@@ -55,7 +55,7 @@ This produces a `.json` file containing the compiled QML resources.
 On a GX device, gui-v2 loads only the plugins of the apps that
 venus-app-manager has turned on. To try a plugin, pack it into an app and add it, as
 described in venus-app-manager's [Building a GX app file](https://github.com/victronenergy/venus-app-manager/blob/master/tools/README.md):
-build `MyApp.gxa` with `gx-app-build`, copy it to the GX device and run `vam add MyApp.gxa`. An app is added turned off. Turn it
+build `MyApp.gx-app` with `gx-app-build`, copy it to the GX device and run `vam add MyApp.gx-app`. An app is added turned off. Turn it
 on in the GUI, as described in [App management](https://github.com/victronenergy/venus-app-manager/blob/master/docs/app-management.md), or run
 `vam enable MyApp`.
 To remove it, see

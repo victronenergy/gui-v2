@@ -24,7 +24,7 @@ To run it on a GX device, compile it with your own app ID in place of guiv2examp
 2) To try it on a GX device, pack it into an app and add it, as
 described in venus-app-manager's Building a GX app file:
 https://github.com/victronenergy/venus-app-manager/blob/master/tools/README.md
-Build it with gx-app-build, copy it to the GX device and run `vam add <your app ID>.gxa`. An app is
+Build it with gx-app-build, copy it to the GX device and run `vam add <your app ID>.gx-app`. An app is
 added turned off. Turn it on in the GUI, as described in App management,
 https://github.com/victronenergy/venus-app-manager/blob/master/docs/app-management.md,
 or run `vam enable <your app ID>`.

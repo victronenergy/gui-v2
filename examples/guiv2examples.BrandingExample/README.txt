@@ -44,10 +44,10 @@ compiler says that it skipped it. It also packs every .svg, .png,
 .gif, .ttf and .otf file in this directory, here logo.svg, wordmark.svg and
 splash_gauge.gif.
 
-2) Install the plugin. To try it on a GX device, pack it into a branding
-package and add it, as described in venus-app-manager's Branding apps:
-https://github.com/victronenergy/venus-app-manager/blob/master/tools/README.md#branding-apps
-Build it with gx-app-build, copy it to the GX device and run `vam add <your app ID>.gxb`.
+2) Install the plugin. To try it on a GX device, pack it into a partner
+pack and add it, as described in venus-app-manager's Partner packs:
+https://github.com/victronenergy/venus-app-manager/blob/master/tools/README.md#partner-packs
+Build it with gx-app-build, copy it to the GX device and run `vam add <your app ID>.gx-partner-pack`.
 venus-app-manager turns branding on as it is added.
 
 3) The colors change straight away. The splash logos and gauge animation show only when the
