@@ -178,8 +178,17 @@ namespace {
 		return true;
 	}
 
-	// Where venus-app-manager installs apps. An app's gui-v2 plugins are in gui-v2/ in its folder.
-	const QString gxAppsDir = QStringLiteral("/run/gx-apps/apps");
+	// What venus-app-manager installs: apps, under /GxApps, and the partner pack, under
+	// /GxPartnerPack. Each item's folder is named after the path, as <root folder>/<AppId>, and
+	// holds its gui-v2 plugins in gui-v2/.
+	const QStringList gxRoots = { QStringLiteral("GxApps"), QStringLiteral("GxPartnerPack") };
+
+	// The folder that holds the items under root: the partner pack is kept in /data/conf.
+	QString gxRootDir(const QString &root) {
+		return root == QLatin1String("GxPartnerPack")
+				? QStringLiteral("/data/conf/GxPartnerPack")
+				: QStringLiteral("/run/venus-app-manager/") + root;
+	}
 
 	// An app's ID: a letter, then letters and digits, at most 32 characters, as venus-app-manager
 	// requires. It names the app's folder and starts the name of each of its plugins.
@@ -189,9 +198,11 @@ namespace {
 		return re.match(appId).hasMatch();
 	}
 
-	// The file of the plugin named pluginName, which venus-app-manager installs for the app appId.
-	QString gxAppPluginFile(const QString &appId, const QString &pluginName) {
-		return gxAppsDir + QLatin1Char('/') + appId + QStringLiteral("/gui-v2/") + pluginName + QStringLiteral(".json");
+	// The file of the plugin named pluginName, which venus-app-manager installs for the item appId
+	// under root.
+	QString gxAppPluginFile(const QString &root, const QString &appId, const QString &pluginName) {
+		return gxRootDir(root) + QLatin1Char('/') + appId + QStringLiteral("/gui-v2/")
+				+ pluginName + QStringLiteral(".json");
 	}
 
 	// The folders whose plugins are loaded, and watched, on a desktop build. The GX display loads
@@ -721,18 +732,21 @@ void GuiPluginMqttFetcher::checkFinished()
 
 void GuiPluginLoader::watchGxApps()
 {
-	// Only com.victronenergy.appmanager's /GxApps/<name>/Enable is followed, so no app's
-	// plugin is loaded while venus-app-manager isn't running.
+	// Only com.victronenergy.appmanager's /GxApps/<name>/Enable and /GxPartnerPack/<name>/Enable
+	// are followed, so no plugin is loaded while venus-app-manager isn't running.
 	BackendConnection *backend = BackendConnection::create();
 	if (backend->type() == BackendConnection::UnknownSource) {
 		return;
 	}
-	m_gxAppsItem = VeQItems::getRoot()->itemGetOrCreate(
-			backend->serviceUidForType(QStringLiteral("appmanager")) + QStringLiteral("/GxApps"));
-	connect(m_gxAppsItem.data(), &VeQItem::childAdded, this, &GuiPluginLoader::watchGxApp);
-	connect(m_gxAppsItem.data(), &VeQItem::childAboutToBeRemoved, &m_invokeOnceTimer, qOverload<>(&QTimer::start));
-	for (VeQItem *appItem : m_gxAppsItem->itemChildren()) {
-		watchGxApp(appItem);
+	const QString serviceUid = backend->serviceUidForType(QStringLiteral("appmanager"));
+	for (const QString &root : gxRoots) {
+		VeQItem *rootItem = VeQItems::getRoot()->itemGetOrCreate(serviceUid + QLatin1Char('/') + root);
+		m_gxRootItems.append(rootItem);
+		connect(rootItem, &VeQItem::childAdded, this, &GuiPluginLoader::watchGxApp);
+		connect(rootItem, &VeQItem::childAboutToBeRemoved, &m_invokeOnceTimer, qOverload<>(&QTimer::start));
+		for (VeQItem *appItem : rootItem->itemChildren()) {
+			watchGxApp(appItem);
+		}
 	}
 }
 
@@ -749,32 +763,34 @@ void GuiPluginLoader::watchGxApp(VeQItem *appItem)
 QStringList GuiPluginLoader::enabledGxAppPlugins() const
 {
 	QStringList files;
-	if (!m_gxAppsItem) {
-		return files;
-	}
-	for (VeQItem *appItem : m_gxAppsItem->itemChildren()) {
-		VeQItem *enableItem = appItem->itemGet(QStringLiteral("Enable"));
-		if (!enableItem || enableItem->getValue().toInt() != 1) {
+	for (const QPointer<VeQItem> &rootItem : m_gxRootItems) {
+		if (!rootItem) {
 			continue;
 		}
-		// The path's <AppId> is the app's folder in /run/gx-apps/apps/.
-		const QString appId = appItem->id();
-		if (!isGxAppId(appId)) {
-			qCWarning(venusGui) << "Ignoring the enabled app" << appId << ": its ID is not valid";
-			continue;
-		}
-		// The app's plugins are those it lists, each named <AppId>.<Name>, in a file of that name.
-		VeQItem *pluginsItem = appItem->itemGet(QStringLiteral("GuiV2Plugins"));
-		const QStringList plugins = pluginsItem ? pluginsItem->getValue().toStringList() : QStringList();
-		const QRegularExpression pluginExpression(QRegularExpression::anchoredPattern(
-				QRegularExpression::escape(appId) + QStringLiteral("\\.[A-Za-z][A-Za-z0-9_]*")));
-		for (const QString &plugin : plugins) {
-			if (!pluginExpression.match(plugin).hasMatch()) {
-				qCWarning(venusGui) << "Ignoring the plugin" << plugin << "of app" << appId
-						<< ": its name is not" << appId + QStringLiteral(".<Name>");
+		for (VeQItem *appItem : rootItem->itemChildren()) {
+			VeQItem *enableItem = appItem->itemGet(QStringLiteral("Enable"));
+			if (!enableItem || enableItem->getValue().toInt() != 1) {
 				continue;
 			}
-			files.append(gxAppPluginFile(appId, plugin));
+			// The path's <AppId> is the item's folder in its root's folder.
+			const QString appId = appItem->id();
+			if (!isGxAppId(appId)) {
+				qCWarning(venusGui) << "Ignoring the enabled app" << appId << ": its ID is not valid";
+				continue;
+			}
+			// The app's plugins are those it lists, each named <AppId>.<Name>, in a file of that name.
+			VeQItem *pluginsItem = appItem->itemGet(QStringLiteral("GuiV2Plugins"));
+			const QStringList plugins = pluginsItem ? pluginsItem->getValue().toStringList() : QStringList();
+			const QRegularExpression pluginExpression(QRegularExpression::anchoredPattern(
+					QRegularExpression::escape(appId) + QStringLiteral("\\.[A-Za-z][A-Za-z0-9_]*")));
+			for (const QString &plugin : plugins) {
+				if (!pluginExpression.match(plugin).hasMatch()) {
+					qCWarning(venusGui) << "Ignoring the plugin" << plugin << "of app" << appId
+							<< ": its name is not" << appId + QStringLiteral(".<Name>");
+					continue;
+				}
+				files.append(gxAppPluginFile(rootItem->id(), appId, plugin));
+			}
 		}
 	}
 	files.sort();
