@@ -41,37 +41,35 @@ plugin pages must follow, and a reference for each type, are in
 
 1) Compile this plugin for gui-v2 using the gui-v2-plugin-compiler
 
-Either: run the following in a terminal which has sourced the Venus OS SDK environment:
+Run the following in a terminal which has sourced the Venus OS SDK environment:
 
 python3 ../../tools/gui-v2-plugin-compiler.py \
     --appid guiv2examples \
     --pluginname FullApiExample \
-    --min-required-version v1.4.1 \
-    --settings FullApiExample_Main.qml \
-    --devicelist 0x106 FullApiExample_Device.qml 'Full API example'
-
-Alternatively: copy the contents of this directory to the device, ssh in, and compile it on device (first install the compiler on the device, see .github/gui-plugins.md):
-
-rsync -avc . root@gx.device.ip.address:/tmp/guiv2examples.FullApiExample/
-ssh root@gx.device.ip.address
-cd /tmp/guiv2examples.FullApiExample/
-python3 /opt/victronenergy/gui-v2/gui-v2-plugin-compiler.py \
-    --appid guiv2examples \
-    --pluginname FullApiExample \
+    --plugintitle "Full API Example" \
     --min-required-version v1.4.1 \
     --settings FullApiExample_Main.qml \
     --devicelist 0x106 FullApiExample_Device.qml 'Full API example'
 
 To run it on a GX device, compile it with your own app ID in place of guiv2examples, and use that app ID in the names below too: gui-v2 loads the guiv2examples app ID only in a Debug build.
 
-For a testing install on a GX device, add `--install <gx-host> --ssh-key <private-key>` to the command above. It connects as root and does steps 2 and 3. Or do them by hand:
+2) To try it on a GX device, pack it into an app and add it, as
+described in venus-app-manager's Building a GX app file:
+https://github.com/victronenergy/venus-app-manager/blob/master/tools/README.md
+Build it with gx-app-build, copy it to the GX device and run `vam add <your app ID>.gxa`. An app is
+added turned off. Turn it on in the GUI, as described in App management,
+https://github.com/victronenergy/venus-app-manager/blob/master/docs/app-management.md,
+or run `vam enable <your app ID>`.
+To remove it, see App
+management, https://github.com/victronenergy/venus-app-manager/blob/master/docs/app-management.md, or run
+`vam remove <your app ID>`. On a desktop
+build of gui-v2, copy guiv2examples.FullApiExample.json into the plugins directory next to
+the venus-gui-v2 executable instead.
 
-2) Copy the output file `guiv2examples.FullApiExample.json` to /data/apps/available/guiv2examples.FullApiExample/gui-v2/guiv2examples.FullApiExample.json on device: `mkdir -p /data/apps/available/guiv2examples.FullApiExample/gui-v2/ && cp guiv2examples.FullApiExample.json /data/apps/available/guiv2examples.FullApiExample/gui-v2/guiv2examples.FullApiExample.json`
-3) Symlink the `guiv2examples.FullApiExample` directory as follows: `ln -s /data/apps/available/guiv2examples.FullApiExample /data/apps/enabled/guiv2examples.FullApiExample` on device
-4) Run gui-v2 to test it. Mock mode is not required, but it is useful during testing: the mock backend includes a Skylla-i, and Reset to defaults can create the example's settings. For example: `/opt/victronenergy/venus-gui-v2 --mock --no-mock-timers`
-5) Navigate to Settings -> Integrations -> UI Plugins -> guiv2examples.FullApiExample to see the settings page
-6) In mock mode, open the Settings subpage and click Reset to defaults to create the example's settings. On a GX device, create them with the dbus command below.
-7) Open a Skylla-i (product id 0x106) from Settings -> Device List, then Full API example, to see the device page. In mock mode that device is Skylla-i 24/100.
+3) Run gui-v2 to test it. Mock mode is not required, but it is useful during testing: the mock backend includes a Skylla-i, and Reset to defaults can create the example's settings. For example: `/opt/victronenergy/venus-gui-v2 --mock --no-mock-timers`
+4) Navigate to Settings -> Integrations -> UI Plugins -> guiv2examples.FullApiExample to see the settings page
+5) In mock mode, open the Settings subpage and click Reset to defaults to create the example's settings. On a GX device, create them with the dbus command below.
+6) Open a Skylla-i (product id 0x106) from Settings -> Device List, then Full API example, to see the device page. In mock mode that device is Skylla-i 24/100.
 
 The example's settings
 ----------------------

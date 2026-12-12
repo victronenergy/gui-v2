@@ -17,6 +17,7 @@ FocusScope {
 
 	required property url cardUrl
 	required property string pluginName
+	required property string pluginTitle
 
 	readonly property bool failed: cardLoader.status === Loader.Error
 	readonly property string title: cardLoader.item && cardLoader.item.title !== undefined
@@ -27,7 +28,7 @@ FocusScope {
 	// Substitute the name only when the translation has a placeholder. The id itself has none, and
 	// arg() would warn on every card.
 	readonly property string errorText: failed && failedCardText.indexOf("%1") >= 0
-			? failedCardText.arg(pluginName) : failedCardText
+			? failedCardText.arg(qsTrId(pluginTitle)) : failedCardText
 
 	focus: true
 	implicitWidth: root.failed ? errorCard.implicitWidth
@@ -72,7 +73,7 @@ FocusScope {
 				status.y + status.implicitHeight + Theme.geometry_controlCard_contentMargins)
 		icon.source: "qrc:/images/icon_warning_24.svg"
 		icon.color: Theme.color_critical
-		title.text: root.pluginName
+		title.text: qsTrId(root.pluginTitle)
 		status.text: root.errorText
 		status.color: Theme.color_critical
 	}

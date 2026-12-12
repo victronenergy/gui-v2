@@ -195,7 +195,12 @@ private:
 	void mqttFetcherFinished(GuiPluginMqttFetcher *fetcher, bool succeeded);
 	void applyFetchedMqttPlugins();
 	QMap<QString, QString> enabledCustomisationsFrom(VeQItem *applistItem) const;
-	void watchPluginDirs(const QString &appsDir);
+	void watchGxApps();
+	void watchGxApp(VeQItem *appItem);
+	QStringList enabledGxAppPlugins() const;
+	void updateEnabledGxApps();
+	void readGxAppPlugin(const QString &path);
+	void watchPluginDirs();
 	void readFromFilesystem(const QString &path);
 	void initPlugins();
 	void populatePlugins();
@@ -212,7 +217,9 @@ private:
 	QList<int> m_brandingFontIds;
 	QHash<QString, QHash<QLocale::Language, QTranslator*> > m_pluginTranslators;
 	QHash<QString, QPointer<QTranslator> > m_currentTranslators;
-	QFileSystemWatcher *m_enabledAppsDirWatcher = nullptr;
+	// The plugin files listed in /GxApps/<AppId>/GuiV2Plugins of the apps whose Enable is 1, sorted.
+	QPointer<VeQItem> m_gxAppsItem;
+	QStringList m_enabledGxAppPlugins;
 	QFileSystemWatcher *m_guiPluginDirsWatcher = nullptr;
 	QMap<QString, QStringList> m_pluginDirData;
 	QVector<GuiPluginMqttFetcher*> m_mqttFetchers;
@@ -337,6 +344,7 @@ class GuiPlugin
 {
 	Q_GADGET
 	Q_PROPERTY(QString name READ name)
+	Q_PROPERTY(QString pluginTitle READ pluginTitle)
 	Q_PROPERTY(QString version READ version)
 	Q_PROPERTY(QString minRequiredVersion READ minRequiredVersion)
 	Q_PROPERTY(QString maxRequiredVersion READ maxRequiredVersion)
@@ -347,6 +355,7 @@ class GuiPlugin
 
 public:
 	QString name() const { return m_name; }
+	QString pluginTitle() const { return m_pluginTitle; }
 	QString version() const { return m_version; }
 	QString minRequiredVersion() const { return m_minRequiredVersion; }
 	QString maxRequiredVersion() const { return m_maxRequiredVersion; }
@@ -358,6 +367,7 @@ public:
 private:
 	friend class GuiPluginLoader;
 	QString m_name;
+	QString m_pluginTitle;
 	QString m_version;
 	QString m_minRequiredVersion;
 	QString m_maxRequiredVersion;
@@ -382,6 +392,7 @@ public:
 	enum RoleNames {
 		PluginRole = Qt::UserRole,
 		NameRole,
+		PluginTitleRole,
 		VersionRole,
 		MinRequiredVersionRole,
 		MaxRequiredVersionRole,
@@ -432,6 +443,7 @@ public:
 	enum RoleNames {
 		IntegrationRole = Qt::UserRole,
 		PluginNameRole,
+		PluginTitleRole,
 		PluginColorRole,
 		TitleRole,
 		ProductIdRole,

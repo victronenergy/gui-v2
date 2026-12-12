@@ -27,23 +27,27 @@ Custom branding does not change:
 - sizes, layout, or text;
 - the HTML page that loads the remote console in a web browser. In the remote console, the custom branding is applied when the plugin data arrives, so the start-up screen can show Victron's look until then.
 
+## What you need
+
+- gui-v2's `tools/` directory, from the gui-v2 version the plugin is for. The plugin compiler, `gui-v2-plugin-compiler.py`, checks the plugin against the record beside it, `branding-properties.json`, and uses the other Python files there.
+- Python 3.
+- To try the plugin on a GX device: venus-app-manager's `gx-app-build`, from its [`tools/`](https://github.com/victronenergy/venus-app-manager/tree/master/tools), and a GX device. Or a desktop build of gui-v2.
+
 ## Quick start
 
-1. Give the plugin a name, for example `OemApp.Branding`. Pass `--appid OemApp --pluginname Branding`. The name follows the rules in [GUI plugins](gui-plugins.md#quick-start). The directory does not have to have the plugin's name.
+1. Give the plugin a name, for example `OemApp.Branding`. Pass `--appid OemApp --pluginname Branding`, and the plugin's title, the name that users see, as `--plugintitle "Oem Branding"`. The name follows the rules in [GUI plugins](gui-plugins.md#quick-start). The directory does not have to have the plugin's name.
 2. Write `Branding.qml`, following the rules below. Start from one of the examples.
 3. Compile it, from that directory:
 
    ```
-   python3 <gui-v2>/tools/gui-v2-plugin-compiler.py --appid OemApp --pluginname Branding --branding Branding.qml
+   python3 <gui-v2>/tools/gui-v2-plugin-compiler.py --appid OemApp --pluginname Branding --plugintitle "Oem Branding" --branding Branding.qml
    ```
-
-   On a GX device, the compiler is `/opt/victronenergy/gui-v2/gui-v2-plugin-compiler.py`, once installed as described in [GUI plugins](gui-plugins.md#quick-start). For a custom branding plugin, the compiler needs only Python 3, not Qt's tools.
 4. Fix every problem the compiler reports, and compile again, until it succeeds. It writes `OemApp.Branding.json`.
-5. Install it on a GX device by adding `--install <gx-host> --ssh-key <private-key>` to the compile command, or by hand: copy `OemApp.Branding.json` to `/data/apps/available/OemApp.Branding/gui-v2/`, then `ln -s /data/apps/available/OemApp.Branding /data/apps/enabled/OemApp.Branding`.
+5. Install it on a GX device by packing it into a branding package and adding it, as described in venus-app-manager's [Branding apps](https://github.com/victronenergy/venus-app-manager/blob/master/tools/README.md#branding-apps): build `OemApp.gxb` with `gx-app-build`, copy it to the GX device and run `vam add OemApp.gxb`. venus-app-manager turns branding on as it is added. On a desktop build of gui-v2, copy `OemApp.Branding.json` into the `plugins` directory next to the `venus-gui-v2` executable.
 6. Look at the device. The colors change straight away. The start-up logos and gauge animation show only when the GUI starts: restart it with `svc -d /service/start-gui && svc -u /service/start-gui`. Switch Settings -> General -> Display & Appearance -> GX display appearance between Dark and Light, and check both.
 7. To ship the plugin, pack it into a `.gxb` file. See [Packing a branding package](#packing-a-branding-package).
 
-To remove the custom branding, remove the link: `rm /data/apps/enabled/OemApp.Branding`.
+To remove the custom branding, see [App management](https://github.com/victronenergy/venus-app-manager/blob/master/docs/app-management.md), or run `vam remove OemApp` on the GX device.
 
 A custom branding plugin must not have any other integration, such as a settings page. The compiler rejects `--branding` together with another integration option, and the GUI does not enable a plugin that has both. Put other integrations in a separate plugin.
 
@@ -144,8 +148,8 @@ This is the loop to follow, by hand or as an agent:
    ```
 
 2. Fix every reported problem, and run the compiler again, until it passes.
-3. The compiler then runs `qmllint` on the file, if it can find `qmllint` and the `Victron.Branding` module. On a GX device it cannot, and says that it skipped it. Fix anything `qmllint` reports.
-4. Install the plugin with `--install <gx-host> --ssh-key <private-key>`, and look at the device in both the Dark and the Light scheme: the start-up screen, the Overview page, a settings page with switches and buttons, and the notifications.
+3. The compiler then runs `qmllint` on the file, if it can find `qmllint` and the `Victron.Branding` module. If it cannot, it says that it skipped it. Fix anything `qmllint` reports.
+4. Install the plugin as a branding package (see step 5 above), and look at the device in both the Dark and the Light scheme: the start-up screen, the Overview page, a settings page with switches and buttons, and the notifications.
 5. Check the GUI's log for warnings that name your plugin.
 6. To compare your plugin with the Victron colors on a desktop build, capture the same pages with and without it, as described in [Capturing with a custom branding plugin](visual-regression-tests.md#capturing-with-a-custom-branding-plugin).
 

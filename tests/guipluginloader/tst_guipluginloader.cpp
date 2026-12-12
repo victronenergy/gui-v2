@@ -52,6 +52,17 @@ public:
 		return names;
 	}
 
+	// The titles of the plugins that pluginsFromJson() keeps from a JSON array.
+	Q_INVOKABLE QVariantList pluginTitlesFromJson(const QString &json) const
+	{
+		QVariantList titles;
+		const QVector<GuiPlugin> plugins = GuiPluginLoader::pluginsFromJson(json);
+		for (const GuiPlugin &plugin : plugins) {
+			titles.append(plugin.pluginTitle());
+		}
+		return titles;
+	}
+
 	Q_INVOKABLE QString checkRequiredGuiPluginsVersion(const QString &pluginJson) const
 	{
 		const QJsonObject plugin = QJsonDocument::fromJson(pluginJson.toUtf8()).object();

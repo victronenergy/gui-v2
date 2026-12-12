@@ -24,23 +24,29 @@ gui-v2 loads the examples only in a Debug build, or when it runs a UI test (`--u
 
 `Victron.GuiPlugins` is not finished yet. It has the types in the [type reference](#type-reference); more list item types will be added.
 
+## What you need
+
+- gui-v2's `tools/` directory, from the gui-v2 version the plugin is for. The plugin compiler, `gui-v2-plugin-compiler.py`, checks the plugin against the record beside it, `guiplugins-api.json`, and uses the other Python files there.
+- Python 3.
+- Qt's `rcc`, `lupdate` and `lrelease`, which the compiler runs: for example, from a terminal that has sourced the Venus OS SDK environment.
+- To try the plugin on a GX device: venus-app-manager's `gx-app-build`, from its [`tools/`](https://github.com/victronenergy/venus-app-manager/tree/master/tools), and a GX device. Or a desktop build of gui-v2.
+
 ## Quick start
 
-1. Give the plugin a name. The name is your app ID, a dot, and the plugin's own name, for example `MyApp.PluginName`. Each of these two parts must start with a letter, then contain only letters and digits, and be at most 32 characters. A hyphen or an underscore is not allowed. The compiler rejects any other name, and so does gui-v2 when it loads the plugin. Pass the two parts as `--appid MyApp --pluginname PluginName`. The directory does not have to have the plugin's name. The app IDs `guiv2examples` and `guiv2tests` are for gui-v2's examples and tests: gui-v2 loads a plugin with one of these app IDs only in a Debug build, or when it runs a UI test (`--ui-test`).
+1. Give the plugin a name. The name is your app ID, a dot, and the plugin's own name, for example `MyApp.PluginName`. Each of these two parts must start with a letter, then contain only letters and digits, and be at most 32 characters. A hyphen or an underscore is not allowed. The compiler rejects any other name, and so does gui-v2 when it loads the plugin. Pass the two parts as `--appid MyApp --pluginname PluginName`. The directory does not have to have the plugin's name. The plugin name is an identifier that users do not see: also give the plugin's title, the name that users see, for example `--plugintitle "Plugin Name"`. It is required, one line, and at most 64 characters, and it can be text or the id of a `qsTrId()` in your plugin's QML. The app IDs `guiv2examples` and `guiv2tests` are for gui-v2's examples and tests: gui-v2 loads a plugin with one of these app IDs only in a Debug build, or when it runs a UI test (`--ui-test`).
 2. Write the page, for example `MyApp.PluginName/PluginNameSettings.qml`, following the [rules for plugin pages](#rules-for-plugin-pages). Start from one of the examples.
 3. Compile it, from that directory:
 
    ```
-   python3 <gui-v2>/tools/gui-v2-plugin-compiler.py --appid MyApp --pluginname PluginName --settings PluginNameSettings.qml
+   python3 <gui-v2>/tools/gui-v2-plugin-compiler.py --appid MyApp --pluginname PluginName --plugintitle "Plugin Name" --settings PluginNameSettings.qml
    ```
 
    For a device sub-page, give the product id, the page file and the list item text instead: `--devicelist 0x106 PluginNameDevice.qml "Cell Voltages"`. The list item text can be a translation id instead, as for a navigation page below. `examples/guiv2examples.DeviceListExample` passes the id of its page's `title`.
 
-   For a navigation page, give the page, the icon and the bar title: `--navigation PluginNamePage.qml icon.svg "Title"`. The bar title is also shown in the status bar in portrait layout. To translate it, give the id of a `qsTrId()` in your plugin's QML instead, usually the id of the page's `title`, as `examples/guiv2examples.NavigationExample` does. Other text is shown as written. If you leave the bar title out, the bar shows the plugin name, without the app ID. The location, if given, must be the last argument and one of `BeforeBoat`, `BeforeBrief`, `BeforeOverview`, `BeforeLevels`, `BeforeNotifications`, `BeforeSettings` or `AfterSettings`. An integer is an error. If you omit the location, the page is inserted at `BeforeNotifications`. Boat and Levels are not always shown. A page at `BeforeBoat` stays first when Boat is hidden. A page at `BeforeLevels` sits after Overview when Levels is hidden. The compiler rejects a page named `BoatPage.qml`, `BriefPage.qml`, `OverviewPage.qml`, `LevelsPage.qml`, `NotificationsPage.qml` or `SettingsPage.qml`, and the GUI ignores that integration. gui-v2 sometimes selects a navigation page by file name, and then shows the first page with that name. Do not use the same file name for two navigation pages in one plugin: both pages would have the same URL. Another plugin may use the same file name. The page and the icons must be in the plugin directory, not in a subdirectory.
+   For a navigation page, give the page, the icon and the bar title: `--navigation PluginNamePage.qml icon.svg "Title"`. The bar title is also shown in the status bar in portrait layout. To translate it, give the id of a `qsTrId()` in your plugin's QML instead, usually the id of the page's `title`, as `examples/guiv2examples.NavigationExample` does. Other text is shown as written. If you leave the bar title out, the bar shows the plugin title. The location, if given, must be the last argument and one of `BeforeBoat`, `BeforeBrief`, `BeforeOverview`, `BeforeLevels`, `BeforeNotifications`, `BeforeSettings` or `AfterSettings`. An integer is an error. If you omit the location, the page is inserted at `BeforeNotifications`. Boat and Levels are not always shown. A page at `BeforeBoat` stays first when Boat is hidden. A page at `BeforeLevels` sits after Overview when Levels is hidden. The compiler rejects a page named `BoatPage.qml`, `BriefPage.qml`, `OverviewPage.qml`, `LevelsPage.qml`, `NotificationsPage.qml` or `SettingsPage.qml`, and the GUI ignores that integration. gui-v2 sometimes selects a navigation page by file name, and then shows the first page with that name. Do not use the same file name for two navigation pages in one plugin: both pages would have the same URL. Another plugin may use the same file name. The page and the icons must be in the plugin directory, not in a subdirectory.
 
    For a card, give the card file and the pane, `1` for Controls or `2` for Switches: `--card PluginNameCard.qml 1`.
 
-   Alternatively, compile it on a GX device, using `/opt/victronenergy/gui-v2/gui-v2-plugin-compiler.py`. Since Venus OS v3.90-beta15 no image includes the compiler, so install it first. On a beta, run `/opt/victronenergy/swupdate-scripts/set-feed.sh candidate`, which also moves firmware updates to the beta channel; on an official release, run `/opt/victronenergy/swupdate-scripts/resize2fs.sh`. Then run `opkg update && opkg install gui-v2-plugin-compiler`.
 
    The options can also be kept in a JSON file and given with `--options <file>`. Each key is an option's long name without `--`, in upper or lower case or both, so `"AppId"` and `"appid"` both give `--appid`. Two keys for the same option are an error. An option that takes one value is a string, and a flag is `true` or `false`. An option that can be given more than once is a list of its arguments when it is given once, or a list with one list of arguments for each time. An option given on the command line replaces the one in the file. The file cannot be `MyApp.PluginName.json`, which the compiler writes. For example:
 
@@ -48,6 +54,7 @@ gui-v2 loads the examples only in a Debug build, or when it runs a UI test (`--u
    {
        "appid": "MyApp",
        "pluginname": "PluginName",
+       "plugintitle": "Plugin Name",
        "version": "1.2",
        "settings": "PluginNameSettings.qml",
        "devicelist": ["0x106", "PluginNameDevice.qml", "Cell Voltages"],
@@ -55,7 +62,7 @@ gui-v2 loads the examples only in a Debug build, or when it runs a UI test (`--u
    }
    ```
 4. The compiler packs every `.qml` file in the directory, so subpages need no option of their own. It writes `MyApp.PluginName.json`.
-5. To try it on a GX device, add `--install <gx-host> --ssh-key <private-key>` to the compile command. This is for testing only. The compiler connects as root with that key, copies `MyApp.PluginName.json` to `/data/apps/available/MyApp.PluginName/gui-v2/`, and symlinks that app directory to `/data/apps/enabled/MyApp.PluginName`. A repeat install replaces that symlink. It will not replace a real directory. You can do the same copy and symlink by hand. On a desktop build of gui-v2, copy `MyApp.PluginName.json` into the `plugins` directory next to the `venus-gui-v2` executable.
+5. To try it on a GX device, pack it into an app and add it, as described in venus-app-manager's [Building a GX app file](https://github.com/victronenergy/venus-app-manager/blob/master/tools/README.md): build `MyApp.gxa` with `gx-app-build`, copy it to the GX device and run `vam add MyApp.gxa`. An app is added turned off. Turn it on in the GUI, as described in [App management](https://github.com/victronenergy/venus-app-manager/blob/master/docs/app-management.md), or run `vam enable MyApp`. To remove it, see [App management](https://github.com/victronenergy/venus-app-manager/blob/master/docs/app-management.md), or run `vam remove MyApp`. On a GX device, gui-v2 loads only the plugins of the apps that venus-app-manager has turned on, the plugins listed in the app's `/GxApps/<AppId>/GuiV2Plugins`. On a desktop build of gui-v2, copy `MyApp.PluginName.json` into the `plugins` directory next to the `venus-gui-v2` executable.
 6. To ship the plugin, pack it into a `.gxa` file. See [Packing an app](#packing-an-app).
 
 ## Packing an app
