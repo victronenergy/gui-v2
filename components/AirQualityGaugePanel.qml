@@ -54,9 +54,9 @@ AbstractListItem {
 		}
 		if (iaqsItem.valid) {
 			const score = iaqsItem.value
-			return score > 90 ? 0
-				: score > 80 ? 1
-				: score > 50 ? 2
+			return score >= 90 ? 0
+				: score >= 80 ? 1
+				: score >= 50 ? 2
 				: score >= 10 ? 3
 				: 4
 		}
