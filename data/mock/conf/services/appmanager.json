@@ -115,6 +115,7 @@
         "/FileExchange/ControlRequest": "",
         "/FileExchange/ControlReply": "",
         "/FileExchange/ControlSequence": 0,
+        "/FileExchange/KeepAlive": "",
         "/FileExchange/Session/Id": "",
         "/FileExchange/Session/Action": "",
         "/FileExchange/Session/Component": "",

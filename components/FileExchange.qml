@@ -329,6 +329,32 @@ QtObject {
 		}
 	}
 
+	// While a session this GUI started waits for a file, is checked or is reviewed, the GUI says
+	// once a second that it is still there: if it stops, because a browser tab was closed or the
+	// GUI restarted, the app manager cancels the session after 3 s, so another GUI can start one.
+	// While the file arrives, the data itself keeps the session alive. The count changes the
+	// value each time, as a write of the value a path already has is not sent.
+	readonly property bool _keepingAlive: started
+			&& (state === VenusOS.FileExchange_State_Waiting
+				|| state === VenusOS.FileExchange_State_Validating
+				|| state === VenusOS.FileExchange_State_Review)
+	property int _keepAliveCount
+
+	function _sendKeepAlive() {
+		_keepAlive.setValue(JSON.stringify({ sessionId: startedSessionId, count: ++_keepAliveCount }))
+	}
+
+	on_KeepingAliveChanged: if (_keepingAlive) _sendKeepAlive()
+	onStateChanged: if (_keepingAlive) _sendKeepAlive()
+
+	readonly property Timer _keepAliveTimer: Timer {
+		interval: 1000
+		repeat: true
+		running: root._keepingAlive
+		onTriggered: root._sendKeepAlive()
+	}
+
+	readonly property VeQuickItem _keepAlive: VeQuickItem { uid: root.uid + "/KeepAlive" }
 	readonly property VeQuickItem _request: VeQuickItem { uid: root.uid + "/Request" }
 	readonly property VeQuickItem _requestReply: VeQuickItem {
 		uid: root.uid + "/RequestReply"
