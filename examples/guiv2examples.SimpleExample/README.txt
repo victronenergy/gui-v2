@@ -16,6 +16,7 @@ Run the following in a terminal which has sourced the Venus OS SDK environment:
 python3 ../../tools/gui-v2-plugin-compiler.py \
     --appid guiv2examples \
     --pluginname SimpleExample \
+    --plugintitle "Simple Example" \
     --min-required-version v1.4.1 \
     --settings SimpleExample_PageSettingsSimple.qml
 

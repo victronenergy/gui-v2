@@ -32,6 +32,7 @@ UiTestCase {
 		}
 		return {
 			name: "guiv2tests." + name,
+			plugintitle: name,
 			version: "1.0",
 			resource: root.dummyResource,
 			integrations: [ integration ]

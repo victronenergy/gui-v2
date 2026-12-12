@@ -45,6 +45,7 @@ cd examples/guiv2examples.SimpleExample/
 python3 ../../tools/gui-v2-plugin-compiler.py \
     --appid guiv2examples \
     --pluginname SimpleExample \
+    --plugintitle "Simple Example" \
     --settings SimpleExample_PageSettingsSimple.qml
 ```
 

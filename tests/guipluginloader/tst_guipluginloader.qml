@@ -86,6 +86,7 @@ TestCase {
 			},
 			{
 				name: "guiv2tests.GoodName",
+				plugintitle: "Good Name",
 				version: "1.0.0",
 				resource: "YQ==",
 				integrations: [{ type: root.settingsPageType, url: "qrc:/guiv2tests.GoodName/Settings.qml" }]
@@ -94,6 +95,31 @@ TestCase {
 		ignoreWarning(/^Ignoring plugin with invalid name at index 0 : Plugin-Name -/)
 		ignoreWarning(/^Ignoring plugin with invalid name at index 1 : NoAppId -/)
 		compare(GuiPluginLoaderTestHelper.pluginNamesFromJson(json), ["guiv2tests.GoodName"])
+	}
+
+	// A plugin without a title is not loaded.
+	function test_pluginTitle() {
+		const plugin = (name, title) => {
+			const p = {
+				name: name,
+				version: "1.0.0",
+				resource: "YQ==",
+				integrations: [{ type: root.settingsPageType, url: "qrc:/" + name + "/Settings.qml" }]
+			}
+			if (title !== undefined) {
+				p.plugintitle = title
+			}
+			return p
+		}
+		const json = JSON.stringify([
+			plugin("guiv2tests.Pumps", "Tank Pumps"),
+			plugin("guiv2tests.Translated", "pumps_title_id"),
+			plugin("guiv2tests.Untitled"),
+			plugin("guiv2tests.Blank", "  "),
+		])
+		ignoreWarning(/^Ignoring invalid plugin at index 2 - name: "guiv2tests\.Untitled" plugintitle: "<missing>"/)
+		ignoreWarning(/^Ignoring invalid plugin at index 3 - name: "guiv2tests\.Blank" plugintitle: "<missing>"/)
+		compare(GuiPluginLoaderTestHelper.pluginTitlesFromJson(json), ["Tank Pumps", "pumps_title_id"])
 	}
 
 	function test_requiredGuiPluginsVersion_data() {
@@ -204,6 +230,7 @@ TestCase {
 	function pluginWithIntegrations(name, types) {
 		return {
 			name: name,
+			plugintitle: "Test",
 			version: "1.0.0",
 			resource: "YQ==",
 			integrations: types.map((type, index) => ({

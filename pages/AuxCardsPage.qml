@@ -71,6 +71,7 @@ Page {
 				PluginCardLoader {
 					cardUrl: cardDelegate.model.url
 					pluginName: cardDelegate.model.pluginName
+					pluginTitle: cardDelegate.model.pluginTitle
 					width: Theme.screenSize === Theme.Portrait ? cardsView.width : implicitWidth
 					height: Theme.screenSize === Theme.Portrait ? implicitHeight : cardsView.height
 				}
