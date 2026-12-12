@@ -195,7 +195,12 @@ private:
 	void mqttFetcherFinished(GuiPluginMqttFetcher *fetcher, bool succeeded);
 	void applyFetchedMqttPlugins();
 	QMap<QString, QString> enabledCustomisationsFrom(VeQItem *applistItem) const;
-	void watchPluginDirs(const QString &appsDir);
+	void watchGxApps();
+	void watchGxApp(VeQItem *appItem);
+	QStringList enabledGxAppPlugins() const;
+	void updateEnabledGxApps();
+	void readGxAppPlugin(const QString &path);
+	void watchPluginDirs();
 	void readFromFilesystem(const QString &path);
 	void initPlugins();
 	void populatePlugins();
@@ -212,7 +217,10 @@ private:
 	QList<int> m_brandingFontIds;
 	QHash<QString, QHash<QLocale::Language, QTranslator*> > m_pluginTranslators;
 	QHash<QString, QPointer<QTranslator> > m_currentTranslators;
-	QFileSystemWatcher *m_enabledAppsDirWatcher = nullptr;
+	// /GxApps and /GxPartnerPack of com.victronenergy.appmanager.
+	QList<QPointer<VeQItem>> m_gxRootItems;
+	// The plugin files listed in <root>/<AppId>/GuiV2Plugins of the items whose Enable is 1, sorted.
+	QStringList m_enabledGxAppPlugins;
 	QFileSystemWatcher *m_guiPluginDirsWatcher = nullptr;
 	QMap<QString, QStringList> m_pluginDirData;
 	QVector<GuiPluginMqttFetcher*> m_mqttFetchers;
