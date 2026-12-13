@@ -123,6 +123,7 @@ Page {
 
 						VeQuickItem {
 							id: accessPointDataItem
+							uid: Services.settings.serviceUid + "/Settings/Services/AccessPointPassword"
 						}
 					}
 
