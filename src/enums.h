@@ -1183,7 +1183,7 @@ public:
 	};
 	Q_ENUM(WeatherCondition)
 
-	// com.victronenergy.appmanager /FileExchange/Session/State
+	// com.victronenergy.extensionmanager /FileExchange/Session/State
 	enum FileExchange_State {
 		FileExchange_State_Idle = 0,
 		FileExchange_State_Preparing = 1,

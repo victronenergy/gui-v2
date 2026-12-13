@@ -6,11 +6,11 @@
 import QtQuick
 import Victron.VenusOS
 
-// The installer's details, which venus-app-manager publishes from a branding package (.gxb).
+// The installer's details, which venus-extension-manager publishes from a branding package (.gxb).
 QtObject {
 	id: root
 
-	readonly property string serviceUid: BackendConnection.serviceUidForType("appmanager")
+	readonly property string serviceUid: BackendConnection.serviceUidForType("extensionmanager")
 
 	// The details are shown only when the company name and the logo are both set.
 	readonly property bool valid: companyName.length > 0 && logo.length > 0

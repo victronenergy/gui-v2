@@ -82,7 +82,7 @@ public:
 	};
 	Q_ENUM(VrmPortalMode)
 
-	// The browser's upload of a file to com.victronenergy.appmanager's file exchange.
+	// The browser's upload of a file to com.victronenergy.extensionmanager's file exchange.
 	enum FileExchangeUploadStatus {
 		FileExchangeUploadIdle,
 		FileExchangeUploadSelected,

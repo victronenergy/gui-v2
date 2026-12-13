@@ -9,7 +9,7 @@ import Victron.VenusOS
 
 // Tests the installer's status-bar button and the dialog it opens.
 //
-// The tests set the details on the mock backend, at the paths where venus-app-manager publishes
+// The tests set the details on the mock backend, at the paths where venus-extension-manager publishes
 // them. A stand-in for MainView gives the status bars the page that is shown.
 TestCase {
 	id: root
@@ -21,7 +21,7 @@ TestCase {
 	property int initialColorScheme
 	property DialogLayer dialogLayer
 
-	readonly property string installerServiceUid: BackendConnection.serviceUidForType("appmanager")
+	readonly property string installerServiceUid: BackendConnection.serviceUidForType("extensionmanager")
 	// White logos: a 40 x 10 PNG image, a 400 x 100 PNG image, and a 300 x 30 SVG image.
 	readonly property string smallPngLogo: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAKCAYAAADGmhxQAAAAG0lEQVR42mP4P8gBw6gDRx046sBRB446cHADAMS2Ohven/rcAAAAAElFTkSuQmCC"
 	readonly property string largePngLogo: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAABkCAYAAACoy2Z3AAABNElEQVR42u3VMQ0AAAzDsPIn3XKYtM+GkCcpABxEAgAMBAADAcBAADAQADAQAAwEAAMBwEAAMBAAMBAADAQAAwHAQAAwEAAwEAAMBAADAcBAADAQADAQAAwEAAMBwEAAMBAAMBAADAQAAwHAQAAwEAAwEAAMBAADAcBAADAQADAQAAwEAAMBwEAAwEAAMBAADAQAAwHAQADAQAAwEAAMBAADAcBAAMBAADAQAAwEAAMBwEAAwEAAMBAADAQAAwHAQADAQAAwEAAMBAADAcBAAMBAADAQAAwEAAMBwEAAwEAAMBAADAQAAwHAQADAQAAwEAAMBAADAQADAcBAADAQAAwEAAMBAAMBwEAAMBAADAQAAwEAAwHAQAAwEAAMBAADAQADAcBAADAQAAwEAAMBAAMB4McA/0qzc5t2sBoAAAAASUVORK5CYII="

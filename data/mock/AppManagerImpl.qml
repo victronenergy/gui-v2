@@ -6,7 +6,7 @@
 import QtQuick
 import Victron.VenusOS
 
-// Answers com.victronenergy.appmanager's writes as venus-app-manager does: enabling and removing
+// Answers com.victronenergy.extensionmanager's writes as venus-extension-manager does: enabling and removing
 // apps, and its file exchange. Nothing is uploaded: on the GX display the file arrives a few
 // seconds after the QR code is shown, as if from a phone, and in a browser once it is chosen.
 // Each add receives the next of: Anchor Alarm 1.0.0, Marine Dashboard 1.0.0, which needs a newer
@@ -14,7 +14,7 @@ import Victron.VenusOS
 Item {
 	id: root
 
-	readonly property string serviceUid: BackendConnection.serviceUidForType("appmanager")
+	readonly property string serviceUid: BackendConnection.serviceUidForType("extensionmanager")
 	readonly property string fileExchangeUid: serviceUid + "/FileExchange"
 
 	// What the file that arrives holds.
@@ -205,7 +205,7 @@ Item {
 		receiveTimer.restart()
 	}
 
-	// As venus-app-manager does once the file has been checked.
+	// As venus-extension-manager does once the file has been checked.
 	function review() {
 		if (_received.damaged) {
 			fail(315, "LICENSE does not match its SHA-256 in SHA256SUMS")

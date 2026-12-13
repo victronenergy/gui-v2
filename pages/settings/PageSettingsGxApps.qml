@@ -6,12 +6,12 @@
 import QtQuick
 import Victron.VenusOS
 
-// The apps that com.victronenergy.appmanager has installed, A to Z, and adding an app: Upload in a
+// The apps that com.victronenergy.extensionmanager has installed, A to Z, and adding an app: Upload in a
 // browser, Show QR code on the GX display, where there is no file picker.
 Page {
 	id: root
 
-	readonly property string appManagerUid: BackendConnection.serviceUidForType("appmanager")
+	readonly property string appManagerUid: BackendConnection.serviceUidForType("extensionmanager")
 	// Without storage for GX Apps, none of the page can be used, so it only says why.
 	readonly property bool storageUnavailable: FileExchange.isStorageReason(installAction.unavailableReason)
 	// The apps listed: those under /GxApps. The partner pack, under /GxPartnerPack, isn't listed.

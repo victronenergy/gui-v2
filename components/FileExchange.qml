@@ -8,13 +8,13 @@ pragma Singleton
 import QtQml
 import Victron.VenusOS
 
-// The file exchange session of com.victronenergy.appmanager, which takes a GX App, or the installer
+// The file exchange session of com.victronenergy.extensionmanager, which takes a GX App, or the installer
 // information, from a phone or browser, has it reviewed and confirmed in the GUI, and installs it.
 // There is at most one session at a time, under /FileExchange/Session.
 QtObject {
 	id: root
 
-	readonly property string serviceUid: BackendConnection.serviceUidForType("appmanager")
+	readonly property string serviceUid: BackendConnection.serviceUidForType("extensionmanager")
 	readonly property string uid: serviceUid + "/FileExchange"
 
 	readonly property bool valid: _state.valid && _request.valid
@@ -216,7 +216,7 @@ QtObject {
 	}
 
 	// What the app adds, from the bits of its Components in the review, the same bits as
-	// com.victronenergy.appmanager /GxApps/<AppId>/Components: 1 Gui, 2 Branding, 4 Sshkey, 8 Logo.
+	// com.victronenergy.extensionmanager /GxApps/<AppId>/Components: 1 Gui, 2 Branding, 4 Sshkey, 8 Logo.
 	function componentTexts(components) {
 		let texts = []
 		if (components & 0x1) {

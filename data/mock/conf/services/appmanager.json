@@ -1,6 +1,6 @@
 {
-    "com.victronenergy.appmanager": {
-        "/Mgmt/ProcessName": "venus-app-manager",
+    "com.victronenergy.extensionmanager": {
+        "/Mgmt/ProcessName": "venus-extension-manager",
         "/Mgmt/ProcessVersion": "1.0.0",
         "/Mode": 1,
         "/GxApps/AcmeBoats/AppName": "Acme Boats",

@@ -316,8 +316,8 @@ Page {
 			ListItemComponent {
 				id: appsSection
 
-				// Only while venus-app-manager is running.
-				dataItem: VeQuickItem { uid: BackendConnection.serviceUidForType("appmanager") + "/Mgmt/ProcessName" }
+				// Only while venus-extension-manager is running.
+				dataItem: VeQuickItem { uid: BackendConnection.serviceUidForType("extensionmanager") + "/Mgmt/ProcessName" }
 				preferredVisible: dataItem.valid
 
 				SettingsColumn {
@@ -360,7 +360,7 @@ Page {
 							id: appInstantiator
 
 							model: VeQItemTableModel {
-								uids: [ BackendConnection.serviceUidForType("appmanager") + "/GxApps" ]
+								uids: [ BackendConnection.serviceUidForType("extensionmanager") + "/GxApps" ]
 								flags: VeQItemTableModel.AddChildren | VeQItemTableModel.AddNonLeaves | VeQItemTableModel.DontAddItem
 							}
 							delegate: QtObject {
@@ -379,7 +379,7 @@ Page {
 			}
 
 			ListItemComponent {
-				// With venus-app-manager, each app's plugins are reached from its page in Apps.
+				// With venus-extension-manager, each app's plugins are reached from its page in Apps.
 				preferredVisible: GuiPluginLoader.plugins.length > 0 && !appsSection.preferredVisible
 
 				SettingsColumn {

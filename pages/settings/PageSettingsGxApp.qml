@@ -6,7 +6,7 @@
 import QtQuick
 import Victron.VenusOS
 
-// One app, as com.victronenergy.appmanager publishes it under /GxApps/<AppId>: turning it on and
+// One app, as com.victronenergy.extensionmanager publishes it under /GxApps/<AppId>: turning it on and
 // off, its settings, updating and removing it. The switch is the owner's choice, /StartEnable.
 // An app that needs a newer Venus OS, or that is corrupt, can only be removed.
 Page {
