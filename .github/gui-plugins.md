@@ -531,7 +531,7 @@ PluginCard {
 - `acceptText`: the text of the button that confirms. The default is "OK".
 - `rejectText`: the text of the button that cancels. The default is "Cancel". In portrait layout, the dialog has no such button. It has a close button at the top instead.
 
-`accepted()` is emitted when the user confirms, and `rejected()` when the user cancels. The dialog can also close without either signal: when the user drags it away in portrait layout, when the page changes, when the screen blanks, or when the screen changes between portrait and landscape. So make the change in `onAccepted`, and change nothing before then. If the `PluginConfirmationDialog` is destroyed while the dialog is shown, for example with its page, the dialog closes.
+`accepted()` is emitted when the user confirms, and `rejected()` when the user cancels, including when the user drags the dialog away in portrait layout. The dialog can also close without either signal: when the page changes, when the screen blanks, or when the screen changes between portrait and landscape. So make the change in `onAccepted`, and change nothing before then. If the `PluginConfirmationDialog` is destroyed while the dialog is shown, for example with its page, the dialog closes.
 
 For example, a switch that asks before it turns the pump off, and turns it on without asking:
 
