@@ -271,62 +271,28 @@ class RequiredGuiPluginsVersionTest(unittest.TestCase):
         self.assertIn('later major version', output.getvalue())
 
 
-class GxInstallCommandTest(unittest.TestCase):
-    def test_connects_as_root_and_enables_the_app(self):
-        argv, remote_json = compiler.gx_install_command('OemApp.OemName', 'root@gx.local', 'id_ed25519')
-        self.assertEqual(argv[0], 'ssh')
-        self.assertEqual(argv[argv.index('-i') + 1], 'id_ed25519')
-        self.assertIn('root@gx.local', argv)
-        self.assertNotIn('root@root@gx.local', argv)
-        self.assertIn('BatchMode=yes', argv)
-        self.assertIn('IdentitiesOnly=yes', argv)
-        self.assertEqual(remote_json, '/data/apps/available/OemApp.OemName/gui-v2/OemApp.OemName.json')
-        script = argv[-1]
-        self.assertIn('mkdir -p', script)
-        self.assertIn('/data/apps/available/OemApp.OemName/gui-v2', script)
-        self.assertIn('ln -sfn', script)
-        self.assertIn('/data/apps/available/OemApp.OemName', script)
-        self.assertIn('/data/apps/enabled/OemApp.OemName', script)
-        self.assertIn('is not a symlink', script)
-
-    def test_plugin_name_rule(self):
+class PluginNameRuleTest(unittest.TestCase):
+    def test_name_parts(self):
         part = 'A' + 'b' * 31
-        for name in ('App.PluginName', 'A.B', 'App1.Plugin2', part + '.' + part):
-            with self.subTest(name=name):
-                self.assertIsNone(compiler.plugin_name_error(name))
-        for name in ('', 'PluginName', 'App.Plugin-Name', '1App.Plugin', 'App.1Plugin', 'App.Plugin.Name',
-                     'App..Plugin', '.Plugin', 'App.', 'App.Plugin Name', part + 'c.Plugin', 'App.' + part + 'c',
-                     'My_App.Plugin', 'App.Plugin_Name', '_App.Plugin', 'App._Plugin', '../App.Plugin',
-                     'App.Plugin\n'):
-            with self.subTest(name=name):
-                self.assertIsNotNone(compiler.plugin_name_error(name))
+        for value in ('App', 'A', 'App1', 'Plugin2', part):
+            with self.subTest(value=value):
+                self.assertIsNone(compiler.name_part_error(value, 'app ID'))
+        for value in ('', 'Plugin-Name', '1App', 'App.Plugin', 'App Plugin', part + 'c',
+                      'My_App', '_App', '../App', 'App\n'):
+            with self.subTest(value=value):
+                self.assertIsNotNone(compiler.name_part_error(value, 'app ID'))
 
-    def test_rejects_another_user_or_an_unsafe_name(self):
-        with self.assertRaises(ValueError):
-            compiler.gx_install_command('OemApp.OemName', 'user@gx.local', 'key')
-        with self.assertRaises(ValueError):
-            compiler.gx_install_command('OemApp.OemName', 'gx.local;rm -rf /', 'key')
-        with self.assertRaises(ValueError):
-            compiler.gx_install_command('../OemApp.OemName', 'gx.local', 'key')
-        with self.assertRaises(ValueError):
-            compiler.gx_install_command('App.Plugin-Name', 'gx.local', 'key')
-        with self.assertRaises(ValueError):
-            compiler.gx_install_command('PluginName', 'gx.local', 'key')
-        argv, remote_json = compiler.gx_install_command('MyApp.PluginName', 'gx.local', 'key')
-        self.assertEqual(remote_json, '/data/apps/available/MyApp.PluginName/gui-v2/MyApp.PluginName.json')
-        self.assertIn('root@gx.local', argv)
-
-    def test_sends_the_json_on_stdin(self):
-        payload = b'{"name":"OemApp.OemName"}\n'
-        with mock.patch.object(compiler.os.path, 'isfile', return_value=True), \
-                mock.patch('builtins.open', mock.mock_open(read_data=payload)), \
-                mock.patch.object(compiler.subprocess, 'run', return_value=mock.Mock(stderr=b'')) as run, \
-                contextlib.redirect_stdout(io.StringIO()):
-            compiler.install_on_gx('OemApp.OemName', 'gx.local', 'id_test', 'OemApp.OemName.json')
-        run.assert_called_once()
-        self.assertEqual(run.call_args.kwargs['input'], payload)
-        self.assertEqual(run.call_args.args[0][0], 'ssh')
-        self.assertIn('root@gx.local', run.call_args.args[0])
+    def test_resolved_plugin_name(self):
+        resolved, error = compiler.resolved_plugin_name('OemApp', 'OemName')
+        self.assertIsNone(error)
+        self.assertEqual(resolved, 'OemApp.OemName')
+        for app_id, name, message in (('', 'OemName', '--appid is required'),
+                                      ('OemApp', '', '--pluginname is required'),
+                                      ('1App', 'Plugin-Name', 'app ID')):
+            with self.subTest(app_id=app_id, name=name):
+                resolved, error = compiler.resolved_plugin_name(app_id, name)
+                self.assertIsNone(resolved)
+                self.assertIn(message, error)
 
 
 class NavigationLocationTest(unittest.TestCase):

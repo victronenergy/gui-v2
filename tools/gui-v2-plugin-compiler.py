@@ -2,7 +2,6 @@ import bisect
 import json
 import os
 import re
-import shlex
 import sys
 import subprocess
 import argparse
@@ -791,17 +790,6 @@ def strip_empty_sources(tsFiles):
 # A plugin name is <AppId>.<PluginName>. It is the JSON file name, the qrc prefix and the
 # translation stem. gui-v2 rejects the same names. See GuiPluginLoader::checkPluginName().
 _NAME_PART_RE = re.compile(r'[A-Za-z][A-Za-z0-9]{0,31}\Z')
-_PLUGIN_NAME_RE = re.compile(r'[A-Za-z][A-Za-z0-9]{0,31}\.[A-Za-z][A-Za-z0-9]{0,31}\Z')
-_GX_HOST_RE = re.compile(r'[A-Za-z0-9][A-Za-z0-9.-]*\Z')
-_SSH_OPTIONS = ['-o', 'BatchMode=yes', '-o', 'IdentitiesOnly=yes', '-o', 'StrictHostKeyChecking=accept-new']
-
-
-def plugin_name_error(name):
-    """Returns an error if name is not a valid plugin name, or None."""
-    if _PLUGIN_NAME_RE.fullmatch(name):
-        return None
-    return ('plugin name %r must be <AppId>.<PluginName>, where each part starts with a letter, '
-            'contains only letters and digits, and is at most 32 characters' % name)
 
 
 def name_part_error(value, what):
@@ -836,7 +824,7 @@ def resolved_plugin_name(app_id, name):
     return app_id + '.' + name, None
 
 
-# The most characters in a plugin title, as for an app name in a .gxa file.
+# The most characters in a plugin title, the name that users see.
 PLUGIN_TITLE_MAX_LENGTH = 64
 
 
@@ -861,68 +849,6 @@ def set_plugin_name(args):
         sys.exit(1)
     args.name = plugin_name
 
-
-def gx_install_command(name, host, key_path):
-    """Returns (ssh argv, remote JSON path) for a testing install. Does not run ssh.
-
-    Connects as root with key_path. The remote command reads the JSON on stdin, writes
-    /data/apps/available/<name>/gui-v2/<name>.json, and symlinks
-    /data/apps/available/<name> to /data/apps/enabled/<name>. It will not replace a
-    real directory at the enabled path.
-    """
-    host = host.strip()
-    if host.startswith('root@'):
-        host = host[len('root@'):]
-    elif '@' in host:
-        raise ValueError('connects as root; pass the device address, not another user@host')
-    if not _GX_HOST_RE.fullmatch(host):
-        raise ValueError('invalid device address %r' % host)
-    error = plugin_name_error(name)
-    if error:
-        raise ValueError(error)
-    available = '/data/apps/available/' + name
-    gui_dir = available + '/gui-v2'
-    remote_json = gui_dir + '/' + name + '.json'
-    enabled = '/data/apps/enabled/' + name
-    quoted = [shlex.quote(path) for path in (
-        gui_dir, '/data/apps/enabled', enabled, enabled, enabled, remote_json, available, enabled)]
-    script = (
-        'mkdir -p %s %s && '
-        'if [ -e %s ] && [ ! -L %s ]; then '
-        'echo "ERROR: %s exists and is not a symlink" >&2; exit 1; '
-        'fi && cat > %s && ln -sfn %s %s' % tuple(quoted))
-    argv = ['ssh', '-i', key_path] + _SSH_OPTIONS + ['root@' + host, script]
-    return argv, remote_json
-
-
-def install_on_gx(name, host, key_path, json_path=''):
-    """Copies the compiled JSON to a GX device and enables the app. For testing only."""
-    json_path = json_path or (name + '.json')
-    if not os.path.isfile(json_path):
-        print("\n\nERROR: cannot install %s: the compiled JSON was not written" % json_path)
-        sys.exit(1)
-    if not key_path or not os.path.isfile(key_path):
-        print("\n\nERROR: --ssh-key must be the private key file used to connect as root")
-        sys.exit(1)
-    try:
-        argv, remote_json = gx_install_command(name, host, key_path)
-    except ValueError as e:
-        print("\n\nERROR: --install: %s" % e)
-        sys.exit(1)
-    print("--- installing on the GX device for testing")
-    print("    copying %s to root@%s:%s" % (json_path, argv[-2][len('root@'):], remote_json))
-    with open(json_path, 'rb') as json_file:
-        payload = json_file.read()
-    try:
-        result = subprocess.run(argv, input=payload, capture_output=True, check=True)
-    except FileNotFoundError:
-        print("\n\nERROR: ssh was not found. Install OpenSSH, then run --install again.")
-        sys.exit(1)
-    except subprocess.CalledProcessError as e:
-        print("\n\nERROR: install failed:", (e.stderr or b'').decode('utf-8', 'replace'), file=sys.stderr)
-        sys.exit(1)
-    if result.stderr:
-        print("    ssh stderr:", result.stderr.decode('utf-8', 'replace'))
 
 # Options that an --options file cannot set.
 _NOT_IN_OPTIONS = ('help', 'options', 'rcc')
@@ -1034,11 +960,6 @@ if __name__ == '__main__':
                         help='The directory containing Victron/Branding/qmldir, used by qmllint '
                              '(default: the directory of this script)')
     parser.add_argument('-f', '--filter-empty-sources', action='store_true', help='Strip empty source entries from .ts files')
-    parser.add_argument('--install', metavar='HOST', default='',
-                        help='For testing only: install the compiled JSON on a GX device as root. '
-                             'HOST is the device address, or root@HOST')
-    parser.add_argument('--ssh-key', metavar='FILE', default='',
-                        help='Private key for --install. Required with --install')
     parser.add_argument('--options', metavar='FILE', default='',
                         help='A JSON file of options, keyed by their long names without "--", in any '
                              'case, for example '
@@ -1047,9 +968,6 @@ if __name__ == '__main__':
 
     args = parser.parse_args()
     apply_options_file(args, parser)
-    if bool(args.install) != bool(args.ssh_key):
-        print("\n\nERROR: --install and --ssh-key must be given together")
-        sys.exit(1)
     if args.branding:
         script = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                               'gui-v2-branding-plugin-compiler.py')
@@ -1152,9 +1070,6 @@ if __name__ == '__main__':
     print("--- writing compiled json")
     write_compiled_json(args.name, args.version, args.min_required_version, args.max_required_version, translations,
                         integrations, resource, requiredGuiPluginsVersion, pluginTitle=args.plugintitle)
-
-    if args.install:
-        install_on_gx(args.name, args.install, args.ssh_key)
 
     print("--- done!")
     sys.exit(0)

@@ -540,9 +540,6 @@ def compile_branding_plugin(args):
         args.name, args.version, args.min_required_version, args.max_required_version, [],
         integrations, resource, required_guiplugins_version, required_version, args.plugintitle)
 
-    if args.install:
-        compiler.install_on_gx(args.name, args.install, args.ssh_key)
-
     print("--- done!")
 
 
@@ -575,11 +572,6 @@ def main(argv=None):
                              '(default: the directory of this script)')
     # gui-v2-plugin-compiler.py passes all of its options on. There are no .ts files to filter here.
     parser.add_argument('-f', '--filter-empty-sources', action='store_true', help=argparse.SUPPRESS)
-    parser.add_argument('--install', metavar='HOST', default='',
-                        help='For testing only: install the compiled JSON on a GX device as root. '
-                             'HOST is the device address, or root@HOST')
-    parser.add_argument('--ssh-key', metavar='FILE', default='',
-                        help='Private key for --install. Required with --install')
     parser.add_argument('--options', metavar='FILE', default='',
                         help='A JSON file of options, keyed by their long names without "--", in any '
                              'case, for example '
@@ -587,9 +579,6 @@ def main(argv=None):
                              'An option given on the command line replaces the one in the file')
     args = parser.parse_args(argv)
     plugin_compiler().apply_options_file(args, parser)
-    if bool(args.install) != bool(args.ssh_key):
-        print("\n\nERROR: --install and --ssh-key must be given together")
-        sys.exit(1)
     if not args.branding:
         print("\n\nERROR: --branding is required")
         sys.exit(1)

@@ -332,9 +332,7 @@ Plugins are built with `tools/gui-v2-plugin-compiler.py`. `--branding` is passed
 
 A plugin with a Branding integration must not have any other integration. The compiler rejects that mix, and the loader does not enable a plugin whose JSON contains it. The loader logs `Ignoring plugin <name> at index <i> - a Branding integration cannot be combined with another integration`. A plugin without a Branding integration may still combine the other integration types.
 
-`tools/gui-v2-gxa-builder.py` packs compiled plugins without a Branding integration into a `.gxa` file, an app for a GX device. It needs only Python 3. `tst_gxabuilder` tests it. See [GUI plugins](gui-plugins.md#packing-an-app).
-
-`tools/gui-v2-gxb-builder.py` builds a `.gxb` file, a branding package, with the same files as a `.gxa` file. It holds a custom branding plugin, an installer's logo, a file of SSH keys, or any of these. It packs a compiled custom branding plugin, or builds one in memory from a brand color and start-up logos: the branding compiler's `reimpl_qt_rcc_from_memory` returns the resource data, and the plugin compiler's `compiled_json_text` returns the plugin's JSON. The installer's details are the details of the app's maker in `gxapp.json`, with a logo, which it packs as an image file. It packs the file of SSH keys unchanged. It writes no file but the `.gxb`. `tst_gxbbuilder` tests it. See [Custom branding plugins](branding-plugins.md#packing-a-branding-package).
+`tools/gui-v2-brand-plugin-builder.py` builds a custom branding plugin from command-line options, such as the brand color and the start-up logos, so that a `Branding.qml` does not have to be written by hand. The script makes the `Branding.qml` and packs it, with the given images, in memory: the branding compiler's `reimpl_qt_rcc_from_memory` returns the resource data, and the plugin compiler's `compiled_json_text` returns the plugin's JSON. It writes only the compiled plugin, to `<AppId>.<PluginName>.json` or to the file that `--output` gives. `tst_brandpluginbuilder` tests it. See [Custom branding plugins](branding-plugins.md#the-brand-plugin-builder).
 
 ### Installer information
 
