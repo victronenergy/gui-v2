@@ -1766,15 +1766,24 @@ QColor GuiPluginLoader::determineColor(const QString &pluginName, const QVector<
 	// and WebAssembly versions, etc.
 	// Instead, use a public-domain hash function which has
 	// decent enough anti-collision properties for small strings.
-	auto sdbmHash = [] (const QString &pluginName) -> quint32 {
+	auto sdbmHash = [] (const QString &text) -> quint32 {
 		quint32 ret = 0;
-		for (const QChar &c : pluginName) {
+		for (const QChar &c : text) {
 			ret = static_cast<quint32>(c.unicode()) + (ret << 6) + (ret << 16) - ret;
 		}
 		return ret;
 	};
 
-	const quint32 hash = sdbmHash(pluginName);
+	// The plugins of one app share a color, so that what each app adds can be told apart. A
+	// plugin's name starts with its app's ID and a dot.
+	const QString appId = pluginName.section(QLatin1Char('.'), 0, 0);
+	for (const GuiPlugin &p : otherPlugins) {
+		if (p.name().section(QLatin1Char('.'), 0, 0) == appId) {
+			return p.color();
+		}
+	}
+
+	const quint32 hash = sdbmHash(appId);
 	const qsizetype idx = hash % colors[0].size();
 
 	for (qsizetype i = 0; i < colors.size(); ++i) {
