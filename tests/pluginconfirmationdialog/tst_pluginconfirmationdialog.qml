@@ -19,6 +19,8 @@ TestCase {
 	height: 480
 
 	property DialogLayer dialogLayer
+	property var initialMain
+	property int initialScreenSize
 
 	Component {
 		id: dialogLayerComponent
@@ -50,6 +52,8 @@ TestCase {
 	}
 
 	function initTestCase() {
+		root.initialMain = Global.main
+		root.initialScreenSize = Theme.screenSize
 		// DialogLayer watches Global.mainView, which is undefined until set. Set it
 		// before creating the layer, to avoid a warning.
 		Global.mainView = null
@@ -73,6 +77,8 @@ TestCase {
 		tryVerify(function() { return dialogLayer.currentDialog === null })
 		acceptedSpy.clear()
 		rejectedSpy.clear()
+		Theme.screenSize = root.initialScreenSize
+		Global.main = root.initialMain
 	}
 
 	// Opens the dialog of a new PluginConfirmationDialog, and waits for it to be shown.
@@ -124,6 +130,40 @@ TestCase {
 		// The cancel button and the portrait close button both call handleReject().
 		dialogLayer.currentDialog.handleReject()
 		compare(rejectedSpy.count, 1)
+		compare(acceptedSpy.count, 0)
+		tryVerify(function() { return dialogLayer.currentDialog === null })
+	}
+
+	// Returns the first descendant of item that is a DialogDragger, or null.
+	function findDragger(item) {
+		for (const child of item.children) {
+			if (child instanceof DialogDragger) {
+				return child
+			}
+			const dragger = findDragger(child)
+			if (dragger) {
+				return dragger
+			}
+		}
+		return null
+	}
+
+	function test_dragAwayInPortraitEmitsRejected() {
+		// The dialog can be dragged away only in portrait layout. The dragger measures the drag
+		// against the height of the application window.
+		Global.main = root.Window.window
+		Theme.screenSize = Theme.Portrait
+		openNewDialog()
+		const dialog = dialogLayer.currentDialog
+		const dragger = findDragger(dialog.header)
+		verify(dragger !== null)
+
+		// Drag the dialog down by more than a quarter of the window height, and let go.
+		const x = dragger.width / 2
+		mousePress(dragger, x, 1)
+		mouseMove(dragger, x, 1 + Global.main.height / 3)
+		mouseRelease(dragger, x, 1)
+		tryCompare(rejectedSpy, "count", 1)
 		compare(acceptedSpy.count, 0)
 		tryVerify(function() { return dialogLayer.currentDialog === null })
 	}

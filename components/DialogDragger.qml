@@ -57,7 +57,7 @@ MouseArea {
 			_readyToDrag = true
 		} else {
 			// The drag has been released. If the dialog has been dragged down more than 1/4 of the
-			// screen, and it can be auto-closed, then animate it off the screen and close it.
+			// screen, and it can be auto-closed, then animate it off the screen and reject it.
 			// Otherwise, move it back to its original position.
 			if (root.dialog.y - _dialogYOnPress > Global.main.height / 4
 					&& (!root.dialog.tryReject || root.dialog.tryReject())) {
@@ -88,7 +88,7 @@ MouseArea {
 		easing.type: Easing.InQuad
 	}
 
-	// Slide the dialog off screen, then close it.
+	// Slide the dialog off screen, then reject it, as if the user had cancelled it.
 	SequentialAnimation {
 		id: pushOffscreenAnim
 
@@ -100,7 +100,7 @@ MouseArea {
 			easing.type: Easing.InQuad
 		}
 		ScriptAction {
-			script: root.dialog.close()
+			script: root.dialog.reject()
 		}
 	}
 
