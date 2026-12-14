@@ -4,17 +4,17 @@
   <context>
     <name/>
     <message id="page_switchable_output_switch_mode_disabled">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="109"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="127"/>
       <source>Disabled</source>
       <translation>Deshabilitado</translation>
     </message>
     <message id="common_words_inverter_overload">
-      <location filename="../../components/CommonWords.qml" line="308"/>
+      <location filename="../../components/CommonWords.qml" line="314"/>
       <source>Inverter overload</source>
       <translation>Sobrecarga del inversor</translation>
     </message>
     <message id="ev_power">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="60"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="73"/>
       <source>Power</source>
       <translation>Potencia</translation>
     </message>
@@ -29,7 +29,7 @@
       <translation>Automático</translation>
     </message>
     <message id="common_words_high_battery_voltage">
-      <location filename="../../components/CommonWords.qml" line="266"/>
+      <location filename="../../components/CommonWords.qml" line="272"/>
       <source>High battery voltage</source>
       <translation>Alta tensión de la batería</translation>
     </message>
@@ -39,7 +39,7 @@
       <translation>Inversor / cargador</translation>
     </message>
     <message id="common_words_low_battery_voltage">
-      <location filename="../../components/CommonWords.qml" line="333"/>
+      <location filename="../../components/CommonWords.qml" line="339"/>
       <source>Low battery voltage</source>
       <translation>Tensión batería baja</translation>
     </message>
@@ -54,7 +54,7 @@
       <translation>Ninguno</translation>
     </message>
     <message id="common_words_position_ac">
-      <location filename="../../components/CommonWords.qml" line="467"/>
+      <location filename="../../components/CommonWords.qml" line="473"/>
       <source>Position</source>
       <extracomment>AC input or output position</extracomment>
       <translation>Posición</translation>
@@ -65,7 +65,7 @@
       <translation>Velocidad</translation>
     </message>
     <message id="common_words_state">
-      <location filename="../../components/CommonWords.qml" line="561"/>
+      <location filename="../../components/CommonWords.qml" line="575"/>
       <source>State</source>
       <translation>Estado</translation>
     </message>
@@ -86,12 +86,12 @@
       <translation>Estado de carga mínimo</translation>
     </message>
     <message id="common_words_enter_password">
-      <location filename="../../components/CommonWords.qml" line="218"/>
+      <location filename="../../components/CommonWords.qml" line="224"/>
       <source>Enter password</source>
       <translation>Introducir contraseña</translation>
     </message>
     <message id="common_words_grid">
-      <location filename="../../components/CommonWords.qml" line="257"/>
+      <location filename="../../components/CommonWords.qml" line="263"/>
       <source>Grid</source>
       <translation>Red eléctrica</translation>
     </message>
@@ -111,27 +111,27 @@
       <translation>Ambiente</translation>
     </message>
     <message id="page_controllable_loads_preferences_general">
-      <location filename="../../pages/settings/PageControllableLoadsPreferences.qml" line="18"/>
+      <location filename="../../pages/settings/PageControllableLoadsPreferences.qml" line="19"/>
       <source>General</source>
       <translation>General</translation>
     </message>
     <message id="pagesettingssupportstate_firmware">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="342"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="362"/>
       <source>Firmware</source>
       <translation>Firmware</translation>
     </message>
     <message id="pagesettingsgeneral_date_and_time">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="221"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="244"/>
       <source>Date &amp; Time</source>
       <translation>Fecha &amp; Hora</translation>
     </message>
     <message id="settings_dvcc_dvcc">
-      <location filename="../../pages/settings/DvccCommonSettings.qml" line="17"/>
+      <location filename="../../pages/settings/DvccCommonSettings.qml" line="14"/>
       <source>DVCC</source>
       <translation>DVCC</translation>
     </message>
     <message id="common_words_ess">
-      <location filename="../../components/CommonWords.qml" line="233"/>
+      <location filename="../../components/CommonWords.qml" line="239"/>
       <source>ESS</source>
       <translation>ESS</translation>
     </message>
@@ -146,7 +146,7 @@
       <translation>Wi-Fi</translation>
     </message>
     <message id="settings_units_gps">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="65"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="72"/>
       <source>GPS</source>
       <extracomment>GPS units</extracomment>
       <translation>GPS</translation>
@@ -157,57 +157,57 @@
       <translation>Bomba del depósito</translation>
     </message>
     <message id="controlcard_generator_subcard_button_manual_stop">
-      <location filename="../../components/GeneratorManualControlButton.qml" line="36"/>
+      <location filename="../../components/GeneratorManualControlButton.qml" line="34"/>
       <source>Manual Stop</source>
       <translation>Parada manual</translation>
     </message>
     <message id="controlcard_generator_subcard_button_manual_start">
-      <location filename="../../components/GeneratorManualControlButton.qml" line="39"/>
+      <location filename="../../components/GeneratorManualControlButton.qml" line="37"/>
       <source>Manual Start</source>
       <translation>INICIO MANUAL</translation>
     </message>
     <message id="evcs_autostart">
-      <location filename="../../pages/evcs/EvChargerSetupPage.qml" line="22"/>
+      <location filename="../../pages/evcs/EvChargerSetupPage.qml" line="25"/>
       <source>Autostart</source>
       <translation>Arranque automático</translation>
     </message>
     <message id="settings_access_level">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="73"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="84"/>
       <source>Access level</source>
       <translation>Nivel de acceso</translation>
     </message>
     <message id="settings_access_user">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="78"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="89"/>
       <source>User</source>
       <translation>Usuario</translation>
     </message>
     <message id="settings_access_user_installer">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="80"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="91"/>
       <source>User &amp; Installer</source>
       <translation>Usuario &amp; Instalador</translation>
     </message>
     <message id="settings_access_superuser">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="82"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="93"/>
       <source>Superuser</source>
       <translation>Superusuario</translation>
     </message>
     <message id="settings_access_service">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="84"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="95"/>
       <source>Service</source>
       <translation>Servicio</translation>
     </message>
     <message id="settings_dvcc_switch_reset_vebus_after_disabling_dvcc">
-      <location filename="../../pages/settings/DvccCommonSettings.qml" line="23"/>
+      <location filename="../../pages/settings/DvccCommonSettings.qml" line="20"/>
       <source>Make sure to also reset the VE.Bus system after disabling DVCC</source>
       <translation>Asegúrese de reiniciar también el sistema VE.Bus tras deshabilitar DVCC</translation>
     </message>
     <message id="settings_dvcc_limit_charge_current">
-      <location filename="../../pages/settings/DvccCommonSettings.qml" line="37"/>
+      <location filename="../../pages/settings/DvccCommonSettings.qml" line="34"/>
       <source>Limit charge current</source>
       <translation>Limitar corriente de carga</translation>
     </message>
     <message id="settings_dvcc_max_charge_current">
-      <location filename="../../pages/settings/DvccCommonSettings.qml" line="49"/>
+      <location filename="../../pages/settings/DvccCommonSettings.qml" line="46"/>
       <source>Maximum charge current</source>
       <translation>Máxima corriente de carga</translation>
     </message>
@@ -247,22 +247,22 @@
       <translation>Máx.: %1</translation>
     </message>
     <message id="settings_deviceinfo_connection">
-      <location filename="../../pages/settings/PageDeviceInfo.qml" line="24"/>
+      <location filename="../../pages/settings/PageDeviceInfo.qml" line="25"/>
       <source>Connection</source>
       <translation>Conexión</translation>
     </message>
     <message id="settings_deviceinfo_product">
-      <location filename="../../pages/settings/PageDeviceInfo.qml" line="31"/>
+      <location filename="../../pages/settings/PageDeviceInfo.qml" line="34"/>
       <source>Product</source>
       <translation>Producto</translation>
     </message>
     <message id="settings_deviceinfo_name">
-      <location filename="../../pages/settings/PageDeviceInfo.qml" line="38"/>
+      <location filename="../../pages/settings/PageDeviceInfo.qml" line="49"/>
       <source>Name</source>
       <translation type="unfinished">Nombre</translation>
     </message>
     <message id="settings_deviceinfo_device_name">
-      <location filename="../../pages/settings/PageDeviceInfo.qml" line="84"/>
+      <location filename="../../pages/settings/PageDeviceInfo.qml" line="124"/>
       <source>Device name</source>
       <translation type="unfinished">Nombre del dispositivo</translation>
     </message>
@@ -272,12 +272,12 @@
       <translation>Nombre</translation>
     </message>
     <message id="settings_deviceinfo_product_id">
-      <location filename="../../pages/settings/PageDeviceInfo.qml" line="49"/>
+      <location filename="../../pages/settings/PageDeviceInfo.qml" line="60"/>
       <source>Product ID</source>
       <translation>ID del producto</translation>
     </message>
     <message id="settings_deviceinfo_hardware_version">
-      <location filename="../../pages/settings/PageDeviceInfo.qml" line="63"/>
+      <location filename="../../pages/settings/PageDeviceInfo.qml" line="89"/>
       <source>Hardware version</source>
       <translation>Versión de hardware</translation>
     </message>
@@ -302,47 +302,47 @@
       <translation>Generador no detectado en la entrada CA</translation>
     </message>
     <message id="settings_page_run_time_and_service_accumulated_running_time">
-      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="140"/>
+      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="156"/>
       <source>Accumulated running time since last test run</source>
       <translation>Tiempo de funcionamiento desde el último test</translation>
     </message>
     <message id="settings_page_run_time_and_service_time_to_next_test_run">
-      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="116"/>
+      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="128"/>
       <source>Time to next test run</source>
       <translation>Tiempo restante para el siguente test</translation>
     </message>
     <message id="settings_page_run_time_and_service_running_now">
-      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="133"/>
+      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="144"/>
       <source>Running now</source>
       <translation>En marcha ahora</translation>
     </message>
     <message id="common_words_manual_start">
-      <location filename="../../components/CommonWords.qml" line="358"/>
+      <location filename="../../components/CommonWords.qml" line="364"/>
       <source>Manual start</source>
       <translation>INICIO MANUAL</translation>
     </message>
     <message id="page_generator_conditions_start_generator">
-      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="74"/>
+      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="78"/>
       <source>Start generator</source>
       <translation>Arrancar generador</translation>
     </message>
     <message id="settings_page_run_time_and_service_daily_run_time">
-      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="69"/>
+      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="74"/>
       <source>Daily run time</source>
       <translation>Tiempo de funcionamiento diario</translation>
     </message>
     <message id="common_words_value_must_be_greater_than_stop_value">
-      <location filename="../../components/CommonWords.qml" line="636"/>
+      <location filename="../../components/CommonWords.qml" line="650"/>
       <source>Value must be greater than stop value</source>
       <translation>El valor debe ser mayor que el valor de parada</translation>
     </message>
     <message id="common_words_value_must_be_lower_than_start_value">
-      <location filename="../../components/CommonWords.qml" line="639"/>
+      <location filename="../../components/CommonWords.qml" line="653"/>
       <source>Value must be lower than start value</source>
       <translation>El valor debe de ser menor que el valor de arranque</translation>
     </message>
     <message id="settings_minmax_acout_max_power">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="124"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="151"/>
       <source>AC output</source>
       <translation>Salida CA</translation>
     </message>
@@ -372,12 +372,12 @@
       <translation>Fase más alta en la salida CA del inversor</translation>
     </message>
     <message id="start_when_power_is_higher_than">
-      <location filename="../../pages/settings/PageGeneratorAcLoad.qml" line="46"/>
+      <location filename="../../pages/settings/PageGeneratorAcLoad.qml" line="52"/>
       <source>Start when power is higher than</source>
       <translation>Arrancar cuando la potencia sea mayor de</translation>
     </message>
     <message id="stop_when_power_is_lower_than">
-      <location filename="../../pages/settings/PageGeneratorAcLoad.qml" line="78"/>
+      <location filename="../../pages/settings/PageGeneratorAcLoad.qml" line="97"/>
       <source>Stop when power is lower than</source>
       <translation>Parar cuando la potencia sea menor de</translation>
     </message>
@@ -402,32 +402,32 @@
       <translation type="unfinished">Monitor no disponible, selecciona otro</translation>
     </message>
     <message id="page_generator_conditions_on_loss_of_communication">
-      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="68"/>
+      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="72"/>
       <source>On loss of communication</source>
       <translation>Al perder comunicación</translation>
     </message>
     <message id="page_generator_conditions_stop_generator">
-      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="72"/>
+      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="76"/>
       <source>Stop generator</source>
       <translation>Detener generador</translation>
     </message>
     <message id="page_generator_conditions_keep_generator_running">
-      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="76"/>
+      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="80"/>
       <source>Keep generator running</source>
       <translation>Mantener generador en marcha</translation>
     </message>
     <message id="page_generator_conditions_stop_generator_when_ac_input_available">
-      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="82"/>
+      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="88"/>
       <source>Stop generator when AC-input is available</source>
       <translation>Detener el generador cuando haya entrada de CA disponible</translation>
     </message>
     <message id="page_generator_conditions_battery_soc">
-      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="105"/>
+      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="113"/>
       <source>Battery SOC</source>
       <translation>Estado de carga de la batería</translation>
     </message>
     <message id="page_generator_conditions_periodic_run">
-      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="173"/>
+      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="195"/>
       <source>Periodic run</source>
       <translation type="unfinished">Funcionamiento periódico</translation>
     </message>
@@ -437,12 +437,12 @@
       <translation>Alta temperatura inversor</translation>
     </message>
     <message id="page_generator_conditions_start_on_high_temperature_warning">
-      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="141"/>
+      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="157"/>
       <source>Start on high temperature warning</source>
       <translation>Arrancar por aviso de alta temperatura</translation>
     </message>
     <message id="page_generator_conditions_start_on_overload_warning">
-      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="150"/>
+      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="168"/>
       <source>Start on overload warning</source>
       <translation>Arrancar por aviso de sobrecarga</translation>
     </message>
@@ -462,91 +462,91 @@
       <translation>%1 día(s)</translation>
     </message>
     <message id="page_generator_test_run_skip_run">
-      <location filename="../../pages/settings/PageGeneratorTestRun.qml" line="36"/>
+      <location filename="../../pages/settings/PageGeneratorTestRun.qml" line="38"/>
       <source>Skip run if has been running for</source>
       <translation>Omitir funcionamiento si ha estado funcionando durante</translation>
     </message>
     <message id="page_generator_test_run_start_always">
-      <location filename="../../pages/settings/PageGeneratorTestRun.qml" line="40"/>
+      <location filename="../../pages/settings/PageGeneratorTestRun.qml" line="42"/>
       <source>Start always</source>
       <translation>Arrancar siempre</translation>
     </message>
     <message id="page_generator_test_run_run_interval_start_date">
-      <location filename="../../pages/settings/PageGeneratorTestRun.qml" line="52"/>
+      <location filename="../../pages/settings/PageGeneratorTestRun.qml" line="56"/>
       <source>Run interval start date</source>
       <translation>Fecha de inicio de intervalo de funcionamiento</translation>
     </message>
     <message id="page_generator_test_run_run_duration">
-      <location filename="../../pages/settings/PageGeneratorTestRun.qml" line="63"/>
+      <location filename="../../pages/settings/PageGeneratorTestRun.qml" line="73"/>
       <source>Run duration (hh:mm)</source>
       <translation>En marcha durante (hh:mm)</translation>
     </message>
     <message id="page_generator_test_run_run_until_fully_charged">
-      <location filename="../../pages/settings/PageGeneratorTestRun.qml" line="72"/>
+      <location filename="../../pages/settings/PageGeneratorTestRun.qml" line="86"/>
       <source>Run until battery is fully charged</source>
       <translation>Marcha hasta batería cargada</translation>
     </message>
     <message id="settings_gps_ok_fix">
-      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="22"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="23"/>
       <source>GPS OK (fix)</source>
       <translation>GPS OK (fijado)</translation>
     </message>
     <message id="settings_gps_ok_no_fix">
-      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="25"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="26"/>
       <source>GPS connected, but no GPS fix</source>
       <translation>GPS conectado, pero sin posición</translation>
     </message>
     <message id="settings_gps_not_connected">
-      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="28"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="29"/>
       <source>No GPS connected</source>
       <translation>GPS no conectado</translation>
     </message>
     <message id="settings_gps_latitude">
-      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="34"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="37"/>
       <source>Latitude</source>
       <translation>Latitud</translation>
     </message>
     <message id="settings_gps_longitude">
-      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="41"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="46"/>
       <source>Longitude</source>
       <translation>Longitud</translation>
     </message>
     <message id="settings_gps_speed_kmh">
-      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="56"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="63"/>
       <source>%1 km/h</source>
       <extracomment>GPS speed data, in kilometres per hour</extracomment>
       <translation>%1 km/h</translation>
     </message>
     <message id="settings_gps_speed_mph">
-      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="60"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="67"/>
       <source>%1 mph</source>
       <extracomment>GPS speed data, in miles per hour</extracomment>
       <translation>%1 mph</translation>
     </message>
     <message id="settings_gps_speed_kt">
-      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="64"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="71"/>
       <source>%1 kt</source>
       <extracomment>GPS speed data, in knots</extracomment>
       <translation>%1 kt</translation>
     </message>
     <message id="settings_gps_speed_ms">
-      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="68"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="75"/>
       <source>%1 m/s</source>
       <extracomment>GPS speed data, in metres per second</extracomment>
       <translation>%1 m/s</translation>
     </message>
     <message id="settings_gps_course">
-      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="75"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="87"/>
       <source>Course</source>
       <translation>Curso</translation>
     </message>
     <message id="settings_gps_altitude">
-      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="83"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="96"/>
       <source>Altitude</source>
       <translation>Altitud</translation>
     </message>
     <message id="settings_gps_num_satellites">
-      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="92"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="107"/>
       <source>Number of satellites</source>
       <translation>Número de satélites</translation>
     </message>
@@ -556,17 +556,17 @@
       <translation type="unfinished">Objetivo red</translation>
     </message>
     <message id="settings_ess_debug_ac_in_setpoint">
-      <location filename="../../pages/settings/PageHub4Debug.qml" line="48"/>
+      <location filename="../../pages/settings/PageHub4Debug.qml" line="49"/>
       <source>AC-In setpoint</source>
       <translation>Objetivo entrada CA</translation>
     </message>
     <message id="settings_ess_debug_limits_i">
-      <location filename="../../pages/settings/PageHub4Debug.qml" line="76"/>
+      <location filename="../../pages/settings/PageHub4Debug.qml" line="81"/>
       <source>Limits (I)</source>
       <translation>Límites (I)</translation>
     </message>
     <message id="settings_ess_debug_limits_p">
-      <location filename="../../pages/settings/PageHub4Debug.qml" line="100"/>
+      <location filename="../../pages/settings/PageHub4Debug.qml" line="107"/>
       <source>Limits (P)</source>
       <translation>Límites (P)</translation>
     </message>
@@ -581,59 +581,59 @@
       <translation>Oculto</translation>
     </message>
     <message id="settings_briefview_center_active_battery_monitor">
-      <location filename="../../components/listitems/ListBriefCenterDetails.qml" line="27"/>
+      <location filename="../../components/listitems/ListBriefCenterDetails.qml" line="76"/>
       <source>Active battery monitor</source>
       <translation>Monitor de baterías activo</translation>
     </message>
     <message id="settings_system_enter_user_defined_name">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="49"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="53"/>
       <source>Enter name</source>
       <translation>Introduzca el nombre</translation>
     </message>
     <message id="settings_continuous_scan">
-      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="187"/>
+      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="199"/>
       <source>Continuous scanning</source>
       <translation>Detección continua</translation>
     </message>
     <message id="settings_io_bluetooth_adapters">
-      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="159"/>
+      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="171"/>
       <source>Bluetooth adapters</source>
       <translation>Adaptadores Bluetooth</translation>
     </message>
     <message id="settings_pincode">
-      <location filename="../../pages/settings/PageSettingsBluetooth.qml" line="42"/>
+      <location filename="../../pages/settings/PageSettingsBluetooth.qml" line="49"/>
       <source>Pincode</source>
       <translation>Código PIN</translation>
     </message>
     <message id="settings_bluetooth_remove_existing_pairing_info">
-      <location filename="../../pages/settings/PageSettingsBluetooth.qml" line="52"/>
+      <location filename="../../pages/settings/PageSettingsBluetooth.qml" line="58"/>
       <source>It might be necessary to remove existing pairing information before connecting.</source>
       <translation>Puede que sea necesario eliminar la información de emparejamiento antes de conectarlo.</translation>
     </message>
     <message id="settings_cgwacs_phase_type">
-      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="73"/>
-      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="86"/>
+      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="80"/>
+      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="96"/>
       <source>Phase type</source>
       <translation>Tipo de fase</translation>
     </message>
     <message id="settings_single_phase">
-      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="79"/>
-      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="91"/>
+      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="85"/>
+      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="100"/>
       <source>Single phase</source>
       <translation>Monofase</translation>
     </message>
     <message id="settings_multi_phase">
-      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="81"/>
+      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="87"/>
       <source>Multi phase</source>
       <translation>Multifase</translation>
     </message>
     <message id="settings_pv_inverter_on_phase_2">
-      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="102"/>
+      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="119"/>
       <source>PV inverter on phase 2</source>
       <translation>Inversor FV en fase 2</translation>
     </message>
     <message id="settings_canbus_profile">
-      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="45"/>
+      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="46"/>
       <source>CAN-bus profile</source>
       <translation>Perfil de CAN-bus</translation>
     </message>
@@ -668,77 +668,77 @@
       <translation>Dispositivos</translation>
     </message>
     <message id="settings_canbus_nmea2000out">
-      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="66"/>
+      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="74"/>
       <source>NMEA2000-out</source>
       <translation>Función de salida NMEA 2000</translation>
     </message>
     <message id="settings_canbus_unique_id_select">
-      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="103"/>
+      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="128"/>
       <source>Unique identity number selector</source>
       <translation>Selector del número de identidad único</translation>
     </message>
     <message id="settings_canbus_unique_id_wait">
-      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="132"/>
+      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="156"/>
       <source>Please wait, changing and checking the unique number takes a while</source>
       <translation>Por favor espere, cambiar y comprobar el número único tardará un poco</translation>
     </message>
     <message id="settings_canbus_unique_id_vecan_description">
-      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="119"/>
+      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="143"/>
       <source>Above selector sets which block of unique identity numbers to use for the NAME Unique Identity Numbers in the PGN 60928 NAME field. Change only when using multiple GX Devices in one VE.Can network.</source>
       <translation>El selector anterior establece qué bloque de números de identidad únicos se usa para los Números de identidad únicos NAME en el campo PGN 60928 NAME. Cámbielo solo cuando use varios dispositivos GX en la misma red VE.Can.</translation>
     </message>
     <message id="settings_canbus_unique_id_conflict">
-      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="144"/>
+      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="199"/>
       <source>There is another device connected with this unique number, please select a new number.</source>
       <translation>Hay otro dispositivo conectado con este número único, seleccione un número nuevo.</translation>
     </message>
     <message id="settings_canbus_unique_id_ok">
-      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="147"/>
+      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="202"/>
       <source>OK: No other device is connected with this unique number.</source>
       <translation>OK: No hay ningún otro dispositivo conectado con este número único.</translation>
     </message>
     <message id="common_words_network_status">
-      <location filename="../../components/CommonWords.qml" line="402"/>
+      <location filename="../../components/CommonWords.qml" line="408"/>
       <source>Network status</source>
       <translation>Estado de la red</translation>
     </message>
     <message id="settings_adaptive_brightness">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="20"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="23"/>
       <source>Adaptive brightness</source>
       <translation>Brillo adaptable</translation>
     </message>
     <message id="settings_brightness">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="28"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="34"/>
       <source>Brightness</source>
       <translation>Brillo</translation>
     </message>
     <message id="settings_display_off_time">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="36"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="45"/>
       <source>Display off time</source>
       <translation>Tiempo desconexión pantalla</translation>
     </message>
     <message id="settings_displayoff_10sec">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="42"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="51"/>
       <source>10 sec</source>
       <translation>10 s</translation>
     </message>
     <message id="settings_displayoff_30sec">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="44"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="53"/>
       <source>30 sec</source>
       <translation>30 s</translation>
     </message>
     <message id="settings_1_min">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="115"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="136"/>
       <source>1 min</source>
       <translation>1 min</translation>
     </message>
     <message id="settings_10_min">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="119"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="140"/>
       <source>10 min</source>
       <translation>10 min</translation>
     </message>
     <message id="settings_30_min">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="123"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="144"/>
       <source>30 min</source>
       <translation>30 min</translation>
     </message>
@@ -748,29 +748,29 @@
       <translation>Nunca</translation>
     </message>
     <message id="settings_display_dark_mode">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="65"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="75"/>
       <source>Dark</source>
       <extracomment>Dark colors mode</extracomment>
       <translation>Oscuro</translation>
     </message>
     <message id="settings_display_light_mode">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="68"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="78"/>
       <source>Light</source>
       <extracomment>Light colors mode</extracomment>
       <translation>Claro</translation>
     </message>
     <message id="settings_language">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="150"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="171"/>
       <source>Language</source>
       <translation>Idioma</translation>
     </message>
     <message id="settings_language_changing_language">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="201"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="222"/>
       <source>Changing language</source>
       <translation>Cambiando idioma</translation>
     </message>
     <message id="settings_units_energy">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="40"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="45"/>
       <source>Electrical power display</source>
       <translation>Visualización de la potencia eléctrica</translation>
     </message>
@@ -781,109 +781,109 @@
       <translation>Nivel %1</translation>
     </message>
     <message id="settings_units_celsius">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="21"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="22"/>
       <source>Celsius</source>
       <translation>Centígrado</translation>
     </message>
     <message id="settings_units_fahrenheit">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="23"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="24"/>
       <source>Fahrenheit</source>
       <translation>Fahrenheit</translation>
     </message>
     <message id="settings_dvcc_instructions">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="18"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="65"/>
       <source>&lt;b&gt;CAUTION:&lt;/b&gt; Read the manual before adjusting.</source>
       <translation>&lt;b&gt;PRECAUCIÓN:&lt;/b&gt; Lea el manual antes de hacer ajustes.</translation>
     </message>
     <message id="settings_dvcc_limit_managed_battery_charge_voltage">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="39"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="93"/>
       <source>Limit managed battery charge voltage</source>
       <translation>Limite la tensión de carga de la batería gestionada</translation>
     </message>
     <message id="settings_dvcc_max_charge_voltage">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="51"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="109"/>
       <source>Maximum charge voltage</source>
       <translation>Máxima tensión de carga</translation>
     </message>
     <message id="settings_dvcc_shared_voltage_sense">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="61"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="122"/>
       <source>SVS - Shared voltage sense</source>
       <translation>STS - Sensor de tensión compartida</translation>
     </message>
     <message id="settings_dvcc_shared_temp_sense">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="70"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="137"/>
       <source>STS - Shared temperature sense</source>
       <translation>STS - Sensor de temperatura compartida</translation>
     </message>
     <message id="settings_tank_unavailable_sensor">
-      <location filename="../../pages/settings/PageSettingsTankPump.qml" line="70"/>
+      <location filename="../../pages/settings/PageSettingsTankPump.qml" line="77"/>
       <source>Unavailable sensor, set another</source>
       <translation>Sensor no disponible, ponga otro</translation>
     </message>
-    <message id="settings_system_unavailable_sensor">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="81"/>
-      <source>Unavailable sensor, set another</source>
-      <translation type="unfinished">Sensor no disponible, ponga otro</translation>
-    </message>
     <message id="settings_dvcc_used_sensor">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="126"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="204"/>
       <source>Used sensor</source>
       <translation>Sensor utilizado</translation>
     </message>
     <message id="settings_dvcc_scs_status">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="144"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="227"/>
       <source>SCS status</source>
       <translation>Estado SCS</translation>
     </message>
     <message id="settings_dvcc_scs_disabled_external_control">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="152"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="234"/>
       <source>Disabled (external control)</source>
       <translation>Deshabilitado (control externo)</translation>
     </message>
     <message id="settings_dvcc_scs_disabled_no_chargers">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="154"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="236"/>
       <source>Disabled (no chargers)</source>
       <translation>Deshabilitado (ningún cargador)</translation>
     </message>
     <message id="settings_dvcc_scs_disabled_no_battery_monitor">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="156"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="238"/>
       <source>Disabled (no battery monitor)</source>
       <translation>Deshabilitado (ningún monitor de baterías)</translation>
     </message>
     <message id="settings_dvcc_auto_selection">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="166"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="31"/>
       <source>Automatic selection</source>
       <translation>Selección automática</translation>
     </message>
     <message id="settings_dvcc_no_bms_control">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="168"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="33"/>
       <source>No BMS control</source>
       <translation>Sin control por BMS</translation>
     </message>
+    <message id="settings_system_unavailable_sensor">
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="153"/>
+      <source>Unavailable sensor, set another</source>
+      <translation type="unfinished">Sensor no disponible, ponga otro</translation>
+    </message>
     <message id="settings_dvcc_controlling_bms">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="172"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="254"/>
       <source>Controlling BMS</source>
       <translation>BMS controlando</translation>
     </message>
     <message id="settings_dvcc_unavailable_bms">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="178"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="260"/>
       <source>Unavailable, set another</source>
       <extracomment>Shown when BMS instance is invalid</extracomment>
       <translation>No disponible, seleccione otro</translation>
     </message>
     <message id="settings_dvcc_auto_selected">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="208"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="273"/>
       <source>Auto selected</source>
       <translation>Seleccionado automáticamente</translation>
     </message>
     <message id="settings_dvcc_auto_selected_none">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="214"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="278"/>
       <source>None</source>
       <extracomment>Indicates no option is selected</extracomment>
       <translation type="unfinished">Ninguno</translation>
     </message>
     <message id="settings_build_date_time">
-      <location filename="../../pages/settings/PageSettingsFirmware.qml" line="27"/>
+      <location filename="../../pages/settings/PageSettingsFirmware.qml" line="25"/>
       <source>Build date/time</source>
       <translation>Fecha/hora creación</translation>
     </message>
@@ -893,121 +893,121 @@
       <translation>Actualizaciones en línea</translation>
     </message>
     <message id="settings_install_firmware_from_sd_usb">
-      <location filename="../../pages/settings/PageSettingsFirmware.qml" line="43"/>
+      <location filename="../../pages/settings/PageSettingsFirmware.qml" line="47"/>
       <source>Install firmware from SD/USB</source>
       <translation>Instalar firmware desde SD/USB</translation>
     </message>
     <message id="settings_stored_backup_firmware">
-      <location filename="../../pages/settings/PageSettingsFirmware.qml" line="52"/>
+      <location filename="../../pages/settings/PageSettingsFirmware.qml" line="59"/>
       <source>Stored backup firmware</source>
       <translation>Firmware de respaldo</translation>
     </message>
     <message id="settings_firmware_check_for_updates_on_sd_usb">
-      <location filename="../../pages/settings/PageSettingsFirmwareOffline.qml" line="19"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOffline.qml" line="17"/>
       <source>Check for updates on SD/USB</source>
       <translation>Revisar si hay actualizaciones en SD/USB</translation>
     </message>
     <message id="settings_firmware_found">
-      <location filename="../../pages/settings/PageSettingsFirmwareOffline.qml" line="27"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOffline.qml" line="28"/>
       <source>Firmware found</source>
       <translation>Firmware encontrado</translation>
     </message>
     <message id="settings_firmware_offline_installing">
-      <location filename="../../pages/settings/PageSettingsFirmwareOffline.qml" line="32"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOffline.qml" line="33"/>
       <source>Installing %1</source>
       <extracomment>%1 = firmware version</extracomment>
       <translation>Instalando %1</translation>
     </message>
     <message id="settings_firmware_build_date_time">
-      <location filename="../../pages/settings/PageSettingsFirmwareOffline.qml" line="48"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOffline.qml" line="53"/>
       <source>Firmware build date/time</source>
       <translation>Fecha/hora de creación del firmware</translation>
     </message>
     <message id="settings_auto_update">
-      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="21"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="25"/>
       <source>Auto update</source>
       <translation>Actualización automática</translation>
     </message>
     <message id="settings_firmware_check_only">
-      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="27"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="31"/>
       <source>Check only</source>
       <translation>Solo comprobar</translation>
     </message>
     <message id="settings_firmware_check_and_update">
-      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="29"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="33"/>
       <source>Check and update</source>
       <translation>Comprobar y actualizar</translation>
     </message>
     <message id="settings_update_feed">
-      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="35"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="41"/>
       <source>Update feed</source>
       <translation>Actualizar alimentación</translation>
     </message>
     <message id="common_words_image_type">
-      <location filename="../../components/CommonWords.qml" line="291"/>
+      <location filename="../../components/CommonWords.qml" line="297"/>
       <source>Image type</source>
       <translation>Tipo de imagen</translation>
     </message>
     <message id="iochannel_invert_normal">
-      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="58"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="69"/>
       <source>Normal</source>
       <translation>Normal</translation>
     </message>
     <message id="common_words_firmware_type_large">
-      <location filename="../../components/CommonWords.qml" line="241"/>
+      <location filename="../../components/CommonWords.qml" line="247"/>
       <source>Large</source>
       <extracomment>The firmware type for large images</extracomment>
       <translation>Grande</translation>
     </message>
     <message id="settings_firmware_check_for_updates">
-      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="68"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="74"/>
       <source>Check for updates</source>
       <translation>Comprobar actualizaciones</translation>
     </message>
     <message id="settings_firmware_update_available">
-      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="74"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="84"/>
       <source>Update available</source>
       <translation>Actualización disponible</translation>
     </message>
     <message id="settings_firmware_online_installing_progress">
-      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="80"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="90"/>
       <source>Installing %1 %2%</source>
       <extracomment>Firmware update progress. %1 = firmware version, %2 = current update progress</extracomment>
       <translation>Instalando %1 %2%</translation>
     </message>
     <message id="settings_firmware_online_installing">
-      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="84"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="94"/>
       <source>Installing %1...</source>
       <extracomment>%1 = firmware version</extracomment>
       <translation type="unfinished">Instalando %1...</translation>
     </message>
     <message id="settings_firmware_update_build_date_time">
-      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="112"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="129"/>
       <source>Update build date/time</source>
       <translation>Fecha/hora creación</translation>
     </message>
     <message id="settings_rssystem_inverters">
-      <location filename="../../pages/settings/devicelist/DevicePage_acsystem.qml" line="99"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_acsystem.qml" line="119"/>
       <source>Inverters</source>
       <translation>Inversores</translation>
     </message>
     <message id="page_settings_fronius_inverters">
-      <location filename="../../pages/settings/PageSettingsFronius.qml" line="30"/>
+      <location filename="../../pages/settings/PageSettingsFronius.qml" line="31"/>
       <source>Inverters</source>
       <translation type="unfinished">Inversores</translation>
     </message>
     <message id="page_settings_fronius_find_pv_inverters">
-      <location filename="../../pages/settings/PageSettingsFronius.qml" line="36"/>
+      <location filename="../../pages/settings/PageSettingsFronius.qml" line="39"/>
       <source>Find PV inverters</source>
       <translation>Buscar inversores FV</translation>
     </message>
     <message id="page_settings_fronius_detected_ip_addresses">
-      <location filename="../../pages/settings/PageSettingsFronius.qml" line="44"/>
+      <location filename="../../pages/settings/PageSettingsFronius.qml" line="49"/>
       <source>Detected IP addresses</source>
       <translation>Direcciones IP detectadas</translation>
     </message>
     <message id="page_settings_fronius_add_ip_address_manually">
-      <location filename="../../pages/settings/PageSettingsFronius.qml" line="50"/>
+      <location filename="../../pages/settings/PageSettingsFronius.qml" line="57"/>
       <source>Add IP address manually</source>
       <translation type="unfinished">Introducir dirección IP manualmente</translation>
     </message>
@@ -1017,37 +1017,37 @@
       <translation>Introducir dirección IP manualmente</translation>
     </message>
     <message id="page_settings_fronius_tcp_port">
-      <location filename="../../pages/settings/PageSettingsFronius.qml" line="56"/>
+      <location filename="../../pages/settings/PageSettingsFronius.qml" line="68"/>
       <source>TCP port</source>
       <translation>Puerto TCP</translation>
     </message>
     <message id="page_settings_fronius_inverter_multiphase">
-      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="36"/>
+      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="39"/>
       <source>Multiphase</source>
       <translation>Multifase</translation>
     </message>
     <message id="page_settings_fronius_inverter_l1">
-      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="46"/>
+      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="51"/>
       <source>L1</source>
       <translation>L1</translation>
     </message>
     <message id="page_settings_fronius_inverter_l2">
-      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="48"/>
+      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="53"/>
       <source>L2</source>
       <translation>L2</translation>
     </message>
     <message id="page_settings_fronius_inverter_l3">
-      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="50"/>
+      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="55"/>
       <source>L3</source>
       <translation>L3</translation>
     </message>
     <message id="page_settings_fronius_inverter_split_phase">
-      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="52"/>
+      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="57"/>
       <source>Split-phase (L1+L2)</source>
       <translation>Fase dividida (L1+L2)</translation>
     </message>
     <message id="page_settings_fronius_inverter_show">
-      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="59"/>
+      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="68"/>
       <source>Show</source>
       <translation>Mostrar</translation>
     </message>
@@ -1108,17 +1108,17 @@
       <translation>AC-In2 --</translation>
     </message>
     <message id="settings_remote_support">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="315"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="332"/>
       <source>Remote support</source>
       <translation>Soporte remoto</translation>
     </message>
     <message id="settings_remote_support_tunnel">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="321"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="342"/>
       <source>Remote support tunnel</source>
       <translation>Túnel de soporte remoto</translation>
     </message>
     <message id="settings_remote_ip_and_support">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="330"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="354"/>
       <source>Remote support IP and port</source>
       <translation>Puerto e IP de soporte remoto</translation>
     </message>
@@ -1128,7 +1128,7 @@
       <translation>Reiniciar ahora</translation>
     </message>
     <message id="settings_audible_alarm">
-      <location filename="../../pages/settings/PageSettingsAlarmsAndFeedback.qml" line="18"/>
+      <location filename="../../pages/settings/PageSettingsAlarmsAndFeedback.qml" line="22"/>
       <source>Audible alarm</source>
       <translation>Alarma sonora</translation>
     </message>
@@ -1138,291 +1138,291 @@
       <translation>Modo demo</translation>
     </message>
     <message id="page_settings_demo_ess">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="300"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="323"/>
       <source>ESS demo</source>
       <translation>Demo ESS</translation>
     </message>
     <message id="page_settings_demo_1">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="302"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="325"/>
       <source>Boat/Motorhome demo 1</source>
       <translation>Demo 1 barco/caravana</translation>
     </message>
     <message id="page_settings_demo_2">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="304"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="327"/>
       <source>Boat/Motorhome demo 2</source>
       <translation>Demo 2 barco/caravana</translation>
     </message>
     <message id="page_dc_gensets_settings_conditions">
-      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="43"/>
+      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="44"/>
       <source>Conditions</source>
       <translation>Condiciones</translation>
     </message>
     <message id="dc-gensets-minimum-runtime">
-      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="156"/>
+      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="162"/>
       <source>Minimum run time</source>
       <translation>Tiempo mínimo de funcionamiento</translation>
     </message>
-    <message id="page_settings_generator_conditions">
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="34"/>
-      <source>Conditions</source>
-      <translation type="unfinished">Condiciones</translation>
-    </message>
-    <message id="page_settings_generator_minimum_run_time">
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="40"/>
-      <source>Minimum run time</source>
-      <translation type="unfinished">Tiempo mínimo de funcionamiento</translation>
-    </message>
     <message id="page_settings_generator_warm_up_time">
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="66"/>
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="174"/>
       <source>Warm-up time</source>
       <translation>Periodo de calentamiento</translation>
     </message>
     <message id="page_settings_generator_cool_down_time">
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="77"/>
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="187"/>
       <source>Cool-down time</source>
       <translation>Periodo de enfriamiento</translation>
     </message>
     <message id="page_settings_generator_detect_generator_at_ac_input">
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="105"/>
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="60"/>
       <source>Detect generator at AC input</source>
       <translation>Detectar generador en entrada CA</translation>
     </message>
+    <message id="page_settings_generator_conditions">
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="31"/>
+      <source>Conditions</source>
+      <translation type="unfinished">Condiciones</translation>
+    </message>
+    <message id="page_settings_generator_minimum_run_time">
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="39"/>
+      <source>Minimum run time</source>
+      <translation type="unfinished">Tiempo mínimo de funcionamiento</translation>
+    </message>
     <message id="page_settings_generator_detect_generator_not_set">
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="113"/>
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="67"/>
       <source>None of the AC inputs is set to generator. Go to the system setup page and set the correct AC input to generator in order to enable this functionality.</source>
       <translation>Ninguna de las entradas CA está configurada para el generador. Ir a la página de configuración del sistema y configure la entrada CA correcta para el generador para habilitar esta funcionalidad.</translation>
     </message>
     <message id="page_settings_generator_detect_generator_set">
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="117"/>
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="71"/>
       <source>An alarm will be triggered when no power from the generator is detected at the inverter AC input. Make sure that the correct AC input is set to generator on the system setup page.</source>
       <translation>Se disparará una alarma cuando no se detecte electricidad procedente del generador en la entrada CA del inversor. Asegúrese de que se ha configurado la entrada CA correcta para el generador en la página de configuración del sistema.</translation>
     </message>
     <message id="page_settings_generator_quiet_hours_start_time">
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="173"/>
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="137"/>
       <source>Quiet hours start time</source>
       <translation>Comienzo horario silencioso</translation>
     </message>
     <message id="page_settings_generator_quiet_hours_end_time">
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="181"/>
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="148"/>
       <source>Quiet hours end time</source>
       <translation>Fin horario silencioso</translation>
     </message>
     <message id="page_settings_generator_run_time_and_service">
-      <location filename="../../components/PageGensetModel.qml" line="263"/>
-      <location filename="../../pages/settings/PageGenerator.qml" line="106"/>
+      <location filename="../../components/PageGensetModel.qml" line="290"/>
+      <location filename="../../pages/settings/PageGenerator.qml" line="120"/>
       <source>Run time and service</source>
       <translation>Tiempo de funcionamiento y mantenimiento</translation>
     </message>
     <message id="page_settings_run_time_and_service_reset_daily_run_time_counters">
-      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="89"/>
+      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="96"/>
       <source>Reset daily run time counters</source>
       <translation>Reinicializar contadores diarios</translation>
     </message>
     <message id="page_settings_run_time_and_service_runtime_counter_reset">
-      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="99"/>
+      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="106"/>
       <source>The daily runtime counter has been reset</source>
       <translation>Los contadores diarios de ejecucion se han reinicializado</translation>
     </message>
     <message id="page_settings_run_time_and_service_runtime_counter_cant_reset_while_running">
-      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="102"/>
+      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="109"/>
       <source>It is not possible to modify the counters while the generator is running</source>
       <translation>No es posible modificar los contadores mientras el generador está en marcha</translation>
     </message>
     <message id="page_settings_generator_service_interval">
-      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="159"/>
+      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="179"/>
       <source>Generator service interval (hours)</source>
       <translation>Intervalo de mantenimiento del generador (horas)</translation>
     </message>
     <message id="page_settings_run_time_and_service_service_time_interval">
-      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="168"/>
+      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="188"/>
       <source>Service time interval set to %1h. Use the 'Reset service timer' button to reset the service timer.</source>
       <translation>Intervalo de mantenimiento establecido en %1h. Use el botón “Reset service timer” (reiniciar el temporizador de mantenimiento) para reiniciar el temporizador de mantenimiento.</translation>
     </message>
     <message id="page_settings_run_time_and_service_reset_service_timer">
-      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="179"/>
+      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="204"/>
       <source>Reset service timer</source>
       <translation>Reiniciar el temporizador de mantenimiento</translation>
     </message>
     <message id="components_volumeunit_volume">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="35"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="38"/>
       <source>Volume</source>
       <extracomment>Title for a list of units of volume (e.g. cubic metres, litres, gallons)</extracomment>
       <translation type="unfinished">Volumen</translation>
     </message>
     <message id="settings_gps_format">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="71"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="80"/>
       <source>Format</source>
       <extracomment>Format of reported GPS data</extracomment>
       <translation>yyyy-mm-dd</translation>
     </message>
     <message id="settings_gps_format_dms_example">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="77"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="86"/>
       <source>52° 20' 41.6" N, 5° 13' 12.3" E</source>
       <extracomment>Example of GPS data in the 'Degrees, Minutes, Seconds' format</extracomment>
       <translation>52° 20' 41.6" N, 5° 13' 12.3" E</translation>
     </message>
     <message id="settings_gps_format_dd_example">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="80"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="89"/>
       <source>52.34489, 5.22008</source>
       <extracomment>Example of GPS data in the 'Decimal Degrees' format</extracomment>
       <translation>52.34489, 5.22008</translation>
     </message>
     <message id="settings_gps_format_dm_example">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="83"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="92"/>
       <source>52° 20.693 N, 5° 13.205 E</source>
       <extracomment>Example of GPS data in the 'Degrees Minutes' format</extracomment>
       <translation>52° 20,693 N, 5° 13,205 E</translation>
     </message>
     <message id="settings_gps_format_mph">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="99"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="110"/>
       <source>Miles per hour</source>
       <translation>Millas por hora</translation>
     </message>
     <message id="settings_gps_format_kt">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="101"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="112"/>
       <source>Knots</source>
       <translation>Nudos</translation>
     </message>
     <message id="page_settings_gsm_internet">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="52"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="55"/>
       <source>Internet</source>
       <translation>Internet</translation>
     </message>
     <message id="page_settings_gsm_carrier">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="61"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="67"/>
       <source>Carrier</source>
       <translation>Operador</translation>
     </message>
     <message id="page_settings_gsm_error_message">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="93"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="106"/>
       <source>It may be necessary to configure the APN settings below in this page, contact your operator for details.
 If that doesn't work, check sim-card in a phone to make sure that there is credit and/or it is registered to be used for data.</source>
       <translation>Puede ser necesario configurar los parámetros APN que se encuentran más abajo en esta página; póngase en contacto con su operador para más información.
 Si esto no funcionara, compruebe el buen funcionamiento de la tarjeta SIM en un teléfono para asegurarse de que dispone de saldo y/o está habilitada para datos.</translation>
     </message>
     <message id="page_settings_gsm_allow_roaming">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="99"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="113"/>
       <source>Allow roaming</source>
       <translation>Permitir roaming</translation>
     </message>
     <message id="page_settings_gsm_sim_status">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="106"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="122"/>
       <source>Sim status</source>
       <translation>Estado SIM</translation>
     </message>
     <message id="page_settings_gsm_sim_not_inserted">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="111"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="127"/>
       <source>SIM not inserted</source>
       <translation>SIM no insertada</translation>
     </message>
     <message id="page_settings_gsm_pin_required">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="114"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="130"/>
       <source>PIN required</source>
       <translation>PIN requerido</translation>
     </message>
     <message id="page_settings_gsm_puk_required">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="117"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="133"/>
       <source>PUK required</source>
       <translation>PUK requerido</translation>
     </message>
     <message id="page_settings_gsm_sim_failure">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="120"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="136"/>
       <source>SIM failure</source>
       <translation>Fallo SIM</translation>
     </message>
     <message id="page_settings_gsm_sim_busy">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="123"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="139"/>
       <source>SIM busy</source>
       <translation>SIM ocupada</translation>
     </message>
     <message id="page_settings_gsm_wrong_sim">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="126"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="142"/>
       <source>Wrong SIM</source>
       <translation>SIM incorrecta</translation>
     </message>
     <message id="page_settings_gsm_wrong_pin">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="129"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="145"/>
       <source>Wrong PIN</source>
       <translation>Pin erróneo</translation>
     </message>
     <message id="page_settings_gsm_ok">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="132"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="148"/>
       <source>OK</source>
       <translation type="unfinished">OK</translation>
     </message>
     <message id="page_settings_gsm_unknown_error">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="135"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="151"/>
       <source>Unknown error</source>
       <translation type="unfinished">Error desconocido</translation>
     </message>
     <message id="page_settings_gsm_unknown_state">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="160"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="181"/>
       <source>Unknown</source>
       <translation type="unfinished">Desconocido</translation>
     </message>
     <message id="page_settings_gsm_unknown_value">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="166"/>
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="189"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="187"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="214"/>
       <source>Unknown</source>
       <translation type="unfinished">Desconocido</translation>
     </message>
     <message id="page_settings_gsm_offline">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="180"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="205"/>
       <source>Offline</source>
       <translation type="unfinished">Fuera de línea</translation>
     </message>
     <message id="page_settings_gsm_connecting">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="183"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="208"/>
       <source>Connecting</source>
       <translation type="unfinished">Conectando</translation>
     </message>
     <message id="page_settings_gsm_connected">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="186"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="211"/>
       <source>Connected</source>
       <translation type="unfinished">Conectado</translation>
     </message>
     <message id="page_settings_gsm_pin">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="198"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="228"/>
       <source>PIN</source>
       <translation>PIN</translation>
     </message>
     <message id="page_settings_gsm_apn">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="214"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="247"/>
       <source>APN</source>
       <translation>APN</translation>
     </message>
     <message id="page_settings_gsm_default">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="216"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="249"/>
       <source>Default</source>
       <translation>Predeterminado</translation>
     </message>
     <message id="page_settings_gsm_use_default_apn">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="230"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="322"/>
       <source>Use default APN</source>
       <translation>Usar APN predeterminado</translation>
     </message>
     <message id="page_settings_gsm_apn_name">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="242"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="339"/>
       <source>APN name</source>
       <translation>Nombre de APN</translation>
     </message>
     <message id="page_settings_gsm_use_authentication">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="256"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="261"/>
       <source>Use authentication</source>
       <translation>Usar autenticación</translation>
     </message>
     <message id="page_settings_gsm_user_name">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="271"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="281"/>
       <source>User name</source>
       <translation>Nombre del usuario</translation>
     </message>
     <message id="page_settings_gsm_imei">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="286"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="303"/>
       <source>IMEI</source>
       <translation>IMEI</translation>
     </message>
     <message id="dess_strategy_scheduled_selfconsume">
-      <location filename="../../src/enums.cpp" line="990"/>
+      <location filename="../../src/enums.cpp" line="1080"/>
       <source>Self-consumption</source>
       <translation>Autoconsumo</translation>
     </message>
@@ -1437,32 +1437,32 @@ Si esto no funcionara, compruebe el buen funcionamiento de la tarjeta SIM en un 
       <translation>Asistente ESS no encontrado</translation>
     </message>
     <message id="settings_ess_grid_metering">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="58"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="64"/>
       <source>Grid metering</source>
       <translation>Contador de red</translation>
     </message>
     <message id="settings_ess_external_meter">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="63"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="68"/>
       <source>External meter</source>
       <translation>Contador externo</translation>
     </message>
     <message id="settings_ess_multiphase_regulation">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="106"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="125"/>
       <source>Multiphase regulation</source>
       <translation>Regulación multifásica</translation>
     </message>
     <message id="settings_ess_phase_compensation">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="113"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="130"/>
       <source>Total of all phases</source>
       <translation>Total de todas las fases</translation>
     </message>
     <message id="settings_ess_individual_phase">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="115"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="132"/>
       <source>Individual phase</source>
       <translation>Fase individual</translation>
     </message>
     <message id="settings_ess_multiphase_total_notif">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="124"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="141"/>
       <source>The total of all phases is intelligently regulated to achieve the grid setpoint (system efficiency is optimised).
 
 Use unless prohibited by the utility provider.</source>
@@ -1471,63 +1471,63 @@ Use unless prohibited by the utility provider.</source>
 Úselo a menos que el proveedor de suministros lo prohíba.</translation>
     </message>
     <message id="settings_ess_min_soc">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="133"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="153"/>
       <source>Minimum SOC (unless grid fails)</source>
       <translation type="unfinished">Estado de carga (SoC) mínimo (salvo fallo de red)</translation>
     </message>
     <message id="settings_ess_active_soc_limit">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="151"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="174"/>
       <source>Active SOC limit</source>
       <translation type="unfinished">Límite real de estado de carga</translation>
     </message>
     <message id="settings_ess_battery_life_sustain">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="177"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="202"/>
       <source>Sustain</source>
       <translation type="unfinished">Sostener</translation>
     </message>
     <message id="settings_ess_battery_life_recharge">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="179"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="204"/>
       <source>Recharge</source>
       <translation type="unfinished">Cargando</translation>
     </message>
     <message id="settings_ess_scheduled_charge_levels">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="276"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="331"/>
       <source>Scheduled charge levels</source>
       <translation type="unfinished">Niveles de carga programados</translation>
     </message>
     <message id="settings_ess_active">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="279"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="334"/>
       <source>Active (%1)</source>
       <translation type="unfinished">Activo (%1)</translation>
     </message>
     <message id="settings_ess_inactive">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="281"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="336"/>
       <source>Inactive</source>
       <translation type="unfinished">Inactivo</translation>
     </message>
     <message id="settings_ess_dynamic">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="315"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="367"/>
       <source>Dynamic ESS</source>
       <translation type="unfinished">Dynamic ESS</translation>
     </message>
     <message id="settings_rs_ess_min_soc">
-      <location filename="../../pages/settings/devicelist/rs/PageRsSystemEss.qml" line="34"/>
+      <location filename="../../pages/settings/devicelist/rs/PageRsSystemEss.qml" line="43"/>
       <source>Minimum SOC (unless grid fails)</source>
       <translation>Estado de carga (SoC) mínimo (salvo fallo de red)</translation>
     </message>
     <message id="settings_rs_active_soc_limit">
-      <location filename="../../pages/settings/devicelist/rs/PageRsSystemEss.qml" line="51"/>
+      <location filename="../../pages/settings/devicelist/rs/PageRsSystemEss.qml" line="63"/>
       <source>Active SOC limit</source>
       <translation>Límite real de estado de carga</translation>
     </message>
     <message id="settings_ess_peak_shaving">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="267"/>
-      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="48"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="318"/>
+      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="49"/>
       <source>Peak shaving</source>
       <translation>Recorte de picos (peak shaving)</translation>
     </message>
     <message id="settings_ess_above_minimum_soc_only">
-      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="53"/>
+      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="54"/>
       <source>Above minimum SOC only</source>
       <translation>Solo por encima del estado de carga mínimo</translation>
     </message>
@@ -1537,17 +1537,17 @@ Use unless prohibited by the utility provider.</source>
       <translation>Siempre</translation>
     </message>
     <message id="settings_ess_battery_life_discharge_disabled">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="173"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="198"/>
       <source>Discharge disabled</source>
       <translation>Descarga deshabilitada</translation>
     </message>
     <message id="settings_ess_battery_life_slow_charge">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="175"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="200"/>
       <source>Slow charge</source>
       <translation>Carga lenta</translation>
     </message>
     <message id="ev_charging_state_sustain">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="84"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="97"/>
       <source>Sustain</source>
       <translation>Sostener</translation>
     </message>
@@ -1557,57 +1557,57 @@ Use unless prohibited by the utility provider.</source>
       <translation>Cargando</translation>
     </message>
     <message id="settings_ess_limit_charge_power">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="187"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="219"/>
       <source>Limit charge power</source>
       <translation>Limitar potencia de carga</translation>
     </message>
     <message id="settings_ess_max_charge_power">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="205"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="239"/>
       <source>Maximum charge power</source>
       <translation>Máxima potencia de carga</translation>
     </message>
     <message id="settings_ess_limit_inverter_power">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="218"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="258"/>
       <source>Limit inverter power</source>
       <translation>Limitar la potencia del inversor</translation>
     </message>
     <message id="settings_ess_max_inverter_power">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="236"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="279"/>
       <source>Maximum inverter power</source>
       <translation>Potencia máxima del inversor</translation>
     </message>
     <message id="settings_ess_grid_setpoint">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="247"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="293"/>
       <source>Grid setpoint</source>
       <translation>Objetivo red</translation>
     </message>
     <message id="settings_ess_grid_feed_in">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="256"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="305"/>
       <source>Grid feed-in</source>
       <translation>Inyección a red</translation>
     </message>
     <message id="settings_ess_ac_coupled_pv">
-      <location filename="../../pages/settings/PageSettingsHub4Feedin.qml" line="20"/>
+      <location filename="../../pages/settings/PageSettingsHub4Feedin.qml" line="31"/>
       <source>AC-coupled PV - feed in excess</source>
       <translation>FV acoplado a CA - inyectar exceso</translation>
     </message>
     <message id="settings_ess_dc_coupled_pv">
-      <location filename="../../pages/settings/PageSettingsHub4Feedin.qml" line="30"/>
+      <location filename="../../pages/settings/PageSettingsHub4Feedin.qml" line="48"/>
       <source>DC-coupled PV - feed in excess</source>
       <translation>FV acoplada a CC - inyectar exceso</translation>
     </message>
     <message id="settings_ess_limit_system_feed_in">
-      <location filename="../../pages/settings/PageSettingsHub4Feedin.qml" line="45"/>
+      <location filename="../../pages/settings/PageSettingsHub4Feedin.qml" line="62"/>
       <source>Limit system feed-in</source>
       <translation>Limitar inyección del sistema a la red</translation>
     </message>
     <message id="settings_ess_max_feed_in">
-      <location filename="../../pages/settings/PageSettingsHub4Feedin.qml" line="61"/>
+      <location filename="../../pages/settings/PageSettingsHub4Feedin.qml" line="82"/>
       <source>Maximum feed-in</source>
       <translation>Potencia máxima de inyección a red</translation>
     </message>
     <message id="settings_ess_feed_in_limiting_active">
-      <location filename="../../pages/settings/PageSettingsHub4Feedin.qml" line="73"/>
+      <location filename="../../pages/settings/PageSettingsHub4Feedin.qml" line="100"/>
       <source>Feed-in limiting active</source>
       <translation>Limitación de inyección activa</translation>
     </message>
@@ -1652,20 +1652,20 @@ Use unless prohibited by the utility provider.</source>
       <translation>Alarma de CO2</translation>
     </message>
     <message id="pagesettingssupportstate_signal_k">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="464"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="494"/>
       <source>Signal K</source>
       <translation>Signal K</translation>
     </message>
     <message id="pagesettingssupportstate_node_red">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="478"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="505"/>
       <source>Node-RED</source>
       <translation>Node-RED</translation>
     </message>
     <message id="settings_large_enabled_safe_mode">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="247"/>
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="252"/>
-      <location filename="../../pages/settings/PageSettingsNodeRed.qml" line="24"/>
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="482"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="282"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="287"/>
+      <location filename="../../pages/settings/PageSettingsNodeRed.qml" line="27"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="509"/>
       <source>Enabled (safe mode)</source>
       <translation>Habilitado (modo seguro)</translation>
     </message>
@@ -1676,292 +1676,292 @@ Use unless prohibited by the utility provider.</source>
       <translation>Retrasado %1s</translation>
     </message>
     <message id="settings_vrm_portal_mode_confirm_title">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="75"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="89"/>
       <source>Are you sure?</source>
       <translation type="unfinished">¿Está seguro?</translation>
     </message>
     <message id="settings_vrm_portal_id">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="87"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="105"/>
       <source>VRM Portal ID</source>
       <translation>ID de portal VRM</translation>
     </message>
     <message id="settings_log_interval">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="112"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="133"/>
       <source>Log interval</source>
       <translation>Intervalo entre registros</translation>
     </message>
     <message id="settings_5_min">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="117"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="138"/>
       <source>5 min</source>
       <translation>5 min</translation>
     </message>
     <message id="settings_15_min">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="121"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="142"/>
       <source>15 min</source>
       <translation>15 min</translation>
     </message>
     <message id="settings_1_hr">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="125"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="146"/>
       <source>1 hour</source>
       <translation>1 hora</translation>
     </message>
     <message id="settings_2_hr">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="127"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="148"/>
       <source>2 hours</source>
       <translation>2 horas</translation>
     </message>
     <message id="settings_4_hr">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="129"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="150"/>
       <source>4 hours</source>
       <translation>4 horas</translation>
     </message>
     <message id="settings_12_hr">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="131"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="152"/>
       <source>12 hours</source>
       <translation>12 horas</translation>
     </message>
     <message id="settings_1_day">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="133"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="154"/>
       <source>1 day</source>
       <translation>1 día</translation>
     </message>
     <message id="settings_https_enabled">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="143"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="168"/>
       <source>Use secure connection (HTTPS)</source>
       <translation>Utilizar conexión segura (HTTPS)</translation>
     </message>
     <message id="ev_last_contact">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="111"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="131"/>
       <source>Last contact</source>
       <translation>Último contacto</translation>
     </message>
     <message id="settings_connection_error_150">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="211"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="240"/>
       <source>#150 Unexpected response text</source>
       <translation>#150 Texto de respuesta inesperado</translation>
     </message>
     <message id="settings_connection_error_151">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="214"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="243"/>
       <source>#151 Unexpected HTTP response</source>
       <translation>#151 Respuesta HTTP inesperada</translation>
     </message>
     <message id="settings_connection_error_152">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="217"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="246"/>
       <source>#152 Connection timeout</source>
       <translation>#152 Tiempo de espera de la conexión agotado</translation>
     </message>
     <message id="settings_connection_error_153">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="220"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="249"/>
       <source>#153 Connection error</source>
       <translation>#153 Error de conexión</translation>
     </message>
     <message id="settings_connection_error_154">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="223"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="252"/>
       <source>#154 DNS failure</source>
       <translation>#154 Fallo DNS</translation>
     </message>
     <message id="settings_connection_error_155">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="226"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="255"/>
       <source>#155 Routing error</source>
       <translation>#155 Error de enrutamiento</translation>
     </message>
     <message id="settings_connection_error_156">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="229"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="258"/>
       <source>#156 VRM unavailable</source>
       <translation>#156 VRM no disponible</translation>
     </message>
     <message id="settings_connection_error_157">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="232"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="261"/>
       <source>#159 Unknown error</source>
       <translation>#159 Error desconocido</translation>
     </message>
     <message id="settings_vrm_error_message">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="249"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="281"/>
       <source>Error message: 
 %1</source>
       <translation>Mensaje de error: 
 %1</translation>
     </message>
     <message id="settings_no_contact_reboot">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="274"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="308"/>
       <source>Reboot device when no contact</source>
       <translation>Reiniciar dispositivo si no hay contacto</translation>
     </message>
     <message id="settings_vrm_no_contact_reset_delay">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="284"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="322"/>
       <source>No contact reset delay (hh:mm)</source>
       <translation>Demora de reinicio por no contacto (hh:mm)</translation>
     </message>
     <message id="settings_vrm_storage_location">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="290"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="330"/>
       <source>Storage location</source>
       <translation>Ubicación almacenamiento</translation>
     </message>
     <message id="settings_vrm_no_buffer_active">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="292"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="332"/>
       <source>No buffer active</source>
       <translation>Buffer no activo</translation>
     </message>
     <message id="settings_vrm_internal_storage">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="295"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="335"/>
       <source>Internal storage</source>
       <translation>Almacenamiento interno</translation>
     </message>
     <message id="settings_vrm_transferring">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="297"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="337"/>
       <source>Transferring</source>
       <translation>Transfiriendo</translation>
     </message>
     <message id="settings_vrm_external_storage">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="299"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="339"/>
       <source>External storage</source>
       <translation>Almacenamiento externo</translation>
     </message>
     <message id="settings_vrm_unknown_error">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="308"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="353"/>
       <source>Unknown error</source>
       <translation type="unfinished">Error desconocido</translation>
     </message>
     <message id="settings_vrm_no_error">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="311"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="356"/>
       <source>No error</source>
       <translation type="unfinished">Ningún error</translation>
     </message>
     <message id="settings_vrm_no_space_error">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="313"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="358"/>
       <source>No space left on storage</source>
       <translation>Espacio almacenamiento lleno</translation>
     </message>
     <message id="settings_vrm_io_error">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="315"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="360"/>
       <source>IO error</source>
       <translation>Error IO</translation>
     </message>
     <message id="settings_vrm_mount_error">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="317"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="362"/>
       <source>Mount error</source>
       <translation>Error al montar</translation>
     </message>
     <message id="settings_vrm_storage_contains_firmware_error">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="319"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="364"/>
       <source>Contains firmware image. Not using.</source>
       <translation>Contiene imagen firmware. No se utiliza.</translation>
     </message>
     <message id="settings_vrm_storage_not_writable_error">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="321"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="366"/>
       <source>SD card / USB stick not writable</source>
       <translation>Tarjeta SD / USB no escribible</translation>
     </message>
     <message id="settings_vrm_free_disk_space">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="330"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="376"/>
       <source>Free disk space</source>
       <translation>Espacio en disco libre</translation>
     </message>
     <message id="settings_vrm_byte">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="333"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="379"/>
       <source>byte</source>
       <translation>byte</translation>
     </message>
     <message id="settings_vrm_bytes">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="335"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="381"/>
       <source>bytes</source>
       <translation>bytes</translation>
     </message>
     <message id="settings_vrm_stored_records">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="343"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="393"/>
       <source>Stored records</source>
       <translation>Registros almacenados</translation>
     </message>
     <message id="settings_vrm_records_count">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="346"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="396"/>
       <source>%1 records</source>
       <translation>%1 registros</translation>
     </message>
     <message id="settings_vrm_oldest_record_age">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="354"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="404"/>
       <source>Oldest record age</source>
       <translation>Edad registro mas antiguo</translation>
     </message>
     <message id="settings_modbus_no_errors">
-      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="74"/>
+      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="89"/>
       <source>No errors reported</source>
       <translation>Ningún error reportado</translation>
     </message>
     <message id="settings_modbus_time_of_last_error">
-      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="81"/>
+      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="99"/>
       <source>Time of last error</source>
       <translation>Hora del último error</translation>
     </message>
     <message id="settings_modbus_available_services">
-      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="67"/>
+      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="79"/>
       <source>Available services</source>
       <translation>Servicios disponibles</translation>
     </message>
     <message id="page_switchable_output_function">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="167"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="210"/>
       <source>Function</source>
       <translation>Función</translation>
     </message>
-    <message id="settings_relay_alarm_relay">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="56"/>
+    <message id="switchable_output_function_alarm">
+      <location filename="../../src/enums.cpp" line="614"/>
       <source>Alarm relay</source>
       <translation>Relé de alarma</translation>
     </message>
     <message id="settings_relay_normally_open">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="83"/>
+      <location filename="../../pages/settings/PageSettingsRelay.qml" line="14"/>
       <source>Normally open</source>
       <translation>Normalmente abierto</translation>
     </message>
     <message id="settings_relay_normally_closed">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="85"/>
+      <location filename="../../pages/settings/PageSettingsRelay.qml" line="16"/>
       <source>Normally closed</source>
       <translation>Normalmente cerrado</translation>
     </message>
     <message id="settings_relay_temp_control_rules">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="119"/>
+      <location filename="../../pages/settings/PageSettingsRelay.qml" line="126"/>
       <source>Temperature control rules</source>
       <translation>Reglas de control de temperatura</translation>
     </message>
     <message id="settings_relay_activate_on_temp">
-      <location filename="../../pages/settings/PageSettingsRelayTempSensors.qml" line="107"/>
+      <location filename="../../pages/settings/PageSettingsRelayTempSensors.qml" line="110"/>
       <source>Relay activation on temperature</source>
       <translation>Activación del relé por la temperatura</translation>
     </message>
     <message id="settings_relay_no_temperature_relay">
-      <location filename="../../pages/settings/PageSettingsRelayTempSensors.qml" line="131"/>
+      <location filename="../../pages/settings/PageSettingsRelayTempSensors.qml" line="140"/>
       <source>No relay is configured to be activated by temperature. Go to the relay settings page located in the main settings menu and set the relay function to "Temperature".</source>
       <translation>No hay ningún relé configurado para activarse con la temperatura. Vaya a la página de ajustes del relé situada en el menú principal de ajustes y fije la función del relé en "Temperature".</translation>
     </message>
     <message id="settings_firmware_version_switch_option">
-      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="51"/>
+      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="50"/>
       <source>This option allows you to switch between the current and the previous firmware version. No internet or sdcard needed.</source>
       <translation>Esta opción le permite cambiar entre la versión de firmware actual y la anterior. No requiere Internet o tarjeta SD.</translation>
     </message>
     <message id="settings_firmware_current_version">
-      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="95"/>
+      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="99"/>
       <source>Firmware %1 (%2)</source>
       <extracomment>%1 = current firmware version, %2 = current firmware build number</extracomment>
       <translation>Firmware %1 (%2)</translation>
     </message>
     <message id="settings_firmware_rebooting_to">
-      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="81"/>
+      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="82"/>
       <source>Rebooting to %1</source>
       <extracomment>%1 = backup version</extracomment>
       <translation>Reinicio a %1</translation>
     </message>
     <message id="settings_firmware_backup_version">
-      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="59"/>
+      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="61"/>
       <source>Firmware %1 (%2)</source>
       <extracomment>%1 = backup version, %2 = backup version build number</extracomment>
       <translation type="unfinished">Firmware %1 (%2)</translation>
     </message>
     <message id="settings_firmware_switching_not_possible">
-      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="85"/>
+      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="86"/>
       <source>Switching firmware version is not possible when auto update is set to "Check and update". Set auto update to "Disabled" or "Check only" to enable this option.</source>
       <translation>No es posible cambiar la versión de firmware si la actualización automática está en "Check and update" (Revisar y actualizar). Cambie la actualización automática a "Disabled" (Deshabilitada) o "Check only" (Solo revisar) para habilitar esta opción.</translation>
     </message>
     <message id="settings_firmware_backup_not_available">
-      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="102"/>
+      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="109"/>
       <source>Backup firmware not available</source>
       <translation>Firmware de respaldo no disponible</translation>
     </message>
@@ -1971,7 +1971,7 @@ Use unless prohibited by the utility provider.</source>
       <translation>Alimentación de la red</translation>
     </message>
     <message id="settings_system_name_vehicle">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="18"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="22"/>
       <source>Vehicle</source>
       <translation>Vehículo</translation>
     </message>
@@ -1981,22 +1981,22 @@ Use unless prohibited by the utility provider.</source>
       <translation>Barco</translation>
     </message>
     <message id="settings_system_name">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="25"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="29"/>
       <source>System name</source>
       <translation>Nombre del sistema</translation>
     </message>
     <message id="settings_tcpip_auto">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="104"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="122"/>
       <source>Automatic</source>
       <translation>Automático</translation>
     </message>
     <message id="settings_system_name_user_defined">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="40"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="44"/>
       <source>User defined</source>
       <translation>Definido por el usuario</translation>
     </message>
     <message id="settings_system_user_defined_name">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="47"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="51"/>
       <source>User-defined name</source>
       <translation>Nombre definido por usuario</translation>
     </message>
@@ -2006,22 +2006,22 @@ Use unless prohibited by the utility provider.</source>
       <translation type="unfinished">Red eléctrica</translation>
     </message>
     <message id="settings_system_ac_input_1">
-      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="42"/>
+      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="45"/>
       <source>AC input 1</source>
       <translation>Entrada CA 1</translation>
     </message>
     <message id="settings_system_ac_input_2">
-      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="51"/>
+      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="58"/>
       <source>AC input 2</source>
       <translation>Entrada CA 2</translation>
     </message>
     <message id="settings_system_monitor_for_grid_failure">
-      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="93"/>
+      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="106"/>
       <source>Monitor for grid failure</source>
       <translation>Monitor para fallo de red</translation>
     </message>
     <message id="settings_system_monitor_for_shore_disconnect">
-      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="95"/>
+      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="108"/>
       <source>Monitor for shore disconnect</source>
       <translation>Monitor para desconexión de toma de puerto</translation>
     </message>
@@ -2031,27 +2031,27 @@ Use unless prohibited by the utility provider.</source>
       <translation>Seleccionado automáticamente</translation>
     </message>
     <message id="settings_system_status_sync_vebus_soc_with_battery">
-      <location filename="../../pages/settings/PageSettingsSystemStatus.qml" line="16"/>
+      <location filename="../../pages/settings/PageSettingsSystemStatus.qml" line="17"/>
       <source>Synchronise VE.Bus SOC with battery</source>
       <translation>Sincronizar SOC de VE.Bus con bateria</translation>
     </message>
     <message id="settings_system_status_solar_charger_vebus">
-      <location filename="../../pages/settings/PageSettingsSystemStatus.qml" line="23"/>
+      <location filename="../../pages/settings/PageSettingsSystemStatus.qml" line="26"/>
       <source>Use solar charger current to improve VE.Bus SOC</source>
       <translation>Mejorar estado de carga VE.Bus con corriente del cargador solar</translation>
     </message>
     <message id="settings_system_status_solar_charger_voltage_control">
-      <location filename="../../pages/settings/PageSettingsSystemStatus.qml" line="30"/>
+      <location filename="../../pages/settings/PageSettingsSystemStatus.qml" line="35"/>
       <source>Solar charger voltage control</source>
       <translation>Control de tensión del cargador solar</translation>
     </message>
     <message id="settings_system_status_solar_charger_current_control">
-      <location filename="../../pages/settings/PageSettingsSystemStatus.qml" line="37"/>
+      <location filename="../../pages/settings/PageSettingsSystemStatus.qml" line="44"/>
       <source>Solar charger current control</source>
       <translation>Control de corriente del cargador solar</translation>
     </message>
     <message id="settings_system_status_bms_params">
-      <location filename="../../pages/settings/PageSettingsSystemStatus.qml" line="44"/>
+      <location filename="../../pages/settings/PageSettingsSystemStatus.qml" line="53"/>
       <source>BMS control</source>
       <translation type="unfinished">Control por BMS</translation>
     </message>
@@ -2061,139 +2061,139 @@ Use unless prohibited by the utility provider.</source>
       <translation>Control por BMS</translation>
     </message>
     <message id="settings_pump_function_not_enabled">
-      <location filename="../../pages/settings/PageSettingsTankPump.qml" line="38"/>
+      <location filename="../../pages/settings/PageSettingsTankPump.qml" line="39"/>
       <source>Tank pump start/stop function is not enabled. Go to relay settings and set function to "Tank pump".</source>
       <translation>La función de arranque/parada de la bomba del depósito no está habilitada. Vaya a los ajustes del relé y ajuste la función a "Tank pump".</translation>
     </message>
     <message id="settings_pump_state">
-      <location filename="../../pages/settings/PageSettingsTankPump.qml" line="47"/>
+      <location filename="../../pages/settings/PageSettingsTankPump.qml" line="50"/>
       <source>Pump state</source>
       <translation>Estado de la bomba</translation>
     </message>
     <message id="settings_pump_auto">
-      <location filename="../../pages/settings/PageSettingsTankPump.qml" line="56"/>
+      <location filename="../../pages/settings/PageSettingsTankPump.qml" line="61"/>
       <source>Auto</source>
       <translation type="unfinished">Automático</translation>
     </message>
     <message id="settings_tank_sensor">
-      <location filename="../../pages/settings/PageSettingsTankPump.qml" line="67"/>
+      <location filename="../../pages/settings/PageSettingsTankPump.qml" line="74"/>
       <source>Tank sensor</source>
       <translation>Sensor nivel tanque</translation>
     </message>
     <message id="settings_tank_start_level">
-      <location filename="../../pages/settings/PageSettingsTankPump.qml" line="90"/>
+      <location filename="../../pages/settings/PageSettingsTankPump.qml" line="99"/>
       <source>Start level</source>
       <translation>Nivel de arranque</translation>
     </message>
     <message id="settings_tank_stop_level">
-      <location filename="../../pages/settings/PageSettingsTankPump.qml" line="99"/>
+      <location filename="../../pages/settings/PageSettingsTankPump.qml" line="110"/>
       <source>Stop level</source>
       <translation>Nivel de parada</translation>
     </message>
     <message id="settings_tcpip_connection_lost">
-      <location filename="../../pages/settings/PageSettingsTcpIp.qml" line="28"/>
+      <location filename="../../pages/settings/PageSettingsTcpIp.qml" line="29"/>
       <source>Connection lost</source>
       <translation>Conexión perdida</translation>
     </message>
     <message id="settings_tcpip_connection_unplugged">
       <location filename="../../pages/settings/PageSettingsConnectivity.qml" line="39"/>
-      <location filename="../../pages/settings/PageSettingsTcpIp.qml" line="30"/>
+      <location filename="../../pages/settings/PageSettingsTcpIp.qml" line="31"/>
       <source>Unplugged</source>
       <translation>Desconectado</translation>
     </message>
     <message id="settings_tcpip_name">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="17"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="20"/>
       <source>Name</source>
       <translation type="unfinished">Nombre</translation>
     </message>
     <message id="settings_tcpip_hidden">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="22"/>
-      <location filename="../../pages/settings/PageSettingsWifi.qml" line="195"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="25"/>
+      <location filename="../../pages/settings/PageSettingsWifi.qml" line="196"/>
       <source>[Hidden]</source>
       <translation>[Oculto]</translation>
     </message>
     <message id="settings_tcpip_connect_to_network">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="45"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="55"/>
       <source>Connect to network?</source>
       <translation>¿Conectar a la red?</translation>
     </message>
     <message id="settings_tcpip_connect">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="47"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="57"/>
       <source>Connect</source>
       <translation>Conectar</translation>
     </message>
     <message id="settings_tcpip_forget_network">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="58"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="70"/>
       <source>Forget network?</source>
       <translation>Olvidar red?</translation>
     </message>
     <message id="settings_tcpip_forget">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="60"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="72"/>
       <source>Forget</source>
       <translation>Omitir</translation>
     </message>
     <message id="settings_tcpip_forget_confirm">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="72"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="83"/>
       <source>Are you sure that you want to forget this network?</source>
       <translation>¿Está seguro de que desea olvidar esta red?</translation>
     </message>
     <message id="settings_tcpip_mac_address">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="92"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="110"/>
       <source>MAC address</source>
       <translation>Dirección MAC</translation>
     </message>
     <message id="settings_tcpip_ip_config">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="100"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="118"/>
       <source>IP configuration</source>
       <translation>Configuración IP</translation>
     </message>
     <message id="settings_tcpip_manual">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="106"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="124"/>
       <source>Manual</source>
       <translation type="unfinished">Manual</translation>
     </message>
     <message id="settings_tcpip_off">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="108"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="126"/>
       <source>Off</source>
       <translation type="unfinished">Apagado</translation>
     </message>
     <message id="settings_tcpip_fixed">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="110"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="128"/>
       <source>Fixed</source>
       <translation>Fija</translation>
     </message>
     <message id="settings_tcpip_netmask">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="170"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="198"/>
       <source>Netmask</source>
       <translation>Máscara de red</translation>
     </message>
     <message id="settings_tcpip_gateway">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="179"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="222"/>
       <source>Gateway</source>
       <translation>Puerta de enlace</translation>
     </message>
     <message id="settings_tcpip_dns_server">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="201"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="233"/>
       <source>DNS server</source>
       <translation>Servidor DNS</translation>
     </message>
     <message id="settings_tcpip_link_local">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="220"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="257"/>
       <source>Link-local IP address</source>
       <translation>Dirección IP de enlace local</translation>
     </message>
     <message id="settings_vecan_instance_zero_warning">
-      <location filename="../../pages/settings/PageSettingsVecanDevice.qml" line="36"/>
+      <location filename="../../pages/settings/PageSettingsVecanDevice.qml" line="44"/>
       <source>Careful, for ESS systems, as well as systems with a managed battery, the CAN-bus device instance must remain configured to 0. See GX manual for more information.</source>
       <translation>Tenga cuidado, para sistemas ESS, así como para sistemas con una batería gestionada, la instancia del dispositivo CAN-bus debe permanecer configurada en 0. Para más información, véase el manual de GX.</translation>
     </message>
     <message id="settings_wifi_no_access_points">
-      <location filename="../../pages/settings/PageSettingsWifi.qml" line="185"/>
+      <location filename="../../pages/settings/PageSettingsWifi.qml" line="186"/>
       <source>No access points</source>
       <translation>Nigún punto de acceso</translation>
     </message>
     <message id="settings_wifi_no_wifi_adapter_connected">
-      <location filename="../../pages/settings/PageSettingsWifi.qml" line="187"/>
+      <location filename="../../pages/settings/PageSettingsWifi.qml" line="188"/>
       <source>No Wi-Fi adapter connected</source>
       <translation>Ningún adaptador Wi-Fi conectado</translation>
     </message>
@@ -2203,7 +2203,7 @@ Use unless prohibited by the utility provider.</source>
       <translation>Crear punto de acceso</translation>
     </message>
     <message id="settings_wifi_networks">
-      <location filename="../../pages/settings/PageSettingsWifi.qml" line="177"/>
+      <location filename="../../pages/settings/PageSettingsWifi.qml" line="178"/>
       <source>Wi-Fi networks</source>
       <translation>Redes Wi-Fi</translation>
     </message>
@@ -2213,53 +2213,53 @@ Use unless prohibited by the utility provider.</source>
       <translation>¿Está seguro de que desea deshabilitar el punto de acceso?</translation>
     </message>
     <message id="settings_tz_local">
-      <location filename="../../pages/settings/PageTzInfo.qml" line="88"/>
+      <location filename="../../pages/settings/PageTzInfo.qml" line="89"/>
       <source>Local</source>
       <extracomment>Local date and time settings</extracomment>
       <translation type="unfinished">Local</translation>
     </message>
     <message id="settings_tz_time_zone">
-      <location filename="../../pages/settings/PageTzInfo.qml" line="112"/>
+      <location filename="../../pages/settings/PageTzInfo.qml" line="121"/>
       <source>Time zone</source>
       <translation>Zona horaria</translation>
     </message>
     <message id="settings_tz_africa">
-      <location filename="../../pages/settings/PageTzInfo.qml" line="220"/>
+      <location filename="../../pages/settings/PageTzInfo.qml" line="233"/>
       <source>Africa</source>
       <translation>África</translation>
     </message>
     <message id="settings_tz_america">
-      <location filename="../../pages/settings/PageTzInfo.qml" line="226"/>
+      <location filename="../../pages/settings/PageTzInfo.qml" line="239"/>
       <source>America</source>
       <translation>América</translation>
     </message>
     <message id="settings_tz_asia">
-      <location filename="../../pages/settings/PageTzInfo.qml" line="244"/>
+      <location filename="../../pages/settings/PageTzInfo.qml" line="257"/>
       <source>Asia</source>
       <translation>Asia</translation>
     </message>
     <message id="settings_tz_atlantic">
-      <location filename="../../pages/settings/PageTzInfo.qml" line="250"/>
+      <location filename="../../pages/settings/PageTzInfo.qml" line="263"/>
       <source>Atlantic</source>
       <translation>Atlántico</translation>
     </message>
     <message id="settings_tz_ustralia">
-      <location filename="../../pages/settings/PageTzInfo.qml" line="256"/>
+      <location filename="../../pages/settings/PageTzInfo.qml" line="269"/>
       <source>Australia</source>
       <translation>Australia</translation>
     </message>
     <message id="settings_tz_europe">
-      <location filename="../../pages/settings/PageTzInfo.qml" line="262"/>
+      <location filename="../../pages/settings/PageTzInfo.qml" line="275"/>
       <source>Europe</source>
       <translation>Europa</translation>
     </message>
     <message id="settings_tz_indian">
-      <location filename="../../pages/settings/PageTzInfo.qml" line="268"/>
+      <location filename="../../pages/settings/PageTzInfo.qml" line="281"/>
       <source>Indian</source>
       <translation>India</translation>
     </message>
     <message id="settings_tz_pacific">
-      <location filename="../../pages/settings/PageTzInfo.qml" line="274"/>
+      <location filename="../../pages/settings/PageTzInfo.qml" line="287"/>
       <source>Pacific</source>
       <translation>Pacífico</translation>
     </message>
@@ -2279,6 +2279,11 @@ Use unless prohibited by the utility provider.</source>
       <source>VRM instance changes will not be applied until the device is rebooted.</source>
       <translation>Los cambios en la instancia VRM no se aplicarán hasta que se reinicie el dispositivo.</translation>
     </message>
+    <message id="settings_vrm_device_instances_close">
+      <location filename="../../pages/settings/PageVrmDeviceInstances.qml" line="149"/>
+      <source>Close</source>
+      <translation type="unfinished">Cerrar</translation>
+    </message>
     <message id="settings_vrm_device_instances_rebooting">
       <location filename="../../pages/settings/PageVrmDeviceInstances.qml" line="163"/>
       <source>Device is rebooting...</source>
@@ -2290,46 +2295,46 @@ Use unless prohibited by the utility provider.</source>
       <translation>El dispositivo se ha reiniciado.</translation>
     </message>
     <message id="settings_accharger_low_battery_voltage_alarm">
-      <location filename="../../pages/settings/devicelist/DevicePage_charger.qml" line="96"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_charger.qml" line="114"/>
       <source>Low battery voltage alarm</source>
       <translation>Alarma de tensión de batería baja</translation>
     </message>
     <message id="settings_accharger_high_battery_voltage_alarm">
-      <location filename="../../pages/settings/devicelist/DevicePage_charger.qml" line="105"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_charger.qml" line="125"/>
       <source>High battery voltage alarm</source>
       <translation>Alarma de tensión de batería alta</translation>
     </message>
     <message id="common_words_last_error">
-      <location filename="../../components/CommonWords.qml" line="734"/>
+      <location filename="../../components/CommonWords.qml" line="748"/>
       <source>Last error</source>
       <extracomment>Details of last error</extracomment>
       <translation>Último error</translation>
     </message>
     <message id="common_words_2nd_last_error">
-      <location filename="../../components/CommonWords.qml" line="737"/>
+      <location filename="../../components/CommonWords.qml" line="751"/>
       <source>2nd last error</source>
       <extracomment>Details of 2nd last error</extracomment>
       <translation>2º ultimo error</translation>
     </message>
     <message id="common_words_3rd_last_error">
-      <location filename="../../components/CommonWords.qml" line="740"/>
+      <location filename="../../components/CommonWords.qml" line="754"/>
       <source>3rd last error</source>
       <extracomment>Details of 3rd last error</extracomment>
       <translation>3&lt;sup&gt;er&lt;/sup&gt; ultimo error</translation>
     </message>
     <message id="common_words_4th_last_error">
-      <location filename="../../components/CommonWords.qml" line="743"/>
+      <location filename="../../components/CommonWords.qml" line="757"/>
       <source>4th last error</source>
       <extracomment>Details of 4th last error</extracomment>
       <translation>4º ultimo error</translation>
     </message>
     <message id="charger_networked">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="22"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="26"/>
       <source>Networked</source>
       <translation>Interconectado</translation>
     </message>
     <message id="charger_mode_setting">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="37"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="47"/>
       <source>Mode setting</source>
       <translation>Configuración del modo</translation>
     </message>
@@ -2340,52 +2345,52 @@ Use unless prohibited by the utility provider.</source>
       <translation>Autónomo</translation>
     </message>
     <message id="charger_standalone">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="45"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="55"/>
       <source>Standalone</source>
       <translation type="unfinished">Autónomo</translation>
     </message>
     <message id="charger_charge">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="48"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="58"/>
       <source>Charge</source>
       <translation>Carga</translation>
     </message>
     <message id="charger_external_control">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="51"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="61"/>
       <source>External control</source>
       <translation type="unfinished">Control externo</translation>
     </message>
     <message id="charger_charge_hub_1">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="54"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="64"/>
       <source>Charge &amp; HUB-1</source>
       <translation>Carga y Hub-1</translation>
     </message>
     <message id="charger_bms">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="57"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="67"/>
       <source>BMS</source>
       <translation>BMS</translation>
     </message>
     <message id="charger_charge_bms">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="60"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="70"/>
       <source>Charge &amp; BMS</source>
       <translation>Carga y BMS</translation>
     </message>
     <message id="charger_ext_control_bms">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="63"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="73"/>
       <source>Ext. Control &amp; BMS</source>
       <translation>Control externo y BMS</translation>
     </message>
     <message id="charger_charge_hub_1_bms">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="66"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="76"/>
       <source>Charge, Hub-1 &amp; BMS</source>
       <translation>Carga, Hub-1 &amp; BMS</translation>
     </message>
     <message id="charger_master_setting">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="77"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="91"/>
       <source>Master setting</source>
       <translation>Configuración del maestro</translation>
     </message>
     <message id="charger_slave">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="85"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="99"/>
       <source>Slave</source>
       <translation type="unfinished">Esclavo</translation>
     </message>
@@ -2396,37 +2401,37 @@ Use unless prohibited by the utility provider.</source>
       <translation>Esclavo</translation>
     </message>
     <message id="charger_group_master">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="88"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="102"/>
       <source>Group master</source>
       <translation>Maestro del grupo</translation>
     </message>
     <message id="charger_charge_master">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="91"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="105"/>
       <source>Charge master</source>
       <translation>Maestro Carga</translation>
     </message>
     <message id="charger_group_charge_master">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="94"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="108"/>
       <source>Group &amp; Charge master</source>
       <translation>Maestro Grupo y Carga</translation>
     </message>
     <message id="charger_charge_voltage">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="105"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="123"/>
       <source>Charge voltage</source>
       <translation>Tensión de carga</translation>
     </message>
     <message id="common_words_reset">
-      <location filename="../../components/CommonWords.qml" line="493"/>
+      <location filename="../../components/CommonWords.qml" line="499"/>
       <source>Reset</source>
       <translation>Restablecer</translation>
     </message>
     <message id="solarcharger_load">
-      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="231"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="254"/>
       <source>Load</source>
       <translation>Carga</translation>
     </message>
     <message id="charger_networked_operation">
-      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="286"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="336"/>
       <source>Networked operation</source>
       <translation>Operación interconectada</translation>
     </message>
@@ -2494,13 +2499,13 @@ Use unless prohibited by the utility provider.</source>
       <translation>Sesión</translation>
     </message>
     <message id="common_words_locale_time">
-      <location filename="../../components/CommonWords.qml" line="319"/>
+      <location filename="../../components/CommonWords.qml" line="325"/>
       <source>Time</source>
       <extracomment>The time setting for the locale</extracomment>
       <translation>Hora</translation>
     </message>
     <message id="evcs_charge_mode">
-      <location filename="../../pages/settings/devicelist/DevicePage_evcharger.qml" line="126"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_evcharger.qml" line="128"/>
       <source>Charge mode</source>
       <translation>Modo de carga</translation>
     </message>
@@ -2520,12 +2525,12 @@ Use unless prohibited by the utility provider.</source>
       <translation>Tarifas más bajas de la electricidad durante las horas con menos demanda o si quiere asegurarse de que su vehículo eléctrico está completamente cargado y listo para funcionar a una hora determinada.</translation>
     </message>
     <message id="evcs_lock_charger_display">
-      <location filename="../../pages/evcs/EvChargerSetupPage.qml" line="28"/>
+      <location filename="../../pages/evcs/EvChargerSetupPage.qml" line="36"/>
       <source>Lock charger display</source>
       <translation>Bloquear la pantalla del cargador</translation>
     </message>
     <message id="settings_rvc_configuration">
-      <location filename="../../pages/settings/PageSettingsRvcDevice.qml" line="65"/>
+      <location filename="../../pages/settings/PageSettingsRvcDevice.qml" line="83"/>
       <source>Configuration</source>
       <translation>Configuración</translation>
     </message>
@@ -2541,39 +2546,39 @@ Use unless prohibited by the utility provider.</source>
       <translation>Instancia de línea</translation>
     </message>
     <message id="settings_rvc_charger_instance">
-      <location filename="../../pages/settings/PageSettingsRvcDeviceConfiguration.qml" line="33"/>
+      <location filename="../../pages/settings/PageSettingsRvcDeviceConfiguration.qml" line="37"/>
       <source>Charger instance</source>
       <translation>Instancia del cargador</translation>
     </message>
     <message id="settings_rvc_inverter_instance">
-      <location filename="../../pages/settings/PageSettingsRvcDeviceConfiguration.qml" line="40"/>
+      <location filename="../../pages/settings/PageSettingsRvcDeviceConfiguration.qml" line="48"/>
       <source>Inverter instance</source>
       <translation>Instancia del inversor</translation>
     </message>
     <message id="settings_rvc_dc_source_#_instance">
-      <location filename="../../pages/settings/PageSettingsRvcDeviceConfiguration.qml" line="81"/>
+      <location filename="../../pages/settings/PageSettingsRvcDeviceConfiguration.qml" line="98"/>
       <source>DC source #%1 instance</source>
       <extracomment>%1 = number of this DC source</extracomment>
       <translation>Instancia de fuente de alimentación CC #%1</translation>
     </message>
     <message id="settings_rvc_dc_source_instance">
-      <location filename="../../pages/settings/PageSettingsRvcDeviceConfiguration.qml" line="83"/>
+      <location filename="../../pages/settings/PageSettingsRvcDeviceConfiguration.qml" line="100"/>
       <source>DC source instance</source>
       <translation>Instancia de alimentación CC</translation>
     </message>
     <message id="settings_rvc_dc_source_#_priority">
-      <location filename="../../pages/settings/PageSettingsRvcDeviceConfiguration.qml" line="93"/>
+      <location filename="../../pages/settings/PageSettingsRvcDeviceConfiguration.qml" line="110"/>
       <source>DC source #%1 priority</source>
       <extracomment>%1 = number of this DC source</extracomment>
       <translation>Prioridad de fuente de alimentación CC #%1</translation>
     </message>
     <message id="settings_rvc_dc_source_priority">
-      <location filename="../../pages/settings/PageSettingsRvcDeviceConfiguration.qml" line="95"/>
+      <location filename="../../pages/settings/PageSettingsRvcDeviceConfiguration.qml" line="112"/>
       <source>DC source priority</source>
       <translation>Prioridad de alimentación CC</translation>
     </message>
     <message id="settings_rvc_tank_instance">
-      <location filename="../../pages/settings/PageSettingsRvcDeviceConfiguration.qml" line="105"/>
+      <location filename="../../pages/settings/PageSettingsRvcDeviceConfiguration.qml" line="127"/>
       <source>Tank instance</source>
       <translation>Instancia del depósito</translation>
     </message>
@@ -2583,12 +2588,12 @@ Use unless prohibited by the utility provider.</source>
       <translation>Dispositivos RV-C</translation>
     </message>
     <message id="settings_page_debug_enable_fps_visualizer">
-      <location filename="../../pages/settings/debug/PageDebug.qml" line="49"/>
+      <location filename="../../pages/settings/debug/PageDebug.qml" line="56"/>
       <source>Enable frame-rate visualiser</source>
       <translation>Habilitar el visualizador de fotogramas por segundo</translation>
     </message>
     <message id="common_words_unsupported">
-      <location filename="../../components/CommonWords.qml" line="630"/>
+      <location filename="../../components/CommonWords.qml" line="644"/>
       <source>Unsupported</source>
       <translation>No compatible</translation>
     </message>
@@ -2603,48 +2608,48 @@ Use unless prohibited by the utility provider.</source>
       <translation>Quitar dispositivos desconectados</translation>
     </message>
     <message id="devicelist_unsupporteddevices_found">
-      <location filename="../../pages/settings/devicelist/DevicePage_unsupported.qml" line="18"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_unsupported.qml" line="19"/>
       <source>Unsupported device found</source>
       <translation>Encontrado dispositivo no compatible</translation>
     </message>
     <message id="batterysettingrelay_relay_function">
-      <location filename="../../pages/settings/devicelist/battery/BatterySettingsRelayModel.qml" line="26"/>
+      <location filename="../../pages/settings/devicelist/battery/BatterySettingsRelayModel.qml" line="34"/>
       <source>Relay function</source>
       <translation>Función del relé</translation>
     </message>
     <message id="batterysettingrelay_alarm">
-      <location filename="../../pages/settings/devicelist/battery/BatterySettingsRelayModel.qml" line="31"/>
+      <location filename="../../pages/settings/devicelist/battery/BatterySettingsRelayModel.qml" line="39"/>
       <source>Alarm</source>
       <extracomment>Relay function is 'alarm'</extracomment>
       <translation type="unfinished">Alarma</translation>
     </message>
     <message id="batterysettingrelay_charger_or_generator_start_stop">
-      <location filename="../../pages/settings/devicelist/battery/BatterySettingsRelayModel.qml" line="33"/>
+      <location filename="../../pages/settings/devicelist/battery/BatterySettingsRelayModel.qml" line="41"/>
       <source>Charger or generator start/stop</source>
       <translation>Arranque/parada cargador o generador</translation>
     </message>
     <message id="batterysettingrelay_manual_control">
-      <location filename="../../pages/settings/devicelist/battery/BatterySettingsRelayModel.qml" line="35"/>
+      <location filename="../../pages/settings/devicelist/battery/BatterySettingsRelayModel.qml" line="43"/>
       <source>Manual control</source>
       <translation type="unfinished">Control manual</translation>
     </message>
     <message id="batterysettingrelay_fuse_blown">
-      <location filename="../../pages/settings/devicelist/battery/BatterySettingsRelayModel.qml" line="122"/>
+      <location filename="../../pages/settings/devicelist/battery/BatterySettingsRelayModel.qml" line="161"/>
       <source>Fuse blown</source>
       <translation type="unfinished">Fusible fundido</translation>
     </message>
     <message id="common_words_manual_control">
-      <location filename="../../components/CommonWords.qml" line="355"/>
+      <location filename="../../components/CommonWords.qml" line="361"/>
       <source>Manual control</source>
       <translation>Control manual</translation>
     </message>
     <message id="batterysettingrelay_always_open_dont_use_the_relay">
-      <location filename="../../pages/settings/devicelist/battery/BatterySettingsRelayModel.qml" line="37"/>
+      <location filename="../../pages/settings/devicelist/battery/BatterySettingsRelayModel.qml" line="45"/>
       <source>Always open (don't use the relay)</source>
       <translation>Siempre abierto( no usar relé)</translation>
     </message>
     <message id="batterysettingrelay_low_state_of_charge_setting_note">
-      <location filename="../../pages/settings/devicelist/battery/BatterySettingsRelayModel.qml" line="51"/>
+      <location filename="../../pages/settings/devicelist/battery/BatterySettingsRelayModel.qml" line="67"/>
       <source>Note that changing the Low state-of-charge setting also changes the Time-to-go discharge floor setting in the battery menu.</source>
       <translation>Tenga en cuenta que cambiando el ajuste Estado de carga bajo también cambia el ajuste Límite de descarga del tiempo restante en el menú de la batería.</translation>
     </message>
@@ -2654,58 +2659,58 @@ Use unless prohibited by the utility provider.</source>
       <translation>Fusible fundido</translation>
     </message>
     <message id="batterydiagnostics_status_leds">
-      <location filename="../../pages/settings/devicelist/battery/Page48TlDiagnostics.qml" line="25"/>
+      <location filename="../../pages/settings/devicelist/battery/Page48TlDiagnostics.qml" line="26"/>
       <source>Status LEDs</source>
       <translation>LED de estado</translation>
     </message>
     <message id="batterydiagnostics_none">
-      <location filename="../../pages/settings/devicelist/battery/Page48TlDiagnostics.qml" line="51"/>
+      <location filename="../../pages/settings/devicelist/battery/Page48TlDiagnostics.qml" line="54"/>
       <source>None</source>
       <extracomment>Indicates no alarm is set</extracomment>
       <translation type="unfinished">Ninguno</translation>
     </message>
     <message id="batterydiagnostics_heater">
-      <location filename="../../pages/settings/devicelist/battery/Page48TlDiagnostics.qml" line="64"/>
+      <location filename="../../pages/settings/devicelist/battery/Page48TlDiagnostics.qml" line="71"/>
       <source>Heater</source>
       <translation>Calentador</translation>
     </message>
     <message id="common_words_switch">
-      <location filename="../../components/CommonWords.qml" line="588"/>
+      <location filename="../../components/CommonWords.qml" line="602"/>
       <source>Switch</source>
       <extracomment>Change the mode value</extracomment>
       <translation>Interruptor</translation>
     </message>
     <message id="devicelist_battery_initializing">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="40"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="47"/>
       <source>Initialising</source>
       <translation>Inicializando</translation>
     </message>
     <message id="devicelist_battery_shutdown">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="51"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="58"/>
       <source>Shutdown</source>
       <extracomment>Status is 'Shutdown'</extracomment>
       <translation>Desconectar</translation>
     </message>
     <message id="devicelist_battery_updating">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="55"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="62"/>
       <source>Updating</source>
       <extracomment>Status is 'Updating'</extracomment>
       <translation>Actualizando</translation>
     </message>
     <message id="devicelist_battery_going_to_run">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="61"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="68"/>
       <source>Going to run</source>
       <extracomment>Status is 'Going to run'</extracomment>
       <translation>Se va a ejecutar</translation>
     </message>
     <message id="devicelist_battery_contactor_check">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="69"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="76"/>
       <source>Contactor check</source>
       <extracomment>Status is 'Contactor check'</extracomment>
       <translation>Comprobación de contactor</translation>
     </message>
     <message id="batteryalarms_state_of_health">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="66"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="98"/>
       <source>State of health</source>
       <translation>Estado de salud</translation>
     </message>
@@ -2715,107 +2720,107 @@ Use unless prohibited by the utility provider.</source>
       <translation>Temperatura de la batería</translation>
     </message>
     <message id="battery_air_temp">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="194"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="220"/>
       <source>Air temperature</source>
       <translation>Temperature del aire</translation>
     </message>
     <message id="battery_starter_voltage">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="201"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="232"/>
       <source>Starter voltage</source>
       <translation>Tensión batería arranque</translation>
     </message>
     <message id="battery_buss_voltage">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="249"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="302"/>
       <source>Bus voltage</source>
       <translation>Tensión del bus</translation>
     </message>
     <message id="battery_top_section_voltage">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="217"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="255"/>
       <source>Top section voltage</source>
       <translation>Tensión sección superior</translation>
     </message>
     <message id="battery_bank_error_communication">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="93"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="106"/>
       <source>Communication error</source>
       <translation type="unfinished">Error de comunicación</translation>
     </message>
     <message id="battery_state_of_health">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="179"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="197"/>
       <source>State of health</source>
       <translation type="unfinished">Estado de salud</translation>
     </message>
     <message id="battery_bus_voltage">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="209"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="244"/>
       <source>Bus voltage</source>
       <translation type="unfinished">Tensión del bus</translation>
     </message>
     <message id="battery_bottom_section_voltage">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="225"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="266"/>
       <source>Bottom section voltage</source>
       <translation>Tensión sección inferior</translation>
     </message>
     <message id="battery_mid_point_deviation">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="233"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="278"/>
       <source>Mid-point deviation</source>
       <translation>Desviación punto medio</translation>
     </message>
     <message id="battery_consumed_amphours">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="241"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="290"/>
       <source>Consumed AmpHours</source>
       <translation>Ah consumidos</translation>
     </message>
     <message id="battery_time_to_go">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="257"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="314"/>
       <source>Time-to-go</source>
       <translation>Tiempo restante</translation>
     </message>
     <message id="battery_details">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="288"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="351"/>
       <source>Details</source>
       <translation>Detalles</translation>
     </message>
     <message id="battery_module_level_alarms">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="312"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="376"/>
       <source>Module level alarms</source>
       <translation>Alarmas a nivel de módulo</translation>
     </message>
-    <message id="battery_settings_diagnostics">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="347"/>
+    <message id="common_words_diagnostics">
+      <location filename="../../components/CommonWords.qml" line="193"/>
       <source>Diagnostics</source>
       <translation>Diagnósticos</translation>
     </message>
     <message id="battery_settings_fuses">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="372"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="439"/>
       <source>Fuses</source>
       <translation>Fusibles</translation>
     </message>
     <message id="battery_settings_io">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="388"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="453"/>
       <source>IO</source>
       <translation>IO</translation>
     </message>
     <message id="pagesettingsgeneral_system">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="109"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="118"/>
       <source>System</source>
       <translation>Sistema</translation>
     </message>
     <message id="battery_settings_parameters">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="418"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="484"/>
       <source>Parameters</source>
       <translation>Parámetros</translation>
     </message>
     <message id="battery_redetecting_the_battery_note">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="451"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="505"/>
       <source>Redetecting the battery may take up time 60 seconds. Meanwhile the name of the battery may be incorrect.</source>
       <translation>Volver a detectar la batería puede llevar hasta 60 segundos. Mientras tanto el nombre de la batería puede ser incorrecto.</translation>
     </message>
     <message id="batteryalarms_high_charge_current">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="38"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="54"/>
       <source>High charge current</source>
       <translation>Corriente de carga alta</translation>
     </message>
     <message id="batteryalarms_high_discharge_current">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="52"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="76"/>
       <source>High discharge current</source>
       <translation>Corriente de descarga alta</translation>
     </message>
@@ -2825,214 +2830,214 @@ Use unless prohibited by the utility provider.</source>
       <translation>SOC bajo</translation>
     </message>
     <message id="batteryalarms_high_battery_voltage">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="24"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="32"/>
       <source>High battery voltage</source>
       <translation type="unfinished">Alta tensión de la batería</translation>
     </message>
     <message id="batteryalarms_low_soc">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="59"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="87"/>
       <source>Low SOC</source>
       <translation type="unfinished">SOC bajo</translation>
     </message>
     <message id="batteryalarms_low_starter_voltage">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="73"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="109"/>
       <source>Low starter voltage</source>
       <translation>Tensión baja de la batería de arranque</translation>
     </message>
     <message id="batteryalarms_high_starter_voltage">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="80"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="120"/>
       <source>High starter voltage</source>
       <translation>Tensión batería arranque alta</translation>
     </message>
     <message id="batteryalarms_battery_temperature_sensor">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="99"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="151"/>
       <source>Battery temperature sensor</source>
       <translation>Sensor de temperatura de la batería</translation>
     </message>
     <message id="batteryalarms_mid_point_voltage">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="106"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="162"/>
       <source>Mid-point voltage</source>
       <translation>Tensión punto medio</translation>
     </message>
     <message id="batteryalarms_fuse_blown">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="113"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="173"/>
       <source>Fuse blown</source>
       <translation type="unfinished">Fusible fundido</translation>
     </message>
     <message id="batteryalarms_high_internal_temperature">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="120"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="184"/>
       <source>High internal temperature</source>
       <translation>Alta temperatura interna</translation>
     </message>
     <message id="batteryalarms_low_charge_temperature">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="127"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="195"/>
       <source>Low charge temperature</source>
       <translation>Temperatura de carga baja</translation>
     </message>
     <message id="batteryalarms_high_charge_temperature">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="134"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="206"/>
       <source>High charge temperature</source>
       <translation>Temperatura de carga alta</translation>
     </message>
     <message id="batteryalarms_internal_failure">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="141"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="217"/>
       <source>Internal failure</source>
       <translation>Fallo interno</translation>
     </message>
     <message id="batteryalarms_circuit_breaker_tripped">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="148"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="228"/>
       <source>Circuit breaker tripped</source>
       <translation>Disyuntor activado</translation>
     </message>
     <message id="batteryalarms_cell_imbalance">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="155"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="239"/>
       <source>Cell imbalance</source>
       <translation>Celda desequilibrada</translation>
     </message>
     <message id="batteryalarms_low_cell_voltage">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="162"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="250"/>
       <source>Low cell voltage</source>
       <translation>Baja tensión de celda</translation>
     </message>
     <message id="batterydetails_lowest_cell_voltage">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="19"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="22"/>
       <source>Lowest cell voltage</source>
       <translation>Tensión mínima de la celda</translation>
     </message>
     <message id="batterydetails_highest_cell_voltage">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="29"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="36"/>
       <source>Highest cell voltage</source>
       <translation>Tensión máxima de la celda</translation>
     </message>
     <message id="batterydetails_minimum_cell_temperature">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="39"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="50"/>
       <source>Minimum cell temperature</source>
       <translation>Temperatura mínima de la celda</translation>
     </message>
     <message id="batterydetails_maximum_cell_temperature">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="49"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="64"/>
       <source>Maximum cell temperature</source>
       <translation>Temperatura de celda máxima</translation>
     </message>
     <message id="batterydetails_modules">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="69"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="88"/>
       <source>Battery modules</source>
       <translation>Módulos de batería</translation>
     </message>
     <message id="devicelist_batterydetails_modules_online">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="62"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="81"/>
       <source>%1 online</source>
       <extracomment>%1 = number of battery modules that are online</extracomment>
       <translation>%1 conectado</translation>
     </message>
     <message id="devicelist_batterydetails_modules_offline">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="66"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="85"/>
       <source>%1 offline</source>
       <extracomment>%1 = number of battery modules that are offline</extracomment>
       <translation>%1 desconectado</translation>
     </message>
     <message id="batterydetails_number_of_modules_blocking_charge_discharge">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="79"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="101"/>
       <source>Number of modules blocking charge / discharge</source>
       <translation>Número de módulos bloqueando la carga/descarga</translation>
     </message>
     <message id="batteryalarms_deepest_discharge">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="19"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="22"/>
       <source>Deepest discharge</source>
       <translation>Descarga más profunda</translation>
     </message>
     <message id="batteryhistory_last_discharge">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="27"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="33"/>
       <source>Last discharge</source>
       <translation>Última descarga</translation>
     </message>
     <message id="batteryhistory_average_discharge">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="35"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="44"/>
       <source>Average discharge</source>
       <translation>Descarga media</translation>
     </message>
     <message id="batteryhistory_total_charge_cycles">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="43"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="55"/>
       <source>Total charge cycles</source>
       <translation>Total de ciclos de carga</translation>
     </message>
     <message id="batteryhistory_number_of_full_discharges">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="50"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="65"/>
       <source>Number of full discharges</source>
       <translation>Número de descargas completas</translation>
     </message>
     <message id="batteryhistory_cumulative_ah_drawn">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="57"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="75"/>
       <source>Cumulative Ah drawn</source>
       <translation>Acumulado de Ah consumidos</translation>
     </message>
     <message id="batteryhistory_minimum_cell_voltage">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="79"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="106"/>
       <source>Minimum cell voltage</source>
       <translation>Tensión mínima de la celda</translation>
     </message>
     <message id="batteryhistory_maximum_cell_voltage">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="88"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="118"/>
       <source>Maximum cell voltage</source>
       <translation>Tensión máxima de la celda</translation>
     </message>
     <message id="batteryhistory_time_since_last_full_charge">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="97"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="130"/>
       <source>Time since last full charge</source>
       <translation>Tiempo desde la última carga completa</translation>
     </message>
     <message id="batteryhistory_synchronisation_count">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="104"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="140"/>
       <source>Synchronisation count</source>
       <translation>Número de sincronizaciones</translation>
     </message>
     <message id="batteryhistory_low_starter_bat_voltage_alarms">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="123"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="168"/>
       <source>Low starter battery voltage alarms</source>
       <translation>Alarmas por tensión de la batería arranque baja</translation>
     </message>
     <message id="batteryhistory_minimum_starter_bat_voltage">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="137"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="188"/>
       <source>Minimum starter battery voltage</source>
       <translation>Mínima tensión de la batería de arranque</translation>
     </message>
     <message id="batteryhistory_maximum_starter_bat_voltage">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="145"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="199"/>
       <source>Maximum starter battery voltage</source>
       <translation>Máxima tensión de la batería de arranque</translation>
     </message>
     <message id="batteryhistory_discharged_energy">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="165"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="230"/>
       <source>Discharged energy</source>
       <translation>Energía descargada</translation>
     </message>
     <message id="batteryhistory_charged_energy">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="173"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="241"/>
       <source>Charged energy</source>
       <translation>Energía cargada</translation>
     </message>
     <message id="batteryparameters_charge_voltage_limit_cvl">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryParameters.qml" line="18"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryParameters.qml" line="19"/>
       <source>Charge Voltage Limit (CVL)</source>
       <translation>Límite de tensión de carga (CVL)</translation>
     </message>
     <message id="batteryparameters_charge_current_limit_ccl">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryParameters.qml" line="25"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryParameters.qml" line="28"/>
       <source>Charge Current Limit (CCL)</source>
       <translation>Límite de corriente de carga (CCL)</translation>
     </message>
     <message id="batteryparameters_discharge_current_limit_dcl">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryParameters.qml" line="32"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryParameters.qml" line="37"/>
       <source>Discharge Current Limit (DCL)</source>
       <translation>Límite de corriente de descarga (DCL)</translation>
     </message>
     <message id="batterysettings_battery_bank">
-      <location filename="../../pages/settings/devicelist/battery/PageBatterySettings.qml" line="46"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatterySettings.qml" line="34"/>
       <source>Battery bank</source>
       <translation>Bancada de baterías</translation>
     </message>
     <message id="batterysettings_relay_on_battery_monitor">
-      <location filename="../../pages/settings/devicelist/battery/PageBatterySettings.qml" line="64"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatterySettings.qml" line="59"/>
       <source>Relay (on battery monitor)</source>
       <translation>Relé (en monitor de batería)</translation>
     </message>
@@ -3047,72 +3052,72 @@ Use unless prohibited by the utility provider.</source>
       <translation type="unfinished">Restablecer</translation>
     </message>
     <message id="batterysettings_confirm_restore_factory_defaults">
-      <location filename="../../pages/settings/devicelist/battery/PageBatterySettings.qml" line="87"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatterySettings.qml" line="85"/>
       <source>Restore factory defaults?</source>
       <translation>¿Restablecer ajustes de fábrica?</translation>
     </message>
     <message id="devicelist_tanksetup_capacity">
-      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="18"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="19"/>
       <source>Capacity</source>
       <translation>Capacidad</translation>
     </message>
     <message id="batterysettingsbattery_capacity">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="36"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="44"/>
       <source>Capacity</source>
       <translation type="unfinished">Capacidad</translation>
     </message>
     <message id="batterysettingsbattery_charged_voltage">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="45"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="57"/>
       <source>Charged voltage</source>
       <translation>Tensión de la batería cargada</translation>
     </message>
     <message id="batterysettingsbattery_tail_current">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="56"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="72"/>
       <source>Tail current</source>
       <translation>Corriente de cola</translation>
     </message>
     <message id="batterysettingsbattery_charged_detection_time">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="67"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="87"/>
       <source>Charged detection time</source>
       <translation>Tiempo de detección de la batería cargada</translation>
     </message>
     <message id="batterysettingsbattery_peukert_exponent">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="76"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="100"/>
       <source>Peukert exponent</source>
       <translation>Exponente de Peukert</translation>
     </message>
     <message id="batterysettingsbattery_charge_efficiency_factor">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="86"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="114"/>
       <source>Charge efficiency factor</source>
       <translation>Factor de eficiencia de la carga</translation>
     </message>
     <message id="batterysettingsbattery_current_threshold">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="95"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="127"/>
       <source>Current threshold</source>
       <translation>Umbral de corriente</translation>
     </message>
     <message id="batterysettingsbattery_time_to_go_averaging_period">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="106"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="142"/>
       <source>Time-to-go averaging period</source>
       <translation>Periodo promedio de la autonomía restante</translation>
     </message>
     <message id="batterysettingsbattery_time_to_go_discharge_floor">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="126"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="165"/>
       <source>Time-to-go discharge floor</source>
       <translation>Límite de descarga del tiempo restante</translation>
     </message>
     <message id="batterysettingsbattery_current_offset">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="135"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="178"/>
       <source>Current offset</source>
       <translation>Compensación de la corriente</translation>
     </message>
     <message id="batterysettingsbattery_synchronise_state_of_charge_to_100%">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="142"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="189"/>
       <source>Synchronise state-of-charge to 100%</source>
       <translation>Sincronizar estado de carga al 100%</translation>
     </message>
     <message id="batterysettingsbattery_calibrate_zero_current">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="158"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="204"/>
       <source>Calibrate zero current</source>
       <translation>Calibrar corriente cero</translation>
     </message>
@@ -3157,32 +3162,32 @@ Use unless prohibited by the utility provider.</source>
       <translation>Fundido</translation>
     </message>
     <message id="lynxiondiagnostics_shutdowns_due_error">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonDiagnostics.qml" line="19"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonDiagnostics.qml" line="23"/>
       <source>Shutdowns due error</source>
       <translation>Paradas debidas a un error</translation>
     </message>
     <message id="lynxiondiagnostics_last_error">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonDiagnostics.qml" line="30"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonDiagnostics.qml" line="35"/>
       <source>Last error</source>
       <translation type="unfinished">Último error</translation>
     </message>
     <message id="lynxiondiagnostics_2nd_last_error">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonDiagnostics.qml" line="32"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonDiagnostics.qml" line="37"/>
       <source>2nd last error</source>
       <translation type="unfinished">2º ultimo error</translation>
     </message>
     <message id="lynxiondiagnostics_3rd_last_error">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonDiagnostics.qml" line="34"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonDiagnostics.qml" line="39"/>
       <source>3rd last error</source>
       <translation type="unfinished">3&lt;sup&gt;er&lt;/sup&gt; ultimo error</translation>
     </message>
     <message id="lynxiondiagnostics_4th_last_error">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonDiagnostics.qml" line="36"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonDiagnostics.qml" line="41"/>
       <source>4th last error</source>
       <translation type="unfinished">4º ultimo error</translation>
     </message>
     <message id="lynxionio_external_relay">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonIo.qml" line="38"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonIo.qml" line="50"/>
       <source>External relay</source>
       <translation>Relé externo</translation>
     </message>
@@ -3192,42 +3197,42 @@ Use unless prohibited by the utility provider.</source>
       <translation>Baterías</translation>
     </message>
     <message id="lynxionsystem_parallel">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="30"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="37"/>
       <source>Parallel</source>
       <translation>Paralelo</translation>
     </message>
     <message id="lynxionsystem_series">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="36"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="45"/>
       <source>Series</source>
       <translation>Series</translation>
     </message>
     <message id="lynxionsystem_min_max_cell_voltage">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="48"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="66"/>
       <source>Min/max cell voltage</source>
       <translation>Tensión mín/máx de la celda</translation>
     </message>
     <message id="lynxionsystem_min_max_cell_temperature">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="68"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="90"/>
       <source>Min/max cell temperature</source>
       <translation>Temperatura de celda mín/máx</translation>
     </message>
     <message id="lynxionsystem_balancer_balanced">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="107"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="121"/>
       <source>Balanced</source>
       <translation type="unfinished">Equilibrado</translation>
     </message>
     <message id="lynxionsystem_balancer_balancing">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="110"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="124"/>
       <source>Balancing</source>
       <translation type="unfinished">Equilibrando</translation>
     </message>
     <message id="lynxionsystem_balancer_imbalance">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="113"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="127"/>
       <source>Imbalance</source>
       <translation type="unfinished">Desequilibrio</translation>
     </message>
     <message id="lynxionsystem_balancer_unknown">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="117"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="131"/>
       <source>Unknown</source>
       <translation type="unfinished">Desconocido</translation>
     </message>
@@ -3237,22 +3242,22 @@ Use unless prohibited by the utility provider.</source>
       <translation>Equilibrando</translation>
     </message>
     <message id="page-dc-gensets-output">
-      <location filename="../../pages/settings/PageDcGensets.qml" line="52"/>
+      <location filename="../../pages/settings/PageDcGensets.qml" line="64"/>
       <source>Output</source>
       <translation>Salida</translation>
     </message>
     <message id="alternator_wakespeed_field_drive">
-      <location filename="../../pages/settings/devicelist/dc-in/PageAlternatorModel.qml" line="68"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageAlternatorModel.qml" line="101"/>
       <source>Field drive</source>
       <translation>Control de campo</translation>
     </message>
     <message id="alternator_wakespeed_engine_speed">
-      <location filename="../../pages/settings/devicelist/dc-in/PageAlternatorModel.qml" line="91"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageAlternatorModel.qml" line="136"/>
       <source>Engine speed</source>
       <translation>Velocidad del motor</translation>
     </message>
     <message id="dcmeter_aux_voltage">
-      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterModel.qml" line="37"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterModel.qml" line="48"/>
       <source>Aux voltage</source>
       <translation>Tensión aux.</translation>
     </message>
@@ -3262,142 +3267,142 @@ Use unless prohibited by the utility provider.</source>
       <translation>sin alarmas</translation>
     </message>
     <message id="dcmeter_alarms_low_voltage">
-      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterAlarms.qml" line="31"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterAlarms.qml" line="28"/>
       <source>Low voltage</source>
       <translation>Tensión baja</translation>
     </message>
     <message id="dcmeter_alarms_high_voltage">
-      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterAlarms.qml" line="40"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterAlarms.qml" line="39"/>
       <source>High voltage</source>
       <translation>Tensión alta</translation>
     </message>
     <message id="dcmeter_alarms_low_aux_voltage">
-      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterAlarms.qml" line="49"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterAlarms.qml" line="50"/>
       <source>Low aux voltage</source>
       <translation>Tensión aux. baja</translation>
     </message>
     <message id="dcmeter_alarms_high_aux_voltage">
-      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterAlarms.qml" line="58"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterAlarms.qml" line="61"/>
       <source>High aux voltage</source>
       <translation>Tensión aux. alta</translation>
     </message>
     <message id="dcmeter_history_low_aux_voltage_alarms">
-      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterHistory.qml" line="57"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterHistory.qml" line="77"/>
       <source>Low aux voltage alarms</source>
       <translation>Alarmas por tensión aux. baja</translation>
     </message>
     <message id="dcmeter_history_high_aux_voltage_alarms">
-      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterHistory.qml" line="64"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterHistory.qml" line="88"/>
       <source>High aux voltage alarms</source>
       <translation>Alarmas por tensión aux. alta</translation>
     </message>
     <message id="dcmeter_history_minimum_aux_voltage">
-      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterHistory.qml" line="71"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterHistory.qml" line="99"/>
       <source>Minimum aux voltage</source>
       <translation>Mínima tensión aux.</translation>
     </message>
     <message id="dcmeter_history_maximum_aux_voltage">
-      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterHistory.qml" line="79"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterHistory.qml" line="111"/>
       <source>Maximum aux voltage</source>
       <translation>Máxima tensión aux.</translation>
     </message>
     <message id="dcmeter_history_produced_energy">
-      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterHistory.qml" line="99"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterHistory.qml" line="145"/>
       <source>Produced energy</source>
       <translation>Energía producida</translation>
     </message>
     <message id="dcmeter_history_consumed_energy">
-      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterHistory.qml" line="107"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterHistory.qml" line="157"/>
       <source>Consumed energy</source>
       <translation>Energía consumida</translation>
     </message>
     <message id="devicelist_tankalarm_enable_alarm">
-      <location filename="../../pages/settings/devicelist/tank/PageTankAlarm.qml" line="18"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankAlarm.qml" line="19"/>
       <source>Enable alarm</source>
       <translation>Habilitar alarma</translation>
     </message>
     <message id="devicelist_tankalarm_active_level">
-      <location filename="../../pages/settings/devicelist/tank/PageTankAlarm.qml" line="24"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankAlarm.qml" line="27"/>
       <source>Active level</source>
       <translation>Nivel activo</translation>
     </message>
     <message id="devicelist_tankalarm_restore_level">
-      <location filename="../../pages/settings/devicelist/tank/PageTankAlarm.qml" line="33"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankAlarm.qml" line="38"/>
       <source>Restore level</source>
       <translation>Nivel de restauración</translation>
     </message>
     <message id="devicelist_tankalarm_delay">
-      <location filename="../../pages/settings/devicelist/tank/PageTankAlarm.qml" line="42"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankAlarm.qml" line="49"/>
       <source>Delay</source>
       <translation>Demora</translation>
     </message>
     <message id="devicelist_tanksensor_level">
-      <location filename="../../pages/settings/devicelist/DevicePage_tank.qml" line="26"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_tank.qml" line="29"/>
       <source>Level</source>
       <translation>Nivel</translation>
     </message>
     <message id="devicelist_tanksensor_remaining">
-      <location filename="../../pages/settings/devicelist/DevicePage_tank.qml" line="33"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_tank.qml" line="38"/>
       <source>Remaining</source>
       <translation>Restante</translation>
     </message>
     <message id="devicelist_tanksensor_sensor_battery">
-      <location filename="../../pages/settings/devicelist/DevicePage_tank.qml" line="48"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_tank.qml" line="63"/>
       <source>Sensor battery</source>
       <translation type="unfinished">Sensor batería</translation>
     </message>
     <message id="temperature_sensor_battery">
-      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="121"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="160"/>
       <source>Sensor battery</source>
       <translation>Sensor batería</translation>
     </message>
     <message id="devicelist_tanksetup_sensor_type">
-      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="31"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="37"/>
       <source>Sensor type</source>
       <translation>Tipo de sensor</translation>
     </message>
     <message id="devicelist_tanksetup_standard">
-      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="44"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="53"/>
       <source>Standard</source>
       <translation>Predeterminado</translation>
     </message>
     <message id="settings_ble_bridge_access_custom">
-      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="213"/>
+      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="225"/>
       <source>Custom</source>
       <translation>Personalizado</translation>
     </message>
     <message id="devicelist_tanksetup_custom">
-      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="53"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="61"/>
       <source>Custom</source>
       <translation type="unfinished">Personalizado</translation>
     </message>
     <message id="devicelist_tanksetup_sensor_value_when_empty">
-      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="59"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="72"/>
       <source>Sensor value when empty</source>
       <translation>Valor del sensor cuando está vacío</translation>
     </message>
     <message id="devicelist_tanksetup_fluid_type">
-      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="79"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="97"/>
       <source>Fluid type</source>
       <translation>Tipo de líquido</translation>
     </message>
     <message id="devicelist_tanksetup_butane_ratio">
-      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="88"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="111"/>
       <source>Butane ratio</source>
       <translation>Ratio de butano</translation>
     </message>
     <message id="devicelist_tanksetup_custom_shape">
-      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="98"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="127"/>
       <source>Custom shape</source>
       <translation>Forma personalizada</translation>
     </message>
     <message id="devicelist_tanksetup_averaging_time">
-      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="114"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="142"/>
       <source>Averaging time</source>
       <translation>Tiempo de promedio</translation>
     </message>
     <message id="devicelist_tanksetup_sensor_value">
-      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="122"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="154"/>
       <source>Sensor value</source>
       <translation>Valor del sensor</translation>
     </message>
@@ -3418,24 +3423,24 @@ Use unless prohibited by the utility provider.</source>
       <translation>Añadir punto</translation>
     </message>
     <message id="devicelist_tankshape_sensor_level">
-      <location filename="../../pages/settings/devicelist/tank/PageTankShape.qml" line="234"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankShape.qml" line="236"/>
       <source>Sensor level</source>
       <extracomment>The sensor level (as a percentage) for this tank shape point</extracomment>
       <translation>Nivel del sensor</translation>
     </message>
     <message id="devicelist_tankshape_volume">
-      <location filename="../../pages/settings/devicelist/tank/PageTankShape.qml" line="273"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankShape.qml" line="275"/>
       <source>Volume</source>
       <extracomment>The volume (as a percentage) for this tank shape point</extracomment>
       <translation type="unfinished">Volumen</translation>
     </message>
     <message id="devicelist_tankshape_duplicate_sensor_level">
-      <location filename="../../pages/settings/devicelist/tank/PageTankShape.qml" line="349"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankShape.qml" line="351"/>
       <source>Duplicate sensor level values are not allowed.</source>
       <translation>No se permiten valores duplicados del nivel del sensor.</translation>
     </message>
     <message id="devicelist_tankshape_volume_not_increasing">
-      <location filename="../../pages/settings/devicelist/tank/PageTankShape.qml" line="355"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankShape.qml" line="357"/>
       <source>Volume values must be increasing.</source>
       <translation>Los valores de volumen deben ser crecientes.</translation>
     </message>
@@ -3465,33 +3470,33 @@ Use unless prohibited by the utility provider.</source>
       <translation>Bloqueado</translation>
     </message>
     <message id="ac-in-setup_phase_configuration">
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="113"/>
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="144"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="135"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="174"/>
       <source>Phase configuration</source>
       <translation>Configuración de fase</translation>
     </message>
     <message id="ac-in-setup_switch_position">
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="129"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="153"/>
       <source>Switch position</source>
       <translation>Posición del interruptor</translation>
     </message>
     <message id="ac-in-setup_single_phase">
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="149"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="178"/>
       <source>Single phase</source>
       <translation type="unfinished">Monofase</translation>
     </message>
     <message id="ac-in-setup_two_phase">
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="151"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="180"/>
       <source>2-phase</source>
       <translation>Bifásica</translation>
     </message>
     <message id="ac-in-setup_three_phase">
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="153"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="182"/>
       <source>3-phase</source>
       <translation>Trifásica</translation>
     </message>
     <message id="ac-in-setup_devices">
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="180"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="220"/>
       <source>Devices</source>
       <translation type="unfinished">Dispositivos</translation>
     </message>
@@ -3502,42 +3507,42 @@ Use unless prohibited by the utility provider.</source>
       <translation>CA</translation>
     </message>
     <message id="common_words_engine">
-      <location filename="../../components/CommonWords.qml" line="211"/>
+      <location filename="../../components/CommonWords.qml" line="217"/>
       <source>Engine</source>
       <translation>Motor</translation>
     </message>
     <message id="devicelist_motordrive_coolanttemperature">
-      <location filename="../../pages/settings/devicelist/DevicePage_motordrive.qml" line="75"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_motordrive.qml" line="84"/>
       <source>Coolant temperature</source>
       <translation>Temperatura refrigerante</translation>
     </message>
     <message id="page-engine_load">
-      <location filename="../../pages/settings/PageEngine.qml" line="24"/>
+      <location filename="../../pages/settings/PageEngine.qml" line="30"/>
       <source>Load</source>
       <translation type="unfinished">Carga</translation>
     </message>
     <message id="page-engine_coolant_temperature">
-      <location filename="../../pages/settings/PageEngine.qml" line="48"/>
+      <location filename="../../pages/settings/PageEngine.qml" line="66"/>
       <source>Coolant temperature</source>
       <translation type="unfinished">Temperatura refrigerante</translation>
     </message>
     <message id="page-engine_exhaust_temperature">
-      <location filename="../../pages/settings/PageEngine.qml" line="56"/>
+      <location filename="../../pages/settings/PageEngine.qml" line="78"/>
       <source>Exhaust temperature</source>
       <translation>Temperatura del escape</translation>
     </message>
     <message id="page-engine_winding_temperature">
-      <location filename="../../pages/settings/PageEngine.qml" line="63"/>
+      <location filename="../../pages/settings/PageEngine.qml" line="90"/>
       <source>Winding temperature</source>
       <translation>Temperatura devanado</translation>
     </message>
     <message id="page-engine_starter_battery_voltage">
-      <location filename="../../pages/settings/PageEngine.qml" line="77"/>
+      <location filename="../../pages/settings/PageEngine.qml" line="114"/>
       <source>Starter battery voltage</source>
       <translation>Tensión de la batería de arranque</translation>
     </message>
     <message id="page-engine_number_of_starts">
-      <location filename="../../pages/settings/PageEngine.qml" line="85"/>
+      <location filename="../../pages/settings/PageEngine.qml" line="126"/>
       <source>Number of starts</source>
       <translation>Número de arranques</translation>
     </message>
@@ -3554,19 +3559,19 @@ Use unless prohibited by the utility provider.</source>
       <translation>Ningún error (%1)</translation>
     </message>
     <message id="ac-in-modeldefault_energy_x">
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInModel.qml" line="147"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInModel.qml" line="169"/>
       <source>Energy L%1</source>
       <extracomment>%1 = phase number (1-3)</extracomment>
       <translation>Energía L%1</translation>
     </message>
     <message id="ac-in-modeldefault_phase_sequence_l3_first">
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInModel.qml" line="191"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInModel.qml" line="224"/>
       <source>L1-L3-L2</source>
       <extracomment>Phase sequence L1-L3-L2</extracomment>
       <translation>L1-L3-L2</translation>
     </message>
     <message id="ac-in-modeldefault_phase_sequence_ordered">
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInModel.qml" line="194"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInModel.qml" line="227"/>
       <source>L1-L2-L3</source>
       <extracomment>Phase sequence L1-L2-L3</extracomment>
       <translation>L1-L2-L3</translation>
@@ -3589,13 +3594,13 @@ Use unless prohibited by the utility provider.</source>
       <translation>CT %1</translation>
     </message>
     <message id="smappeect_phase_none">
-      <location filename="../../pages/settings/devicelist/ac-in/PageSmappeeCTSetup.qml" line="53"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageSmappeeCTSetup.qml" line="56"/>
       <source>None</source>
       <extracomment>Indicates no phase</extracomment>
       <translation type="unfinished">Ninguno</translation>
     </message>
     <message id="smappeect_flashing_led_indicates_this_ct">
-      <location filename="../../pages/settings/devicelist/ac-in/PageSmappeeCTSetup.qml" line="62"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageSmappeeCTSetup.qml" line="67"/>
       <source>Flashing LED indicates this CT</source>
       <translation>El LED parpadeante indica este CT</translation>
     </message>
@@ -3605,17 +3610,17 @@ Use unless prohibited by the utility provider.</source>
       <translation>Dispositivos bus Smappee</translation>
     </message>
     <message id="common_words_setting_disabled_when_dmc_connected">
-      <location filename="../../components/CommonWords.qml" line="760"/>
+      <location filename="../../components/CommonWords.qml" line="774"/>
       <source>This setting is disabled when a Digital Multi Control is connected.</source>
       <translation>Este ajuste se deshabilita cuando se conecta un Digital Multi Control.</translation>
     </message>
     <message id="common_words_setting_disabled_when_bms_connected">
-      <location filename="../../components/CommonWords.qml" line="749"/>
+      <location filename="../../components/CommonWords.qml" line="763"/>
       <source>This setting is disabled when a VE.Bus BMS is connected.</source>
       <translation>Este ajuste se deshabilita cuando se conecta un VE.Bus BMS.</translation>
     </message>
     <message id="settings_multirs_ac_in_phase">
-      <location filename="../../pages/settings/devicelist/DevicePage_multi.qml" line="148"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_multi.qml" line="185"/>
       <source>AC in %1</source>
       <extracomment>%1 = phase name (e.g. L1, L2, L3)</extracomment>
       <translation>CA In %1</translation>
@@ -3626,22 +3631,22 @@ Use unless prohibited by the utility provider.</source>
       <translation>CC</translation>
     </message>
     <message id="iochannel_invert_inverted">
-      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="60"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="71"/>
       <source>Inverted</source>
       <translation>Invertido</translation>
     </message>
     <message id="digitalinput_enable_alarm">
-      <location filename="../../pages/settings/devicelist/DevicePage_digitalinput.qml" line="45"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_digitalinput.qml" line="53"/>
       <source>Enable alarm</source>
       <translation type="unfinished">Habilitar alarma</translation>
     </message>
     <message id="digitalinput_inverted">
-      <location filename="../../pages/settings/devicelist/DevicePage_digitalinput.qml" line="51"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_digitalinput.qml" line="64"/>
       <source>Inverted</source>
       <translation type="unfinished">Invertido</translation>
     </message>
     <message id="digitalinput_invert_alarm_logic">
-      <location filename="../../pages/settings/devicelist/DevicePage_digitalinput.qml" line="58"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_digitalinput.qml" line="75"/>
       <source>Invert alarm logic</source>
       <translation>Invertir lógica de alarma</translation>
     </message>
@@ -3651,27 +3656,27 @@ Use unless prohibited by the utility provider.</source>
       <translation>Irradiancia</translation>
     </message>
     <message id="page_meteo_cell_temperature">
-      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="48"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="53"/>
       <source>Cell temperature</source>
       <translation>Temperatura de la celda</translation>
     </message>
     <message id="page_meteo_external_temperature_1">
-      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="57"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="67"/>
       <source>External temperature (1)</source>
       <translation>Temperatura externa (1)</translation>
     </message>
     <message id="page_meteo_external_temperature">
-      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="59"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="69"/>
       <source>External temperature</source>
       <translation>Temperatura externa</translation>
     </message>
     <message id="page_meteo_external_temperature_2">
-      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="70"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="84"/>
       <source>External temperature (2)</source>
       <translation>Temperatura externa (2)</translation>
     </message>
     <message id="page_meteo_wind_speed">
-      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="78"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="97"/>
       <source>Wind speed</source>
       <translation>Velocidad del viento</translation>
     </message>
@@ -3681,12 +3686,12 @@ Use unless prohibited by the utility provider.</source>
       <translation>Detección automática</translation>
     </message>
     <message id="page_meteo_settings_wind_speed_sensor">
-      <location filename="../../pages/settings/devicelist/PageMeteoSettings.qml" line="24"/>
+      <location filename="../../pages/settings/devicelist/PageMeteoSettings.qml" line="25"/>
       <source>Wind speed sensor</source>
       <translation>Sensor de velocidad del viento</translation>
     </message>
     <message id="page_meteo_settings_external_temperature_sensor">
-      <location filename="../../pages/settings/devicelist/PageMeteoSettings.qml" line="31"/>
+      <location filename="../../pages/settings/devicelist/PageMeteoSettings.qml" line="34"/>
       <source>External temperature sensor</source>
       <translation>Sensor de temperatura externa</translation>
     </message>
@@ -3696,17 +3701,17 @@ Use unless prohibited by the utility provider.</source>
       <translation>Agregado</translation>
     </message>
     <message id="pulsecounter_setup_inverted">
-      <location filename="../../pages/settings/devicelist/pulsemeter/PagePulseCounterSetup.qml" line="21"/>
+      <location filename="../../pages/settings/devicelist/pulsemeter/PagePulseCounterSetup.qml" line="24"/>
       <source>Inverted</source>
       <translation type="unfinished">Invertido</translation>
     </message>
     <message id="pulsecounter_setup_multiplier">
-      <location filename="../../pages/settings/devicelist/pulsemeter/PagePulseCounterSetup.qml" line="27"/>
+      <location filename="../../pages/settings/devicelist/pulsemeter/PagePulseCounterSetup.qml" line="32"/>
       <source>Multiplier</source>
       <translation>Multiplicar</translation>
     </message>
     <message id="pulsecounter_setup_reset_counter">
-      <location filename="../../pages/settings/devicelist/pulsemeter/PagePulseCounterSetup.qml" line="35"/>
+      <location filename="../../pages/settings/devicelist/pulsemeter/PagePulseCounterSetup.qml" line="42"/>
       <source>Reset counter</source>
       <translation>Restablecer contador</translation>
     </message>
@@ -3716,32 +3721,32 @@ Use unless prohibited by the utility provider.</source>
       <translation>Sensor de batería bajo</translation>
     </message>
     <message id="temperature_humidity">
-      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="63"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="77"/>
       <source>Humidity</source>
       <translation>Humedad</translation>
     </message>
     <message id="temperature_pressure">
-      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="71"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="89"/>
       <source>Pressure</source>
       <translation>Presión</translation>
     </message>
     <message id="temperature_offset">
-      <location filename="../../pages/settings/devicelist/temperature/PageTemperatureSensorSetup.qml" line="43"/>
+      <location filename="../../pages/settings/devicelist/temperature/PageTemperatureSensorSetup.qml" line="51"/>
       <source>Offset</source>
       <translation>Compensación</translation>
     </message>
     <message id="temperature_scale">
-      <location filename="../../pages/settings/devicelist/temperature/PageTemperatureSensorSetup.qml" line="52"/>
+      <location filename="../../pages/settings/devicelist/temperature/PageTemperatureSensorSetup.qml" line="64"/>
       <source>Scale</source>
       <translation>Escala</translation>
     </message>
     <message id="temperature_sensor_voltage">
-      <location filename="../../pages/settings/devicelist/temperature/PageTemperatureSensorSetup.qml" line="63"/>
+      <location filename="../../pages/settings/devicelist/temperature/PageTemperatureSensorSetup.qml" line="79"/>
       <source>Sensor voltage</source>
       <translation>Tensión del sensor</translation>
     </message>
     <message id="common_words_product_page">
-      <location filename="../../components/CommonWords.qml" line="473"/>
+      <location filename="../../components/CommonWords.qml" line="479"/>
       <source>Product page</source>
       <translation>Página del producto</translation>
     </message>
@@ -3751,64 +3756,69 @@ Use unless prohibited by the utility provider.</source>
       <translation>Sensor CA %1 %2</translation>
     </message>
     <message id="vebus_mk3_new_version_available">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="34"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="38"/>
       <source>A new MK3 version is available.
 NOTE: The update might temporarily stop the system.</source>
       <translation>Hay una nueva versión de MK3 disponible.
 NOTE: La actualización podría interrumpir temporalmente el sistema.</translation>
     </message>
     <message id="vebus_device_update_the_mk3">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="40"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="47"/>
       <source>Update the MK3</source>
       <translation>Actualizar el MK3</translation>
     </message>
     <message id="vebus_device_updating_the_mk3">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="48"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="54"/>
       <source>Updating the MK3, values will reappear after the update is complete</source>
       <translation>Actualizando el MK3, los valores volverán a aparecer una vez terminada la actualización</translation>
     </message>
     <message id="vebus_device_charging_the_battery_to_100">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="86"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="99"/>
       <source>Charging the battery to 100%</source>
       <translation>Cargando la batería hasta el 100 %</translation>
     </message>
     <message id="vebus_device_in_progress">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="78"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="88"/>
       <source>In progress</source>
       <translation>En curso</translation>
     </message>
     <message id="vebus_device_press_update">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="43"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="50"/>
       <source>Update</source>
       <extracomment>Trigger an update action</extracomment>
       <translation type="unfinished">Actualizar</translation>
     </message>
     <message id="vebus_device_charging_to_100">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="76"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="86"/>
       <source>Charging the battery to 100%</source>
       <translation type="unfinished">Cargando la batería hasta el 100 %</translation>
     </message>
     <message id="vebus_device_charge_the_battery_to_100">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="89"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="102"/>
       <source>Charge the battery to 100%</source>
       <translation>Cargar la batería hasta el 100 %</translation>
     </message>
+    <message id="vebus_device_page_advanced">
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="174"/>
+      <source>Advanced</source>
+      <translation type="unfinished">Avanzado</translation>
+    </message>
     <message id="vebus_device_return_to_normal_operation">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="98"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="294"/>
       <source>The system will return to normal operation, prioritising renewable energy.
 Do you want to continue?</source>
       <translation>El sistema retomará el funcionamiento normal, dando prioridad a la energía renovable.
 ¿Quiere continuar?</translation>
     </message>
     <message id="vebus_device_use_shore_power">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="119"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="316"/>
       <source>Shore power will be used when available and the "Solar &amp; wind priority" option will be ignored.
 Do you want to continue?</source>
       <translation>Se usará energía de la red cuando esté disponible y se ignorará la opción "Solar &amp; wind priority" (dar prioridad a la energía solar y eólica).
 ¿Quiere continuar?</translation>
     </message>
     <message id="ebus_device_use_shore_power_once">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="124"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="321"/>
       <source>Shore power will be used to complete a full battery charge for one time.
 After the charging process is complete, the system will return to normal operation, prioritising solar and wind energy.
 Do you want to continue?</source>
@@ -3817,22 +3827,17 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
 ¿Quiere continuar?</translation>
     </message>
     <message id="vebus_device_page_dc_voltage">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="152"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="111"/>
       <source>DC Voltage</source>
       <translation>Tensión CC</translation>
     </message>
     <message id="vebus_device_page_dc_current">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="159"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="120"/>
       <source>DC Current</source>
       <translation>Corriente CC</translation>
     </message>
-    <message id="vebus_device_page_advanced">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="199"/>
-      <source>Advanced</source>
-      <translation type="unfinished">Avanzado</translation>
-    </message>
     <message id="pagecontrollableloads_battery_advanced">
-      <location filename="../../pages/settings/PageControllableLoadsBattery.qml" line="35"/>
+      <location filename="../../pages/settings/PageControllableLoadsBattery.qml" line="43"/>
       <source>Advanced</source>
       <translation>Avanzado</translation>
     </message>
@@ -3842,112 +3847,112 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Configuración de la alarma</translation>
     </message>
     <message id="vebus_device_bms_not_found">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="233"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="219"/>
       <source>A BMS assistant is installed configured for a VE.Bus BMS, but the VE.Bus BMS is not found!</source>
       <translation>Asistente BMS instalado configurado para VE.Bus BMS pero el VE.Bus BMS no ha sido encontrado!</translation>
     </message>
     <message id="vebus_device_vebus_bms">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="239"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="228"/>
       <source>VE.Bus BMS</source>
       <translation>VE.Bus BMS</translation>
     </message>
     <message id="vebus_device_warning">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="102"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="101"/>
       <source>Warning: Activating equalisation in an ESS system with solar chargers can cause charging the battery at high voltage with a too high current.</source>
       <translation>Advertencia: Activar la ecualización en un sistema ESS con cargadores solares puede hacer que la batería se cargue a una alta tensión con una corriente demasiado elevada.</translation>
     </message>
     <message id="vebus_device_switch_to_float">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="106"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="105"/>
       <source>The system will automatically switch over to float once the Equalisation charge has been completed.</source>
       <translation>El sistema se pondrá automáticamente en flotación una vez finalizada la carga de Ecualización.</translation>
     </message>
     <message id="vebus_device_interrupt_equalization">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="113"/>
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="165"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="112"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="302"/>
       <source>Interrupt equalisation</source>
       <translation>Interrumpir ecualización</translation>
     </message>
     <message id="vebus_device_equalization">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="115"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="114"/>
       <source>Equalisation</source>
       <translation>Ecualización</translation>
     </message>
     <message id="vebus_device_interrupting">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="119"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="118"/>
       <source>Interrupting...</source>
       <translation>Interrumpiendo...</translation>
     </message>
     <message id="vebus_device_starting">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="122"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="121"/>
       <source>Starting...</source>
       <translation>Iniciando...</translation>
     </message>
+    <message id="vebus_device_ess_relay_test_completed">
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="232"/>
+      <source>Completed</source>
+      <translation type="unfinished">Completado</translation>
+    </message>
+    <message id="vebus_device_ess_relay_test_pending">
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="234"/>
+      <source>Pending</source>
+      <translation type="unfinished">Pendiente...</translation>
+    </message>
     <message id="vebus_device_interrupt_and_restart_absorption">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="169"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="306"/>
       <source>Interrupt and restart absorption</source>
       <translation>Interrumpir y reiniciar la absorción</translation>
     </message>
     <message id="vebus_device_interrupt_and_go_to_float">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="175"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="312"/>
       <source>Interrupt and go to float</source>
       <translation>Interrumpir e ir a flotación</translation>
     </message>
     <message id="vebus_device_interrupt">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="126"/>
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="181"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="125"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="318"/>
       <source>Interrupt</source>
       <extracomment>Interrupt the equalization process</extracomment>
       <translation>Interrumpir</translation>
     </message>
     <message id="vebus_device_do_not_interrupt">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="187"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="324"/>
       <source>Do not interrupt</source>
       <translation>No interrumpir</translation>
     </message>
     <message id="vebus_device_redectect_vebus_system">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="212"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="163"/>
       <source>Redetect VE.Bus system</source>
       <translation>Volver a detectar el sistema VE.Bus</translation>
     </message>
     <message id="vebus_device_redetecting">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="215"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="166"/>
       <source>Redetecting...</source>
       <translation>Detectando...</translation>
     </message>
     <message id="vebus_device_restart_vebus_system">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="223"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="176"/>
       <source>Restart VE.Bus system</source>
       <translation>Reiniciar el sistema VE.Bus</translation>
     </message>
     <message id="vebus_device_restarting">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="226"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="179"/>
       <source>Restarting...</source>
       <translation>Reiniciando...</translation>
     </message>
     <message id="vebus_device_ac_input_1_ignored">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="248"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="206"/>
       <source>AC input 1 ignored</source>
       <translation>Entrada de CA 1 ignorada</translation>
     </message>
     <message id="vebus_device_ac_input_2_ignored">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="256"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="218"/>
       <source>AC input 2 ignored</source>
       <translation>Entrada de CA 2 ignorada</translation>
     </message>
     <message id="vebus_device_ess_relay_test">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="264"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="229"/>
       <source>ESS Relay test</source>
       <translation>Prueba del relé ESS</translation>
-    </message>
-    <message id="vebus_device_ess_relay_test_completed">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="268"/>
-      <source>Completed</source>
-      <translation type="unfinished">Completado</translation>
-    </message>
-    <message id="vebus_device_ess_relay_test_pending">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="270"/>
-      <source>Pending</source>
-      <translation type="unfinished">Pendiente...</translation>
     </message>
     <message id="cycle_history_completed">
       <location filename="../../pages/settings/devicelist/dc-in/ListCycleHistoryItem.qml" line="31"/>
@@ -3955,22 +3960,22 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Completado</translation>
     </message>
     <message id="common_words_pending">
-      <location filename="../../components/CommonWords.qml" line="453"/>
+      <location filename="../../components/CommonWords.qml" line="459"/>
       <source>Pending</source>
       <translation>Pendiente...</translation>
     </message>
     <message id="vebus_diagnostics">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="316"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="274"/>
       <source>VE.Bus diagnostics</source>
       <translation>Diagnósticos VE.Bus</translation>
     </message>
     <message id="vebus_veice_network_quality_counter">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="335"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="285"/>
       <source>Network quality counter Phase L%1, device %2 (%3)</source>
       <translation>Contador de calidad de la red Fase L%1, dispositivo %2 (%3)</translation>
     </message>
     <message id="vebus_device_error_8_11_report">
-      <location filename="../../pages/vebusdevice/PageVeBusAlarms.qml" line="62"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAlarms.qml" line="40"/>
       <source>VE.Bus Error 8 / 11 report</source>
       <translation>Error VE.Bus 8 / informe 11</translation>
     </message>
@@ -3985,84 +3990,84 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Alarmas &amp; avisos</translation>
     </message>
     <message id="vebus_device_bms_error">
-      <location filename="../../pages/vebusdevice/PageVeBusBms.qml" line="31"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBms.qml" line="39"/>
       <source>BMS Error</source>
       <translation>Error BMS</translation>
     </message>
     <message id="vebus_device_serial_numbers">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="283"/>
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="287"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="278"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="282"/>
       <source>Serial numbers</source>
       <translation>Números de serie</translation>
     </message>
     <message id="vebus_device_last_vebus_error_11_report">
-      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="33"/>
+      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="30"/>
       <source>Last VE.Bus Error 11 report #%1</source>
       <translation>Último error VE.Bus informe 11 #%1</translation>
     </message>
     <message id="vebus_device_bf_safety_test_in_progress">
-      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="40"/>
+      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="41"/>
       <source>BF safety test in progress</source>
       <translation>Prueba de seguridad BF en curso</translation>
     </message>
     <message id="vebus_device_bf_safety_test_ok">
-      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="47"/>
+      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="51"/>
       <source>BF safety test OK</source>
       <translation>Prueba de seguridad BF correcta</translation>
     </message>
     <message id="vebus_device_ac0_ac1_mismatch">
-      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="59"/>
+      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="66"/>
       <source>AC0 /AC1 mismatch</source>
       <translation>Desajuste CA0 /CA1</translation>
     </message>
     <message id="vebus_device_communication_error">
-      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="66"/>
+      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="76"/>
       <source>Communication error</source>
       <translation>Error de comunicación</translation>
     </message>
     <message id="vebus_device_ground_relay_error">
-      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="73"/>
+      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="86"/>
       <source>GND Relay Error</source>
       <translation>Error del relé GND</translation>
     </message>
     <message id="vebus_device_umains_mismatch">
-      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="80"/>
+      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="96"/>
       <source>UMains mismatch</source>
       <translation>Desajuste de la red</translation>
     </message>
     <message id="vebus_device_period_time_mismatch">
-      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="87"/>
+      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="106"/>
       <source>Period Time mismatch</source>
       <translation>Desajuste del periodo de tiempo</translation>
     </message>
     <message id="vebus_device_drive_of_bf_relay_mismatch">
-      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="94"/>
+      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="116"/>
       <source>Drive of BF relay mismatch</source>
       <translation>Desajuste del relé del impulsor de BF</translation>
     </message>
     <message id="vebus_device_error_pe2_open">
-      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="101"/>
+      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="126"/>
       <source>Error: PE2 open</source>
       <translation>Error: PE2 abierto</translation>
     </message>
     <message id="vebus_device_error_pe2_closed">
-      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="108"/>
+      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="136"/>
       <source>Error: PE2 closed</source>
       <translation>Error: PE2 cerrado</translation>
     </message>
     <message id="vebus_device_failing_step">
-      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="115"/>
+      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="146"/>
       <source>Failing step: %1</source>
       <translation>Paso que falla: %1</translation>
     </message>
     <message id="common_words_vebus_device_phase_x_device_x_index_x">
-      <location filename="../../components/CommonWords.qml" line="649"/>
+      <location filename="../../components/CommonWords.qml" line="663"/>
       <source>Phase L%1, device %2 (%3)</source>
       <extracomment>eg. 'Phase L1, device 3 (6)', where '(6)' is the index into the list of reported values</extracomment>
       <translation>Fase L%1, dispositivo %2 (%3)</translation>
     </message>
     <message id="vebus_error_11_reporting_requires_v454">
-      <location filename="../../pages/vebusdevice/PageVeBusError11View.qml" line="25"/>
+      <location filename="../../pages/vebusdevice/PageVeBusError11View.qml" line="24"/>
       <source>VE.Bus Error 11 reporting requires minimum VE.Bus firmware version 454.</source>
       <translation>Error 11 de VE.Bus indica que se requiere como mínimo la versión de firmware 454 para el VE.Bus.</translation>
     </message>
@@ -4138,7 +4143,7 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Error sensor voltaje</translation>
     </message>
     <message id="rssystemalarms_overload">
-      <location filename="../../pages/settings/devicelist/rs/PageRsSystemAlarms.qml" line="48"/>
+      <location filename="../../pages/settings/devicelist/rs/PageRsSystemAlarms.qml" line="73"/>
       <source>Overload</source>
       <translation>Sobrecarga</translation>
     </message>
@@ -4154,7 +4159,7 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Sensor tensión</translation>
     </message>
     <message id="rssystemalarms_phase_rotation">
-      <location filename="../../pages/settings/devicelist/rs/PageRsSystemAlarms.qml" line="27"/>
+      <location filename="../../pages/settings/devicelist/rs/PageRsSystemAlarms.qml" line="54"/>
       <source>Phase rotation</source>
       <translation>Rotación de fase</translation>
     </message>
@@ -4190,7 +4195,7 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation type="unfinished">Estado de carga mínimo</translation>
     </message>
     <message id="ess_unless_grid_fails">
-      <location filename="../../components/dialogs/ESSMinimumSOCDialog.qml" line="37"/>
+      <location filename="../../components/dialogs/ESSMinimumSOCDialog.qml" line="39"/>
       <source>Unless grid fails</source>
       <extracomment>Shown below the minimum state of charge, as configured by the user</extracomment>
       <translation>Salvo fallo de la red</translation>
@@ -4311,7 +4316,7 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Corriente de carga</translation>
     </message>
     <message id="ev_charging_state_charging">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="81"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="94"/>
       <source>Charging</source>
       <translation>Cargando</translation>
     </message>
@@ -4360,7 +4365,7 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Dispositivo</translation>
     </message>
     <message id="ev_charging_state_discharging">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="90"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="103"/>
       <source>Discharging</source>
       <translation>Descargando</translation>
     </message>
@@ -4370,17 +4375,17 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Desconectado</translation>
     </message>
     <message id="common_words_enable">
-      <location filename="../../components/CommonWords.qml" line="205"/>
+      <location filename="../../components/CommonWords.qml" line="211"/>
       <source>Enable</source>
       <translation>Habilitar</translation>
     </message>
     <message id="common_words_enabled">
-      <location filename="../../components/CommonWords.qml" line="208"/>
+      <location filename="../../components/CommonWords.qml" line="214"/>
       <source>Enabled</source>
       <translation>Habilitado</translation>
     </message>
     <message id="common_words_energy">
-      <location filename="../../components/CommonWords.qml" line="215"/>
+      <location filename="../../components/CommonWords.qml" line="221"/>
       <source>Energy</source>
       <extracomment>Amount of charged energy</extracomment>
       <translation>Energía</translation>
@@ -4392,17 +4397,17 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Error</translation>
     </message>
     <message id="common_words_error_colon">
-      <location filename="../../components/CommonWords.qml" line="224"/>
+      <location filename="../../components/CommonWords.qml" line="230"/>
       <source>Error:</source>
       <translation>Error:</translation>
     </message>
     <message id="common_words_error_code">
-      <location filename="../../components/CommonWords.qml" line="227"/>
+      <location filename="../../components/CommonWords.qml" line="233"/>
       <source>Error code</source>
       <translation>Código de error</translation>
     </message>
     <message id="common_words_firmware_version">
-      <location filename="../../components/CommonWords.qml" line="244"/>
+      <location filename="../../components/CommonWords.qml" line="250"/>
       <source>Firmware version</source>
       <translation>Versión de firmware</translation>
     </message>
@@ -4412,38 +4417,38 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Generador</translation>
     </message>
     <message id="common_words_high_battery_temperature">
-      <location filename="../../components/CommonWords.qml" line="263"/>
+      <location filename="../../components/CommonWords.qml" line="269"/>
       <source>High battery temperature</source>
       <translation>Alta temperatura de la batería</translation>
     </message>
     <message id="common_words_high_level_alarm">
-      <location filename="../../components/CommonWords.qml" line="270"/>
+      <location filename="../../components/CommonWords.qml" line="276"/>
       <source>High level alarm</source>
       <extracomment>An alarm that triggers when the level is too high</extracomment>
       <translation>Alarma de nivel alto</translation>
     </message>
     <message id="common_words_high_starter_battery_voltage">
-      <location filename="../../components/CommonWords.qml" line="273"/>
+      <location filename="../../components/CommonWords.qml" line="279"/>
       <source>High starter battery voltage</source>
       <translation>Alta tensión de la batería de arranque</translation>
     </message>
     <message id="common_words_high_temperature">
-      <location filename="../../components/CommonWords.qml" line="276"/>
+      <location filename="../../components/CommonWords.qml" line="282"/>
       <source>High temperature</source>
       <translation>Temperatura alta</translation>
     </message>
     <message id="common_words_high_voltage_alarms">
-      <location filename="../../components/CommonWords.qml" line="279"/>
+      <location filename="../../components/CommonWords.qml" line="285"/>
       <source>High voltage alarms</source>
       <translation>Alarmas por tensión alta</translation>
     </message>
     <message id="common_words_history">
-      <location filename="../../components/CommonWords.qml" line="282"/>
+      <location filename="../../components/CommonWords.qml" line="288"/>
       <source>History</source>
       <translation>Historial</translation>
     </message>
     <message id="common_words_x_hours">
-      <location filename="../../components/CommonWords.qml" line="285"/>
+      <location filename="../../components/CommonWords.qml" line="291"/>
       <source>%1 Hour(s)</source>
       <translation>%1 Hora(s)</translation>
     </message>
@@ -4454,78 +4459,78 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>En reposo</translation>
     </message>
     <message id="scheduled_charge_inactive">
-      <location filename="../../pages/settings/devicelist/rs/PageRsSystemEss.qml" line="64"/>
+      <location filename="../../pages/settings/devicelist/rs/PageRsSystemEss.qml" line="79"/>
       <source>Inactive</source>
       <translation>Inactivo</translation>
     </message>
     <message id="common_words_ip_address">
-      <location filename="../../components/CommonWords.qml" line="311"/>
+      <location filename="../../components/CommonWords.qml" line="317"/>
       <source>IP address</source>
       <translation>Dirección IP</translation>
     </message>
     <message id="common_words_low_battery_temperature">
-      <location filename="../../components/CommonWords.qml" line="330"/>
+      <location filename="../../components/CommonWords.qml" line="336"/>
       <source>Low battery temperature</source>
       <translation>Baja temperatura de la batería</translation>
     </message>
     <message id="common_words_low_level_alarm">
-      <location filename="../../components/CommonWords.qml" line="337"/>
+      <location filename="../../components/CommonWords.qml" line="343"/>
       <source>Low level alarm</source>
       <extracomment>An alarm that triggers when the level is too low</extracomment>
       <translation>Alarma de nivel bajo</translation>
     </message>
     <message id="common_words_low_starter_battery_voltage">
-      <location filename="../../components/CommonWords.qml" line="340"/>
+      <location filename="../../components/CommonWords.qml" line="346"/>
       <source>Low starter battery voltage</source>
       <translation>Tensión de batería de arranque baja</translation>
     </message>
     <message id="common_words_low_state_of_charge">
-      <location filename="../../components/CommonWords.qml" line="343"/>
+      <location filename="../../components/CommonWords.qml" line="349"/>
       <source>Low state-of-charge</source>
       <translation>Estado de carga bajo</translation>
     </message>
     <message id="common_words_low_temperature">
-      <location filename="../../components/CommonWords.qml" line="346"/>
+      <location filename="../../components/CommonWords.qml" line="352"/>
       <source>Low temperature</source>
       <translation>Temperatura baja</translation>
     </message>
     <message id="common_words_low_voltage_alarms">
-      <location filename="../../components/CommonWords.qml" line="349"/>
+      <location filename="../../components/CommonWords.qml" line="355"/>
       <source>Low voltage alarms</source>
       <translation>Alarmas por tensión baja</translation>
     </message>
     <message id="common_words_manufacturer">
-      <location filename="../../components/CommonWords.qml" line="364"/>
+      <location filename="../../components/CommonWords.qml" line="370"/>
       <source>Manufacturer</source>
       <translation>Fabricante</translation>
     </message>
     <message id="common_words_maximum_temperature">
-      <location filename="../../components/CommonWords.qml" line="377"/>
+      <location filename="../../components/CommonWords.qml" line="383"/>
       <source>Maximum temperature</source>
       <translation>Temperatura máxima</translation>
     </message>
     <message id="common_words_maximum_voltage">
-      <location filename="../../components/CommonWords.qml" line="380"/>
+      <location filename="../../components/CommonWords.qml" line="386"/>
       <source>Maximum voltage</source>
       <translation>Tensión máxima</translation>
     </message>
     <message id="common_words_minimum_temperature">
-      <location filename="../../components/CommonWords.qml" line="390"/>
+      <location filename="../../components/CommonWords.qml" line="396"/>
       <source>Minimum temperature</source>
       <translation>Temperatura mínima</translation>
     </message>
     <message id="common_words_minimum_voltage">
-      <location filename="../../components/CommonWords.qml" line="393"/>
+      <location filename="../../components/CommonWords.qml" line="399"/>
       <source>Minimum voltage</source>
       <translation>Tensión mínima</translation>
     </message>
     <message id="common_words_mode">
-      <location filename="../../components/CommonWords.qml" line="396"/>
+      <location filename="../../components/CommonWords.qml" line="402"/>
       <source>Mode</source>
       <translation>Modo</translation>
     </message>
     <message id="common_words_model_name">
-      <location filename="../../components/CommonWords.qml" line="399"/>
+      <location filename="../../components/CommonWords.qml" line="405"/>
       <source>Model name</source>
       <translation>Nombre del modelo</translation>
     </message>
@@ -4535,7 +4540,7 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>No</translation>
     </message>
     <message id="dess_error_none">
-      <location filename="../../src/enums.cpp" line="1097"/>
+      <location filename="../../src/enums.cpp" line="1187"/>
       <source>No error</source>
       <translation>Ningún error</translation>
     </message>
@@ -4545,12 +4550,12 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>No disponible</translation>
     </message>
     <message id="common_words_not_connected">
-      <location filename="../../components/CommonWords.qml" line="421"/>
+      <location filename="../../components/CommonWords.qml" line="427"/>
       <source>Not connected</source>
       <translation>No conectado</translation>
     </message>
     <message id="common_words_offline">
-      <location filename="../../components/CommonWords.qml" line="431"/>
+      <location filename="../../components/CommonWords.qml" line="437"/>
       <source>Offline</source>
       <translation>Fuera de línea</translation>
     </message>
@@ -4565,7 +4570,7 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Encendido</translation>
     </message>
     <message id="common_words_online">
-      <location filename="../../components/CommonWords.qml" line="440"/>
+      <location filename="../../components/CommonWords.qml" line="446"/>
       <source>Online</source>
       <translation>En línea</translation>
     </message>
@@ -4575,44 +4580,44 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Abierto</translation>
     </message>
     <message id="common_words_password">
-      <location filename="../../components/CommonWords.qml" line="456"/>
+      <location filename="../../components/CommonWords.qml" line="462"/>
       <source>Password</source>
       <translation>Contraseña</translation>
     </message>
     <message id="common_words_phase">
-      <location filename="../../components/CommonWords.qml" line="463"/>
+      <location filename="../../components/CommonWords.qml" line="469"/>
       <source>Phase</source>
       <translation>Fase</translation>
     </message>
     <message id="common_words_pv_inverter">
-      <location filename="../../components/CommonWords.qml" line="476"/>
+      <location filename="../../components/CommonWords.qml" line="482"/>
       <source>PV Inverter</source>
       <translation>Inversor FV</translation>
     </message>
     <message id="common_words_pv_power">
-      <location filename="../../components/CommonWords.qml" line="480"/>
+      <location filename="../../components/CommonWords.qml" line="486"/>
       <source>PV Power</source>
       <extracomment>Photovoltaic power (for a solar charger or tracker)</extracomment>
       <translation>Potencia FV</translation>
     </message>
     <message id="common_words_quiet_hours">
-      <location filename="../../components/CommonWords.qml" line="483"/>
+      <location filename="../../components/CommonWords.qml" line="489"/>
       <source>Quiet hours</source>
       <translation>Horario silencioso</translation>
     </message>
     <message id="common_words_relay">
-      <location filename="../../components/CommonWords.qml" line="490"/>
+      <location filename="../../components/CommonWords.qml" line="496"/>
       <source>Relay</source>
       <extracomment>Relay switch</extracomment>
       <translation>Relé</translation>
     </message>
     <message id="common_words_reboot">
-      <location filename="../../components/CommonWords.qml" line="499"/>
+      <location filename="../../components/CommonWords.qml" line="505"/>
       <source>Reboot</source>
       <translation>Reiniciar</translation>
     </message>
     <message id="common_words_remove">
-      <location filename="../../components/CommonWords.qml" line="502"/>
+      <location filename="../../components/CommonWords.qml" line="508"/>
       <source>Remove</source>
       <translation>Eliminar</translation>
     </message>
@@ -4622,12 +4627,12 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>En marcha</translation>
     </message>
     <message id="common_words_scanning">
-      <location filename="../../components/CommonWords.qml" line="513"/>
+      <location filename="../../components/CommonWords.qml" line="519"/>
       <source>Scanning %1%</source>
       <translation>Escaneando %1%</translation>
     </message>
     <message id="common_words_serial_number">
-      <location filename="../../components/CommonWords.qml" line="516"/>
+      <location filename="../../components/CommonWords.qml" line="522"/>
       <source>Serial number</source>
       <translation>Número de serie</translation>
     </message>
@@ -4637,12 +4642,12 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Ajustes</translation>
     </message>
     <message id="common_words_setup">
-      <location filename="../../components/CommonWords.qml" line="522"/>
+      <location filename="../../components/CommonWords.qml" line="528"/>
       <source>Setup</source>
       <translation>Configuración</translation>
     </message>
     <message id="common_words_signal_strength">
-      <location filename="../../components/CommonWords.qml" line="525"/>
+      <location filename="../../components/CommonWords.qml" line="531"/>
       <source>Signal strength</source>
       <translation>Intensidad señal</translation>
     </message>
@@ -4653,32 +4658,32 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>En espera</translation>
     </message>
     <message id="common_words_start_after_condition_reached_for">
-      <location filename="../../components/CommonWords.qml" line="549"/>
+      <location filename="../../components/CommonWords.qml" line="559"/>
       <source>Start after the condition is reached for</source>
       <translation>Arrancar cuando la condición esté activa durante</translation>
     </message>
     <message id="common_words_start_time">
-      <location filename="../../components/CommonWords.qml" line="552"/>
+      <location filename="../../components/CommonWords.qml" line="562"/>
       <source>Start time</source>
       <translation>Hora de inicio</translation>
     </message>
     <message id="common_words_start_value_during_quiet_hours">
-      <location filename="../../components/CommonWords.qml" line="555"/>
+      <location filename="../../components/CommonWords.qml" line="565"/>
       <source>Start value during quiet hours</source>
       <translation>Valor de arranque durante horario silencioso</translation>
     </message>
     <message id="common_words_start_when_warning_is_active_for">
-      <location filename="../../components/CommonWords.qml" line="558"/>
+      <location filename="../../components/CommonWords.qml" line="568"/>
       <source>Start when warning is active for</source>
       <translation>Arrancar cuando aviso activo durante</translation>
     </message>
     <message id="common_words_state_of_charge">
-      <location filename="../../components/CommonWords.qml" line="564"/>
+      <location filename="../../components/CommonWords.qml" line="578"/>
       <source>State of charge</source>
       <translation>Estado de carga</translation>
     </message>
     <message id="common_words_status">
-      <location filename="../../components/CommonWords.qml" line="567"/>
+      <location filename="../../components/CommonWords.qml" line="581"/>
       <source>Status</source>
       <translation>Estado</translation>
     </message>
@@ -4689,12 +4694,12 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Arranque (%1)</translation>
     </message>
     <message id="common_words_stop_value_during_quiet_hours">
-      <location filename="../../components/CommonWords.qml" line="578"/>
+      <location filename="../../components/CommonWords.qml" line="592"/>
       <source>Stop value during quiet hours</source>
       <translation>Valor de parada durante horario silencioso</translation>
     </message>
     <message id="common_words_stop_after_the_condition_is_reached_for">
-      <location filename="../../components/CommonWords.qml" line="581"/>
+      <location filename="../../components/CommonWords.qml" line="595"/>
       <source>Stop after the condition is reached for</source>
       <translation>Parar cuando la condición esté activa durante</translation>
     </message>
@@ -4709,22 +4714,22 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Temperatura</translation>
     </message>
     <message id="common_words_temperature_sensor">
-      <location filename="../../components/CommonWords.qml" line="594"/>
+      <location filename="../../components/CommonWords.qml" line="608"/>
       <source>Temperature sensor</source>
       <translation>Sensor de temperatura</translation>
     </message>
     <message id="common_words_today">
-      <location filename="../../components/CommonWords.qml" line="600"/>
+      <location filename="../../components/CommonWords.qml" line="614"/>
       <source>Today</source>
       <translation>Hoy</translation>
     </message>
     <message id="common_words_total">
-      <location filename="../../components/CommonWords.qml" line="603"/>
+      <location filename="../../components/CommonWords.qml" line="617"/>
       <source>Total</source>
       <translation>Total</translation>
     </message>
     <message id="common_words_tracker">
-      <location filename="../../components/CommonWords.qml" line="610"/>
+      <location filename="../../components/CommonWords.qml" line="624"/>
       <source>Tracker</source>
       <extracomment>Solar tracker</extracomment>
       <translation>Rastreador</translation>
@@ -4735,32 +4740,32 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Tipo</translation>
     </message>
     <message id="common_words_unique_id_number">
-      <location filename="../../components/CommonWords.qml" line="620"/>
+      <location filename="../../components/CommonWords.qml" line="634"/>
       <source>Unique Identity Number</source>
       <translation>Número de identidad único</translation>
     </message>
     <message id="ev_charging_state_unknown">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="96"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="109"/>
       <source>Unknown</source>
       <translation>Desconocido</translation>
     </message>
     <message id="common_words_vebus_error">
-      <location filename="../../components/CommonWords.qml" line="645"/>
+      <location filename="../../components/CommonWords.qml" line="659"/>
       <source>VE.Bus Error</source>
       <translation>Error VE.Bus</translation>
     </message>
     <message id="common_words_voltage">
-      <location filename="../../components/CommonWords.qml" line="652"/>
+      <location filename="../../components/CommonWords.qml" line="666"/>
       <source>Voltage</source>
       <translation>Tensión</translation>
     </message>
     <message id="common_words_vrm_instance">
-      <location filename="../../components/CommonWords.qml" line="658"/>
+      <location filename="../../components/CommonWords.qml" line="672"/>
       <source>VRM instance</source>
       <translation>Instancia VRM</translation>
     </message>
     <message id="common_words_when_warning_is_cleared_stop_after">
-      <location filename="../../components/CommonWords.qml" line="664"/>
+      <location filename="../../components/CommonWords.qml" line="678"/>
       <source>When warning is cleared stop after</source>
       <translation>Al desaparecer aviso parar después de</translation>
     </message>
@@ -4770,12 +4775,12 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Sí</translation>
     </message>
     <message id="common_words_yesterday">
-      <location filename="../../components/CommonWords.qml" line="670"/>
+      <location filename="../../components/CommonWords.qml" line="684"/>
       <source>Yesterday</source>
       <translation>Ayer</translation>
     </message>
     <message id="common_words_yield_kwh">
-      <location filename="../../components/CommonWords.qml" line="674"/>
+      <location filename="../../components/CommonWords.qml" line="688"/>
       <source>Yield</source>
       <extracomment>Solar charger yield, in kWh (kilowatt hours)</extracomment>
       <translation>Rendimiento</translation>
@@ -4791,7 +4796,7 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Iniciar ahora</translation>
     </message>
     <message id="controlcard_generator_startdialog_timed_run">
-      <location filename="../../components/dialogs/GeneratorStartDialog.qml" line="47"/>
+      <location filename="../../components/dialogs/GeneratorStartDialog.qml" line="49"/>
       <source>Timed run</source>
       <translation>Funcionamiento programado</translation>
     </message>
@@ -4801,18 +4806,18 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Detener ahora</translation>
     </message>
     <message id="controlcard_generator_stopdialog_total_run_time">
-      <location filename="../../components/dialogs/GeneratorStopDialog.qml" line="56"/>
+      <location filename="../../components/dialogs/GeneratorStopDialog.qml" line="58"/>
       <source>Total Run Time</source>
       <translation>Tiempo de funcionamiento total</translation>
     </message>
     <message id="controlcard_generator_stopdialog_set_time">
-      <location filename="../../components/dialogs/GeneratorStopDialog.qml" line="75"/>
+      <location filename="../../components/dialogs/GeneratorStopDialog.qml" line="77"/>
       <source>Set Time %1</source>
       <extracomment>%1 = the total time (in hours, minutes, seconds) that the generator will run for, as set by the user</extracomment>
       <translation>Hora establecida %1</translation>
     </message>
     <message id="controlcard_generator_stopdialog_description">
-      <location filename="../../components/dialogs/GeneratorStopDialog.qml" line="87"/>
+      <location filename="../../components/dialogs/GeneratorStopDialog.qml" line="89"/>
       <source>Generator will keep running if an autostart condition is met.</source>
       <translation>El generador seguirá funcionando si se cumple una condición de arranque automático.</translation>
     </message>
@@ -4826,8 +4831,8 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <source>Cancel</source>
       <translation>Cancelar</translation>
     </message>
-    <message id="settings_vrm_device_instances_close">
-      <location filename="../../pages/settings/PageVrmDeviceInstances.qml" line="149"/>
+    <message id="installerdialog_close">
+      <location filename="../../components/dialogs/InstallerDialog.qml" line="52"/>
       <source>Close</source>
       <translation>Cerrar</translation>
     </message>
@@ -4981,22 +4986,22 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Agua sin tratar</translation>
     </message>
     <message id="listItem_no_access">
-      <location filename="../../components/listitems/core/ListSetting.qml" line="84"/>
+      <location filename="../../components/listitems/core/ListSetting.qml" line="88"/>
       <source>Setting locked for access level</source>
       <translation>Ajuste bloqueado para el nivel de acceso</translation>
     </message>
     <message id="settings_access_incorrect_password">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="91"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="102"/>
       <source>Incorrect password</source>
       <translation>Contraseña incorrecta</translation>
     </message>
     <message id="welcome_brief_title">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="81"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="80"/>
       <source>Brief</source>
       <translation>Breve</translation>
     </message>
     <message id="welcome_overview_title">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="90"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="89"/>
       <source>Overview</source>
       <translation>Resumen</translation>
     </message>
@@ -5006,7 +5011,7 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Niveles</translation>
     </message>
     <message id="common_words_notifications">
-      <location filename="../../components/CommonWords.qml" line="425"/>
+      <location filename="../../components/CommonWords.qml" line="431"/>
       <source>Notifications</source>
       <extracomment>The 'Notifications' page</extracomment>
       <translation>Notificaciones</translation>
@@ -5030,102 +5035,102 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>hace %1h %2m</translation>
     </message>
     <message id="cgwacs_battery_schedule_every_day">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="17"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="18"/>
       <source>Every day</source>
       <translation>Cada día</translation>
     </message>
     <message id="cgwacs_battery_schedule_weekdays">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="19"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="20"/>
       <source>Weekdays</source>
       <translation>Entre semana</translation>
     </message>
     <message id="cgwacs_battery_schedule_weekends">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="21"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="22"/>
       <source>Weekends</source>
       <translation>Fines de semana</translation>
     </message>
     <message id="cgwacs_battery_schedule_monday">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="25"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="26"/>
       <source>Monday</source>
       <translation>Lunes</translation>
     </message>
     <message id="cgwacs_battery_schedule_tuesday">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="27"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="28"/>
       <source>Tuesday</source>
       <translation>Martes</translation>
     </message>
     <message id="cgwacs_battery_schedule_wednesday">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="29"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="30"/>
       <source>Wednesday</source>
       <translation>Miércoles</translation>
     </message>
     <message id="cgwacs_battery_schedule_thursday">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="31"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="32"/>
       <source>Thursday</source>
       <translation>Jueves</translation>
     </message>
     <message id="cgwacs_battery_schedule_friday">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="33"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="34"/>
       <source>Friday</source>
       <translation>Viernes</translation>
     </message>
     <message id="cgwacs_battery_schedule_saturday">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="35"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="36"/>
       <source>Saturday</source>
       <translation>Sábado</translation>
     </message>
     <message id="cgwacs_battery_schedule_sunday">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="37"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="38"/>
       <source>Sunday</source>
       <translation>Domingo</translation>
     </message>
     <message id="cgwacs_battery_schedule_format_no_soc">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="70"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="71"/>
       <source>%1 %2 (%3)</source>
       <translation>%1 %2 (%3)</translation>
     </message>
     <message id="cgwacs_battery_schedule_format_soc">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="73"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="74"/>
       <source>%1 %2 (%3 or %4%)</source>
       <translation>%1 %2 (%3 o %4%)</translation>
     </message>
     <message id="cgwacs_battery_schedule_name">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="79"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="80"/>
       <source>Schedule %1</source>
       <translation>Programa %1</translation>
     </message>
     <message id="cgwacs_battery_schedule_day">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="128"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="132"/>
       <source>Day</source>
       <translation>Día</translation>
     </message>
     <message id="cgwacs_battery_schedule_day_not_set">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="132"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="135"/>
       <source>Not set</source>
       <translation>Sin configurar</translation>
     </message>
     <message id="cgwacs_battery_schedule_soc_limit">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="155"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="166"/>
       <source>SOC limit</source>
       <translation>Límite SOC</translation>
     </message>
     <message id="cgwacs_battery_schedule_self_consumption_above_limit">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="166"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="180"/>
       <source>Self-consumption above limit</source>
       <translation>Autoconsumo superior al límite</translation>
     </message>
     <message id="cgwacs_battery_schedule_pv">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="171"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="184"/>
       <source>PV</source>
       <translation type="unfinished">FV</translation>
     </message>
     <message id="settings_multirs_pv">
-      <location filename="../../pages/settings/devicelist/DevicePage_multi.qml" line="183"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_multi.qml" line="220"/>
       <source>PV</source>
       <translation>FV</translation>
     </message>
     <message id="cgwacs_battery_schedule_pv_and_battery">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="173"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="186"/>
       <source>PV &amp; Battery</source>
       <translation>FV y batería</translation>
     </message>
@@ -5146,12 +5151,12 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation type="unfinished">Alarma</translation>
     </message>
     <message id="clear_history_button_clear_history">
-      <location filename="../../components/listitems/ListClearHistoryButton.qml" line="15"/>
+      <location filename="../../components/listitems/ListItemClearHistoryComponent.qml" line="33"/>
       <source>Clear History</source>
       <translation>Borrar historial</translation>
     </message>
     <message id="clear_history_button_clearing">
-      <location filename="../../components/listitems/ListClearHistoryButton.qml" line="19"/>
+      <location filename="../../components/listitems/ListItemClearHistoryComponent.qml" line="37"/>
       <source>Clearing</source>
       <translation>Borrando</translation>
     </message>
@@ -5171,7 +5176,7 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Estado relé</translation>
     </message>
     <message id="common_words_batteryhistory_reset_history_on_the_monitor_itself">
-      <location filename="../../components/CommonWords.qml" line="496"/>
+      <location filename="../../components/CommonWords.qml" line="502"/>
       <source>Reset history on the monitor itself</source>
       <translation>Reiniciar historial en el propio monitor</translation>
     </message>
@@ -5456,7 +5461,7 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Error de nivel 5 del protocolo MQTT</translation>
     </message>
     <message id="common_words_silence_alarm">
-      <location filename="../../components/CommonWords.qml" line="528"/>
+      <location filename="../../components/CommonWords.qml" line="534"/>
       <source>Silence alarm</source>
       <translation>Alarma de silencio</translation>
     </message>
@@ -5819,7 +5824,7 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Modo fuente de alimentación</translation>
     </message>
     <message id="ev_charging_state_wake_up">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="87"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="100"/>
       <source>Wake up</source>
       <translation>Activación</translation>
     </message>
@@ -5854,7 +5859,7 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Prueba</translation>
     </message>
     <message id="settings_rs_ess_dess">
-      <location filename="../../pages/settings/devicelist/rs/PageRsSystemEss.qml" line="91"/>
+      <location filename="../../pages/settings/devicelist/rs/PageRsSystemEss.qml" line="109"/>
       <source>Dynamic ESS</source>
       <translation>Dynamic ESS</translation>
     </message>
@@ -5893,12 +5898,12 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Solo inversor</translation>
     </message>
     <message id="charger_alarms_short_circuit_alarm">
-      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="309"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="354"/>
       <source>Short circuit alarm</source>
       <translation>Alarma de cortocircuito</translation>
     </message>
     <message id="settings_ess_use_this_option_for_systems_no_peak_shaving">
-      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="56"/>
+      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="57"/>
       <source>Use this option in systems that do not perform peak shaving.</source>
       <translation>Utilice esta opción en sistemas que no efectúen recorte de picos.</translation>
     </message>
@@ -5913,17 +5918,17 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Tiempo de funcionamiento total</translation>
     </message>
     <message id="page_settings_run_time_and_service_generator_total_run_time">
-      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="55"/>
+      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="59"/>
       <source>Generator total run time (hours)</source>
       <translation>Tiempo de ejecución total (horas)</translation>
     </message>
     <message id="settings_minmax_dc_input">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="111"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="132"/>
       <source>DC input</source>
       <translation>Entrada CC</translation>
     </message>
     <message id="ess_recommended">
-      <location filename="../../components/dialogs/ESSMinimumSOCDialog.qml" line="69"/>
+      <location filename="../../components/dialogs/ESSMinimumSOCDialog.qml" line="71"/>
       <source>For Lithium batteries, below 10% charge is not recommended. For other battery types, check the datasheet for the minimum level recommended by the manufacturer.</source>
       <translation>Para las baterías de litio, no se recomienda una carga inferior al 10 %. Para otros tipos de baterías, consulte en la ficha técnica el nivel mínimo recomendado por el fabricante.</translation>
     </message>
@@ -5938,12 +5943,12 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Arranque y parada del generador según las condiciones de arranque automático configuradas.</translation>
     </message>
     <message id="generator_dialog_disabled">
-      <location filename="../../components/GeneratorManualControlButton.qml" line="105"/>
+      <location filename="../../components/GeneratorManualControlButton.qml" line="103"/>
       <source>Generator start/stop disabled</source>
       <translation>Arranque/parada del generador deshabilitado</translation>
     </message>
     <message id="generator_dialog_remote_start_disabled">
-      <location filename="../../components/GeneratorManualControlButton.qml" line="108"/>
+      <location filename="../../components/GeneratorManualControlButton.qml" line="106"/>
       <source>The remote start functionality is disabled on the genset. The GX will not be able to start or stop the genset now. Enable it on the genset control panel.</source>
       <translation>La función de arranque a distancia está deshabilitada en el generador. Ahora, el GX no podrá arrancar ni parar el generador. Active esta función en el panel de control del generador.</translation>
     </message>
@@ -5960,17 +5965,17 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Inversor / cargador (%1)</translation>
     </message>
     <message id="settings_page_debug_quit_application">
-      <location filename="../../pages/settings/debug/PageDebug.qml" line="24"/>
+      <location filename="../../pages/settings/debug/PageDebug.qml" line="25"/>
       <source>Quit application</source>
       <translation>Salir de la aplicación</translation>
     </message>
     <message id="genset_controller_requires_helper_relay">
-      <location filename="../../components/PageGensetModel.qml" line="66"/>
+      <location filename="../../components/PageGensetModel.qml" line="72"/>
       <source>This genset controller requires a helper relay to be controlled but the helper relay is not configured. Please configure Relay 1 under Settings → Relay to "Connected genset helper relay".</source>
       <translation>El controlador del generador necesita un relé de ayuda, pero no se ha configurado. Configure el Relé 1 en Ajustes → Relé en "Relé de ayuda del generador conectado".</translation>
     </message>
     <message id="settings_page_relay_generator_run_time">
-      <location filename="../../pages/settings/PageGenerator.qml" line="67"/>
+      <location filename="../../pages/settings/PageGenerator.qml" line="75"/>
       <source>Current run time</source>
       <translation>Tiempo de funcionamiento actual</translation>
     </message>
@@ -5980,73 +5985,73 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Estado del control</translation>
     </message>
     <message id="ac-in-genset_control_error_code">
-      <location filename="../../components/PageGensetModel.qml" line="103"/>
-      <location filename="../../pages/settings/PageDcGensets.qml" line="46"/>
+      <location filename="../../components/PageGensetModel.qml" line="128"/>
+      <location filename="../../pages/settings/PageDcGensets.qml" line="56"/>
       <source>Control error code</source>
       <translation>Código de error del control</translation>
     </message>
     <message id="page-dc-genset-genset_status">
-      <location filename="../../pages/settings/PageDcGenset.qml" line="21"/>
+      <location filename="../../pages/settings/PageDcGenset.qml" line="22"/>
       <source>Genset status</source>
       <translation>Estado del generador</translation>
     </message>
     <message id="ac-in-genset_error">
-      <location filename="../../components/PageGensetModel.qml" line="121"/>
+      <location filename="../../components/PageGensetModel.qml" line="148"/>
       <source>Genset error codes</source>
       <translation>Códigos de error del generador</translation>
     </message>
     <message id="page-dc-genset-remote_start_mode">
-      <location filename="../../pages/settings/PageDcGenset.qml" line="36"/>
+      <location filename="../../pages/settings/PageDcGenset.qml" line="44"/>
       <source>Remote start mode</source>
       <translation>Modo de arranque a distancia</translation>
     </message>
     <message id="page-engine_oil_pressure">
-      <location filename="../../pages/settings/PageEngine.qml" line="32"/>
+      <location filename="../../pages/settings/PageEngine.qml" line="42"/>
       <source>Oil pressure</source>
       <translation>Presión del aceite</translation>
     </message>
     <message id="page-engine_oil_temperature">
-      <location filename="../../pages/settings/PageEngine.qml" line="40"/>
+      <location filename="../../pages/settings/PageEngine.qml" line="54"/>
       <source>Oil temperature</source>
       <translation>Temperatura del aceite</translation>
     </message>
     <message id="genset_heatsink_temperature">
-      <location filename="../../pages/settings/PageEngine.qml" line="70"/>
+      <location filename="../../pages/settings/PageEngine.qml" line="102"/>
       <source>Heatsink temperature</source>
       <translation>Temperatura del disipador de calor</translation>
     </message>
     <message id="settings_page_genset_generator_run_time">
-      <location filename="../../components/PageGensetModel.qml" line="90"/>
+      <location filename="../../components/PageGensetModel.qml" line="108"/>
       <source>Current run time</source>
       <translation type="unfinished">Tiempo de funcionamiento actual</translation>
     </message>
     <message id="ac-in-genset_status">
-      <location filename="../../components/PageGensetModel.qml" line="110"/>
+      <location filename="../../components/PageGensetModel.qml" line="136"/>
       <source>Genset status</source>
       <translation type="unfinished">Estado del generador</translation>
     </message>
     <message id="ac-in-genset_remote_start_mode">
-      <location filename="../../components/PageGensetModel.qml" line="219"/>
+      <location filename="../../components/PageGensetModel.qml" line="242"/>
       <source>Remote start mode</source>
       <translation type="unfinished">Modo de arranque a distancia</translation>
     </message>
     <message id="page_genset_model_dc_genset_settings">
-      <location filename="../../components/PageGensetModel.qml" line="276"/>
+      <location filename="../../components/PageGensetModel.qml" line="312"/>
       <source>DC genset settings</source>
       <translation>Ajustes del generador CC</translation>
     </message>
     <message id="genset_charge_voltage">
-      <location filename="../../components/PageGensetModel.qml" line="303"/>
+      <location filename="../../components/PageGensetModel.qml" line="327"/>
       <source>Charge voltage</source>
       <translation type="unfinished">Tensión de carga</translation>
     </message>
     <message id="genset_charge_voltage_controlled_by_bms">
-      <location filename="../../components/PageGensetModel.qml" line="314"/>
+      <location filename="../../components/PageGensetModel.qml" line="341"/>
       <source>The charge voltage is currently controlled by the BMS.</source>
       <translation>La tensión de carga está controlada actualmente por el BMS.</translation>
     </message>
     <message id="genset_charge_current_limit">
-      <location filename="../../components/PageGensetModel.qml" line="320"/>
+      <location filename="../../components/PageGensetModel.qml" line="351"/>
       <source>Charge current limit</source>
       <translation>Límite de corriente de carga</translation>
     </message>
@@ -6056,77 +6061,77 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>El control por BMS se habilita automáticamente cuando hay un BMS. Resetear si la configuración del sistema ha cambiado o si no hay BMS disponible.</translation>
     </message>
     <message id="battery_bank_error">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="87"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="102"/>
       <source>Battery bank error</source>
       <translation>Error de la bancada de baterías</translation>
     </message>
     <message id="battery_bank_error_voltage_not_supported">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="96"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="109"/>
       <source>Battery voltage not supported</source>
       <translation>Tensión de la batería no permitida</translation>
     </message>
     <message id="battery_bank_error_incorrect_number_of_batteries">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="99"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="112"/>
       <source>Incorrect number of batteries</source>
       <translation>Número incorrecto de baterías</translation>
     </message>
     <message id="battery_bank_error_invalid_configuration">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="102"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="115"/>
       <source>Invalid battery configuration</source>
       <translation>Configuración de la batería no válida</translation>
     </message>
     <message id="devicelist_battery_system_voltage">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="152"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="165"/>
       <source>System voltage</source>
       <translation>Tensión del sistema [V]</translation>
     </message>
     <message id="devicelist_battery_number_of_bmses">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="166"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="178"/>
       <source>Number of BMSes</source>
       <translation>Número de BMS</translation>
     </message>
     <message id="batteryalarms_high_cell_voltage">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="31"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="43"/>
       <source>High cell voltage</source>
       <translation>Alta tensión de la celda</translation>
     </message>
     <message id="batteryalarms_high_current">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="45"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="65"/>
       <source>High current</source>
       <translation>Corriente alta</translation>
     </message>
     <message id="batteryalarms_contactor">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="176"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="272"/>
       <source>Bad contactor</source>
       <translation>Contactor en mal estado</translation>
     </message>
     <message id="batterydetails_connection_information">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="99"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="127"/>
       <source>Connection information</source>
       <translation>Información sobre la conexión</translation>
     </message>
     <message id="batteryhistory_high_starter_bat_voltage_alarms">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="130"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="178"/>
       <source>High starter battery voltage alarms</source>
       <translation>Alarmas por tensión de la batería arranque alta</translation>
     </message>
     <message id="batterysettingsbattery_time_to_go_discharge_note">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="115"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="155"/>
       <source>Note that changing the Time-to-go discharge floor setting also changes the Low state-of-charge setting in the relay menu.</source>
       <translation>Tenga en cuenta que cambiando el ajuste del Límite de descarga del tiempo restante también cambia el ajuste de Estado de carga bajo en el menú del relé.</translation>
     </message>
     <message id="lynxionsystem_cells_per_battery">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="42"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="53"/>
       <source>Cells per battery</source>
       <translation>Elementos por batería</translation>
     </message>
     <message id="lynxionsystem_balancing">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="92"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="104"/>
       <source>Balancing</source>
       <translation type="unfinished">Equilibrando</translation>
     </message>
     <message id="lynxionsystem_balancer_status">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="100"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="116"/>
       <source>Balancer status</source>
       <translation>Estado del equilibrador</translation>
     </message>
@@ -6141,42 +6146,42 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Desequilibrio</translation>
     </message>
     <message id="alternator_wakespeed_utilization">
-      <location filename="../../pages/settings/devicelist/dc-in/PageAlternatorModel.qml" line="76"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageAlternatorModel.qml" line="113"/>
       <source>Utilisation</source>
       <translation>Utilización</translation>
     </message>
     <message id="alternator_wakespeed_operation_time">
-      <location filename="../../pages/settings/devicelist/dc-in/DcHistorySettingsColumn.qml" line="36"/>
+      <location filename="../../pages/settings/devicelist/dc-in/DcOverallHistoryModel.qml" line="20"/>
       <source>Operation time</source>
       <translation>Tiempo de funcionamiento</translation>
     </message>
     <message id="alternator_wakespeed_charged_ah">
-      <location filename="../../pages/settings/devicelist/dc-in/DcHistorySettingsColumn.qml" line="44"/>
+      <location filename="../../pages/settings/devicelist/dc-in/DcOverallHistoryModel.qml" line="32"/>
       <source>Charged Ah</source>
       <translation>Ah cargados</translation>
     </message>
     <message id="alternator_wakespeed_cycles_started">
-      <location filename="../../pages/settings/devicelist/dc-in/DcHistorySettingsColumn.qml" line="53"/>
+      <location filename="../../pages/settings/devicelist/dc-in/DcOverallHistoryModel.qml" line="45"/>
       <source>Cycles started</source>
       <translation>Ciclos iniciados</translation>
     </message>
     <message id="alternator_wakespeed_cycles_completed">
-      <location filename="../../pages/settings/devicelist/dc-in/DcHistorySettingsColumn.qml" line="60"/>
+      <location filename="../../pages/settings/devicelist/dc-in/DcOverallHistoryModel.qml" line="56"/>
       <source>Cycles completed</source>
       <translation>Ciclos completados</translation>
     </message>
     <message id="alternator_wakespeed_nr_of_power_ups">
-      <location filename="../../pages/settings/devicelist/dc-in/DcHistorySettingsColumn.qml" line="67"/>
+      <location filename="../../pages/settings/devicelist/dc-in/DcOverallHistoryModel.qml" line="67"/>
       <source>Number of power-ups</source>
       <translation>Número de encendidos</translation>
     </message>
     <message id="alternator_wakespeed_nr_of_deep_discharges">
-      <location filename="../../pages/settings/devicelist/dc-in/DcHistorySettingsColumn.qml" line="74"/>
+      <location filename="../../pages/settings/devicelist/dc-in/DcOverallHistoryModel.qml" line="78"/>
       <source>Number of deep discharges</source>
       <translation>Número de descargas profundas</translation>
     </message>
     <message id="alternator_wakespeed_charge_cycle_history">
-      <location filename="../../pages/settings/devicelist/dc-in/DcHistorySettingsColumn.qml" line="95"/>
+      <location filename="../../pages/settings/devicelist/dc-in/ListDcCycleHistoryComponent.qml" line="19"/>
       <source>Charge cycle history</source>
       <translation>Historial de ciclos de carga</translation>
     </message>
@@ -6192,17 +6197,17 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Grupo electrógeno</translation>
     </message>
     <message id="page_meteo_wind_direction">
-      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="87"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="110"/>
       <source>Wind direction</source>
       <translation>Dirección del viento</translation>
     </message>
     <message id="page_meteo_daily_yield">
-      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="104"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="135"/>
       <source>Today's yield</source>
       <translation>Rendimiento actual</translation>
     </message>
     <message id="devicelist_tanksetup_sensor_value_when_full">
-      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="69"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="86"/>
       <source>Sensor value when full</source>
       <translation>Valor del sensor cuando está lleno</translation>
     </message>
@@ -6213,72 +6218,72 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Impedir el arranque hasta que %1 sea mayor que</translation>
     </message>
     <message id="page_generator_conditions_tank_service">
-      <location filename="../../pages/settings/GeneratorCondition.qml" line="77"/>
+      <location filename="../../pages/settings/GeneratorCondition.qml" line="96"/>
       <source>Tank service</source>
       <translation>Servicio del depósito</translation>
     </message>
     <message id="page_generator_conditions_unavailable_tank_service_set_another">
-      <location filename="../../pages/settings/GeneratorCondition.qml" line="79"/>
+      <location filename="../../pages/settings/GeneratorCondition.qml" line="98"/>
       <source>Unavailable tank service, set another</source>
       <translation>Servicio del depósito no disponible, establezca otro</translation>
     </message>
     <message id="settings_generator_condition_skip_warmup">
-      <location filename="../../pages/settings/GeneratorCondition.qml" line="193"/>
+      <location filename="../../pages/settings/GeneratorCondition.qml" line="222"/>
       <source>Skip generator warm-up</source>
       <translation>Omitir el calentamiento del generador</translation>
     </message>
     <message id="settings_generator_condition_tank_level_enable_warning">
-      <location filename="../../pages/settings/GeneratorCondition.qml" line="200"/>
+      <location filename="../../pages/settings/GeneratorCondition.qml" line="232"/>
       <source>Trigger warning when the generator is stopped</source>
       <translation>Activar advertencia cuando el generador se para</translation>
     </message>
     <message id="settings_page_relay_generator_auto_start_enabled">
-      <location filename="../../pages/settings/PageGenerator.qml" line="54"/>
+      <location filename="../../pages/settings/PageGenerator.qml" line="57"/>
       <source>Autostart functionality</source>
       <translation>Función de arranque automático</translation>
     </message>
     <message id="page_generator_conditions_make_sure_generator_is_not_connected">
-      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="97"/>
+      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="103"/>
       <source>Make sure that the generator is not connected to AC input %1 when using this option</source>
       <translation>Asegúrese de que el generador no está conectado a la entrada CA %1 cuando utilice esta opción</translation>
     </message>
     <message id="page_generator_conditions_inverter_high_temperature">
-      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="139"/>
+      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="155"/>
       <source>Inverter high temperature</source>
       <translation type="unfinished">Alta temperatura inversor</translation>
     </message>
     <message id="page_generator_conditions_tank_level">
-      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="159"/>
+      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="179"/>
       <source>Tank level</source>
       <translation>Nivel del depósito</translation>
     </message>
     <message id="page_generator_conditions_stop_on_tank_level">
-      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="162"/>
+      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="182"/>
       <source>Stop on tank level</source>
       <translation>Detener según el nivel del depósito</translation>
     </message>
     <message id="settings_page_run_time_and_service_time_to_service">
-      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="149"/>
+      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="168"/>
       <source>Runtime until service</source>
       <translation>Horas de funcionamiento hasta el mantenimiento</translation>
     </message>
     <message id="page_settings_run_time_and_service_service_time_disabled">
-      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="172"/>
+      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="192"/>
       <source>Service timer disabled.</source>
       <translation>Temporizador de mantenimiento desactivado.</translation>
     </message>
     <message id="page_settings_run_time_and_service_service_timer_has_been_reset">
-      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="185"/>
+      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="209"/>
       <source>The service timer has been reset</source>
       <translation>El temporizador de mantenimiento se ha reiniciado</translation>
     </message>
     <message id="settings_generator_function_not_enabled">
-      <location filename="../../pages/settings/PageRelayGenerator.qml" line="24"/>
+      <location filename="../../pages/settings/PageRelayGenerator.qml" line="25"/>
       <source>Generator start/stop function is not enabled, go to relay settings and set function to "Genset start/stop"</source>
       <translation>La funcion de arranque/parada de generador no esta habilitada, vaya a los ajustes de relé y seleccione la funcion "Arranque/parada generador"</translation>
     </message>
     <message id="settings_continuous_scan_may_interfere">
-      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="193"/>
+      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="205"/>
       <source>Continuous scanning may interfere with Wi-Fi operation.</source>
       <translation>La detección continua puede interferir con el funcionamiento de la WiFi.</translation>
     </message>
@@ -6298,105 +6303,105 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Activo, pero sin servicios (500 kbit/s)</translation>
     </message>
     <message id="pagesettingsgeneral_data_units">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="141"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="165"/>
       <source>Data units</source>
       <translation>Unidades de datos</translation>
     </message>
     <message id="settings_brief_page">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="127"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="147"/>
       <source>Brief page</source>
       <translation>Página resumen</translation>
     </message>
     <message id="settings_displayoff_1min">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="46"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="55"/>
       <source>1 min</source>
       <translation type="unfinished">1 min</translation>
     </message>
     <message id="settings_displayoff_10min">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="48"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="57"/>
       <source>10 min</source>
       <translation type="unfinished">10 min</translation>
     </message>
     <message id="settings_displayoff_30min">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="50"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="59"/>
       <source>30 min</source>
       <translation type="unfinished">30 min</translation>
     </message>
     <message id="settings_displayoff_never">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="52"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="61"/>
       <source>Never</source>
       <translation type="unfinished">Nunca</translation>
     </message>
     <message id="settings_remote_console_appearance_auto">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="112"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="129"/>
       <source>Auto</source>
       <translation type="unfinished">Automático</translation>
     </message>
     <message id="settings_brief_view_start_page">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="119"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="137"/>
       <source>Start page</source>
       <translation type="unfinished">Página de inicio</translation>
     </message>
     <message id="pagesettingsgeneral_boat_page">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="135"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="157"/>
       <source>Boat page</source>
       <translation type="unfinished">Página de la embarcación</translation>
     </message>
     <message id="settings_display_minmax">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="147"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="173"/>
       <source>Minimum and maximum gauge ranges</source>
       <translation>Rangos mínimo y máximo de los indicadores</translation>
     </message>
     <message id="settings_startpage_name">
-      <location filename="../../pages/settings/PageSettingsDisplayStartPage.qml" line="38"/>
+      <location filename="../../pages/settings/PageSettingsDisplayStartPage.qml" line="39"/>
       <source>Start page</source>
       <translation>Página de inicio</translation>
     </message>
     <message id="settings_display_onscreen_ui">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="169"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="203"/>
       <source>User interface</source>
       <translation>Interfaz de usuario</translation>
     </message>
     <message id="settings_display_remote_console_ui">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="171"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="205"/>
       <source>User interface (Remote Console)</source>
       <translation>Interfaz de usuario (consola remota)</translation>
     </message>
     <message id="settings_display_classic_ui">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="179"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="212"/>
       <source>Classic UI</source>
       <translation>Interfaz de usuario clásica</translation>
     </message>
     <message id="settings_display_new_ui">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="184"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="217"/>
       <source>New UI</source>
       <translation>Interfaz de usuario nueva</translation>
     </message>
     <message id="settings_restarting_app">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="215"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="248"/>
       <source>Restarting application...</source>
       <translation>Reiniciando aplicación...</translation>
     </message>
     <message id="settings_app_restarted">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="218"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="251"/>
       <source>%1 updated</source>
       <extracomment>%1 = The name of the setting being updated</extracomment>
       <translation>%1 actualizado</translation>
     </message>
     <message id="settings_switch_ui">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="222"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="255"/>
       <source>User interface will switch to %1.</source>
       <extracomment>%1 = the UI version that the system is switching to</extracomment>
       <translation>La interfaz de usuario cambiará a %1.</translation>
     </message>
     <message id="settings_has_switched_ui">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="226"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="259"/>
       <source>%1 is set to %2</source>
       <extracomment>%1 = The name of the setting being updated %2 = the UI version that the system has switched to.</extracomment>
       <translation>%1 está fijado en %2</translation>
     </message>
     <message id="pagesettingsgeneral_access_and_security">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="126"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="139"/>
       <source>Access &amp; Security</source>
       <translation>Acceso y seguridad</translation>
     </message>
@@ -6416,52 +6421,52 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation type="unfinished">Limpiar</translation>
     </message>
     <message id="pagesettingsgeneral_firmware">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="114"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="125"/>
       <source>Firmware</source>
       <translation type="unfinished">Firmware</translation>
     </message>
     <message id="pagesettingsgeneral_preferences">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="132"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="147"/>
       <source>Preferences</source>
       <translation type="unfinished">Preferencias</translation>
     </message>
     <message id="pagesettingsgeneral_display_and_appearance">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="137"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="154"/>
       <source>Display &amp; Appearance</source>
       <translation>Pantalla y aspecto</translation>
     </message>
     <message id="pagesettingsgeneral_alarms_and_feedback">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="143"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="162"/>
       <source>Alarms &amp; Feedback</source>
       <translation>Alarmas y observaciones</translation>
     </message>
     <message id="settings_language_change_failed">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="204"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="225"/>
       <source>Failed to change language!</source>
       <translation>No se ha podido cambiar el idioma</translation>
     </message>
     <message id="settings_language_change_succeeded">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="207"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="228"/>
       <source>Successfully changed language!</source>
       <translation>Se ha cambiado el idioma correctamente</translation>
     </message>
     <message id="settings_language_please_wait">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="209"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="230"/>
       <source>Please wait while the language is changed.</source>
       <translation>Espere mientras se cambia el idioma.</translation>
     </message>
     <message id="pagesettingsgeneral_documentation">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="232"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="259"/>
       <source>Documentation</source>
       <translation type="unfinished">Documentación</translation>
     </message>
     <message id="pagesettingsgeneral_support_status">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="240"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="271"/>
       <source>Support status</source>
       <translation type="unfinished">Estado del soporte</translation>
     </message>
     <message id="settings_demo_mode">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="293"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="316"/>
       <source>Demo mode</source>
       <translation type="unfinished">Modo demo</translation>
     </message>
@@ -6532,79 +6537,79 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Mostrar porcentajes</translation>
     </message>
     <message id="settings_dvcc_charge_current_limits">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="30"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="80"/>
       <source>Charge current limits</source>
       <translation>Límites de corriente de carga</translation>
     </message>
     <message id="settings_firmware_official_release">
-      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="39"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="45"/>
       <source>Official release</source>
       <translation>Lanzamiento oficial</translation>
     </message>
     <message id="settings_firmware_beta_release">
-      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="41"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="47"/>
       <source>Beta release</source>
       <translation>Lanzamiento beta</translation>
     </message>
     <message id="settings_firmware_testing_internal">
-      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="44"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="50"/>
       <source>Testing (Victron internal)</source>
       <extracomment>Select the 'Testing' update feed</extracomment>
       <translation>Pruebas (interno de Victron)</translation>
     </message>
     <message id="settings_firmware_develop_internal">
-      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="47"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="53"/>
       <source>Develop (Victron internal)</source>
       <extracomment>Select the 'Develop' update feed</extracomment>
       <translation>Desarrollar (interno de Victron)</translation>
     </message>
     <message id="page_settings_fronius_inverter_dynamic_power_limiting">
-      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="65"/>
+      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="78"/>
       <source>Dynamic power limiting</source>
       <translation>Limitación de potencia dinámica</translation>
     </message>
     <message id="page_settings_fronius_inverter_power_limiting_label">
-      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="73"/>
+      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="85"/>
       <source>This PV inverter has support for power limiting. Disable this setting if it interferes with normal operation.</source>
       <translation>Este inversor FV admite la limitación de potencia. Desactive este ajuste si interfiere con el funcionamiento normal.</translation>
     </message>
     <message id="settings_local_network_security_profile">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="144"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="157"/>
       <source>Local network security profile</source>
       <translation>Perfil de seguridad de la red local</translation>
     </message>
     <message id="settings_security_profile_indeterminate">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="149"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="162"/>
       <source>Please select...</source>
       <translation>Por favor, seleccione...</translation>
     </message>
     <message id="settings_security_profile_secured">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="153"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="166"/>
       <source>Secured</source>
       <translation>Asegurado</translation>
     </message>
     <message id="settings_security_profile_secured_caption">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="156"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="169"/>
       <source>Password protected and the network communication is encrypted</source>
       <translation>Protegido con contraseña y la comunicación de red está encriptada</translation>
     </message>
     <message id="settings_security_profile_weak">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="161"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="174"/>
       <source>Weak</source>
       <translation>Débil</translation>
     </message>
     <message id="settings_security_profile_weak_caption">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="164"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="177"/>
       <source>Password protected, but the network communication is not encrypted</source>
       <translation>Protegido con contraseña, pero comunicación de red no está encriptada</translation>
     </message>
     <message id="settings_security_profile_unsecured">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="169"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="182"/>
       <source>Unsecured</source>
       <translation>No asegurado</translation>
     </message>
     <message id="settings_security_profile_unsecured_caption">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="172"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="185"/>
       <source>No password and the network communication is not encrypted</source>
       <translation>Sin contraseña y la comunicación de red no está encriptada</translation>
     </message>
@@ -6614,22 +6619,22 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>La contraseña ha tener al menos ocho caracteres</translation>
     </message>
     <message id="settings_security_profile_secured_title">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="243"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="251"/>
       <source>Select 'Secured' profile?</source>
       <translation>¿Seleccionar el perfil «Seguro»?</translation>
     </message>
     <message id="settings_security_profile_weak_title">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="246"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="254"/>
       <source>Select 'Weak' profile?</source>
       <translation>¿Seleccionar el perfil « Débil»?</translation>
     </message>
     <message id="settings_security_profile_unsecured_title">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="249"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="257"/>
       <source>Select 'Unsecured' profile?</source>
       <translation>¿Seleccionar el perfil « No seguro»?</translation>
     </message>
     <message id="settings_security_profile_secured_description">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="260"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="268"/>
       <source>• Local network services are password protected
 • The network communication is encrypted
 • A secure connection with VRM is enabled
@@ -6640,91 +6645,91 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
 - No se pueden habilitar configuraciones no seguras</translation>
     </message>
     <message id="settings_security_profile_weak_description">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="263"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="271"/>
       <source>• Local network services are password protected
 • Unencrypted access to local websites is enabled as well (HTTP/HTTPS)</source>
       <translation>• Los servicios de la red local están protegidos por contraseña
 • El acceso no cifrado a los sitios web locales también está habilitado (HTTP/HTTPS)</translation>
     </message>
     <message id="settings_security_profile_unsecured_description">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="266"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="274"/>
       <source>• Local network services do not need a password
 • Unencrypted access to local websites is enabled as well (HTTP/HTTPS)</source>
       <translation>• Los servicios de la red local no necesitan contraseña
 • El acceso no cifrado a los sitios web locales también está habilitado (HTTP/HTTPS)</translation>
     </message>
     <message id="access_and_security_page_will_reload">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="138"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="151"/>
       <source>Page will automatically reload in 5 seconds</source>
       <translation>La página se volverá a cargar automáticamente en 5 segundos</translation>
     </message>
     <message id="settings_security_too_short_password">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="179"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="192"/>
       <source>Password needs to be at least 8 characters long</source>
       <translation type="unfinished">La contraseña ha tener al menos ocho caracteres</translation>
     </message>
     <message id="settings_security_profile_update">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="207"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="220"/>
       <source>Update</source>
       <translation type="unfinished">Actualizar</translation>
     </message>
     <message id="settings_root_password">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="285"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="297"/>
       <source>Root password</source>
       <translation>Contraseña raíz</translation>
     </message>
     <message id="settings_root_enter_password">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="288"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="299"/>
       <source>Enter password</source>
       <translation type="unfinished">Introducir contraseña</translation>
     </message>
     <message id="settings_root_too_short_password">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="293"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="304"/>
       <source>Password needs to be at least 8 characters long</source>
       <translation type="unfinished">La contraseña ha tener al menos ocho caracteres</translation>
     </message>
     <message id="settings_root_password_changed_to">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="299"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="310"/>
       <source>Root password changed to %1</source>
       <translation>La contraseña raíz ha cambiado a %1</translation>
     </message>
     <message id="settings_enable_ssh_on_lan">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="306"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="321"/>
       <source>Enable SSH on LAN</source>
       <translation>Habilitar SSH en LAN</translation>
     </message>
     <message id="settings_logout">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="337"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="366"/>
       <source>Logout</source>
       <translation>Cerrar sesión</translation>
     </message>
     <message id="settings_logout_now">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="339"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="368"/>
       <source>Log out now</source>
       <translation>Cerrar sesión ahora</translation>
     </message>
     <message id="settings_logout_dialog_title">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="351"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="376"/>
       <source>Log out?</source>
       <translation>¿Cerrar sesión?</translation>
     </message>
     <message id="settings_logout_dialog_description">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="353"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="378"/>
       <source>This will disconnect all local network connections.</source>
       <translation>Esto desconectará todas las conexiones de red locales.</translation>
     </message>
     <message id="settings_logout_dialog_accept_text">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="355"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="380"/>
       <source>Log out</source>
       <translation>Cerrar sesión</translation>
     </message>
     <message id="settings_enable_status_leds">
-      <location filename="../../pages/settings/PageSettingsAlarmsAndFeedback.qml" line="30"/>
+      <location filename="../../pages/settings/PageSettingsAlarmsAndFeedback.qml" line="33"/>
       <source>Enable status LEDs</source>
       <translation>Activar LEDs de estado</translation>
     </message>
     <message id="settings_page_debug_application_version">
-      <location filename="../../pages/settings/debug/PageDebug.qml" line="16"/>
+      <location filename="../../pages/settings/debug/PageDebug.qml" line="17"/>
       <source>Application version</source>
       <translation>Versión de la aplicación</translation>
     </message>
@@ -6734,207 +6739,207 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Salir</translation>
     </message>
     <message id="settings_page_debug_display_cpu_usage">
-      <location filename="../../pages/settings/debug/PageDebug.qml" line="56"/>
+      <location filename="../../pages/settings/debug/PageDebug.qml" line="67"/>
       <source>Display CPU usage</source>
       <translation>Mostrar uso de la CPU</translation>
     </message>
     <message id="settings_page_generator_warm_up_cool_down">
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="48"/>
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="49"/>
       <source>Warm-up &amp; cool-down</source>
       <translation>Calentamiento y enfriamiento</translation>
     </message>
     <message id="page_settings_generator_stop_time">
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="88"/>
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="200"/>
       <source>Generator stop time</source>
       <translation>Hora de parada del generador</translation>
     </message>
     <message id="page_settings_generator_detect_generator_at_dc">
-      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="163"/>
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="138"/>
+      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="173"/>
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="94"/>
       <source>Alarm if DC generator is not providing power</source>
       <translation>Alarma si el generador CC no está proporcionando energía</translation>
     </message>
     <message id="page_settings_generator_detect_at_dc_in_generator_set">
-      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="165"/>
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="144"/>
+      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="175"/>
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="99"/>
       <source>An alarm will be triggered when the DC genset does not reach at least 5A within the first 5 minutes after starting</source>
       <translation>Se activará una alarma cuando el generador CC no alcance un mínimo de 5 A en los primeros 5 minutos después del arranque</translation>
     </message>
     <message id="page_settings_generator_alarm_when_not_in_auto_start">
-      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="172"/>
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="152"/>
+      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="183"/>
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="109"/>
       <source>Alarm when generator is not in autostart mode</source>
       <translation>Alarma cuando el generador no esté en modo arranque automático</translation>
     </message>
     <message id="page_settings_generator_alarm_info">
-      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="174"/>
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="158"/>
+      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="185"/>
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="115"/>
       <source>An alarm will be triggered when autostart function is left disabled for more than 10 minutes</source>
       <translation>Saltará una alarma cuando la función de arranque automático permanezca deshabilitada durante más de 10 minutos</translation>
     </message>
     <message id="settings_units_amps_exceptions">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="50"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="55"/>
       <source>Note: If current cannot be displayed (for example, when showing a total for combined AC and DC sources) then power will be shown instead.</source>
       <translation>Nota: Si no se puede mostrar la corriente (por ejemplo, cuando se muestra el total para las fuentes CA y CC combinadas) se mostrará la potencia.</translation>
     </message>
     <message id="settings_ess_always">
-      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="60"/>
+      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="61"/>
       <source>Always</source>
       <translation type="unfinished">Siempre</translation>
     </message>
     <message id="settings_ess_use_this_option_for_peak_shaving">
-      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="63"/>
+      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="64"/>
       <source>Use this option for peak shaving.</source>
       <translation>Utilice esta opción para recorte de picos.</translation>
     </message>
     <message id="settings_ess_use_this_option_for_peak_shaving_no_grid_meter">
-      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="73"/>
+      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="74"/>
       <source>The peak shaving threshold is set using the AC input current limit setting. See documentation for further information.</source>
       <translation>El umbral de recorte de picos se fija usando el ajuste del límite de corriente de entrada CA. Véase la documentación para más información.</translation>
     </message>
     <message id="settings_ess_use_this_option_for_peak_shaving_with_grid_meter">
-      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="76"/>
+      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="77"/>
       <source>The peak shaving thresholds for import and export can be changed on this screen. See documentation for further information.</source>
       <translation>Los umbrales de recorte de picos para importar y exportar se pueden modificar en esta pantalla. Véase la documentación para más información.</translation>
     </message>
     <message id="settings_ess_limit_system_ac_import_current">
-      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="86"/>
+      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="92"/>
       <source>Limit system AC import current</source>
       <translation>Limitar corriente de importación CA del sistema</translation>
     </message>
     <message id="settings_ess_limit_ac_import_restrictions">
-      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="100"/>
+      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="105"/>
       <source>To use this feature, Grid metering must be set to External meter, and an up to date ESS assistant must be installed.</source>
       <translation>Para usar esta función, el contador de red debe estar en Contador externo y debe instalarse un asistente ESS actualizado.</translation>
     </message>
     <message id="settings_ess_max_system_import_current">
-      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="105"/>
+      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="110"/>
       <source>Maximum system import current (per phase)</source>
       <translation>Máxima corriente de importación del sistema (por fase)</translation>
     </message>
     <message id="settings_ess_limit_system_ac_export_current">
-      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="119"/>
+      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="130"/>
       <source>Limit system AC export current</source>
       <translation>Limitar corriente de exportación CA del sistema</translation>
     </message>
     <message id="settings_ess_limit_ac_export_restrictions">
-      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="133"/>
+      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="143"/>
       <source>Grid metering must be set to External meter to use this feature.</source>
       <translation>El contador de red debe estar en contador externo para usar esta función.</translation>
     </message>
     <message id="settings_ess_max_system_export_current">
-      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="138"/>
+      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="148"/>
       <source>Maximum system export current (per phase)</source>
       <translation>Máxima corriente de exportación del sistema (por fase)</translation>
     </message>
     <message id="settings_ess_self_consumption_battery">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="93"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="103"/>
       <source>Self-consumption from battery</source>
       <translation>Autoconsumo de la batería</translation>
     </message>
     <message id="settings_ess_all_system_loads">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="98"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="107"/>
       <source>All system loads</source>
       <translation>Todas las cargas del sistema</translation>
     </message>
     <message id="settings_ess_only_critical_loads">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="100"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="109"/>
       <source>Only critical loads</source>
       <translation>Solo las cargas críticas</translation>
     </message>
     <message id="settings_rs_scheduled_charge_levels">
-      <location filename="../../pages/settings/devicelist/rs/PageRsSystemEss.qml" line="59"/>
+      <location filename="../../pages/settings/devicelist/rs/PageRsSystemEss.qml" line="74"/>
       <source>Scheduled charge levels</source>
       <translation>Niveles de carga programados</translation>
     </message>
     <message id="scheduled_charge_active">
-      <location filename="../../pages/settings/devicelist/rs/PageRsSystemEss.qml" line="62"/>
+      <location filename="../../pages/settings/devicelist/rs/PageRsSystemEss.qml" line="77"/>
       <source>Active (%1)</source>
       <translation>Activo (%1)</translation>
     </message>
     <message id="pagesettingsintegrations_energy_meters">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="29"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="67"/>
       <source>Energy meters via RS485</source>
       <translation>Contadores de energía mediante RS485</translation>
     </message>
     <message id="pagesettingsintegrations_physical_io">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="71"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="121"/>
       <source>Physical I/O</source>
       <translation>I/O físico</translation>
     </message>
     <message id="pagesettingsintegrations_relays">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="115"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="163"/>
       <source>Relays</source>
       <translation>Relés</translation>
     </message>
     <message id="pagesettingsintegrations_digital_io">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="129"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="175"/>
       <source>Digital I/O</source>
       <translation>I/O digital</translation>
     </message>
     <message id="page_settings_nodered_factory_reset">
-      <location filename="../../pages/settings/PageSettingsNodeRed.qml" line="31"/>
-      <location filename="../../pages/settings/PageSettingsNodeRed.qml" line="45"/>
+      <location filename="../../pages/settings/PageSettingsNodeRed.qml" line="35"/>
+      <location filename="../../pages/settings/PageSettingsNodeRed.qml" line="48"/>
       <source>Node-RED factory reset</source>
       <translation>Restablecimiento de los valores de fábrica de Node-RED</translation>
     </message>
     <message id="page_settings_nodered_factory_reset_confirmation">
-      <location filename="../../pages/settings/PageSettingsNodeRed.qml" line="47"/>
+      <location filename="../../pages/settings/PageSettingsNodeRed.qml" line="50"/>
       <source>Are you sure that you want to reset Node-RED to factory defaults? This will delete all of your flows.</source>
       <translation>¿Está seguro de que quiere restablecer los valores de fábrica de Node-RED? Se borrarán todos sus flujos.</translation>
     </message>
     <message id="settings_vrm_portal_readonly">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="53"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="67"/>
       <source>Read-only</source>
       <translation>Sólo lectura</translation>
     </message>
     <message id="settings_vrm_portal_full">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="55"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="69"/>
       <source>Full</source>
       <translation>Completo</translation>
     </message>
     <message id="vebus_device_restart_vebus_system_restart_confirmation_title">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="237"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="190"/>
       <source>Are you sure?</source>
       <translation>¿Está seguro?</translation>
     </message>
     <message id="settings_vrm_portal_mode_confirm_description">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="77"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="91"/>
       <source>Changing this setting to Read-only or Off will lock you out.</source>
       <translation>Si cambia esta configuración a Sólo lectura u Off, usted quedará bloqueado.</translation>
     </message>
     <message id="settings_last_contact">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="155"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="178"/>
       <source>Last contact</source>
       <translation type="unfinished">Último contacto</translation>
     </message>
     <message id="settings_connection_status">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="199"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="225"/>
       <source>Connection status</source>
       <translation>Estado de la conexión</translation>
     </message>
     <message id="settings_connection_error_https_channel">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="240"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="269"/>
       <source>Connection status (HTTPS channel)</source>
       <translation>Estado de la conexión (canal HTTPS)</translation>
     </message>
     <message id="settings_connection_error_http_channel">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="242"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="271"/>
       <source>Connection status (HTTP channel)</source>
       <translation>Estado de la conexión (canal HTTP)</translation>
     </message>
     <message id="settings_connection_error_rpc_channel">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="267"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="300"/>
       <source>Connection status (MQTT RPC channel)</source>
       <translation>Estado de la conexión (canal MQTT RPC)</translation>
     </message>
-    <message id="settings_relay_genset_start_stop">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="58"/>
+    <message id="switchable_output_function_generator_startstop">
+      <location filename="../../src/enums.cpp" line="617"/>
       <source>Genset start/stop</source>
       <translation>Arranque/parada del generador</translation>
     </message>
-    <message id="settings_relay_genset_helper_relay">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="60"/>
+    <message id="switchable_output_function_genset_helper">
+      <location filename="../../src/enums.cpp" line="629"/>
       <source>Connected genset helper relay</source>
       <translation>Relé de ayuda del generador conectado</translation>
     </message>
@@ -6944,47 +6949,47 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Aún no se ha añadido ningún sensor de temperatura.</translation>
     </message>
     <message id="settings_system_name_boat">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="20"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="24"/>
       <source>Boat</source>
       <translation type="unfinished">Barco</translation>
     </message>
     <message id="settings_system_name_auto">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="31"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="35"/>
       <source>Automatic</source>
       <translation type="unfinished">Automático</translation>
     </message>
     <message id="pagesettingssystem_energy_storage_System">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="101"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="105"/>
       <source>Energy Storage System</source>
       <translation>Sistema de almacenamiento de energía</translation>
     </message>
     <message id="pagesettingssystem_batteries_and_bms">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="119"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="124"/>
       <source>Batteries and Battery Management Systems (BMS)</source>
       <translation>Baterías y Sistemas de gestión de baterías (BMS)</translation>
     </message>
     <message id="pagesettingssystem_distributed_voltage_and_current_control">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="133"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="139"/>
       <source>Distributed Voltage and Current Control (DVCC)</source>
       <translation>Control de corriente y tensión distribuido (DVCC)</translation>
     </message>
     <message id="settings_system_ac_position">
-      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="58"/>
+      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="67"/>
       <source>Position of AC loads</source>
       <translation>Posición de las cargas CA</translation>
     </message>
     <message id="settings_system_ac_input_only">
-      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="64"/>
+      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="73"/>
       <source>AC input only</source>
       <translation>Solo entrada CA</translation>
     </message>
     <message id="settings_system_ac_output_only">
-      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="71"/>
+      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="80"/>
       <source>AC output only</source>
       <translation>Salida de CA solamente</translation>
     </message>
     <message id="settings_system_ac_input_and_output">
-      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="77"/>
+      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="86"/>
       <source>AC input &amp; output</source>
       <translation>Entrada y salida de CA</translation>
     </message>
@@ -6994,155 +6999,155 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Mediciones de la batería</translation>
     </message>
     <message id="settings_system_system_status">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="146"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="158"/>
       <source>System status</source>
       <translation>Estado del sistema</translation>
     </message>
     <message id="settings_tcpip_wired">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="20"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="23"/>
       <source>Wired</source>
       <translation>Conectado por cable</translation>
     </message>
     <message id="settings_tz_antarctica">
-      <location filename="../../pages/settings/PageTzInfo.qml" line="232"/>
+      <location filename="../../pages/settings/PageTzInfo.qml" line="245"/>
       <source>Antarctica</source>
       <translation>Antártida</translation>
     </message>
     <message id="settings_tz_arctic">
-      <location filename="../../pages/settings/PageTzInfo.qml" line="238"/>
+      <location filename="../../pages/settings/PageTzInfo.qml" line="251"/>
       <source>Arctic</source>
       <translation>Ártico</translation>
     </message>
     <message id="settings_all_connected_devices">
-      <location filename="../../pages/SettingsPage.qml" line="86"/>
+      <location filename="../../pages/SettingsPage.qml" line="89"/>
       <source>All connected devices</source>
       <translation>Todos los dispositivos conectados</translation>
     </message>
     <message id="settings_general">
-      <location filename="../../pages/SettingsPage.qml" line="94"/>
+      <location filename="../../pages/SettingsPage.qml" line="97"/>
       <source>General</source>
       <translation type="unfinished">General</translation>
     </message>
     <message id="settings_connectivity">
-      <location filename="../../pages/SettingsPage.qml" line="105"/>
+      <location filename="../../pages/SettingsPage.qml" line="108"/>
       <source>Connectivity</source>
       <translation>Conectividad</translation>
     </message>
     <message id="settings_ethernet_wifi_bluetooth_vecan">
-      <location filename="../../pages/SettingsPage.qml" line="107"/>
+      <location filename="../../pages/SettingsPage.qml" line="110"/>
       <source>Ethernet, Wi-Fi, Bluetooth, VE.Can</source>
       <translation>Ethernet, WiFi, Bluetooth, VE.Can</translation>
     </message>
     <message id="settings_vrm">
-      <location filename="../../pages/SettingsPage.qml" line="114"/>
+      <location filename="../../pages/SettingsPage.qml" line="117"/>
       <source>VRM</source>
       <translation type="unfinished">VRM</translation>
     </message>
     <message id="settings_advanced">
-      <location filename="../../pages/SettingsPage.qml" line="123"/>
+      <location filename="../../pages/SettingsPage.qml" line="126"/>
       <source>Advanced</source>
       <translation type="unfinished">Avanzado</translation>
     </message>
     <message id="settings_integrations">
-      <location filename="../../pages/SettingsPage.qml" line="128"/>
+      <location filename="../../pages/SettingsPage.qml" line="131"/>
       <source>Integrations</source>
       <translation type="unfinished">Integraciones</translation>
     </message>
     <message id="common_words_vrm">
-      <location filename="../../components/CommonWords.qml" line="655"/>
+      <location filename="../../components/CommonWords.qml" line="669"/>
       <source>VRM</source>
       <translation>VRM</translation>
     </message>
     <message id="settings_remote_monitoring_portal">
-      <location filename="../../pages/SettingsPage.qml" line="116"/>
+      <location filename="../../pages/SettingsPage.qml" line="119"/>
       <source>Remote monitoring portal</source>
       <translation>Portal de monitorización a distancia</translation>
     </message>
     <message id="pagesettingssupportstate_integrations">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="445"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="475"/>
       <source>Integrations</source>
       <translation>Integraciones</translation>
     </message>
     <message id="settings_acdcsystem_ess_dvcc_battery">
-      <location filename="../../pages/SettingsPage.qml" line="139"/>
+      <location filename="../../pages/SettingsPage.qml" line="142"/>
       <source>AC/DC system, ESS, DVCC, Battery...</source>
       <translation>Sistema CA/CC, ESS, DVCC, Batería...</translation>
     </message>
     <message id="settings_debug_and_develop">
-      <location filename="../../pages/SettingsPage.qml" line="146"/>
+      <location filename="../../pages/SettingsPage.qml" line="149"/>
       <source>Debug &amp; Develop</source>
       <translation>Depuración y desarrollo</translation>
     </message>
     <message id="settings_profilingtools_debugstatistics_appversion">
-      <location filename="../../pages/SettingsPage.qml" line="148"/>
+      <location filename="../../pages/SettingsPage.qml" line="151"/>
       <source>Profiling tools, debug statistics, app version...</source>
       <translation>Herramientas degeneración de perfiles, estadísticas de depuración, versión de la aplicación...</translation>
     </message>
     <message id="settings_system_setup">
-      <location filename="../../pages/SettingsPage.qml" line="137"/>
+      <location filename="../../pages/SettingsPage.qml" line="140"/>
       <source>System Setup</source>
       <translation>Configuración sistema</translation>
     </message>
     <message id="settings_vrm_device_instances">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="106"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="123"/>
       <source>VRM device instances</source>
       <translation>Instancias de dispositivo VRM</translation>
     </message>
     <message id="solarcharger_not_supported">
-      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="65"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="76"/>
       <source>Unfortunately the connected MPPT Solar Charger is not compatible.</source>
       <translation>Lamentablemente el cargador solar conectado no es compatible.</translation>
     </message>
     <message id="solarcharger_not_supported_reason_70_15">
-      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="69"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="80"/>
       <source>The 70/15 needs to be from year/week 1308 or later. MPPT 70/15's currently shipped from our warehouse are compatible.</source>
       <translation>El 70/15 tiene que ser del año/semana 1308 o posterior. Los MPPT 70/15 que se envían actualmente desde nuestro almacén son compatibles.</translation>
     </message>
     <message id="solarcharger_not_supported_reason_version">
-      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="72"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="83"/>
       <source>The firmware version in the MPPT Solar Charger must be v1.09 or later. Contact Victron Service for update instructions and files.</source>
       <translation>La versión de firmware del cargador solar MPPT debe ser v1.09 o posterior. Póngase en contacto con el servicio de asistencia de Victron para actualizar las instrucciones y los archivos.</translation>
     </message>
     <message id="solarcharger_pv">
-      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="100"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="117"/>
       <source>PV</source>
       <extracomment>PV power for solar charger</extracomment>
       <translation type="unfinished">FV</translation>
     </message>
     <message id="solarcharger_total_power">
-      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="125"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="135"/>
       <source>Total PV power</source>
       <translation type="unfinished">Potencia FV total</translation>
     </message>
     <message id="solarcharger_total_yield">
-      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="209"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="228"/>
       <source>Total yield</source>
       <extracomment>Solar charger total yield</extracomment>
       <translation type="unfinished">Rendimiento total</translation>
     </message>
     <message id="solarcharger_system_yield">
-      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="218"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="241"/>
       <source>System yield</source>
       <extracomment>Solar charger system yield</extracomment>
       <translation type="unfinished">Rendimiento del sistema</translation>
     </message>
     <message id="settings_multirs_total_pv_power">
-      <location filename="../../pages/settings/devicelist/DevicePage_multi.qml" line="202"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_multi.qml" line="239"/>
       <source>Total PV power</source>
       <translation>Potencia FV total</translation>
     </message>
     <message id="settings_multirs_total_yield">
-      <location filename="../../pages/settings/devicelist/DevicePage_multi.qml" line="61"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_multi.qml" line="83"/>
       <source>Total yield</source>
       <translation>Rendimiento total</translation>
     </message>
     <message id="settings_multirs_system_yield">
-      <location filename="../../pages/settings/devicelist/DevicePage_multi.qml" line="69"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_multi.qml" line="94"/>
       <source>System yield</source>
       <translation>Rendimiento del sistema</translation>
     </message>
     <message id="charger_alarms_high_temperature_alarm">
-      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="307"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="352"/>
       <source>High temperature alarm</source>
       <translation>Alarma de temperatura alta</translation>
     </message>
@@ -7158,32 +7163,32 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Controlado por BMS</translation>
     </message>
     <message id="page_vebus_charge_battery">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="101"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="297"/>
       <source>Charge battery</source>
       <translation>Cargar la batería</translation>
     </message>
     <message id="vebus_device_update_firmware">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="138"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="136"/>
       <source>This feature requires firmware version 400 or higher. Contact your installer to update your Multi/Quattro.</source>
       <translation>Para esta función se necesita la versión de firmware 400 o superior. Póngase en contacto con su instalador para actualizar su Multi/Quattro.</translation>
     </message>
     <message id="vebus_device_charger_not_ready">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="144"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="142"/>
       <source>Charger not ready, equalisation cannot be started</source>
       <translation>El cargador no está listo, no se puede iniciar la ecualización</translation>
     </message>
     <message id="vebus_device_no_equalisation_during_bulk">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="148"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="146"/>
       <source>Equalisation cannot be triggered during bulk charge state</source>
       <translation>La ecualización no puede activarse durante la carga inicial</translation>
     </message>
     <message id="vebus_device_restart_vebus_system_restart_confirmation_description">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="239"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="192"/>
       <source>Restarting the VE.Bus system will reset any inverter on the bus, and result in a loss of power to their outputs.</source>
       <translation>Al reiniciar el sistema VE.Bus se reiniciará cualquier inversor del bus, lo que resultará en una pérdida de potencia en sus salidas.</translation>
     </message>
     <message id="common_words_dynamic_power_limit">
-      <location filename="../../components/CommonWords.qml" line="681"/>
+      <location filename="../../components/CommonWords.qml" line="695"/>
       <source>Dynamic power limit</source>
       <translation>Límite de potencia dinámico</translation>
     </message>
@@ -7220,6 +7225,12 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <extracomment>"Charging" state</extracomment>
       <translation type="unfinished">Cargando</translation>
     </message>
+    <message id="common_words_clear_action">
+      <location filename="../../components/CommonWords.qml" line="143"/>
+      <source>Clear</source>
+      <extracomment>Trigger an action that clears a value</extracomment>
+      <translation type="unfinished">Borrar</translation>
+    </message>
     <message id="common_words_closed_status">
       <location filename="../../components/CommonWords.qml" line="151"/>
       <source>Closed</source>
@@ -7242,260 +7253,260 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Historial diario</translation>
     </message>
     <message id="common_words_disabled">
-      <location filename="../../components/CommonWords.qml" line="193"/>
+      <location filename="../../components/CommonWords.qml" line="196"/>
       <source>Disabled</source>
       <translation type="unfinished">Deshabilitado</translation>
     </message>
     <message id="common_words_discharging">
-      <location filename="../../components/CommonWords.qml" line="196"/>
+      <location filename="../../components/CommonWords.qml" line="199"/>
       <source>Discharging</source>
       <translation type="unfinished">Descargando</translation>
     </message>
     <message id="common_words_disconnected">
-      <location filename="../../components/CommonWords.qml" line="199"/>
+      <location filename="../../components/CommonWords.qml" line="202"/>
       <source>Disconnected</source>
       <translation type="unfinished">Desconectado</translation>
     </message>
     <message id="common_words_error">
-      <location filename="../../components/CommonWords.qml" line="221"/>
+      <location filename="../../components/CommonWords.qml" line="227"/>
       <source>Error</source>
       <translation type="unfinished">Error</translation>
     </message>
     <message id="common_words_error_not_a_number">
-      <location filename="../../components/CommonWords.qml" line="230"/>
+      <location filename="../../components/CommonWords.qml" line="236"/>
       <source>'%1' is not a number.</source>
       <translation>'%1' no es un número.</translation>
     </message>
     <message id="common_words_firmware_type_normal">
-      <location filename="../../components/CommonWords.qml" line="237"/>
+      <location filename="../../components/CommonWords.qml" line="243"/>
       <source>Normal</source>
       <extracomment>The firmware type for normal images</extracomment>
       <translation type="unfinished">Normal</translation>
     </message>
     <message id="common_words_generator">
-      <location filename="../../components/CommonWords.qml" line="250"/>
+      <location filename="../../components/CommonWords.qml" line="256"/>
       <source>Generator</source>
       <translation type="unfinished">Generador</translation>
     </message>
     <message id="common_words_gx_device_relays">
-      <location filename="../../components/CommonWords.qml" line="260"/>
+      <location filename="../../components/CommonWords.qml" line="266"/>
       <source>GX device relays</source>
       <translation type="unfinished">Relés del dispositivo GX</translation>
     </message>
     <message id="common_words_idle">
-      <location filename="../../components/CommonWords.qml" line="288"/>
+      <location filename="../../components/CommonWords.qml" line="294"/>
       <source>Idle</source>
       <translation type="unfinished">En reposo</translation>
     </message>
     <message id="common_words_inactive_status">
-      <location filename="../../components/CommonWords.qml" line="295"/>
+      <location filename="../../components/CommonWords.qml" line="301"/>
       <source>Inactive</source>
       <extracomment>Status is 'inactive'</extracomment>
       <translation type="unfinished">Inactivo</translation>
     </message>
     <message id="common_words_input_current_limit">
-      <location filename="../../components/CommonWords.qml" line="298"/>
+      <location filename="../../components/CommonWords.qml" line="304"/>
       <source>Input current limit</source>
       <translation>Límite de corriente de entrada</translation>
     </message>
     <message id="common_words_inverter_charger">
-      <location filename="../../components/CommonWords.qml" line="301"/>
+      <location filename="../../components/CommonWords.qml" line="307"/>
       <source>Inverter / Charger</source>
       <translation type="unfinished">Inversor / cargador</translation>
     </message>
     <message id="common_words_inverter_mode_eco">
-      <location filename="../../components/CommonWords.qml" line="305"/>
+      <location filename="../../components/CommonWords.qml" line="311"/>
       <source>Eco</source>
       <extracomment>Inverter 'Eco' mode</extracomment>
       <translation>Eco</translation>
     </message>
     <message id="common_words_manual">
-      <location filename="../../components/CommonWords.qml" line="352"/>
+      <location filename="../../components/CommonWords.qml" line="358"/>
       <source>Manual</source>
       <translation type="unfinished">Manual</translation>
     </message>
     <message id="common_words_manual_stop">
-      <location filename="../../components/CommonWords.qml" line="361"/>
+      <location filename="../../components/CommonWords.qml" line="367"/>
       <source>Manual stop</source>
       <translation>Parada manual</translation>
     </message>
     <message id="common_words_maximum_current">
-      <location filename="../../components/CommonWords.qml" line="371"/>
+      <location filename="../../components/CommonWords.qml" line="377"/>
       <source>Maximum current</source>
       <translation>Corriente máxima</translation>
     </message>
     <message id="common_words_maximum_power">
-      <location filename="../../components/CommonWords.qml" line="374"/>
+      <location filename="../../components/CommonWords.qml" line="380"/>
       <source>Maximum power</source>
       <translation>Potencia máxima</translation>
     </message>
     <message id="common_words_minimum_current">
-      <location filename="../../components/CommonWords.qml" line="387"/>
+      <location filename="../../components/CommonWords.qml" line="393"/>
       <source>Minimum current</source>
       <translation>Corriente mínima</translation>
     </message>
     <message id="common_words_no">
-      <location filename="../../components/CommonWords.qml" line="405"/>
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="248"/>
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="430"/>
+      <location filename="../../components/CommonWords.qml" line="411"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="266"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="458"/>
       <source>No</source>
       <translation type="unfinished">No</translation>
     </message>
     <message id="common_words_no_error">
-      <location filename="../../components/CommonWords.qml" line="408"/>
+      <location filename="../../components/CommonWords.qml" line="414"/>
       <source>No error</source>
       <translation type="unfinished">Ningún error</translation>
     </message>
     <message id="common_words_none_option">
-      <location filename="../../components/CommonWords.qml" line="411"/>
+      <location filename="../../components/CommonWords.qml" line="417"/>
       <source>None</source>
       <translation type="unfinished">Ninguno</translation>
     </message>
     <message id="common_words_none_errors">
-      <location filename="../../components/CommonWords.qml" line="415"/>
+      <location filename="../../components/CommonWords.qml" line="421"/>
       <source>None</source>
       <extracomment>Indicates there are no errors</extracomment>
       <translation type="unfinished">Ninguno</translation>
     </message>
     <message id="common_words_not_available">
-      <location filename="../../components/CommonWords.qml" line="418"/>
+      <location filename="../../components/CommonWords.qml" line="424"/>
       <source>Not available</source>
       <translation type="unfinished">No disponible</translation>
     </message>
     <message id="common_words_off">
-      <location filename="../../components/CommonWords.qml" line="428"/>
+      <location filename="../../components/CommonWords.qml" line="434"/>
       <source>Off</source>
       <translation type="unfinished">Apagado</translation>
     </message>
     <message id="common_words_ok">
-      <location filename="../../components/CommonWords.qml" line="434"/>
+      <location filename="../../components/CommonWords.qml" line="440"/>
       <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="36"/>
       <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="40"/>
       <source>OK</source>
       <translation type="unfinished">OK</translation>
     </message>
     <message id="common_words_on">
-      <location filename="../../components/CommonWords.qml" line="437"/>
+      <location filename="../../components/CommonWords.qml" line="443"/>
       <source>On</source>
       <translation type="unfinished">Encendido</translation>
     </message>
     <message id="common_words_open_status">
-      <location filename="../../components/CommonWords.qml" line="444"/>
+      <location filename="../../components/CommonWords.qml" line="450"/>
       <source>Open</source>
       <extracomment>Status is 'open'</extracomment>
       <translation type="unfinished">Abierto</translation>
     </message>
     <message id="common_words_open_circuit">
-      <location filename="../../components/CommonWords.qml" line="447"/>
+      <location filename="../../components/CommonWords.qml" line="453"/>
       <source>Open circuit</source>
       <translation>Circuito abierto</translation>
     </message>
     <message id="common_words_overall_history">
-      <location filename="../../components/CommonWords.qml" line="450"/>
+      <location filename="../../components/CommonWords.qml" line="456"/>
       <source>Overall history</source>
       <translation>Historial general</translation>
     </message>
     <message id="common_words_power_watts">
-      <location filename="../../components/CommonWords.qml" line="460"/>
+      <location filename="../../components/CommonWords.qml" line="466"/>
       <source>Power</source>
       <extracomment>Electric power, as measured in Watts</extracomment>
       <translation type="unfinished">Potencia</translation>
     </message>
     <message id="common_words_running_status">
-      <location filename="../../components/CommonWords.qml" line="506"/>
+      <location filename="../../components/CommonWords.qml" line="512"/>
       <source>Running</source>
       <extracomment>Status = "running"</extracomment>
       <translation type="unfinished">En marcha</translation>
     </message>
     <message id="common_words_settings">
-      <location filename="../../components/CommonWords.qml" line="519"/>
+      <location filename="../../components/CommonWords.qml" line="525"/>
       <source>Settings</source>
       <translation type="unfinished">Ajustes</translation>
     </message>
     <message id="common_words_soc">
-      <location filename="../../components/CommonWords.qml" line="532"/>
+      <location filename="../../components/CommonWords.qml" line="542"/>
       <source>SOC %1</source>
       <extracomment>State of charge (as a percentage). %1 = the SOC value</extracomment>
       <translation>Estado de carga %1</translation>
     </message>
     <message id="common_words_speed">
-      <location filename="../../components/CommonWords.qml" line="539"/>
+      <location filename="../../components/CommonWords.qml" line="549"/>
       <source>Speed</source>
       <extracomment>A speed measurement value</extracomment>
       <translation type="unfinished">Velocidad</translation>
     </message>
     <message id="common_words_standby">
-      <location filename="../../components/CommonWords.qml" line="542"/>
+      <location filename="../../components/CommonWords.qml" line="552"/>
       <source>Standby</source>
       <translation type="unfinished">En espera</translation>
     </message>
     <message id="common_words_startup_status">
-      <location filename="../../components/CommonWords.qml" line="571"/>
+      <location filename="../../components/CommonWords.qml" line="585"/>
       <source>Startup (%1)</source>
       <extracomment>Status = "start up". %1 = the startup status number</extracomment>
       <translation type="unfinished">Arranque (%1)</translation>
     </message>
     <message id="common_words_stopped">
-      <location filename="../../components/CommonWords.qml" line="584"/>
+      <location filename="../../components/CommonWords.qml" line="598"/>
       <source>Stopped</source>
       <translation type="unfinished">Parado</translation>
     </message>
     <message id="common_words_temperature">
-      <location filename="../../components/CommonWords.qml" line="591"/>
+      <location filename="../../components/CommonWords.qml" line="605"/>
       <source>Temperature</source>
       <translation type="unfinished">Temperatura</translation>
     </message>
     <message id="common_words_type">
-      <location filename="../../components/CommonWords.qml" line="613"/>
+      <location filename="../../components/CommonWords.qml" line="627"/>
       <source>Type</source>
       <translation type="unfinished">Tipo</translation>
     </message>
     <message id="common_words_unknown_status">
-      <location filename="../../components/CommonWords.qml" line="624"/>
+      <location filename="../../components/CommonWords.qml" line="638"/>
       <location filename="../../src/enums.cpp" line="981"/>
       <source>Unknown</source>
       <extracomment>Status = "unknown"</extracomment>
       <translation type="unfinished">Desconocido</translation>
     </message>
     <message id="common_words_yes">
-      <location filename="../../components/CommonWords.qml" line="667"/>
+      <location filename="../../components/CommonWords.qml" line="681"/>
       <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="148"/>
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="248"/>
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="428"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="266"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="456"/>
       <source>Yes</source>
       <translation type="unfinished">Sí</translation>
     </message>
     <message id="common_words_yield_today">
-      <location filename="../../components/CommonWords.qml" line="678"/>
+      <location filename="../../components/CommonWords.qml" line="692"/>
       <source>Yield Today</source>
       <extracomment>Solar charger yield for today, in kWh (kilowatt hours)</extracomment>
       <translation>Producción hoy</translation>
     </message>
     <message id="common_words_format_error">
-      <location filename="../../components/CommonWords.qml" line="728"/>
+      <location filename="../../components/CommonWords.qml" line="742"/>
       <source>#%1 %2</source>
       <extracomment>%1 = error number, %2 = text description of this error</extracomment>
       <translation>#%1 %2</translation>
     </message>
     <message id="common_words_bms_disabled_go_to_redetect">
-      <location filename="../../components/CommonWords.qml" line="754"/>
+      <location filename="../../components/CommonWords.qml" line="768"/>
       <source>%1 %2</source>
       <extracomment>%1 = the translated text of common_words_setting_disabled_when_bms_connected %2 = the translated text of common_words_go_to_redetect_system</extracomment>
       <translation type="unfinished">%1 %2</translation>
     </message>
     <message id="common_words_dmc_disabled_go_to_redetect">
-      <location filename="../../components/CommonWords.qml" line="765"/>
+      <location filename="../../components/CommonWords.qml" line="779"/>
       <source>%1 %2</source>
       <extracomment>%1 = the translated text of common_words_setting_disabled_when_dmc_connected %2 = the translated text of common_words_go_to_redetect_system</extracomment>
       <translation type="unfinished">%1 %2</translation>
     </message>
     <message id="generator_start_dialog_will_stop_in_x">
-      <location filename="../../components/dialogs/GeneratorStartDialog.qml" line="87"/>
+      <location filename="../../components/dialogs/GeneratorStartDialog.qml" line="89"/>
       <source>Generator will stop in %1 unless autostart conditions are enabled that keep it running.</source>
       <translation>El generador se detendrá en %1 a menos que se hayan habilitado condiciones de arranque automático que lo mantengan en funcionamiento.</translation>
     </message>
     <message id="generator_start_dialog_will_run_until_manually_stopped">
-      <location filename="../../components/dialogs/GeneratorStartDialog.qml" line="89"/>
+      <location filename="../../components/dialogs/GeneratorStartDialog.qml" line="91"/>
       <source>Generator will run until manually stopped, unless autostart conditions are enabled that keep it running.</source>
       <translation>El generador funcionará hasta que se detenga manualmente, a menos que se hayan habilitado condiciones de arranque automático que lo mantengan en funcionamiento.</translation>
     </message>
@@ -7510,17 +7521,17 @@ Cuando se complete el proceso de carga, el sistema volverá al funcionamiento no
       <translation>Confirmar</translation>
     </message>
     <message id="cgwacs_battery_schedule_monthly">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="23"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="24"/>
       <source>Monthly</source>
       <translation>Mensual</translation>
     </message>
     <message id="cgwacs_battery_schedule_duration">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="144"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="154"/>
       <source>Duration</source>
       <translation>Duración</translation>
     </message>
     <message id="settings_relay_deactivation_value">
-      <location filename="../../components/TemperatureRelaySettings.qml" line="86"/>
+      <location filename="../../components/TemperatureRelaySettings.qml" line="84"/>
       <source>Deactivation value</source>
       <translation>Valor de desactivación</translation>
     </message>
@@ -7754,7 +7765,7 @@ If el generador está funcionando en este momento por una condición de arranque
       <translation>Modo ESS</translation>
     </message>
     <message id="settings_briefview_center_details">
-      <location filename="../../components/listitems/ListBriefCenterDetails.qml" line="20"/>
+      <location filename="../../components/listitems/ListBriefCenterDetails.qml" line="31"/>
       <source>Centre details</source>
       <translation>Datos del centro</translation>
     </message>
@@ -7786,7 +7797,7 @@ If el generador está funcionando en este momento por una condición de arranque
       <translation>El modo está fijado en la configuración del sistema. No puede ajustarse.</translation>
     </message>
     <message id="listlink_open_link">
-      <location filename="../../components/listitems/ListLink.qml" line="68"/>
+      <location filename="../../components/listitems/ListLink.qml" line="33"/>
       <source>Open link</source>
       <translation>Abrir enlace</translation>
     </message>
@@ -7915,23 +7926,23 @@ Note that this menu only shows Carlo Gavazzi meters connected over RS485. For an
 Tenga en cuenta que este menú solo muestra contadores de Carlo Gavazzi conectados por RS485. Para cualquier otro contador, incluidos los de Carlo Gavazzi conectados por Ethernet, véase el menú de dispositivos Modbus TCP/UDP.</translation>
     </message>
     <message id="settings_minmax_autorange">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="17"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="42"/>
       <source>Auto-ranging</source>
       <extracomment>Whether to adjust the min/max values in the range dynamically, based on the lowest and highest values observed on the system.</extracomment>
       <translation>Autorregulado</translation>
     </message>
     <message id="settings_minmax_reset">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="26"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="53"/>
       <source>Reset all range values to zero</source>
       <translation>Restablecer todos los valores del rango a cero</translation>
     </message>
     <message id="settings_minmax_reset_are_you_sure">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="39"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="66"/>
       <source>Are you sure that you want to reset all the values to zero?</source>
       <translation>¿Está seguro de que quiere volver a poner todos los valores a cero?</translation>
     </message>
     <message id="settings_minmax_ac_in_not_available">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="81"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="102"/>
       <source>%1 (not available)</source>
       <extracomment>%1 = 'AC input 1' or 'AC input 2'</extracomment>
       <translation>%1 (no disponible)</translation>
@@ -7942,27 +7953,27 @@ Tenga en cuenta que este menú solo muestra contadores de Carlo Gavazzi conectad
       <translation>%1 (%2)</translation>
     </message>
     <message id="settings_minmax_acout_max_acin1">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="130"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="161"/>
       <source>Maximum current: AC in 1 connected</source>
       <translation>Corriente máxima: CA in 1 conectada</translation>
     </message>
     <message id="settings_minmax_acout_max_acin2">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="139"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="174"/>
       <source>Maximum current: AC in 2 connected</source>
       <translation>Corriente máxima: CA in 2 conectada</translation>
     </message>
     <message id="settings_minmax_acout_max">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="148"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="187"/>
       <source>Maximum current: no AC inputs</source>
       <translation>Corriente máxima: sin entradas CA</translation>
     </message>
     <message id="settings_minmax_dc_out">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="156"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="197"/>
       <source>DC output</source>
       <translation>Salida CC</translation>
     </message>
     <message id="common_words_solar">
-      <location filename="../../components/CommonWords.qml" line="535"/>
+      <location filename="../../components/CommonWords.qml" line="545"/>
       <source>Solar</source>
       <translation>Solar</translation>
     </message>
@@ -7975,47 +7986,47 @@ Tenga en cuenta que este menú solo muestra contadores de Carlo Gavazzi conectad
       </translation>
     </message>
     <message id="settings_startpage_none">
-      <location filename="../../pages/settings/PageSettingsDisplayStartPage.qml" line="54"/>
+      <location filename="../../pages/settings/PageSettingsDisplayStartPage.qml" line="55"/>
       <source>None</source>
       <translation type="unfinished">Ninguno</translation>
     </message>
     <message id="settings_startpage_description">
-      <location filename="../../pages/settings/PageSettingsDisplayStartPage.qml" line="63"/>
+      <location filename="../../pages/settings/PageSettingsDisplayStartPage.qml" line="64"/>
       <source>Go to this page when the application starts.</source>
       <translation>Vaya a esta página cuando se inicie la aplicación.</translation>
     </message>
     <message id="settings_startpage_timeout">
-      <location filename="../../pages/settings/PageSettingsDisplayStartPage.qml" line="74"/>
+      <location filename="../../pages/settings/PageSettingsDisplayStartPage.qml" line="77"/>
       <source>Timeout</source>
       <translation>Tiempo agotado</translation>
     </message>
     <message id="settings_startpage_timeout_description">
-      <location filename="../../pages/settings/PageSettingsDisplayStartPage.qml" line="79"/>
+      <location filename="../../pages/settings/PageSettingsDisplayStartPage.qml" line="82"/>
       <source>Revert to the start page when the application is inactive.</source>
       <translation>Vuelva a la página de inicio cuando la aplicación esté inactiva.</translation>
     </message>
     <message id="settings_startpage_auto_description">
-      <location filename="../../pages/settings/PageSettingsDisplayStartPage.qml" line="104"/>
+      <location filename="../../pages/settings/PageSettingsDisplayStartPage.qml" line="111"/>
       <source>After one minute of inactivity, select the current page as the start page, if it is in this list.</source>
       <translation>Tras un minuto de inactividad, seleccione la página de corriente como la de inicio, si está en esta lista.</translation>
     </message>
     <message id="settings_ess_target_soc">
-      <location filename="../../pages/settings/PageSettingsDynamicEss.qml" line="152"/>
+      <location filename="../../pages/settings/PageSettingsDynamicEss.qml" line="172"/>
       <source>Target SOC</source>
       <translation>Estado de carga objetivo</translation>
     </message>
     <message id="page_settings_modbus_scan_for_devices">
-      <location filename="../../pages/settings/PageSettingsModbus.qml" line="37"/>
+      <location filename="../../pages/settings/PageSettingsModbus.qml" line="39"/>
       <source>Scan for devices</source>
       <translation>Detectar dispositivos</translation>
     </message>
     <message id="page_settings_modbus_saved_devices">
-      <location filename="../../pages/settings/PageSettingsModbus.qml" line="45"/>
+      <location filename="../../pages/settings/PageSettingsModbus.qml" line="48"/>
       <source>Saved devices</source>
       <translation>Dispositivos guardados</translation>
     </message>
     <message id="common_words_discovered_devices">
-      <location filename="../../components/CommonWords.qml" line="202"/>
+      <location filename="../../components/CommonWords.qml" line="205"/>
       <source>Discovered devices</source>
       <translation>Dispositivos detectados</translation>
     </message>
@@ -8025,32 +8036,32 @@ Tenga en cuenta que este menú solo muestra contadores de Carlo Gavazzi conectad
       <translation>Añadir dispositivo Modbus TCP/UDP</translation>
     </message>
     <message id="modbus_add_device_tcp">
-      <location filename="../../pages/settings/PageSettingsModbusAddDevice.qml" line="29"/>
+      <location filename="../../pages/settings/PageSettingsModbusAddDevice.qml" line="30"/>
       <source>TCP</source>
       <translation>TCP</translation>
     </message>
     <message id="modbus_add_device_udp">
-      <location filename="../../pages/settings/PageSettingsModbusAddDevice.qml" line="31"/>
+      <location filename="../../pages/settings/PageSettingsModbusAddDevice.qml" line="32"/>
       <source>UDP</source>
       <translation>UDP</translation>
     </message>
     <message id="modbus_add_device_protocol">
-      <location filename="../../pages/settings/PageSettingsModbusAddDevice.qml" line="34"/>
+      <location filename="../../pages/settings/PageSettingsModbusAddDevice.qml" line="35"/>
       <source>Protocol</source>
       <translation>Protocolo</translation>
     </message>
     <message id="modbus_add_device_unit">
-      <location filename="../../pages/settings/PageSettingsModbusAddDevice.qml" line="55"/>
+      <location filename="../../pages/settings/PageSettingsModbusAddDevice.qml" line="56"/>
       <source>Unit</source>
       <translation>Unidad</translation>
     </message>
     <message id="modbus_add_unit_invalid">
-      <location filename="../../pages/settings/PageSettingsModbusAddDevice.qml" line="61"/>
+      <location filename="../../pages/settings/PageSettingsModbusAddDevice.qml" line="62"/>
       <source>%1 is not a valid unit number. Use a number between 1-247.</source>
       <translation type="unfinished">%1 no es un número válido. Utilice un número entre 1-247.</translation>
     </message>
     <message id="page_settings_fronius_unitid_invalid">
-      <location filename="../../pages/settings/PageSettingsFroniusAddLocation.qml" line="35"/>
+      <location filename="../../pages/settings/PageSettingsFroniusAddLocation.qml" line="36"/>
       <source>%1 is not a valid unit number. Use a number between 1-247.</source>
       <translation>%1 no es un número válido. Utilice un número entre 1-247.</translation>
     </message>
@@ -8086,37 +8097,37 @@ Tenga en cuenta que este menú solo muestra contadores de Carlo Gavazzi conectad
       <translation>No, %1 está disponible</translation>
     </message>
     <message id="pagesettingssupportstate_device_model">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="224"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="234"/>
       <source>Device model</source>
       <translation>Modelo de dispositivo</translation>
     </message>
     <message id="pagesettingssupportstate_hq_serial_number">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="232"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="247"/>
       <source>HQ serial number</source>
       <translation>Número de serie HQ</translation>
     </message>
     <message id="pagesettingssupportstate_data_free_space">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="240"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="256"/>
       <source>Data partition free space</source>
       <translation>Espacio libre en la partición de datos</translation>
     </message>
     <message id="pagesettingssupportstate_installed_firmware_version">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="347"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="369"/>
       <source>Installed firmware version</source>
       <translation>Versión de firmware instalada</translation>
     </message>
     <message id="pagesettingssupportstate_installed_image_type">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="353"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="376"/>
       <source>Installed image type</source>
       <translation>Tipo de imagen instalada</translation>
     </message>
     <message id="pagesettingssupportstate_user_ssh_key_present">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="247"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="265"/>
       <source>User SSH key present</source>
       <translation>Clave SSH del usuario presente</translation>
     </message>
     <message id="pagesettingssupportstate_modifications">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="253"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="273"/>
       <source>Modifications</source>
       <translation>Modificaciones</translation>
     </message>
@@ -8136,18 +8147,18 @@ Tenga en cuenta que este menú solo muestra contadores de Carlo Gavazzi conectad
       <translation>Buscar un distribuidor local</translation>
     </message>
     <message id="settings_accharger_battery">
-      <location filename="../../pages/settings/devicelist/DevicePage_charger.qml" line="61"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_charger.qml" line="65"/>
       <source>Battery %1</source>
       <extracomment>%1 = battery number</extracomment>
       <translation>Batería %1</translation>
     </message>
     <message id="settings_accharger_current">
-      <location filename="../../pages/settings/devicelist/DevicePage_charger.qml" line="88"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_charger.qml" line="102"/>
       <source>AC current</source>
       <translation>Corriente CA</translation>
     </message>
     <message id="devicelist_motordrive_motorrpm">
-      <location filename="../../pages/settings/devicelist/DevicePage_motordrive.qml" line="45"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_motordrive.qml" line="37"/>
       <source>Motor RPM</source>
       <translation>RPM motor</translation>
     </message>
@@ -8203,22 +8214,22 @@ Tenga en cuenta que este menú solo muestra contadores de Carlo Gavazzi conectad
       <translation>Batería (V&lt;sub&gt;inicio&lt;/sub&gt;/V&lt;sub&gt;final&lt;/sub&gt;)</translation>
     </message>
     <message id="inverter_maximum_pv_voltage">
-      <location filename="../../pages/settings/devicelist/inverter/PageSolarStats.qml" line="18"/>
+      <location filename="../../pages/settings/devicelist/inverter/PageSolarStats.qml" line="20"/>
       <source>Maximum PV voltage</source>
       <translation>Voltage FV máximo</translation>
     </message>
     <message id="inverter_maximum_battery_voltage">
-      <location filename="../../pages/settings/devicelist/inverter/PageSolarStats.qml" line="26"/>
+      <location filename="../../pages/settings/devicelist/inverter/PageSolarStats.qml" line="28"/>
       <source>Maximum battery voltage</source>
       <translation>Tensión máxima de la batería</translation>
     </message>
     <message id="inverter_minimum_battery_voltage">
-      <location filename="../../pages/settings/devicelist/inverter/PageSolarStats.qml" line="34"/>
+      <location filename="../../pages/settings/devicelist/inverter/PageSolarStats.qml" line="36"/>
       <source>Minimum battery voltage</source>
       <translation>Tensión mínima de la batería</translation>
     </message>
     <message id="settings_multirs_ac_out_phase">
-      <location filename="../../pages/settings/devicelist/DevicePage_multi.qml" line="155"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_multi.qml" line="192"/>
       <source>AC out %1</source>
       <extracomment>%1 = phase name (e.g. L1, L2, L3)</extracomment>
       <translation>CA out %1</translation>
@@ -8229,12 +8240,12 @@ Tenga en cuenta que este menú solo muestra contadores de Carlo Gavazzi conectad
       <translation>Ninguna alarma para configurar</translation>
     </message>
     <message id="rssystem_system_alarms">
-      <location filename="../../pages/settings/devicelist/DevicePage_acsystem.qml" line="74"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_acsystem.qml" line="88"/>
       <source>System alarms</source>
       <translation>Alarmas del sistema</translation>
     </message>
     <message id="rs_no_system_alarms">
-      <location filename="../../pages/settings/devicelist/rs/PageRsSystemAlarms.qml" line="60"/>
+      <location filename="../../pages/settings/devicelist/rs/PageRsSystemAlarms.qml" line="85"/>
       <source>No system alarms</source>
       <translation>Sin alarmas del sistema</translation>
     </message>
@@ -8248,18 +8259,19 @@ Tenga en cuenta que este menú solo muestra contadores de Carlo Gavazzi conectad
       <source>What's New</source>
       <translation>Novedades</translation>
     </message>
-    <message id="welcome_skip">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="44"/>
+    <message id="common_words_skip">
+      <location filename="../../components/CommonWords.qml" line="538"/>
       <source>Skip</source>
+      <extracomment>Skip a particular action</extracomment>
       <translation>saltar</translation>
     </message>
     <message id="welcome_landing_title">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="63"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="62"/>
       <source>Welcome!</source>
       <translation>Bienvenido</translation>
     </message>
     <message id="welcome_landing_text">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="69"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="68"/>
       <source>We’re excited to introduce a completely redesigned interface that enhances both the usability and aesthetics of your GX.
 
 With streamlined navigation and a fresh look, everything you love is now even easier to access and more visually appealing.</source>
@@ -8268,73 +8280,73 @@ With streamlined navigation and a fresh look, everything you love is now even ea
  Con una navegación optimizada y una imagen renovada, todo lo que le gusta es ahora más accesible y más atractivo visualmente.</translation>
     </message>
     <message id="welcome_colors_title">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="73"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="72"/>
       <source>Dark - light mode</source>
       <translation>Modo oscuro - claro</translation>
     </message>
     <message id="welcome_colors_text">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="77"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="76"/>
       <source>Different environments call for different display settings. Dark and Light Modes ensure the best viewing experience no matter where you are.</source>
       <translation>Se necesitan distintas configuraciones de pantalla para distintos entornos. Los modos oscuro y claro le aseguran la mejor visualización esté donde esté.</translation>
     </message>
     <message id="welcome_brief_text">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="86"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="85"/>
       <source>All the key information you need, presented in a clean and simple layout. The centrepiece is a customisable widget featuring rings, giving you quick access to your system insights at a glance.</source>
       <translation>Toda la información esencial que necesita presentada de forma limpia y sencilla. La pieza central es un widget personalizable con anillos, que le permite acceder rápidamente a los detalles de su sistema de un solo vistazo.</translation>
     </message>
     <message id="welcome_overview_text">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="94"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="93"/>
       <source>Gain greater control with our updated Overview panel, featuring real-time system data — all in one place for easy monitoring.</source>
       <translation>Obtenga un mejor control con nuestro panel de Resumen actualizado, que muestra información del sistema en tiempo real — todo en el mismo sitio para una monitorización más sencilla.</translation>
     </message>
-    <message id="welcome_controls_title">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="98"/>
-      <source>Controls</source>
-      <translation type="unfinished">Controla</translation>
-    </message>
     <message id="controlcards_empty_title">
-      <location filename="../../pages/ControlCardsPage.qml" line="176"/>
+      <location filename="../../pages/ControlCardsPage.qml" line="223"/>
       <source>Controls</source>
       <translation>Controla</translation>
     </message>
+    <message id="welcome_controls_title">
+      <location filename="../../pages/welcome/WelcomeView.qml" line="97"/>
+      <source>Controls</source>
+      <translation type="unfinished">Controla</translation>
+    </message>
     <message id="welcome_controls_text">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="101"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="100"/>
       <source>All the day to day controls are now combined together in the new Controls pane. Accessible from anywhere by tapping the dedicated button on top left of the display.</source>
       <translation>Todos los controles que se usan a diario están ahora juntos en el nuevo Panel de controles. Se puede acceder a él desde cualquier lugar, pulsando en el botón específico de la esquina superior izquierda de la pantalla.</translation>
     </message>
     <message id="welcome_units_title">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="105"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="104"/>
       <source>Watts &amp; Amps</source>
       <translation>Vatios y amperios</translation>
     </message>
     <message id="welcome_units_text">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="109"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="108"/>
       <source>You can now switch between Watts and Amps. Choose the unit that best fits your preference.</source>
       <translation>Ahora puede cambiar entre vatios y amperios. Elija la unidad que mejor se adapte a sus preferencias.</translation>
     </message>
     <message id="welcome_more_title">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="113"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="112"/>
       <source>Learn more</source>
       <translation>Más información</translation>
     </message>
     <message id="welcome_more_text_wasm">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="118"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="117"/>
       <source>Access the link below to find out more about the Renewed UI.&lt;br /&gt;&lt;br /&gt;&lt;a href="%1"&gt;%1&lt;/a&gt;</source>
       <extracomment>%1 = link to URL with more information</extracomment>
       <translation>En el siguiente enlace puede obtener más información acerca de la interfaz de usuario renovada.&lt;br /&gt;&lt;br /&gt;&lt;a href="%1"&gt;%1&lt;/a&gt;</translation>
     </message>
     <message id="welcome_more_text">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="120"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="119"/>
       <source>Scan the QR code to find out more about the Renewed UI.</source>
       <translation>Escanee el código QR para obtener más información acerca de la interfaz de usuario renovada.</translation>
     </message>
     <message id="welcome_done">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="136"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="135"/>
       <source>Done</source>
       <translation>Hecho</translation>
     </message>
     <message id="welcome_next">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="138"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="137"/>
       <source>Next</source>
       <translation>Siguiente</translation>
     </message>
@@ -8379,19 +8391,19 @@ With streamlined navigation and a fresh look, everything you love is now even ea
       <translation>NO</translation>
     </message>
     <message id="genset_controller_multiple_genset_controllers">
-      <location filename="../../components/PageGensetModel.qml" line="73"/>
+      <location filename="../../components/PageGensetModel.qml" line="82"/>
       <source>Multiple genset controllers detected.
 The GX device can only control one connected genset and takes the one with the lowest VRM instance number. To avoid unexpected behaviour, make sure that only one unit is available to the GX device.</source>
       <translation>Se han detectado múltiples controladores de generador.
 El dispositivo GX solo puede controlar un generador conectado y elige el que tiene el número de instancia de VRM más bajo. Para evitar un comportamiento inesperado, asegúrese de que solo hay una unidad disponible para el dispositivo GX.</translation>
     </message>
     <message id="settings_tz_etc">
-      <location filename="../../pages/settings/PageTzInfo.qml" line="280"/>
+      <location filename="../../pages/settings/PageTzInfo.qml" line="293"/>
       <source>Other</source>
       <translation>Otros</translation>
     </message>
     <message id="settings_minmax_boat_page">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="181"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="234"/>
       <source>Boat page</source>
       <translation>Página de la embarcación</translation>
     </message>
@@ -8401,7 +8413,7 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>Tipo no compatible: %1</translation>
     </message>
     <message id="common_words_press">
-      <location filename="../../components/CommonWords.qml" line="470"/>
+      <location filename="../../components/CommonWords.qml" line="476"/>
       <source>Press</source>
       <translation>Prensa</translation>
     </message>
@@ -8416,7 +8428,7 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>%1 cambiado a servicio del alternador</translation>
     </message>
     <message id="settings_minmax_max_rpm">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="220"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="291"/>
       <source>Max RPM</source>
       <translation>RPM máx.</translation>
     </message>
@@ -8431,7 +8443,7 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>Grupo</translation>
     </message>
     <message id="page_switchable_output_fuse_rating">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="151"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="187"/>
       <source>Fuse rating</source>
       <translation>Valor nominal del fusible</translation>
     </message>
@@ -8441,12 +8453,12 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>RPM</translation>
     </message>
     <message id="common_words_time_to_go">
-      <location filename="../../components/CommonWords.qml" line="597"/>
+      <location filename="../../components/CommonWords.qml" line="611"/>
       <source>Time To Go</source>
       <translation>Tiempo restante</translation>
     </message>
     <message id="backup_and_restore">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="306"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="260"/>
       <source>Backup &amp; Restore</source>
       <translation>Copia de seguridad y restauración</translation>
     </message>
@@ -8713,72 +8725,72 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>No compatible</translation>
     </message>
     <message id="backup_name">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="323"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="326"/>
       <source>Backup name</source>
       <translation>Nombre de la copia de seguridad</translation>
     </message>
     <message id="vebus_backup_backup_name">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="328"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="331"/>
       <source>Enter backup name</source>
       <translation>Introducir nombre de la copia de seguridad</translation>
     </message>
     <message id="backup_name_empty">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="332"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="335"/>
       <source>File name cannot be empty</source>
       <translation>El nombre del archivo no puede estar vacío</translation>
     </message>
     <message id="backup_name_invalid">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="337"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="340"/>
       <source>Invalid file name. Avoid using special characters</source>
       <translation>Nombre de archivo no válido. Evite usar caracteres especiales</translation>
     </message>
     <message id="vebus_backup_backing_up">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="355"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="358"/>
       <source>Backing up...</source>
       <translation>Haciendo copia de seguridad...</translation>
     </message>
     <message id="vebus_backup_restore">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="368"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="371"/>
       <source>Restore</source>
       <translation>Restablecer</translation>
     </message>
     <message id="vebus_backup_select_backup_file_to_restore">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="371"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="374"/>
       <source>Select backup file to restore</source>
       <translation>Seleccione el archivo de copia de seguridad a restaurar</translation>
     </message>
     <message id="vebus_backup_restoring">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="391"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="394"/>
       <source>Restoring...</source>
       <translation>Restaurando...</translation>
     </message>
     <message id="vebus_backup_delete">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="426"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="429"/>
       <source>Delete</source>
       <translation>Eliminar</translation>
     </message>
     <message id="vebus_backup_select_backup_file_to_delete">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="407"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="410"/>
       <source>Select backup file to delete</source>
       <translation>Seleccione el archivo de copia de seguridad a borrar</translation>
     </message>
     <message id="vebus_backup_deleting">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="428"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="431"/>
       <source>Deleting...</source>
       <translation>Borrando...</translation>
     </message>
     <message id="vebus_backup_firmware_version_specific_message">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="475"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="478"/>
       <source>Note: Backup files are VE.Bus firmware version specific and can only be used to restore settings on products with matching firmware versions</source>
       <translation>Nota: Los archivos de las copias de seguridad son específicos de la versión de firmware del VE.Bus y solo pueden usarse para restaurar los ajustes de productos con la misma versión de firmware</translation>
     </message>
     <message id="settings_security_profile_change_password">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="205"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="218"/>
       <source>Change password</source>
       <translation>Cambiar contraseña</translation>
     </message>
     <message id="pagesettingssupportstate_update">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="384"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="413"/>
       <source>Update</source>
       <extracomment>Update the firmware version</extracomment>
       <translation>Actualizar</translation>
@@ -8789,33 +8801,33 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>Documentación</translation>
     </message>
     <message id="common_words_ac_input_number">
-      <location filename="../../components/CommonWords.qml" line="690"/>
+      <location filename="../../components/CommonWords.qml" line="704"/>
       <source>AC input %1</source>
       <extracomment>%1 = number of the AC input</extracomment>
       <translation>Entrada CA %1</translation>
     </message>
     <message id="settings_security_profile_change_password_description">
-      <location filename="../../components/dialogs/SecurityProfilePasswordDialog.qml" line="69"/>
+      <location filename="../../components/dialogs/SecurityProfilePasswordDialog.qml" line="71"/>
       <source>Please enter a new GX password:</source>
       <translation>Por favor, introduzca una nueva contraseña GX:</translation>
     </message>
     <message id="settings_security_profile_enter_new_password">
-      <location filename="../../components/dialogs/SecurityProfilePasswordDialog.qml" line="84"/>
+      <location filename="../../components/dialogs/SecurityProfilePasswordDialog.qml" line="86"/>
       <source>Enter new password</source>
       <translation>Introduzca la nueva contraseña</translation>
     </message>
     <message id="settings_dvcc_control_mk3_usb_inverter_charger_system">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="239"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="303"/>
       <source>Control MK3-USB connected inverter/charger system</source>
       <translation>El control MK3-USB ha conectado el sistema inversor/cargador</translation>
     </message>
     <message id="settings_dvcc_control_mk3_usb_inverter_charger_system_caption">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="244"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="306"/>
       <source>Enable this setting when having a secondary MultiPlus or Quattro system powered by the same battery bank as the main inverter/charger system. When this setting is enabled, this secondary system will use the CVL and DCL parameters of the selected BMS.</source>
       <translation>Habilite este ajuste cuando tenga un sistema MultiPlus o Quattro secundario alimentado por la misma bancada de baterías que el sistema de inversor/cargador principal. Con este ajuste habilitado, el sistema secundario usará los parámetros CVL y DCL del BMS seleccionado.</translation>
     </message>
     <message id="settings_access_control_display_firmware">
-      <location filename="../../pages/SettingsPage.qml" line="96"/>
+      <location filename="../../pages/SettingsPage.qml" line="99"/>
       <source>Access control, Display, Firmware, Support</source>
       <translation>Control de acceso, Pantalla, Firmware, Asistencia</translation>
     </message>
@@ -8846,7 +8858,7 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>Conecte un módem GX GSM o GX LTE 4G de Victron Energy para habilitar la conectividad de red móvil.</translation>
     </message>
     <message id="page_settings_no_cellular_modem_connected">
-      <location filename="../../pages/settings/PageSettingsConnectivity.qml" line="85"/>
+      <location filename="../../pages/settings/PageSettingsConnectivity.qml" line="86"/>
       <source>No cellular modem connected</source>
       <translation>No hay ningún módem de telefonía móvil conectado</translation>
     </message>
@@ -8856,17 +8868,17 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>Límite de SOC activo: %1%</translation>
     </message>
     <message id="settings_modbus_access_rights">
-      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="49"/>
+      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="58"/>
       <source>Access permissions</source>
       <translation>Permisos de acceso</translation>
     </message>
     <message id="settings_modbus_access_readwrite">
-      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="57"/>
+      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="65"/>
       <source>Write allowed</source>
       <translation>Escritura permitida</translation>
     </message>
     <message id="settings_modbus_access_readonly">
-      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="54"/>
+      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="62"/>
       <source>Read only</source>
       <translation>Solo lectura</translation>
     </message>
@@ -8966,49 +8978,49 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation type="unfinished">Desconocido</translation>
     </message>
     <message id="pagesettingssupportstate_support_status">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="217"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="225"/>
       <source>Support status</source>
       <translation>Estado del soporte</translation>
     </message>
     <message id="pagesettingssupportstate_custom_startup_scripts">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="258"/>
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="423"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="280"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="451"/>
       <source>Custom startup scripts</source>
       <translation>Scripts de inicio personalizados</translation>
     </message>
     <message id="pagesettingssupportstate_disable_custom_startup_scripts">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="265"/>
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="276"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="291"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="301"/>
       <source>Disable custom startup scripts</source>
       <translation>Deshabilitar scripts de inicio personalizados</translation>
     </message>
     <message id="pagesettingssupportstate_disable_custom_startup_scripts_description">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="278"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="303"/>
       <source>Press 'OK' to disable custom startup scripts and reboot</source>
       <translation>Pulse 'OK' para deshabilitar los scripts de inicio personalizados y reiniciar</translation>
     </message>
     <message id="pagesettingssupportstate_re_enable_custom_startup_scripts">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="299"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="324"/>
       <source>Re-enable custom startup scripts</source>
       <translation type="unfinished">Reactivar los scripts de inicio personalizados</translation>
     </message>
     <message id="pagesettingssupportstate_reenable_and_reboot_now">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="312"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="334"/>
       <source>Re-enable custom startup scripts</source>
       <translation>Reactivar los scripts de inicio personalizados</translation>
     </message>
     <message id="pagesettingssupportstate_press_ok_to_reenable_and_reboot">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="314"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="336"/>
       <source>Press 'OK' to re-enable custom startup scripts and reboot</source>
       <translation>Pulse 'OK' para reactivar los scripts de inicio personalizados y reiniciar</translation>
     </message>
     <message id="pagesettingssupportstate_latest_official_firmware_installed">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="358"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="384"/>
       <source>Latest official firmware version installed?</source>
       <translation>¿Está instalada la última versión oficial del firmware?</translation>
     </message>
     <message id="pagesettingssupportstate_disable_also_custom_startup_scripts">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="425"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="453"/>
       <source>Disable also custom startup scripts?</source>
       <translation>¿Deshabilitar también los scripts de inicio personalizados?</translation>
     </message>
@@ -9018,17 +9030,17 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>Conecte un dongle USB Bluetooth compatible para habilitar la conectividad Bluetooth.</translation>
     </message>
     <message id="settings_ess_batteryLife_state">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="162"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="189"/>
       <source>BatteryLife state</source>
       <translation>Estado de BatteryLife</translation>
     </message>
     <message id="pagesettingsconnectivity_bluetooth_for_victronconnect_app">
-      <location filename="../../pages/settings/PageSettingsConnectivity.qml" line="60"/>
+      <location filename="../../pages/settings/PageSettingsConnectivity.qml" line="61"/>
       <source>Bluetooth (for VictronConnect App)</source>
       <translation>Bluetooth (para la aplicación VictronConnect)</translation>
     </message>
     <message id="pagesettingsconnectivity_bluetooth_not_available">
-      <location filename="../../pages/settings/PageSettingsConnectivity.qml" line="67"/>
+      <location filename="../../pages/settings/PageSettingsConnectivity.qml" line="68"/>
       <source>No Bluetooth available</source>
       <translation>Bluetooth no disponible</translation>
     </message>
@@ -9058,45 +9070,45 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>Modificado</translation>
     </message>
     <message id="pagesettingssupportstate_disable_and_reboot_now">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="267"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="293"/>
       <source>Disable and reboot now</source>
       <translation>Desactivar y reiniciar ahora</translation>
     </message>
     <message id="pagesettingssupportstate_re_enable_and_reboot_now">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="301"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="326"/>
       <source>Re-enable and reboot now</source>
       <translation>Reactivar y reiniciar ahora</translation>
     </message>
     <message id="pagesettingssupportstate_update_firmware_to_fix_modified_state">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="366"/>
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="399"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="395"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="427"/>
       <source>Update the firmware to fix the modified state</source>
       <translation>Actualice el firmware para solucionar el estado modificado</translation>
     </message>
     <message id="pagesettingssupportstate_updating_progress">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="372"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="401"/>
       <source>Updating %1 %2%</source>
       <extracomment>Firmware update firmwareProgressItem. %1 = firmware version, %2 = current update progress</extracomment>
       <translation>Actualizando %1 %2%</translation>
     </message>
     <message id="pagesettingssupportstate_updating">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="376"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="405"/>
       <source>Updating %1...</source>
       <extracomment>%1 = firmware version</extracomment>
       <translation>Actualizando %1...</translation>
     </message>
     <message id="pagesettingssupportstate_update_firmware_to_fix_modified_state_description">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="401"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="429"/>
       <source>This will download and update rootfs with the latest official firmware.&lt;br&gt;Internet connectivity is required.&lt;br&gt;Press 'OK' to continue.</source>
       <translation>Esto descargará y actualizará rootfs con el firmware oficial más reciente.&lt;br&gt;Se requiere conexión a Internet.&lt;br&gt;Pulse 'OK' para continuar.</translation>
     </message>
     <message id="settings_gps_format_kmh">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="95"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="106"/>
       <source>Kilometres per hour</source>
       <translation>Kilómetros por hora</translation>
     </message>
     <message id="settings_gps_format_ms">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="97"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="108"/>
       <source>Metres per second</source>
       <translation>Metros por segundo</translation>
     </message>
@@ -9111,7 +9123,7 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>Litros</translation>
     </message>
     <message id="settings_ui_animations_description">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="158"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="189"/>
       <source>Disable to reduce CPU usage</source>
       <translation>Desactivar para reducir el uso de la CPU</translation>
     </message>
@@ -9126,109 +9138,109 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>BatteryLife ajusta dinámicamente el estado de carga mínimo de la batería para evitar descargas profundas y garantizar cargas completas regulares, lo que ayuda a prolongar la vida útil de la batería y mantener la fiabilidad del sistema.</translation>
     </message>
     <message id="settings_canbus_rvc_reverse_current_polarity">
-      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="91"/>
+      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="110"/>
       <source>Reverse current polarity</source>
       <translation>Invertir la polaridad de la corriente</translation>
     </message>
     <message id="settings_canbus_rvc_reverse_current_polarity_description">
-      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="95"/>
+      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="112"/>
       <source>When enabled, the current polarity in the CHARGER_AC_STATUS_1, CHARGER_STATUS_2, INVERTER_AC_STATUS_1, and SOLAR_CONTROLLER_BATTERY_STATUS DGNs is reversed.</source>
       <translation>Cuando está activado, la polaridad de la corriente en los DGN CHARGER_AC_STATUS_1, CHARGER_STATUS_2, INVERTER_AC_STATUS_1 y SOLAR_CONTROLLER_BATTERY_STATUS se invierte.</translation>
     </message>
     <message id="settings_gx_display_appearance">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="59"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="69"/>
       <source>GX display appearance</source>
       <translation>Apariencia de la pantalla GX</translation>
     </message>
     <message id="settings_remote_console_appearance">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="74"/>
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="105"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="88"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="122"/>
       <source>Remote Console appearance</source>
       <translation>Apariencia de la consola remota</translation>
     </message>
     <message id="settings_remote_console_forced">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="78"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="92"/>
       <source>Forced by %2 to %1</source>
       <extracomment>%1 = "dark", "light" or "auto" %2 = "VRM" or "app"</extracomment>
       <translation>Forzado por %2 a %1</translation>
     </message>
     <message id="settings_remote_console_forced_appearance_dark">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="82"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="96"/>
       <source>dark</source>
       <extracomment>Forced by app to %1</extracomment>
       <translation>oscuro</translation>
     </message>
     <message id="settings_remote_console_forced_appearance_light">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="86"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="100"/>
       <source>light</source>
       <extracomment>Forced by app to %1</extracomment>
       <translation>claro</translation>
     </message>
     <message id="settings_remote_console_forced_appearance_auto">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="89"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="103"/>
       <source>auto</source>
       <extracomment>Forced by app to %1</extracomment>
       <translation>automático</translation>
     </message>
     <message id="settings_remote_console_forced_by_vrm">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="94"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="108"/>
       <source>VRM</source>
       <extracomment>Forced by %2 to dark</extracomment>
       <translation type="unfinished">VRM</translation>
     </message>
     <message id="settings_remote_console_forced_by_app">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="97"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="111"/>
       <source>app</source>
       <extracomment>Forced by %2 to dark</extracomment>
       <translation>aplicación</translation>
     </message>
     <message id="settings_remote_console_appearance_same_as_gx_display">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="110"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="127"/>
       <source>Same as GX display</source>
       <translation>Igual que la pantalla GX</translation>
     </message>
     <message id="page_settings_gsm_registration_status">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="143"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="164"/>
       <source>Registration status</source>
       <translation>Estado del registro</translation>
     </message>
     <message id="page_settings_gsm_not_registered_not_searching">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="148"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="169"/>
       <source>Not registered, not searching for operator</source>
       <translation>No registrado, no se busca operador</translation>
     </message>
     <message id="page_settings_gsm_registered_home_network">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="151"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="172"/>
       <source>Registered, home network</source>
       <translation>Registrado, red doméstica</translation>
     </message>
     <message id="page_settings_gsm_not_registered_searching">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="154"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="175"/>
       <source>Not registered, searching for operator</source>
       <translation>No registrado, buscando operador</translation>
     </message>
     <message id="page_settings_gsm_registration_denied">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="157"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="178"/>
       <source>Registration denied</source>
       <translation>Registro denegado</translation>
     </message>
     <message id="page_settings_gsm_registered_roaming">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="163"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="184"/>
       <source>Registered, roaming</source>
       <translation>Registrado, en itinerancia (roaming)</translation>
     </message>
     <message id="page_settings_gsm_data_link_status">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="175"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="200"/>
       <source>Data link (PPP) status</source>
       <translation>Estado del enlace de datos (PPP)</translation>
     </message>
     <message id="settings_large_access_signal_k">
-      <location filename="../../pages/settings/PageSettingsSignalK.qml" line="24"/>
+      <location filename="../../pages/settings/PageSettingsSignalK.qml" line="32"/>
       <source>Access Signal K</source>
       <translation>Acceder a Signal K</translation>
     </message>
     <message id="settings_large_access_node_red">
-      <location filename="../../pages/settings/PageSettingsNodeRed.qml" line="56"/>
+      <location filename="../../pages/settings/PageSettingsNodeRed.qml" line="63"/>
       <source>Access Node-RED</source>
       <translation>Acceder a Node-RED</translation>
     </message>
@@ -9328,7 +9340,7 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>Actualizar dispositivos</translation>
     </message>
     <message id="common_words_total_power">
-      <location filename="../../components/CommonWords.qml" line="606"/>
+      <location filename="../../components/CommonWords.qml" line="620"/>
       <source>Total power</source>
       <translation>Potencia total</translation>
     </message>
@@ -9345,7 +9357,7 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>Estado: %1</translation>
     </message>
     <message id="page_switchable_output_polarity">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="278"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="337"/>
       <source>Polarity</source>
       <translation>Polaridad</translation>
     </message>
@@ -9360,34 +9372,34 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>Contraseña actualizada</translation>
     </message>
     <message id="common_words_max">
-      <location filename="../../components/CommonWords.qml" line="368"/>
+      <location filename="../../components/CommonWords.qml" line="374"/>
       <source>Max</source>
       <extracomment>Short for Maximum</extracomment>
       <translation>Máx.</translation>
     </message>
     <message id="common_words_min">
-      <location filename="../../components/CommonWords.qml" line="384"/>
+      <location filename="../../components/CommonWords.qml" line="390"/>
       <source>Min</source>
       <extracomment>Short for Minimum</extracomment>
       <translation>Mín.</translation>
     </message>
     <message id="settings_ess_deprecated">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="335"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="391"/>
       <source>Deprecated settings</source>
       <translation>Ajustes obsoletos</translation>
     </message>
     <message id="settings_ess_max_charge_percentage">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="342"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="403"/>
       <source>Battery charge limit (% of CCL)</source>
       <translation>Límite de carga de la batería (% de CCL)</translation>
     </message>
     <message id="settings_ess_max_discharge_percentage">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="353"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="419"/>
       <source>Battery discharge limit (% of DCL)</source>
       <translation>Límite de descarga de la batería (% de DCL)</translation>
     </message>
     <message id="vebus_device_bms_message">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="227"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="210"/>
       <source>A VE.Bus BMS automatically turns the system off when needed to protect the battery. Controlling the system from the GX device is therefore not possible.</source>
       <translation>Un VE.Bus BMS apaga automáticamente el sistema cuando es necesario para proteger la batería. Por lo tanto, no es posible controlar el sistema desde el dispositivo GX.</translation>
     </message>
@@ -9402,18 +9414,18 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>Desactive primero el modo automático</translation>
     </message>
     <message id="pagesettingsintegrations_venus_os_enable_large_features">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="220"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="251"/>
       <source>Enable the Venus OS Large firmware to use Node-RED or Signal-K</source>
       <translation>Activar el firmware Venus OS Large para usar Node-RED o Signal-K</translation>
     </message>
     <message id="settings_relays_sensors_tanks">
-      <location filename="../../pages/SettingsPage.qml" line="130"/>
+      <location filename="../../pages/SettingsPage.qml" line="133"/>
       <source>Relays, Sensors, PV Inverters, Modbus, Node-RED</source>
       <translation>Relés, Sensores, Inversores FV, Modbus, Node-RED</translation>
     </message>
     <message id="vebus_device_page_microgrid_parameters">
-      <location filename="../../pages/invertercharger/OverviewInverterChargerPage.qml" line="146"/>
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="187"/>
+      <location filename="../../pages/invertercharger/OverviewInverterChargerPage.qml" line="169"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="166"/>
       <source>Microgrid parameters</source>
       <translation>Parámetros de microrred</translation>
     </message>
@@ -9433,139 +9445,139 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>Modo activo</translation>
     </message>
     <message id="page_microgrid_hybrid_droop_parameters">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="176"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="189"/>
       <source>Hybrid droop parameters</source>
       <translation>Parámetros de caída híbrida</translation>
     </message>
     <message id="page_microgrid_reference_active_power_p0">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="182"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="201"/>
       <source>Reference active power (P&lt;sub&gt;0&lt;/sub&gt;)</source>
       <translation>Potencia activa de referencia (P&lt;sub&gt;0&lt;/sub&gt;)</translation>
     </message>
     <message id="page_microgrid_reference_frequency_f0">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="196"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="218"/>
       <source>Reference frequency (f&lt;sub&gt;0&lt;/sub&gt;)</source>
       <translation>Frecuencia de referencia (f&lt;sub&gt;0&lt;/sub&gt;)</translation>
     </message>
     <message id="page_microgrid_frequency_droop_slope">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="210"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="236"/>
       <source>Frequency droop slope (droop&lt;sub&gt;fP&lt;/sub&gt;)</source>
       <translation>Pendiente de caída de frecuencia (droop&lt;sub&gt;fP&lt;/sub&gt;)</translation>
     </message>
     <message id="page_microgrid_reference_reactive_power">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="224"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="254"/>
       <source>Reference reactive power (Q&lt;sub&gt;0&lt;/sub&gt;)</source>
       <translation>Potencia reactiva de referencia (Q&lt;sub&gt;0&lt;/sub&gt;)</translation>
     </message>
     <message id="page_microgrid_reference_voltage">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="238"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="271"/>
       <source>Reference Voltage (U&lt;sub&gt;0&lt;/sub&gt;)</source>
       <translation>Voltaje de referencia (U&lt;sub&gt;0&lt;/sub&gt;)</translation>
     </message>
     <message id="page_microgrid_voltage_droop_slope">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="253"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="291"/>
       <source>Voltage droop slope (droop&lt;sub&gt;UQ&lt;/sub&gt;)</source>
       <translation>Pendiente de caída de voltaje (droop&lt;sub&gt;UQ&lt;/sub&gt;)</translation>
     </message>
     <message id="page_microgrid_minimum_and_maximum_parameters">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="266"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="304"/>
       <source>Minimum and maximum parameters</source>
       <translation>Parámetros mínimos y máximos</translation>
     </message>
     <message id="page_microgrid_allowed_active_power_range">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="272"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="319"/>
       <source>Allowed active power range</source>
       <translation>Rango de potencia activa permitido</translation>
     </message>
     <message id="page_microgrid_allowed_reactive_power_range">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="294"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="350"/>
       <source>Allowed reactive power range</source>
       <translation>Rango de potencia reactiva permitido</translation>
     </message>
     <message id="page_microgrid_p_q_direct_drive_settings">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="348"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="413"/>
       <source>P-Q direct drive settings</source>
       <translation>Ajustes de accionamiento directo P-Q</translation>
     </message>
     <message id="page_microgrid_active_power_setpoint_p">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="353"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="420"/>
       <source>Active power setpoint (P)</source>
       <translation>Punto de ajuste de potencia activa (P)</translation>
     </message>
     <message id="page_microgrid_reactive_power_setpoint_q">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="360"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="429"/>
       <source>Reactive power setpoint (Q)</source>
       <translation>Punto de ajuste de potencia reactiva (Q)</translation>
     </message>
     <message id="page_microgrid_allowed_frequency_range">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="367"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="438"/>
       <source>Allowed frequency range</source>
       <translation>Rango de frecuencia permitido</translation>
     </message>
     <message id="page_microgrid_allowed_voltage_range">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="375"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="448"/>
       <source>Allowed voltage range</source>
       <translation>Rango de voltaje permitido</translation>
     </message>
     <message id="page_microgrid_v_f_direct_drive_settings">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="392"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="468"/>
       <source>V-f direct drive settings</source>
       <translation>Ajustes de accionamiento directo V-f</translation>
     </message>
     <message id="page_microgrid_voltage_setpoint">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="397"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="475"/>
       <source>Voltage setpoint (U)</source>
       <translation>Punto de ajuste de voltaje (U)</translation>
     </message>
     <message id="page_microgrid_frequency_setpoint">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="404"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="484"/>
       <source>Frequency setpoint (f)</source>
       <translation>Punto de ajuste de frecuencia (f)</translation>
     </message>
     <message id="temperature_pm25">
       <location filename="../../components/AirQualityGaugePanel.qml" line="252"/>
-      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="79"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="101"/>
       <source>PM2.5</source>
       <translation>PM2.5</translation>
     </message>
     <message id="temperature_co2">
       <location filename="../../components/AirQualityGaugePanel.qml" line="261"/>
-      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="87"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="113"/>
       <source>CO₂</source>
       <translation>CO₂</translation>
     </message>
     <message id="temperature_short_circuited">
-      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="28"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="31"/>
       <source>Short circuited</source>
       <translation type="unfinished">Cortocircuito</translation>
     </message>
     <message id="temperature_reverse_polarity">
-      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="31"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="34"/>
       <source>Reverse polarity</source>
       <translation type="unfinished">Polaridad inversa</translation>
     </message>
     <message id="temperature_sensor_battery_low">
-      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="34"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="37"/>
       <source>Sensor battery low</source>
       <translation type="unfinished">Sensor de batería bajo</translation>
     </message>
     <message id="temperature_voc">
-      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="95"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="125"/>
       <source>VOC index</source>
       <translation>Índice VOC</translation>
     </message>
     <message id="temperature_nox">
-      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="103"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="137"/>
       <source>NOx index</source>
       <translation>Índice NOx</translation>
     </message>
     <message id="temperature_luminosity">
-      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="111"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="149"/>
       <source>Luminosity</source>
       <translation>Luminosidad</translation>
     </message>
     <message id="temperature_sensor_battery_status_low">
-      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="145"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="179"/>
       <source>Low</source>
       <translation type="unfinished">Baja</translation>
     </message>
@@ -9575,7 +9587,7 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>Derivado</translation>
     </message>
     <message id="common_words_auto_status">
-      <location filename="../../components/CommonWords.qml" line="696"/>
+      <location filename="../../components/CommonWords.qml" line="710"/>
       <source>Auto (%1)</source>
       <extracomment>%1 = status such as 'On' or 'Off'</extracomment>
       <translation>Automático (%1)</translation>
@@ -9586,12 +9598,12 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>Forzado</translation>
     </message>
     <message id="page_settings_fronius_modbus_settings">
-      <location filename="../../pages/settings/PageSettingsFronius.qml" line="68"/>
+      <location filename="../../pages/settings/PageSettingsFronius.qml" line="83"/>
       <source>Modbus port and unit ID settings</source>
       <translation>Ajustes del puerto Modbus y del ID de unidad</translation>
     </message>
     <message id="pagesettingsintegrations_uiplugin_integrates_with_devicelist">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="323"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="362"/>
       <source>Integrates with the device list</source>
       <translation>Se integra con la lista de dispositivos</translation>
     </message>
@@ -9601,12 +9613,12 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>Color</translation>
     </message>
     <message id="common_words_value_must_be_greater_than_start_value">
-      <location filename="../../components/CommonWords.qml" line="633"/>
+      <location filename="../../components/CommonWords.qml" line="647"/>
       <source>Value must be greater than start value</source>
       <translation>El valor debe ser mayor que el valor de inicio</translation>
     </message>
     <message id="common_words_value_must_be_lower_than_stop_value">
-      <location filename="../../components/CommonWords.qml" line="642"/>
+      <location filename="../../components/CommonWords.qml" line="656"/>
       <source>Value must be lower than stop value</source>
       <translation>El valor debe ser menor que el valor de parada</translation>
     </message>
@@ -9645,7 +9657,7 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>Rueda de color RGB + W</translation>
     </message>
     <message id="listlink_show_qr_code">
-      <location filename="../../components/listitems/ListLink.qml" line="89"/>
+      <location filename="../../components/listitems/ListLink.qml" line="90"/>
       <source>Show QR code</source>
       <translation>Mostrar código QR</translation>
     </message>
@@ -9660,12 +9672,12 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>Añadir puerto Modbus e ID de unidad</translation>
     </message>
     <message id="page_settings_fronius_add_modbus_unitid">
-      <location filename="../../pages/settings/PageSettingsFroniusAddLocation.qml" line="29"/>
+      <location filename="../../pages/settings/PageSettingsFroniusAddLocation.qml" line="30"/>
       <source>Unit ID</source>
       <translation>ID de unidad</translation>
     </message>
     <message id="page_settings_fronius_add_modbus_location_button">
-      <location filename="../../pages/settings/PageSettingsFroniusAddLocation.qml" line="43"/>
+      <location filename="../../pages/settings/PageSettingsFroniusAddLocation.qml" line="44"/>
       <source>Add</source>
       <translation>Añadir</translation>
     </message>
@@ -9696,18 +9708,18 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>CANopen E-drive (500 kbit/s)</translation>
     </message>
     <message id="page_microgrid_from_p1_to_p2">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="73"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="79"/>
       <source>%1%2 to %3%4</source>
       <extracomment>Describes a range from one quantity to another, e.g. "30W to 60W". The first argument is the first quantity, the second argument is the units of the first quantity, the third argument is the second quantity, the fourth argument is the units of the second quantity.</extracomment>
       <translation>%1%2 a %3%4</translation>
     </message>
     <message id="settings_ac-in-setup_changed_role">
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="85"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="97"/>
       <source>%1 changed role, the devices list has been updated</source>
       <translation>%1 ha cambiado de rol, la lista de dispositivos se ha actualizado</translation>
     </message>
     <message id="page_meteo_estimated_power">
-      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="95"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="122"/>
       <source>Estimated power</source>
       <translation>Potencia estimada</translation>
     </message>
@@ -9717,129 +9729,129 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>Lista de dispositivos</translation>
     </message>
     <message id="page_switchable_output_switch_mode">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="102"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="122"/>
       <source>Switch mode</source>
       <translation>Modo de conmutación</translation>
     </message>
     <message id="page_switchable_output_switch_mode_linear">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="111"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="129"/>
       <source>Permanent on</source>
       <translation>Encendido permanente</translation>
     </message>
     <message id="page_switchable_output_switch_mode_optical">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="113"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="131"/>
       <source>Switching</source>
       <translation>Conmutación</translation>
     </message>
     <message id="page_switchable_output_dim_mode">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="119"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="143"/>
       <source>Dim mode</source>
       <translation>Modo atenuación</translation>
     </message>
     <message id="page_switchable_output_dim_mode_disabled">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="126"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="148"/>
       <source>Dimming disabled</source>
       <translation>Atenuación desactivada</translation>
     </message>
     <message id="page_switchable_output_dim_mode_linear">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="128"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="150"/>
       <source>Linear</source>
       <translation>Lineal</translation>
     </message>
     <message id="page_switchable_output_dim_mode_optical">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="130"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="152"/>
       <source>Optical curve</source>
       <translation>Curva óptica</translation>
     </message>
     <message id="page_switchable_output_fuse_detection_mode">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="136"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="164"/>
       <source>Fuse detection mode</source>
       <translation>Modo de detección de fusible</translation>
     </message>
     <message id="page_switchable_output_fuse_detection_mode_only_when_off">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="145"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="172"/>
       <source>Only when the output is off</source>
       <translation>Solo cuando la salida está apagada</translation>
     </message>
     <message id="page_switchable_output_startup_state">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="214"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="270"/>
       <source>Startup switch state</source>
       <translation>Estado del interruptor de inicio</translation>
     </message>
     <message id="page_switchable_output_startup_state_restore_from_memory">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="223"/>
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="230"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="277"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="289"/>
       <source>Restore from memory</source>
       <translation>Restaurar desde la memoria</translation>
     </message>
     <message id="page_switchable_output_startup_dim_level">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="229"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="288"/>
       <source>Startup dim level</source>
       <translation type="unfinished">Nivel de atenuación de inicio</translation>
     </message>
     <message id="settings_dvcc_startup_dim_level">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="262"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="315"/>
       <source>Startup dim level</source>
       <translation>Nivel de atenuación de inicio</translation>
     </message>
     <message id="page_switchable_output_restore_dim_level">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="251"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="301"/>
       <source>Restore dim level from memory</source>
       <translation>Restaurar el nivel de atenuación desde la memoria</translation>
     </message>
     <message id="page_switchable_output_polarity_normal">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="285"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="342"/>
       <source>Normal</source>
       <translation type="unfinished">Normal</translation>
     </message>
     <message id="page_switchable_output_polarity_inverted">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="287"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="344"/>
       <source>Inverted</source>
       <translation type="unfinished">Invertido</translation>
     </message>
     <message id="settings_dvcc_output_limit_min">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="293"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="356"/>
       <source>Output limit min</source>
       <translation>Límite mínimo de salida</translation>
     </message>
     <message id="settings_dvcc_output_limit_max">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="306"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="373"/>
       <source>Output limit max</source>
       <translation>Límite máximo de salida</translation>
     </message>
     <message id="control_cards_title">
-      <location filename="../../pages/ControlCardsPage.qml" line="21"/>
+      <location filename="../../pages/ControlCardsPage.qml" line="23"/>
       <source>Controls</source>
       <translation type="unfinished">Controla</translation>
     </message>
     <message id="controlcards_empty_desc1">
-      <location filename="../../pages/ControlCardsPage.qml" line="178"/>
+      <location filename="../../pages/ControlCardsPage.qml" line="225"/>
       <source>No compatible devices found</source>
       <translation>No se encontraron dispositivos compatibles</translation>
     </message>
     <message id="controlcards_empty_desc2">
-      <location filename="../../pages/ControlCardsPage.qml" line="180"/>
+      <location filename="../../pages/ControlCardsPage.qml" line="227"/>
       <source>Connect devices that support this function</source>
       <translation>Conecte dispositivos que admitan esta función</translation>
     </message>
     <message id="settings_vrm_device_registration">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="95"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="115"/>
       <source>VRM device registration</source>
       <translation>Registro del dispositivo VRM</translation>
     </message>
     <message id="common_words_go_to_redetect_system">
-      <location filename="../../components/CommonWords.qml" line="254"/>
+      <location filename="../../components/CommonWords.qml" line="260"/>
       <source>If it was recently disconnected, go to Settings → Devices → %1 → Advanced, and select 'Redetect VE.Bus system'.</source>
       <extracomment>%1 = name of the device</extracomment>
       <translation>Si se desconectó recientemente, vaya a Configuración → Dispositivos → %1 → Avanzado y seleccione 'Volver a detectar el sistema VE.Bus'.</translation>
     </message>
     <message id="settings_canbus_nmea2000out_alerts">
-      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="75"/>
+      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="86"/>
       <source>NMEA2000 outbound alerts</source>
       <translation>Alertas salientes NMEA2000</translation>
     </message>
     <message id="settings_logging_vrm_portal">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="45"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="59"/>
       <source>VRM Portal access level</source>
       <translation>Nivel de acceso al portal VRM</translation>
     </message>
@@ -9889,18 +9901,18 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>Control externo, sobrecalentamiento</translation>
     </message>
     <message id="page_meteo_configuration_required">
-      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="20"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="28"/>
       <source>Configuration required</source>
       <translation>Configuración requerida</translation>
     </message>
     <message id="page_meteo_config_caption">
-      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="28"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="32"/>
       <source>Setup is needed for power estimation. For instructions, open the QR code to scan it with your portable device.&lt;br /&gt;Or insert the link: %1</source>
       <extracomment>%1 = url text</extracomment>
       <translation>Se necesita configuración para la estimación de energía. Para obtener instrucciones, abra el código QR para escanearlo con su dispositivo portátil.&lt;br /&gt;O inserte el enlace: %1</translation>
     </message>
     <message id="ev_target_soc">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="36"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="39"/>
       <source>Target state of charge</source>
       <translation>Estado de carga objetivo</translation>
     </message>
@@ -9910,52 +9922,52 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>rango</translation>
     </message>
     <message id="ev_range">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="43"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="48"/>
       <source>Range</source>
       <translation type="unfinished">rango</translation>
     </message>
     <message id="ev_battery_capacity">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="53"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="60"/>
       <source>Battery capacity</source>
       <translation>Capacidad de la batería</translation>
     </message>
     <message id="ev_charging_state">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="69"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="82"/>
       <source>Charging state</source>
       <translation>Estado de la carga</translation>
     </message>
     <message id="ev_charging_state_not_charging">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="75"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="88"/>
       <source>Not charging</source>
       <translation>No cargando</translation>
     </message>
     <message id="ev_charging_state_low_power">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="78"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="91"/>
       <source>Low power mode</source>
       <translation>Modo de baja potencia</translation>
     </message>
     <message id="ev_charging_state_scheduled_charging">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="93"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="106"/>
       <source>Scheduled charging</source>
       <translation>Carga programada</translation>
     </message>
     <message id="ev_at_site">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="104"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="119"/>
       <source>At site</source>
       <translation>En el sitio</translation>
     </message>
     <message id="ev_vin">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="119"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="140"/>
       <source>VIN</source>
       <translation>VIN</translation>
     </message>
     <message id="ev_odometer">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="126"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="156"/>
       <source>Odometer</source>
       <translation>Cuentakilómetros</translation>
     </message>
     <message id="ev_nr_phases">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="155"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="195"/>
       <source>Number of phases</source>
       <translation>Número de fases</translation>
     </message>
@@ -9972,38 +9984,38 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>Batería #%1</translation>
     </message>
     <message id="lynxionsystem_capacity">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonBatteryInfo.qml" line="84"/>
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="18"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonBatteryInfo.qml" line="96"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="22"/>
       <source>Capacity</source>
       <translation type="unfinished">Capacidad</translation>
     </message>
     <message id="lynxionbatteryinfo_battery_measurements_section_header">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonBatteryInfo.qml" line="106"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonBatteryInfo.qml" line="127"/>
       <source>Battery measurements</source>
       <translation type="unfinished">Mediciones de la batería</translation>
     </message>
     <message id="lynxionbatteryinfo_cell_number">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonBatteryInfo.qml" line="157"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonBatteryInfo.qml" line="195"/>
       <source>Cell #%1</source>
       <translation>Celda #%1</translation>
     </message>
     <message id="settings_ess_grid_meter_required">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="71"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="81"/>
       <source>Grid meter required</source>
       <translation>Se requiere un medidor de red</translation>
     </message>
     <message id="settings_ess_grid_meter_required_caption">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="80"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="88"/>
       <source>A grid meter must be present for ESS operation. If not available, the system will switch to pass-through.</source>
       <translation>Debe haber un medidor de red para el funcionamiento de ESS. Si no está disponible, el sistema cambiará a paso directo.</translation>
     </message>
     <message id="settings_ess_grid_meter_optional_caption">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="86"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="94"/>
       <source>The system will use a grid meter when present, but fall back to internal measurements if the connection to the grid meter is lost.</source>
       <translation>El sistema utilizará un medidor de red cuando esté presente, pero recurrirá a mediciones internas si se pierde la conexión con el medidor de red.</translation>
     </message>
     <message id="settings_tcpip_ethernet_gateway_enabled">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="131"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="156"/>
       <source>Allow using ethernet for internet access</source>
       <translation>Permitir el uso de Ethernet para acceso a Internet</translation>
     </message>
@@ -10013,7 +10025,7 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>Punto de acceso</translation>
     </message>
     <message id="settings_tcpip_wifi_gateway_enabled">
-      <location filename="../../pages/settings/PageSettingsWifi.qml" line="146"/>
+      <location filename="../../pages/settings/PageSettingsWifi.qml" line="147"/>
       <source>Allow using WiFi for internet access</source>
       <translation>Permitir el uso de WiFi para acceso a Internet</translation>
     </message>
@@ -10088,7 +10100,7 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>Baja temperatura (ATD)</translation>
     </message>
     <message id="devicelist_motordrive_motordirection">
-      <location filename="../../pages/settings/devicelist/DevicePage_motordrive.qml" line="53"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_motordrive.qml" line="49"/>
       <source>Motor direction</source>
       <translation>Dirección del motor</translation>
     </message>
@@ -10098,17 +10110,17 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>Par motor</translation>
     </message>
     <message id="devicelist_motordrive_motortemperature">
-      <location filename="../../pages/settings/devicelist/DevicePage_motordrive.qml" line="68"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_motordrive.qml" line="72"/>
       <source>Motor temperature</source>
       <translation>Temperatura motor</translation>
     </message>
     <message id="devicelist_motordrive_controllertemperature">
-      <location filename="../../pages/settings/devicelist/DevicePage_motordrive.qml" line="82"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_motordrive.qml" line="96"/>
       <source>Controller temperature</source>
       <translation>Temperatura controlador</translation>
     </message>
     <message id="devicelist_motordrive_motordirectioninverted">
-      <location filename="../../pages/settings/devicelist/DevicePage_motordrive.qml" line="89"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_motordrive.qml" line="111"/>
       <source>Motor direction inverted</source>
       <translation>Dirección del motor invertida</translation>
     </message>
@@ -10118,12 +10130,12 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>Accionamiento eléctrico con instancia VRM n.º %1</translation>
     </message>
     <message id="pagesettingsboatpage_multi_drive_left">
-      <location filename="../../pages/settings/PageSettingsBoatPage.qml" line="92"/>
+      <location filename="../../pages/settings/PageSettingsBoatPage.qml" line="102"/>
       <source>Left E-drive</source>
       <translation>Accionamiento eléctrico izquierdo</translation>
     </message>
     <message id="pagesettingsboatpage_multi_drive_right">
-      <location filename="../../pages/settings/PageSettingsBoatPage.qml" line="100"/>
+      <location filename="../../pages/settings/PageSettingsBoatPage.qml" line="113"/>
       <source>Right E-drive</source>
       <translation>Accionamiento eléctrico derecho</translation>
     </message>
@@ -10143,7 +10155,8 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>No funciona, desactivado</translation>
     </message>
     <message id="pagesettingssystem_opportunity_loads">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="60"/>
+      <location filename="../../components/listitems/ListOpportunityLoadsNavigation.qml" line="16"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="69"/>
       <source>Opportunity Loads</source>
       <translation>Opportunity Loads</translation>
     </message>
@@ -10272,16 +10285,6 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <source>Temperature indicator</source>
       <translation>Indicador de temperatura</translation>
     </message>
-    <message id="switchable_output_function_generator_startstop">
-      <location filename="../../src/enums.cpp" line="617"/>
-      <source>Generator start/stop</source>
-      <translation>Arranque/parada generador</translation>
-    </message>
-    <message id="switchable_output_function_genset_helper">
-      <location filename="../../src/enums.cpp" line="629"/>
-      <source>Genset Helper</source>
-      <translation>Asistente de grupo electrógeno</translation>
-    </message>
     <message id="switchable_output_function_opportunity_load">
       <location filename="../../src/enums.cpp" line="632"/>
       <source>Opportunity load</source>
@@ -10298,12 +10301,12 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>Se requiere la contraseña de configuración de VE.Bus</translation>
     </message>
     <message id="vebus_settings_access_password">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="452"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="455"/>
       <source>VE.Bus settings access password</source>
       <translation>Contraseña de acceso a la configuración de VE.Bus</translation>
     </message>
     <message id="vebus_settings_enter_password">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="455"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="458"/>
       <source>Enter VE.Bus password for access level %1</source>
       <translation>Introduzca la contraseña de VE.Bus para el nivel de acceso %1</translation>
     </message>
@@ -10313,7 +10316,7 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>Entradas</translation>
     </message>
     <message id="list-spin-box-range_minimum_maximum_delimiter">
-      <location filename="../../components/listitems/ListSpinBoxRange.qml" line="96"/>
+      <location filename="../../components/listitems/ListSpinBoxRange.qml" line="102"/>
       <source>to</source>
       <extracomment>Used as a delimiter between two values that specify a range (e.g. '-70% to 80%')</extracomment>
       <translation>Hasta</translation>
@@ -10325,42 +10328,42 @@ El dispositivo GX solo puede controlar un generador conectado y elige el que tie
       <translation>Valor</translation>
     </message>
     <message id="pagecontrollableloads_acload_expected_power_consumption">
-      <location filename="../../pages/settings/PageControllableLoadsS2Rm.qml" line="18"/>
+      <location filename="../../pages/settings/PageControllableLoadsS2Rm.qml" line="22"/>
       <source>Expected power consumption</source>
       <translation>Consumo de energía esperado</translation>
     </message>
     <message id="pagecontrollableloads_acload_minimum_run_duration">
-      <location filename="../../pages/settings/PageControllableLoadsS2Rm.qml" line="25"/>
+      <location filename="../../pages/settings/PageControllableLoadsS2Rm.qml" line="34"/>
       <source>Minimum run duration when turned on</source>
       <translation>Duración mínima de funcionamiento cuando está encendido</translation>
     </message>
     <message id="pagecontrollableloads_acload_minimum_rest_duration">
-      <location filename="../../pages/settings/PageControllableLoadsS2Rm.qml" line="32"/>
+      <location filename="../../pages/settings/PageControllableLoadsS2Rm.qml" line="46"/>
       <source>Minimum rest duration when turned off</source>
       <translation>Duración mínima de descanso cuando está apagado</translation>
     </message>
     <message id="page_controllable_loads_preferences_battery_life_compatibility">
-      <location filename="../../pages/settings/PageControllableLoadsPreferences.qml" line="40"/>
+      <location filename="../../pages/settings/PageControllableLoadsPreferences.qml" line="51"/>
       <source>BatteryLife compatibility</source>
       <translation>Compatibilidad con BatteryLife</translation>
     </message>
     <message id="page_generic_input_invert">
-      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="51"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="64"/>
       <source>Invert</source>
       <translation>Invertir</translation>
     </message>
     <message id="page_microgrid_apply_all_parameters">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="320"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="383"/>
       <source>Apply all parameters</source>
       <translation>Aplicar todos los parámetros</translation>
     </message>
     <message id="page_microgrid_apply">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="322"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="385"/>
       <source>Apply</source>
       <translation>Aplicar</translation>
     </message>
     <message id="page_settings_generator_warm_up_cool_down_unavailable_message">
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="60"/>
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="167"/>
       <source>Warm-up &amp; cool-down is unavailable with the current inverter/charger firmware. 
 Please update to the latest firmware to be able to adjust these settings.</source>
       <translation>El calentamiento y el enfriamiento no están disponibles con la versión actual del firmware del inversor/cargador.
@@ -10372,12 +10375,12 @@ Actualice al firmware más reciente para poder ajustar esta configuración.</tra
       <translation>estado desconocido</translation>
     </message>
     <message id="main_system_service_settings_offline_warning">
-      <location filename="../../data/Services.qml" line="210"/>
+      <location filename="../../data/Services.qml" line="228"/>
       <source>Warning: detected localsettings service offline; reloading UI when it becomes available again...</source>
       <translation>Advertencia: se ha detectado que el servicio localsettings está fuera de línea; recargando la IU cuando vuelva a estar disponible...</translation>
     </message>
     <message id="main_system_service_platform_offline_warning">
-      <location filename="../../data/Services.qml" line="230"/>
+      <location filename="../../data/Services.qml" line="248"/>
       <source>Warning: detected venus-platform service offline; reloading UI when it becomes available again...</source>
       <translation>Advertencia: se ha detectado que el servicio venus-platform está fuera de línea; recargando la IU cuando vuelva a estar disponible...</translation>
     </message>
@@ -10387,12 +10390,12 @@ Actualice al firmware más reciente para poder ajustar esta configuración.</tra
       <translation>Comprueba los elementos siguientes</translation>
     </message>
     <message id="pagesettingssupportstate_operating_system_partition_status">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="335"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="353"/>
       <source>Operating system partition status</source>
       <translation>Estado de la partición del sistema operativo</translation>
     </message>
     <message id="pagesettingssupportstate_items_with_warning_icon_description">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="495"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="518"/>
       <source>Items with a warning icon are supported and provided by Victron Energy, but using them incorrectly can affect system stability. In case of troubleshooting, disable those first.</source>
       <translation>Los elementos con un icono de advertencia son compatibles y proporcionados por Victron Energy, pero usarlos incorrectamente puede afectar la estabilidad del sistema. En caso de resolución de problemas, desactívelos primero.</translation>
     </message>
@@ -10443,7 +10446,7 @@ Actualice al firmware más reciente para poder ajustar esta configuración.</tra
       <translation type="unfinished">Fiable</translation>
     </message>
     <message id="eebus_device_trusted">
-      <location filename="../../pages/settings/PageSettingsEebusDevice.qml" line="18"/>
+      <location filename="../../pages/settings/PageSettingsEebusDevice.qml" line="19"/>
       <source>Trusted</source>
       <translation>Fiable</translation>
     </message>
@@ -10453,12 +10456,12 @@ Actualice al firmware más reciente para poder ajustar esta configuración.</tra
       <translation>No fiable</translation>
     </message>
     <message id="eebus_device_host">
-      <location filename="../../pages/settings/PageSettingsEebusDevice.qml" line="35"/>
+      <location filename="../../pages/settings/PageSettingsEebusDevice.qml" line="42"/>
       <source>Host</source>
       <translation>Host</translation>
     </message>
     <message id="eebus_device_ski">
-      <location filename="../../pages/settings/PageSettingsEebusDevice.qml" line="41"/>
+      <location filename="../../pages/settings/PageSettingsEebusDevice.qml" line="50"/>
       <source>SKI</source>
       <translation>SKI</translation>
     </message>
@@ -10514,22 +10517,22 @@ Actualice al firmware más reciente para poder ajustar esta configuración.</tra
       <translation>Esto desconectará el dispositivo y tendrá que emparejarse de nuevo para volver a conectarse.</translation>
     </message>
     <message id="common_words_frequency">
-      <location filename="../../components/CommonWords.qml" line="247"/>
+      <location filename="../../components/CommonWords.qml" line="253"/>
       <source>Frequency</source>
       <translation>Frecuencia</translation>
     </message>
     <message id="pagesettingsintegrations_canopenmotordrive">
-      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="173"/>
+      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="235"/>
       <source>CANopen E-drives</source>
       <translation>Accionamientos eléctricos CANopen</translation>
     </message>
     <message id="page_settings_canopenmotordrive_scan_for_motor_drives">
-      <location filename="../../pages/settings/PageSettingsCanOpenMotordrive.qml" line="31"/>
+      <location filename="../../pages/settings/PageSettingsCanOpenMotordrive.qml" line="34"/>
       <source>Scan for E-drives</source>
       <translation>Buscar accionamientos eléctricos</translation>
     </message>
     <message id="page_settings_canopenmotordrive_discovered_motor_drive_ids">
-      <location filename="../../pages/settings/PageSettingsCanOpenMotordrive.qml" line="39"/>
+      <location filename="../../pages/settings/PageSettingsCanOpenMotordrive.qml" line="43"/>
       <source>Discovered E-drive IDs</source>
       <translation>IDs de accionamientos eléctricos descubiertos</translation>
     </message>
@@ -10549,12 +10552,12 @@ Actualice al firmware más reciente para poder ajustar esta configuración.</tra
       <translation>Manteniendo</translation>
     </message>
     <message id="clear-generator-error">
-      <location filename="../../components/PageGensetModel.qml" line="160"/>
+      <location filename="../../components/PageGensetModel.qml" line="182"/>
       <source>Clear generator error</source>
       <translation>Borrar error del generador</translation>
     </message>
     <message id="Re-enable_remote_start_mode">
-      <location filename="../../components/PageGensetModel.qml" line="211"/>
+      <location filename="../../components/PageGensetModel.qml" line="234"/>
       <source>Re-enable remote start mode</source>
       <translation>Reactivar modo de arranque remoto</translation>
     </message>
@@ -10570,12 +10573,12 @@ Actualice al firmware más reciente para poder ajustar esta configuración.</tra
       <translation>Sin control</translation>
     </message>
     <message id="list-spin-box-range_minimum_value">
-      <location filename="../../components/listitems/ListSpinBoxRange.qml" line="81"/>
+      <location filename="../../components/listitems/ListSpinBoxRange.qml" line="87"/>
       <source>Minimum value</source>
       <translation>Valor mínimo</translation>
     </message>
     <message id="list-spin-box-range_maximum_value">
-      <location filename="../../components/listitems/ListSpinBoxRange.qml" line="126"/>
+      <location filename="../../components/listitems/ListSpinBoxRange.qml" line="136"/>
       <source>Maximum value</source>
       <translation>Valor máximo</translation>
     </message>
@@ -10607,47 +10610,47 @@ Actualice al firmware más reciente para poder ajustar esta configuración.</tra
       <translation>Más</translation>
     </message>
     <message id="pagecontrollableloads_evcs_maximum_charging_power">
-      <location filename="../../pages/settings/PageControllableLoadsEVCS.qml" line="18"/>
+      <location filename="../../pages/settings/PageControllableLoadsEVCS.qml" line="22"/>
       <source>Maximum charging power</source>
       <translation>Potencia de carga máxima</translation>
     </message>
     <message id="pagecontrollableloads_evcs_remember_detected_ev_phases">
-      <location filename="../../pages/settings/PageControllableLoadsEVCS.qml" line="27"/>
+      <location filename="../../pages/settings/PageControllableLoadsEVCS.qml" line="34"/>
       <source>Remember detected EV phases</source>
       <translation>Recordar fases detectadas del VE</translation>
     </message>
     <message id="page_dc_gensets_settings_enabled_dc_gensets">
-      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="61"/>
+      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="65"/>
       <source>Enabled DC Gensets</source>
       <translation>Grupos electrógenos de CC activados</translation>
     </message>
     <message id="dc_gensets_all_gensets">
-      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="69"/>
+      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="73"/>
       <source>Always control all available gensets</source>
       <translation>Controlar siempre todos los grupos electrógenos disponibles</translation>
     </message>
     <message id="dc_gensets_rotate">
-      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="71"/>
+      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="75"/>
       <source>Rotate over available gensets</source>
       <translation>Rotar entre los grupos electrógenos disponibles</translation>
     </message>
     <message id="dc_gensets_custom_selection">
-      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="73"/>
+      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="77"/>
       <source>Custom selection</source>
       <translation>Selección personalizada</translation>
     </message>
     <message id="dc_gensets_settings_these_settings_cannot_currently_be_changed_because_the_generator_has_been_manually_started">
-      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="93"/>
+      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="97"/>
       <source>These settings cannot currently be changed because the generator has been manually started.</source>
       <translation>Actualmente no se pueden modificar estos ajustes porque el generador se ha arrancado manualmente.</translation>
     </message>
     <message id="dc_gensets_settings_these_settings_cannot_currently_be_changed_because_auto_start_is_enabled">
-      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="95"/>
+      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="99"/>
       <source>These settings cannot currently be changed because auto-start is enabled.</source>
       <translation>Actualmente no se pueden modificar estos ajustes porque el arranque automático está activado.</translation>
     </message>
     <message id="common_words_local">
-      <location filename="../../components/CommonWords.qml" line="327"/>
+      <location filename="../../components/CommonWords.qml" line="333"/>
       <source>Local</source>
       <extracomment>Local, as in: not remote</extracomment>
       <translation>Local</translation>
@@ -10658,19 +10661,19 @@ Actualice al firmware más reciente para poder ajustar esta configuración.</tra
       <translation>Grupos electrógenos de CC</translation>
     </message>
     <message id="common_words_locale_date">
-      <location filename="../../components/CommonWords.qml" line="315"/>
+      <location filename="../../components/CommonWords.qml" line="321"/>
       <source>Date</source>
       <extracomment>The date setting for the locale</extracomment>
       <translation>Fecha</translation>
     </message>
     <message id="common_words_locale_utc">
-      <location filename="../../components/CommonWords.qml" line="323"/>
+      <location filename="../../components/CommonWords.qml" line="329"/>
       <source>UTC</source>
       <extracomment>UTC date/time</extracomment>
       <translation>UTC</translation>
     </message>
     <message id="settings_ess_disable_ol_first">
-      <location filename="../../pages/settings/PageSettingsDynamicEss.qml" line="36"/>
+      <location filename="../../pages/settings/PageSettingsDynamicEss.qml" line="40"/>
       <source>Dynamic ESS cannot be enabled while Opportunity Loads is enabled. Disable Opportunity Loads first.</source>
       <translation>Dynamic ESS no se puede activar mientras Opportunity Loads esté activado. Desactive primero Opportunity Loads.</translation>
     </message>
@@ -10680,12 +10683,12 @@ Actualice al firmware más reciente para poder ajustar esta configuración.</tra
       <translation>El grupo personalizado de grupos electrógenos activados está vacío</translation>
     </message>
     <message id="page_dc_gensets_this_control_is_disabled_while_the_custom_enabled_gensets_group_is_empty">
-      <location filename="../../pages/settings/PageDcGensets.qml" line="30"/>
+      <location filename="../../pages/settings/PageDcGensets.qml" line="31"/>
       <source>This control is disabled while the custom enabled gensets group is empty</source>
       <translation>Este control está desactivado mientras el grupo personalizado de grupos electrógenos activados esté vacío</translation>
     </message>
     <message id="page-dc-gensets-gensets">
-      <location filename="../../pages/settings/PageDcGensets.qml" line="70"/>
+      <location filename="../../pages/settings/PageDcGensets.qml" line="86"/>
       <source>Gensets</source>
       <translation>Grupos electrógenos</translation>
     </message>
@@ -10695,7 +10698,7 @@ Actualice al firmware más reciente para poder ajustar esta configuración.</tra
       <translation>Función no admitida: %1</translation>
     </message>
     <message id="pagesettingsboatpage_show_temperatures">
-      <location filename="../../pages/settings/PageSettingsBoatPage.qml" line="79"/>
+      <location filename="../../pages/settings/PageSettingsBoatPage.qml" line="82"/>
       <source>Show temperatures</source>
       <translation>Mostrar temperaturas</translation>
     </message>
@@ -10720,49 +10723,49 @@ Actualice al firmware más reciente para poder ajustar esta configuración.</tra
       <translation>Motor</translation>
     </message>
     <message id="batterysettingsbattery_sync">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="145"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="192"/>
       <source>Sync</source>
       <extracomment>Trigger a synchronisation of the battery SOC</extracomment>
       <translation>Sincronizar</translation>
     </message>
     <message id="batterysettingsbattery_set_to_0">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="160"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="206"/>
       <source>Set to 0</source>
       <translation>Poner a 0</translation>
     </message>
     <message id="settings_canbus_nmea2000in_alerts">
-      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="84"/>
+      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="99"/>
       <source>NMEA2000 inbound alerts</source>
       <translation>Alertas entrantes NMEA2000</translation>
     </message>
     <message id="settings_firmware_boot_to_version">
-      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="63"/>
+      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="65"/>
       <source>Boot</source>
       <extracomment>Boot the system to a particular firmware version</extracomment>
       <translation>Iniciar</translation>
     </message>
     <message id="settings_tcpip_disable_ethernet_gateway">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="153"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="177"/>
       <source>Disable internet access over ethernet?</source>
       <translation>¿Desactivar el acceso a internet por ethernet?</translation>
     </message>
     <message id="settings_tcpip_disable_ethernet_gateway_confirm">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="155"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="179"/>
       <source>This will disconnect the device from VRM, unless it can connect to VRM over WiFi. Are you sure that you want to disable internet access over ethernet?</source>
       <translation>Esto desconectará el dispositivo de VRM, a menos que pueda conectarse a VRM por Wi-Fi. ¿Seguro que desea desactivar el acceso a internet por ethernet?</translation>
     </message>
     <message id="settings_tcpip_disable_wifi_gateway">
-      <location filename="../../pages/settings/PageSettingsWifi.qml" line="167"/>
+      <location filename="../../pages/settings/PageSettingsWifi.qml" line="168"/>
       <source>Disable internet access over WiFi?</source>
       <translation>¿Desactivar el acceso a internet por Wi-Fi?</translation>
     </message>
     <message id="settings_tcpip_disable_wifi_gateway_confirm">
-      <location filename="../../pages/settings/PageSettingsWifi.qml" line="169"/>
+      <location filename="../../pages/settings/PageSettingsWifi.qml" line="170"/>
       <source>This will disconnect the device from VRM, unless it can connect to VRM over ethernet. Are you sure that you want to disable internet access over WiFi?</source>
       <translation>Esto desconectará el dispositivo de VRM, a menos que pueda conectarse a VRM por ethernet. ¿Seguro que desea desactivar el acceso a internet por Wi-Fi?</translation>
     </message>
     <message id="vebus_device_restart">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="228"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="181"/>
       <source>Restart</source>
       <translation>Reiniciar</translation>
     </message>
@@ -10772,37 +10775,36 @@ Actualice al firmware más reciente para poder ajustar esta configuración.</tra
       <extracomment>Checks for a particular state</extracomment>
       <translation>Comprobar ahora</translation>
     </message>
-    <message id="common_words_clear_action">
-      <location filename="../../components/CommonWords.qml" line="143"/>
+    <message id="weather_clearday">
+      <location filename="../../src/enums.cpp" line="993"/>
       <source>Clear</source>
-      <extracomment>Trigger an action that clears a value</extracomment>
       <translation>Borrar</translation>
     </message>
     <message id="common_words_redetect">
-      <location filename="../../components/CommonWords.qml" line="486"/>
+      <location filename="../../components/CommonWords.qml" line="492"/>
       <source>Redetect</source>
       <translation>Volver a detectar</translation>
     </message>
     <message id="common_words_scan_action">
-      <location filename="../../components/CommonWords.qml" line="510"/>
+      <location filename="../../components/CommonWords.qml" line="516"/>
       <source>Scan</source>
       <extracomment>Trigger a scanning-type action</extracomment>
       <translation>Escaneado</translation>
     </message>
     <message id="common_words_start">
-      <location filename="../../components/CommonWords.qml" line="546"/>
+      <location filename="../../components/CommonWords.qml" line="556"/>
       <source>Start</source>
       <extracomment>Start a particular action</extracomment>
       <translation>Inicio</translation>
     </message>
     <message id="common_words_stop_action">
-      <location filename="../../components/CommonWords.qml" line="575"/>
+      <location filename="../../components/CommonWords.qml" line="589"/>
       <source>Stop</source>
       <extracomment>Stop a particular action</extracomment>
       <translation>Parada</translation>
     </message>
     <message id="common_words_update_to_version">
-      <location filename="../../components/CommonWords.qml" line="617"/>
+      <location filename="../../components/CommonWords.qml" line="631"/>
       <source>Update to %1</source>
       <extracomment>Update the firmware to a specific version</extracomment>
       <translation>Actualizar a %1</translation>
@@ -10813,32 +10815,32 @@ Actualice al firmware más reciente para poder ajustar esta configuración.</tra
       <translation>Expulsar</translation>
     </message>
     <message id="vebus_backup_with_name">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="351"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="354"/>
       <source>Backup - %1</source>
       <translation>Copia de seguridad - %1</translation>
     </message>
     <message id="vebus_backup_restore_name">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="387"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="390"/>
       <source>Restore - %1</source>
       <translation>Restaurar - %1</translation>
     </message>
     <message id="vebus_backup_cancel_actions">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="441"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="444"/>
       <source>Cancel actions</source>
       <translation>Cancelar acciones</translation>
     </message>
     <message id="vebus_backup_cancel_password_entry">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="464"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="467"/>
       <source>Cancel password entry</source>
       <translation>Cancelar introducción de contraseña</translation>
     </message>
     <message id="vebus_backup_delete_backup">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="404"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="407"/>
       <source>Delete backup</source>
       <translation>Eliminar copia de seguridad</translation>
     </message>
     <message id="vebus_backup_delete_named_backup">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="423"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="426"/>
       <source>Delete - %1</source>
       <translation>Eliminar - %1</translation>
     </message>
@@ -10848,22 +10850,22 @@ Actualice al firmware más reciente para poder ajustar esta configuración.</tra
       <translation>Actualizar</translation>
     </message>
     <message id="powerguard_consumption_active">
-      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardConsumptionSettings.qml" line="25"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardConsumptionSettingsComponent.qml" line="41"/>
       <source>Consumption limit</source>
       <translation>Límite de consumo</translation>
     </message>
     <message id="powerguard_consumption_power_limit">
-      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardConsumptionSettings.qml" line="35"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardConsumptionSettingsComponent.qml" line="49"/>
       <source>Consumption power limit</source>
       <translation>Límite de potencia de consumo</translation>
     </message>
     <message id="powerguard_production_active">
-      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardProductionSettings.qml" line="25"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardProductionSettingsComponent.qml" line="41"/>
       <source>Production limit</source>
       <translation>Límite de producción</translation>
     </message>
     <message id="powerguard_production_power_limit">
-      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardProductionSettings.qml" line="35"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardProductionSettingsComponent.qml" line="49"/>
       <source>Production power limit</source>
       <translation>Límite de potencia de producción</translation>
     </message>
@@ -10889,12 +10891,12 @@ Actualice al firmware más reciente para poder ajustar esta configuración.</tra
       <translation>Canales</translation>
     </message>
     <message id="iochannel_input_mode">
-      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="66"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="83"/>
       <source>Input mode</source>
       <translation>Modo de entrada</translation>
     </message>
     <message id="pagesettingssystem_automate_controllable_devices">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="68"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="75"/>
       <source>Automate controllable devices to maximise solar self-consumption</source>
       <translation>Automatizar los dispositivos controlables para maximizar el autoconsumo solar</translation>
     </message>
@@ -10904,77 +10906,77 @@ Actualice al firmware más reciente para poder ajustar esta configuración.</tra
       <translation>Los dispositivos se controlarán en orden, según el excedente solar disponible.</translation>
     </message>
     <message id="pagecontrollableloads_battery_activate_following_loads_when_battery_reaches">
-      <location filename="../../pages/settings/PageControllableLoadsBattery.qml" line="19"/>
+      <location filename="../../pages/settings/PageControllableLoadsBattery.qml" line="23"/>
       <source>Activate following loads when battery reaches</source>
       <translation>Activar las siguientes cargas cuando la batería alcance</translation>
     </message>
     <message id="pagecontrollableloads_battery_below_this_soc_batt_charging_can_use_all_solar_surplus_power">
-      <location filename="../../pages/settings/PageControllableLoadsBattery.qml" line="29"/>
+      <location filename="../../pages/settings/PageControllableLoadsBattery.qml" line="36"/>
       <source>Below this SOC, battery charging can use all solar surplus power.</source>
       <translation>Por debajo de este SOC, la carga de la batería puede utilizar todo el excedente de energía solar.</translation>
     </message>
     <message id="pagecontrollableloads_battery_at_or_above_x_soc">
-      <location filename="../../pages/settings/PageControllableLoadsBattery.qml" line="40"/>
+      <location filename="../../pages/settings/PageControllableLoadsBattery.qml" line="53"/>
       <source>At or above &lt;font color="%1"&gt;%2%&lt;/font&gt; SOC</source>
       <translation>Con un SOC igual o superior al &lt;font color="%1"&gt;%2%&lt;/font&gt;</translation>
     </message>
     <message id="pagecontrollableloads_battery_at_x_soc">
-      <location filename="../../pages/settings/PageControllableLoadsBattery.qml" line="51"/>
+      <location filename="../../pages/settings/PageControllableLoadsBattery.qml" line="68"/>
       <source>At %1% SOC</source>
       <translation>Con un %1% de SOC</translation>
     </message>
     <message id="pagecontrollableloads_battery_from_configured_soc_to_100_percent">
-      <location filename="../../pages/settings/PageControllableLoadsBattery.qml" line="59"/>
+      <location filename="../../pages/settings/PageControllableLoadsBattery.qml" line="79"/>
       <source>From the configured SOC to %1%, the power reserved for battery charging is reduced gradually, making more power available for loads.</source>
       <translation>Desde el SOC configurado hasta el %1%, la potencia reservada para la carga de la batería se reduce gradualmente, lo que deja más potencia disponible para las cargas.</translation>
     </message>
     <message id="page_controllable_loads_preferences_pause_if_no_ac">
-      <location filename="../../pages/settings/PageControllableLoadsPreferences.qml" line="24"/>
+      <location filename="../../pages/settings/PageControllableLoadsPreferences.qml" line="29"/>
       <source>Pause if no AC input is connected</source>
       <translation>Pausar si no hay ninguna entrada de CA conectada</translation>
     </message>
     <message id="pagecontrollableloads_preferences_nominal_inverter_utilization_limit">
-      <location filename="../../pages/settings/PageControllableLoadsPreferences.qml" line="30"/>
+      <location filename="../../pages/settings/PageControllableLoadsPreferences.qml" line="40"/>
       <source>Nominal inverter utilisation limit</source>
       <translation>Límite nominal de utilización del inversor</translation>
     </message>
     <message id="page_controllable_loads_preferences_pause_after_several_days_without_full_charge">
-      <location filename="../../pages/settings/PageControllableLoadsPreferences.qml" line="47"/>
+      <location filename="../../pages/settings/PageControllableLoadsPreferences.qml" line="62"/>
       <source>Pause after several days without full charge</source>
       <translation>Pausar después de varios días sin carga completa</translation>
     </message>
     <message id="page_controllable_loads_preferences_only_applies_when_using_optimized_with_battery_life">
-      <location filename="../../pages/settings/PageControllableLoadsPreferences.qml" line="53"/>
+      <location filename="../../pages/settings/PageControllableLoadsPreferences.qml" line="72"/>
       <source>Only applies when using Optimised with BatteryLife. Opportunity Loads automatically resumes after a full charge.</source>
       <translation>Solo se aplica cuando se utiliza Optimizado con BatteryLife. Opportunity Loads se reanuda automáticamente después de una carga completa.</translation>
     </message>
     <message id="powerguard_consumption_l1_current_limit">
-      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardConsumptionSettings.qml" line="46"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardConsumptionSettingsComponent.qml" line="58"/>
       <source>Consumption L1 current limit</source>
       <translation>Límite de corriente de consumo L1</translation>
     </message>
     <message id="powerguard_consumption_l2_current_limit">
-      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardConsumptionSettings.qml" line="57"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardConsumptionSettingsComponent.qml" line="67"/>
       <source>Consumption L2 current limit</source>
       <translation>Límite de corriente de consumo L2</translation>
     </message>
     <message id="powerguard_consumption_l3_current_limit">
-      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardConsumptionSettings.qml" line="68"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardConsumptionSettingsComponent.qml" line="76"/>
       <source>Consumption L3 current limit</source>
       <translation>Límite de corriente de consumo L3</translation>
     </message>
     <message id="powerguard_production_l1_current_limit">
-      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardProductionSettings.qml" line="46"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardProductionSettingsComponent.qml" line="58"/>
       <source>Production L1 current limit</source>
       <translation>Límite de corriente de producción L1</translation>
     </message>
     <message id="powerguard_production_l2_current_limit">
-      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardProductionSettings.qml" line="57"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardProductionSettingsComponent.qml" line="67"/>
       <source>Production L2 current limit</source>
       <translation>Límite de corriente de producción L2</translation>
     </message>
     <message id="powerguard_production_l3_current_limit">
-      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardProductionSettings.qml" line="68"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardProductionSettingsComponent.qml" line="76"/>
       <source>Production L3 current limit</source>
       <translation>Límite de corriente de producción L3</translation>
     </message>
@@ -10985,23 +10987,23 @@ Actualice al firmware más reciente para poder ajustar esta configuración.</tra
       <translation type="unfinished">Duración</translation>
     </message>
     <message id="evcs_auto_mode_source">
-      <location filename="../../pages/settings/devicelist/DevicePage_evcharger.qml" line="135"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_evcharger.qml" line="141"/>
       <source>Auto mode source</source>
       <translation>Fuente del modo automático</translation>
     </message>
     <message id="gx_device">
-      <location filename="../../pages/settings/devicelist/DevicePage_evcharger.qml" line="138"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_evcharger.qml" line="144"/>
       <source>GX device</source>
       <translation>Dispositivo GX</translation>
     </message>
     <message id="evcs_auto_mode_source_external_with_source">
-      <location filename="../../pages/settings/devicelist/DevicePage_evcharger.qml" line="142"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_evcharger.qml" line="148"/>
       <source>External (%1)</source>
       <extracomment>%1 = source string from /GxAutoMode/Source, or "GX device" when not available</extracomment>
       <translation>Externo (%1)</translation>
     </message>
     <message id="evcs_auto_mode_source_evcs_internal">
-      <location filename="../../pages/settings/devicelist/DevicePage_evcharger.qml" line="144"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_evcharger.qml" line="150"/>
       <source>Internal (EV Charging Station)</source>
       <translation>Interno (Estación de carga de VE)</translation>
     </message>
@@ -11026,37 +11028,37 @@ Actualice al firmware más reciente para poder ajustar esta configuración.</tra
       <translation>Clave de cifrado</translation>
     </message>
     <message id="batteryalarms_bms_cable">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="169"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="261"/>
       <source>Battery communication lost</source>
       <translation>Pérdida de comunicación con la batería</translation>
     </message>
     <message id="batteryalarms_cell_measurements_fault">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="183"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="283"/>
       <source>Cell measurements fault</source>
       <translation>Fallo de medición de celdas</translation>
     </message>
     <message id="settings_ble_advanced">
-      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="93"/>
+      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="100"/>
       <source>Advanced</source>
       <translation type="unfinished">Avanzado</translation>
     </message>
     <message id="settings_ble_sensors">
-      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="100"/>
+      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="113"/>
       <source>Sensors</source>
       <translation>Sensores</translation>
     </message>
     <message id="settings_ble_bridge_access">
-      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="201"/>
+      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="213"/>
       <source>BLE bridge access</source>
       <translation>Acceso a puente BLE</translation>
     </message>
     <message id="settings_ble_bridge_access_paired_only">
-      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="210"/>
+      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="222"/>
       <source>Paired devices only</source>
       <translation type="unfinished">Solo dispositivos emparejados</translation>
     </message>
     <message id="pairing_ble_paired_bridges">
-      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="230"/>
+      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="242"/>
       <source>Paired BLE bridges</source>
       <translation>Puentes BLE emparejados</translation>
     </message>
@@ -11066,115 +11068,115 @@ Actualice al firmware más reciente para poder ajustar esta configuración.</tra
       <translation>Dispositivos emparejados</translation>
     </message>
     <message id="settings_ble_sensors_add_encryption_keys_via_victronconnect">
-      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="122"/>
+      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="134"/>
       <source>Use VictronConnect app over Bluetooth to add encryption keys automatically.</source>
       <translation>Utilice la aplicación VictronConnect a través de Bluetooth para añadir claves de cifrado automáticamente.</translation>
     </message>
     <message id="ac-in-modeldefault_ac_totals">
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInModel.qml" line="113"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInModel.qml" line="133"/>
       <source>AC totals</source>
       <translation>Totales CA</translation>
     </message>
     <message id="ac-in-modeldefault_energy_reverse_x">
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInModel.qml" line="166"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInModel.qml" line="191"/>
       <source>Reversed energy L%1</source>
       <extracomment>%1 = phase number (1-3)</extracomment>
       <translation>Energía invertida L%1</translation>
     </message>
     <message id="ac-in-modeldefault_phase_sequence">
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInModel.qml" line="185"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInModel.qml" line="219"/>
       <source>Phase sequence</source>
       <translation>Secuencia de fase</translation>
     </message>
     <message id="ac-in-setup-default_phase_setting">
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="159"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="193"/>
       <source>Phase setting</source>
       <translation>Ajuste de fase</translation>
     </message>
     <message id="batterydiagnostics_main_switch">
-      <location filename="../../pages/settings/devicelist/battery/Page48TlDiagnostics.qml" line="57"/>
+      <location filename="../../pages/settings/devicelist/battery/Page48TlDiagnostics.qml" line="62"/>
       <source>Main switch</source>
       <translation>Interruptor principal</translation>
     </message>
     <message id="batterydiagnostics_internal_fan">
-      <location filename="../../pages/settings/devicelist/battery/Page48TlDiagnostics.qml" line="71"/>
+      <location filename="../../pages/settings/devicelist/battery/Page48TlDiagnostics.qml" line="80"/>
       <source>Internal fan</source>
       <translation>Ventilador interno</translation>
     </message>
     <message id="batterydiagnostics_warning_flags">
-      <location filename="../../pages/settings/devicelist/battery/Page48TlDiagnostics.qml" line="78"/>
+      <location filename="../../pages/settings/devicelist/battery/Page48TlDiagnostics.qml" line="89"/>
       <source>Warning flags</source>
       <translation>Marcas de advertencia</translation>
     </message>
     <message id="batterydiagnostics_alarm_flags">
-      <location filename="../../pages/settings/devicelist/battery/Page48TlDiagnostics.qml" line="84"/>
+      <location filename="../../pages/settings/devicelist/battery/Page48TlDiagnostics.qml" line="97"/>
       <source>Alarm flags</source>
       <translation>Marcas de alarma</translation>
     </message>
     <message id="devicelist_battery_pre_charging">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="65"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="72"/>
       <source>Pre-charging</source>
       <extracomment>Status is 'Pre-Charging'</extracomment>
       <translation>Pre-cargando</translation>
     </message>
     <message id="devicelist_battery_total_capacity">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="140"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="149"/>
       <source>Total capacity</source>
       <translation>Capacidad total</translation>
     </message>
     <message id="battery_individual_info">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="273"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="338"/>
       <source>Individual battery info</source>
       <translation>Información de cada batería</translation>
     </message>
     <message id="battery_settings_system">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="403"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="467"/>
       <source>System</source>
       <translation type="unfinished">Sistema</translation>
     </message>
     <message id="battery_redetect_battery">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="443"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="498"/>
       <source>Redetect battery</source>
       <translation>Volver a detectar bateria</translation>
     </message>
     <message id="batterydetails_installed_available_capacity">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="89"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="114"/>
       <source>Installed / available capacity</source>
       <translation>Capacidad instalada/disponible</translation>
     </message>
     <message id="batteryparameters_low_voltage_disconnect_always_ignored">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryParameters.qml" line="39"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryParameters.qml" line="50"/>
       <source>Low voltage disconnect (always ignored)</source>
       <translation>Desconexión por tensión baja (siempre ignorada)</translation>
     </message>
     <message id="batteryparameters_charge_request">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryParameters.qml" line="49"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryParameters.qml" line="63"/>
       <source>Requests charging</source>
       <extracomment>Shows if the battery requests charging: yes or no</extracomment>
       <translation>Cargando solicitudes</translation>
     </message>
     <message id="batterysettings_bluetooth_enabled">
-      <location filename="../../pages/settings/devicelist/battery/PageBatterySettings.qml" line="101"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatterySettings.qml" line="98"/>
       <source>Bluetooth enabled</source>
       <translation>Bluetooth activado</translation>
     </message>
     <message id="batterysettingsbattery_nominal_voltage">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="21"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="25"/>
       <source>Nominal voltage</source>
       <translation>Tensión nominal</translation>
     </message>
     <message id="batterysettingsbattery_12_volt">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="25"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="29"/>
       <source>12 volt</source>
       <translation>12 voltios</translation>
     </message>
     <message id="batterysettingsbattery_24_volt">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="27"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="31"/>
       <source>24 volt</source>
       <translation>24 Voltios</translation>
     </message>
     <message id="batterysettingsbattery_48_volt">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="29"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="33"/>
       <source>48 volt</source>
       <translation>48 voltios</translation>
     </message>
@@ -11184,47 +11186,47 @@ Actualice al firmware más reciente para poder ajustar esta configuración.</tra
       <translation>No hay información disponible, véase el estado del Distribuidor en la página anterior.</translation>
     </message>
     <message id="lynxionio_system_switch">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonIo.qml" line="18"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonIo.qml" line="22"/>
       <source>System switch</source>
       <translation>Interruptor del sistema</translation>
     </message>
     <message id="lynxionio_programmable_contact">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonIo.qml" line="46"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonIo.qml" line="62"/>
       <source>Programmable contact</source>
       <translation>Contacto programable</translation>
     </message>
     <message id="lynxionbatteryinfo_battery_info_section_header">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonBatteryInfo.qml" line="72"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonBatteryInfo.qml" line="75"/>
       <source>Battery info</source>
       <translation>Información de la batería</translation>
     </message>
     <message id="lynxionbatteryinfo_cell_measurements_section_header">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonBatteryInfo.qml" line="131"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonBatteryInfo.qml" line="167"/>
       <source>Cell measurements</source>
       <translation>Mediciones de celdas</translation>
     </message>
     <message id="alternator_temperature">
-      <location filename="../../pages/settings/devicelist/dc-in/PageAlternatorModel.qml" line="33"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageAlternatorModel.qml" line="45"/>
       <source>Alternator temperature</source>
       <translation>Temperatura del alternador</translation>
     </message>
     <message id="engine_temperature">
-      <location filename="../../pages/settings/devicelist/dc-in/PageAlternatorModel.qml" line="99"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageAlternatorModel.qml" line="148"/>
       <source>Engine temperature</source>
       <translation>Temperatura del motor</translation>
     </message>
     <message id="devicelist_tanksetup_european_(0_to_180_ohm)">
-      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="49"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="57"/>
       <source>European (0 to 180 ohm)</source>
       <translation>Europeo (0 a 180 Ohm)</translation>
     </message>
     <message id="devicelist_tanksetup_us_(240_to_30_ohm)">
-      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="51"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="59"/>
       <source>US (240 to 30 ohm)</source>
       <translation>EE.UU (240 a 30 Ohm)</translation>
     </message>
     <message id="page_generator_ac_load_use_ac_load">
-      <location filename="../../pages/settings/PageGeneratorAcLoad.qml" line="25"/>
+      <location filename="../../pages/settings/PageGeneratorAcLoad.qml" line="23"/>
       <source>Use AC load to start/stop</source>
       <translation>Usar carga CA para arranque/parada</translation>
     </message>
@@ -11244,47 +11246,47 @@ Actualice al firmware más reciente para poder ajustar esta configuración.</tra
       <translation>%1 (Salida %2)</translation>
     </message>
     <message id="settings_batteries_active_battery_monitor">
-      <location filename="../../pages/settings/PageSettingsBatteryMeasurements.qml" line="88"/>
+      <location filename="../../pages/settings/PageSettingsBatteryMeasurements.qml" line="91"/>
       <source>Active battery monitor</source>
       <translation type="unfinished">Monitor de baterías activo</translation>
     </message>
     <message id="settings_batteries_name">
-      <location filename="../../pages/settings/PageSettingsBatteryMeasurements.qml" line="101"/>
+      <location filename="../../pages/settings/PageSettingsBatteryMeasurements.qml" line="111"/>
       <source>Name</source>
       <translation type="unfinished">Nombre</translation>
     </message>
     <message id="settings_batteries_enter_name">
-      <location filename="../../pages/settings/PageSettingsBatteryMeasurements.qml" line="103"/>
+      <location filename="../../pages/settings/PageSettingsBatteryMeasurements.qml" line="113"/>
       <source>Enter name</source>
       <translation type="unfinished">Introduzca el nombre</translation>
     </message>
     <message id="settings_canbus_unique_id_rvc_description">
-      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="122"/>
+      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="146"/>
       <source>Above selector sets which block of unique identity numbers to use for the serial number in the DGN 60928 ADDRESS_CLAIM field. Change only when using multiple GX Devices in one RV-C network.</source>
       <translation>El selector anterior establece qué bloque de números de identidad únicos se usa para el número de serie en el campo DGN 60928 ADDRESS_CLAIM. Cámbielo solo cuando use varios dispositivos GX en la misma red RV-C.</translation>
     </message>
     <message id="settings_canbus_unique_id_choose">
-      <location filename="../../components/listitems/ListCanbusIdCheckButton.qml" line="27"/>
+      <location filename="../../components/listitems/ListCanbusIdCheckButton.qml" line="16"/>
       <source>Check unique id numbers</source>
       <translation>Compruebe los números de identificación únicos</translation>
     </message>
     <message id="settings_cgwacs_pv_inverter_l2_position">
-      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="112"/>
+      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="129"/>
       <source>PV inverter on phase 2 position</source>
       <translation>Posicion de inversor FV en fase 2</translation>
     </message>
     <message id="settings_ui_animations">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="156"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="187"/>
       <source>UI animations</source>
       <translation>Animaciones de la interfaz de usuario</translation>
     </message>
     <message id="settings_units_watts">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="44"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="49"/>
       <source>Power (watts)</source>
       <translation>Potencia (vatios)</translation>
     </message>
     <message id="settings_units_amps">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="47"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="52"/>
       <source>Current (amps)</source>
       <translation>Corriente (amperios)</translation>
     </message>
@@ -11294,17 +11296,17 @@ Actualice al firmware más reciente para poder ajustar esta configuración.</tra
       <translation>Añadir el inversor FV con la función “Buscar inversor FV” o introduciendo una dirección de IP manualmente en la página anterior.</translation>
     </message>
     <message id="pagesettingssupportstate_modbus_tcp_server">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="451"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="483"/>
       <source>Modbus TCP server</source>
       <translation>Servidor Modbus TCP</translation>
     </message>
     <message id="settings_units_mixed">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="53"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="58"/>
       <source>Mixed (AC in watts, DC in amps)</source>
       <translation>Mixto (CA en vatios, CC en amperios)</translation>
     </message>
     <message id="settings_gps_speed_unit">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="90"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="101"/>
       <source>Speed unit</source>
       <extracomment>Speed unit for reported GPS data</extracomment>
       <translation>Unidad velocidad</translation>
@@ -11315,12 +11317,12 @@ Actualice al firmware más reciente para poder ajustar esta configuración.</tra
       <translation>Para dispositivos Multi-RS y HS19, los ajustes de ESS están disponibles en la página de producto del sistema RS.</translation>
     </message>
     <message id="settings_ess_inverter_charger">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="65"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="70"/>
       <source>Inverter/charger</source>
       <translation>Inversor/cargador</translation>
     </message>
     <message id="settings_ess_multiphase_split_notif">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="121"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="138"/>
       <source>Each phase is regulated to individually achieve the grid setpoint (system efficiency is decreased).
 
 CAUTION: use only if required by the utility provider.</source>
@@ -11329,220 +11331,203 @@ CAUTION: use only if required by the utility provider.</source>
 PRECAUCIÓN: Úselo solo si lo requiere el proveedor de suministros.</translation>
     </message>
     <message id="pagesettingsintegrations_device_integrations">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="18"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="52"/>
       <source>Device integrations</source>
       <translation>Integraciones de dispositivos</translation>
     </message>
     <message id="pagesettingsintegrations_pv_inverters">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="23"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="59"/>
       <source>PV inverters</source>
       <translation>Inversores FV</translation>
     </message>
     <message id="pagesettingsintegrations_modbus_devices">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="35"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="75"/>
       <source>Modbus devices</source>
       <translation>Dispositivos Modbus</translation>
     </message>
     <message id="pagesettingsintegrations_mqtt_devices">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="41"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="83"/>
       <source>MQTT devices</source>
       <translation>Dispositivos MQTT</translation>
     </message>
     <message id="pagesettingsintegrations_shelly_devices">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="47"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="91"/>
       <source>Shelly devices</source>
       <translation>Dispositivos Shelly</translation>
     </message>
     <message id="pagesettingsintegrations_eebus_devices">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="53"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="99"/>
       <source>EEBUS devices</source>
       <translation>Dispositivos EEBus</translation>
     </message>
     <message id="pagesettingsintegrations_bluetooth_sensors">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="59"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="109"/>
       <source>Bluetooth sensors</source>
       <translation>Sensores de Bluetooth</translation>
     </message>
     <message id="pagesettingsintegrations_tank_and_temperature_sensors">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="81"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="131"/>
       <source>Tank and temperature sensors</source>
       <translation>Sensores del depósito y de temperatura</translation>
     </message>
     <message id="pagesettingsintegrations_server_applications">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="192"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="215"/>
       <source>Server applications</source>
       <translation>Aplicaciones del servidor</translation>
     </message>
     <message id="pagesettingsintegrations_modbus_tcp_server">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="199"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="226"/>
       <source>Modbus TCP server</source>
       <translation type="unfinished">Servidor Modbus TCP</translation>
     </message>
     <message id="pagesettingsintegrations_venus_os_large_features">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="215"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="246"/>
       <source>Venus OS Large features</source>
       <translation>Características de Venus OS Large</translation>
     </message>
     <message id="settings_large_signal_k">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="227"/>
-      <location filename="../../pages/settings/PageSettingsSignalK.qml" line="18"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="263"/>
+      <location filename="../../pages/settings/PageSettingsSignalK.qml" line="22"/>
       <source>Signal K</source>
       <translation type="unfinished">Signal K</translation>
     </message>
     <message id="settings_venusos_large_documentation">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="268"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="301"/>
       <source>Venus OS Large documentation</source>
       <translation>Documentación de Venus OS Large</translation>
     </message>
     <message id="settings_large_victron_community">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="275"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="311"/>
       <source>Victron Community</source>
       <translation type="unfinished">Victron Community</translation>
     </message>
     <message id="pagesettingsintegrations_ui_plugins">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="284"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="326"/>
       <source>UI plugins</source>
       <translation>Plugins de IU</translation>
     </message>
     <message id="settings_connection_error_realtime_channel">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="260"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="290"/>
       <source>Connection status (MQTT real-time channel)</source>
       <translation>Estado de la conexión (canal MQTT en tiempo real)</translation>
     </message>
     <message id="settings_modbus_enable_modbus_tcp">
-      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="30"/>
+      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="34"/>
       <source>Enable Modbus TCP server</source>
       <translation>Activar el servidor Modbus TCP</translation>
     </message>
     <message id="settings_relay_manual_can_now_be_found">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="24"/>
+      <location filename="../../pages/settings/PageSettingsRelay.qml" line="31"/>
       <source>The Relay menu can now be found in the Devices list</source>
       <translation>El menú Relé ahora se encuentra en la lista de dispositivos</translation>
     </message>
     <message id="settings_relay_function_relay1">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="48"/>
+      <location filename="../../pages/settings/PageSettingsRelay.qml" line="56"/>
       <source>Function (relay 1)</source>
       <translation>Función (Relé 1)</translation>
     </message>
     <message id="settings_relay_function">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="50"/>
+      <location filename="../../pages/settings/PageSettingsRelay.qml" line="58"/>
       <source>Function</source>
       <translation type="unfinished">Función</translation>
     </message>
-    <message id="settings_relay_disabled">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="54"/>
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="98"/>
-      <source>Disabled</source>
-      <translation type="unfinished">Deshabilitado</translation>
-    </message>
-    <message id="settings_relay_tank_pump">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="62"/>
-      <source>Tank pump</source>
-      <translation type="unfinished">Bomba del depósito</translation>
-    </message>
-    <message id="settings_relay_manual">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="64"/>
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="100"/>
-      <source>Manual</source>
-      <translation type="unfinished">Manual</translation>
-    </message>
     <message id="settings_relay_polarity_relay1">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="76"/>
+      <location filename="../../pages/settings/PageSettingsRelay.qml" line="81"/>
       <source>Polarity (relay 1)</source>
       <translation>Polaridad (Relé 1)</translation>
     </message>
     <message id="settings_relay_polarity">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="78"/>
+      <location filename="../../pages/settings/PageSettingsRelay.qml" line="83"/>
       <source>Polarity</source>
       <translation type="unfinished">Polaridad</translation>
     </message>
     <message id="settings_relay_polarity_relay2">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="111"/>
+      <location filename="../../pages/settings/PageSettingsRelay.qml" line="114"/>
       <source>Polarity (relay 2)</source>
       <translation>Polaridad (Relé 2)</translation>
     </message>
     <message id="settings_relay_genset_can_now_be_found">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="16"/>
+      <location filename="../../pages/settings/PageSettingsRelay.qml" line="23"/>
       <source>The Genset menu can now be found in the Devices list</source>
       <translation>El menú Generador ahora se encuentra en la lista de dispositivos</translation>
     </message>
     <message id="settings_relay_tank_pump_can_now_be_found">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="20"/>
+      <location filename="../../pages/settings/PageSettingsRelay.qml" line="27"/>
       <source>The Tank Pump menu can now be found in the Devices list</source>
       <translation>El menú Bomba de tanque ahora se encuentra en la lista de dispositivos</translation>
     </message>
     <message id="settings_relay_function_relay2">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="93"/>
+      <location filename="../../pages/settings/PageSettingsRelay.qml" line="96"/>
       <source>Function (relay 2)</source>
       <translation>Función (Relé 2)</translation>
     </message>
     <message id="settings_firmware_switching_not_possible_indeterminate_profile">
-      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="71"/>
+      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="72"/>
       <source>Switching firmware version is not possible without "Local network security profile" in "Settings / General" being selected.</source>
       <translation>No se puede cambiar de versión de firmware sin seleccionar «Perfil de seguridad de red local» en «Ajustes / General».</translation>
     </message>
     <message id="settings_rvc_source_address">
-      <location filename="../../pages/settings/PageSettingsRvcDevice.qml" line="36"/>
+      <location filename="../../pages/settings/PageSettingsRvcDevice.qml" line="39"/>
       <source>Source address</source>
       <translation>Dirección de origen</translation>
     </message>
     <message id="pagesettingsconnectivity_mobile_network">
-      <location filename="../../pages/settings/PageSettingsConnectivity.qml" line="80"/>
+      <location filename="../../pages/settings/PageSettingsConnectivity.qml" line="81"/>
       <source>Mobile network</source>
       <translation>Red móvil</translation>
     </message>
     <message id="settings_services_canbus_over_tcpip_debug">
-      <location filename="../../pages/settings/PageSettingsConnectivity.qml" line="131"/>
+      <location filename="../../pages/settings/PageSettingsConnectivity.qml" line="132"/>
       <source>CAN-bus over TCP/IP (debug)</source>
       <translation>CAN-bus por TCP/IP (depuración)</translation>
     </message>
     <message id="pagesettingssystem_ac_system">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="83"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="86"/>
       <source>AC system</source>
       <translation>Sistema CA</translation>
     </message>
     <message id="pagesettingssystem_inputs_and_monitoring">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="88"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="91"/>
       <source>Inputs and monitoring</source>
       <translation>Entradas y monitorización</translation>
     </message>
     <message id="settings_system_charge_control">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="128"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="134"/>
       <source>Charge control</source>
       <translation>Control de carga</translation>
     </message>
     <message id="settings_system_ac_input_only_description">
-      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="66"/>
+      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="75"/>
       <source>The AC output of the inverter/charger is not used.</source>
       <translation>La salida CA del inversor/cargador no se usa.</translation>
     </message>
     <message id="settings_system_ac_output_only_description">
-      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="73"/>
+      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="82"/>
       <source>All AC loads are on the output of the inverter/charger.</source>
       <translation>Todas las cargas CA están en la salida del inversor/cargador.</translation>
     </message>
     <message id="settings_system_ac_input_and_output_description">
-      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="79"/>
+      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="88"/>
       <source>The system will automatically display loads on the input of the inverter/charger if a grid meter is present. Loads on the output are always displayed.</source>
       <translation>El sistema mostrará automáticamente las cargas de la entrada del inversor/cargador si hay un contador de red. Las cargas de la salida se muestran siempre.</translation>
     </message>
     <message id="settings_system_has_dc_system">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="141"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="149"/>
       <source>Display DC loads</source>
       <translation>Mostrar cargas CC</translation>
     </message>
     <message id="settings_tcpip_ethernet_linklocal_enabled">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="210"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="246"/>
       <source>Enable link-local</source>
       <translation>Activar enlace local</translation>
     </message>
     <message id="settings_vecan_device_instance">
-      <location filename="../../pages/settings/PageSettingsVecanDevice.qml" line="41"/>
+      <location filename="../../pages/settings/PageSettingsVecanDevice.qml" line="51"/>
       <source>VE.Can device instance</source>
       <translation>Instancia de dispositivo VE.Can</translation>
     </message>
     <message id="settings_vecan_nad">
-      <location filename="../../pages/settings/PageSettingsVecanDevice.qml" line="53"/>
+      <location filename="../../pages/settings/PageSettingsVecanDevice.qml" line="67"/>
       <source>Network address</source>
       <translation>Dirección de red</translation>
     </message>
@@ -11567,28 +11552,28 @@ PRECAUCIÓN: Úselo solo si lo requiere el proveedor de suministros.</translatio
       <translation>Deshabilitar punto de acceso</translation>
     </message>
     <message id="settings_minmax_reset_range_values">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="37"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="64"/>
       <source>Reset range values</source>
       <translation>Restablecer valores del rango</translation>
     </message>
     <message id="settings_minmax_ac_in_header_with_source">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="85"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="106"/>
       <source>%1 (%2)</source>
       <extracomment>%1 = 'AC input 1' or 'AC input 2', %2 = name of connected input (e.g. Grid, Shore)</extracomment>
       <translation type="unfinished">%1 (%2)</translation>
     </message>
     <message id="settings_minmax_gauge_display">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="186"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="244"/>
       <source>Gauge display</source>
       <translation>Vista del indicador</translation>
     </message>
     <message id="settings_minmax_speed">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="192"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="249"/>
       <source>Speed</source>
       <translation type="unfinished">Velocidad</translation>
     </message>
     <message id="settings_minmax_max_speed">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="208"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="277"/>
       <source>Max speed</source>
       <translation>Velocidad máx.</translation>
     </message>
@@ -11635,7 +11620,7 @@ PRECAUCIÓN: Úselo solo si lo requiere el proveedor de suministros.</translatio
       <translation>Dispositivos y prioridades</translation>
     </message>
     <message id="pagesettingsboatpage_dual_drive_configuration">
-      <location filename="../../pages/settings/PageSettingsBoatPage.qml" line="86"/>
+      <location filename="../../pages/settings/PageSettingsBoatPage.qml" line="93"/>
       <source>Dual-Drive configuration</source>
       <translation>Configuración de doble accionamiento</translation>
     </message>
@@ -11645,7 +11630,7 @@ PRECAUCIÓN: Úselo solo si lo requiere el proveedor de suministros.</translatio
       <translation>Código QR para emparejamiento</translation>
     </message>
     <message id="eebus_device_auto_accept">
-      <location filename="../../pages/settings/PageSettingsEebusDevice.qml" line="52"/>
+      <location filename="../../pages/settings/PageSettingsEebusDevice.qml" line="65"/>
       <source>Auto accept</source>
       <translation>Aceptación automática</translation>
     </message>
@@ -11665,27 +11650,27 @@ PRECAUCIÓN: Úselo solo si lo requiere el proveedor de suministros.</translatio
       <translation>Puerto/ID de unidad %1</translation>
     </message>
     <message id="iochannel_digital_input_mode_follow_state">
-      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="74"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="89"/>
       <source>Sensor | Outputs → follow state</source>
       <translation>Sensor | Salidas → Seguir estado</translation>
     </message>
     <message id="iochannel_digital_input_mode_follow_position">
-      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="76"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="91"/>
       <source>Switch | Outputs → follow position</source>
       <translation>Interruptor | Salidas → Seguir posición</translation>
     </message>
     <message id="iochannel_digital_input_mode_toggle_on_change">
-      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="78"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="93"/>
       <source>Switch | Outputs → toggle on change</source>
       <translation>Interruptor | Salidas → Alternar al cambiar</translation>
     </message>
     <message id="iochannel_digital_input_mode_toggle_on_press">
-      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="80"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="95"/>
       <source>Button | Outputs → toggle on press</source>
       <translation>Botón | Salidas → Alternar al pulsar</translation>
     </message>
     <message id="iochannel_digital_input_mode_toggle_and_dim">
-      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="82"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="97"/>
       <source>Button | Outputs → toggle and dim</source>
       <translation>Botón | Salidas → Alternar y regular</translation>
     </message>
@@ -11701,7 +11686,7 @@ PRECAUCIÓN: Úselo solo si lo requiere el proveedor de suministros.</translatio
       <translation>Medido</translation>
     </message>
     <message id="ev_position">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="138"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="169"/>
       <source>Location</source>
       <extracomment>Geographic location of the vehicle, shown as GPS coordinates</extracomment>
       <translation>Ubicación</translation>
@@ -11712,12 +11697,12 @@ PRECAUCIÓN: Úselo solo si lo requiere el proveedor de suministros.</translatio
       <translation>Detección automática de dispositivos</translation>
     </message>
     <message id="temperature_air_quality_score">
-      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="51"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="58"/>
       <source>%1/100 (%2)</source>
       <translation>%1/100 (%2)</translation>
     </message>
     <message id="settings_modbus_write_access_warning">
-      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="59"/>
+      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="67"/>
       <source>Only allow write access when the GX device is on a trusted network.</source>
       <translation>Permitir acceso de escritura solo si el GX está en una red de confianza.</translation>
     </message>
@@ -11758,38 +11743,39 @@ PRECAUCIÓN: Úselo solo si lo requiere el proveedor de suministros.</translatio
     </message>
     <message id="temperature_air_quality">
       <location filename="../../components/AirQualityGaugePanel.qml" line="228"/>
-      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="46"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="54"/>
       <source>Air quality</source>
       <translation>Calidad del aire</translation>
     </message>
-    <message id="overview_widget_battery_starter_title">
-      <location filename="../../components/widgets/BatteryWidget.qml" line="402"/>
+    <message id="common_words_starter_battery">
+      <location filename="../../components/CommonWords.qml" line="572"/>
       <source>Starter</source>
+      <extracomment>Refers to a starter battery</extracomment>
       <translation>Iniciando</translation>
     </message>
     <message id="settings_dvcc_shared_current_sense">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="137"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="217"/>
       <source>SCS - Shared current sense</source>
       <translation>SCS - Sensor de corriente compartida</translation>
     </message>
     <message id="settings_demo_mode_consequence">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="308"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="331"/>
       <source>Starting demo mode changes some settings and causes the screen to stop responding for a moment.</source>
       <translation>Iniciar el modo demo cambia algunos ajustes y hace que la pantalla no responda por un momento.</translation>
     </message>
     <message id="common_words_watch_app">
-      <location filename="../../components/CommonWords.qml" line="661"/>
+      <location filename="../../components/CommonWords.qml" line="675"/>
       <source>Watch app</source>
       <translation>App para reloj</translation>
     </message>
     <message id="listlink_scan_qr_code_with_phone">
-      <location filename="../../components/listitems/ListLink.qml" line="121"/>
+      <location filename="../../components/listitems/ListLink.qml" line="122"/>
       <source>Scan the QR code with your phone, or go to: %1</source>
       <extracomment>%1 = url text</extracomment>
       <translation>Escanee el código QR con su teléfono o vaya a: %1</translation>
     </message>
     <message id="settings_minmax_autorange_adjust_desc">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="21"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="46"/>
       <source>Adjust the minima and maxima of gauges and graphs automatically, based on past values.</source>
       <translation>Ajustar automáticamente mínimos y máximos de indicadores y gráficos según valores anteriores.</translation>
     </message>
@@ -11799,17 +11785,17 @@ PRECAUCIÓN: Úselo solo si lo requiere el proveedor de suministros.</translatio
       <translation>Pantalla GX y LAN local</translation>
     </message>
     <message id="iochannel_showui_custom_vrm_caption">
-      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="98"/>
+      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="101"/>
       <source>VRM Portal</source>
       <translation>Portal VRM</translation>
     </message>
     <message id="iochannel_showui_custom_watch_caption">
-      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="107"/>
+      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="115"/>
       <source>Victron watch app</source>
       <translation>App para reloj de Victron</translation>
     </message>
-    <message id="iochannel_showui_note">
-      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="116"/>
+    <message id="iochannel_showui_output_note">
+      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="126"/>
       <source>Choose where this switch can be operated. The switch keeps working when its control is hidden.</source>
       <translation>Elija dónde operar este interruptor. El interruptor sigue funcionando aunque su control esté oculto.</translation>
     </message>
@@ -11849,27 +11835,32 @@ PRECAUCIÓN: Úselo solo si lo requiere el proveedor de suministros.</translatio
       <translation>Desconectado | AP apagado</translation>
     </message>
     <message id="settings_ess_dess_vrm_portal_not_full">
-      <location filename="../../pages/settings/PageSettingsDynamicEss.qml" line="38"/>
+      <location filename="../../pages/settings/PageSettingsDynamicEss.qml" line="42"/>
       <source>Dynamic ESS receives its schedule from VRM, which needs VRM Portal access set to Full. Change it in Settings &gt; VRM.</source>
       <translation>Dynamic ESS recibe su programación desde VRM, que requiere que el acceso al Portal VRM esté en Completo. Cámbielo en Ajustes &gt; VRM.</translation>
     </message>
     <message id="settings_ess_dess_setup_in_vrm">
-      <location filename="../../pages/settings/PageSettingsDynamicEss.qml" line="40"/>
+      <location filename="../../pages/settings/PageSettingsDynamicEss.qml" line="44"/>
       <source>Dynamic ESS has not been set up yet. Set it up on the VRM Portal first.</source>
       <translation>Dynamic ESS aún no se ha configurado. Configúrelo primero en el Portal VRM.</translation>
     </message>
     <message id="settings_large_node_red">
-      <location filename="../../pages/settings/PageSettingsDynamicEss.qml" line="48"/>
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="242"/>
-      <location filename="../../pages/settings/PageSettingsNodeRed.qml" line="17"/>
+      <location filename="../../pages/settings/PageSettingsDynamicEss.qml" line="52"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="277"/>
+      <location filename="../../pages/settings/PageSettingsNodeRed.qml" line="21"/>
       <source>Node-RED</source>
       <translation type="unfinished">Node-RED</translation>
     </message>
     <message id="settings_ess_dess_schedule_not_updated">
-      <location filename="../../pages/settings/PageSettingsDynamicEss.qml" line="113"/>
+      <location filename="../../pages/settings/PageSettingsDynamicEss.qml" line="120"/>
       <source>The schedule from VRM has not been updated for at least %1. Dynamic ESS keeps following the last schedule it received.</source>
       <extracomment>%1 = how long ago, e.g. "2h 0m"</extracomment>
       <translation>La programación de VRM no se ha actualizado desde hace al menos %1. Dynamic ESS sigue aplicando la última programación recibida.</translation>
+    </message>
+    <message id="settings_ess_dess_battery_capacity">
+      <location filename="../../pages/settings/PageSettingsDynamicEss.qml" line="197"/>
+      <source>Battery capacity</source>
+      <translation type="unfinished">Capacidad de la batería</translation>
     </message>
     <message id="digitalinputs_type_surge_protection_alarm">
       <location filename="../../src/enums.cpp" line="338"/>
@@ -11877,132 +11868,132 @@ PRECAUCIÓN: Úselo solo si lo requiere el proveedor de suministros.</translatio
       <translation>Alarma de protección contra sobretensiones</translation>
     </message>
     <message id="dess_strategy_scheduled_charge_allow_grid">
-      <location filename="../../src/enums.cpp" line="993"/>
+      <location filename="../../src/enums.cpp" line="1083"/>
       <source>Charging from grid to target SOC</source>
       <translation>Cargando desde la red hasta el SOC objetivo</translation>
     </message>
     <message id="dess_strategy_scheduled_charge_enhanced">
-      <location filename="../../src/enums.cpp" line="996"/>
+      <location filename="../../src/enums.cpp" line="1086"/>
       <source>Charging from solar to target SOC</source>
       <translation>Cargando desde solar hasta el SOC objetivo</translation>
     </message>
     <message id="dess_strategy_selfconsume_accept_charge">
-      <location filename="../../src/enums.cpp" line="999"/>
+      <location filename="../../src/enums.cpp" line="1089"/>
       <source>Self-consumption, storing solar surplus</source>
       <translation>Autoconsumo, almacenando excedente solar</translation>
     </message>
     <message id="dess_strategy_idle_scheduled_feedin">
-      <location filename="../../src/enums.cpp" line="1002"/>
+      <location filename="../../src/enums.cpp" line="1092"/>
       <source>Idle, feeding solar surplus into the grid</source>
       <translation>Inactivo, inyectando excedente solar a la red</translation>
     </message>
     <message id="dess_strategy_scheduled_discharge">
-      <location filename="../../src/enums.cpp" line="1005"/>
+      <location filename="../../src/enums.cpp" line="1095"/>
       <source>Discharging to target SOC</source>
       <translation>Descargando hasta el SOC objetivo</translation>
     </message>
     <message id="dess_strategy_selfconsume_accept_discharge">
-      <location filename="../../src/enums.cpp" line="1008"/>
+      <location filename="../../src/enums.cpp" line="1098"/>
       <source>Self-consumption, supplying loads</source>
       <translation>Autoconsumo, suministrando a las cargas</translation>
     </message>
     <message id="dess_strategy_idle_maintain_surplus">
-      <location filename="../../src/enums.cpp" line="1011"/>
+      <location filename="../../src/enums.cpp" line="1101"/>
       <source>Idle, maintaining surplus</source>
       <translation>Inactivo, manteniendo excedente</translation>
     </message>
     <message id="dess_strategy_idle_maintain_targetsoc">
-      <location filename="../../src/enums.cpp" line="1014"/>
+      <location filename="../../src/enums.cpp" line="1104"/>
       <source>Idle, maintaining target SOC</source>
       <translation>Inactivo, manteniendo SOC objetivo</translation>
     </message>
     <message id="dess_strategy_scheduled_charge_smooth_transition">
-      <location filename="../../src/enums.cpp" line="1017"/>
+      <location filename="../../src/enums.cpp" line="1107"/>
       <source>Charging towards the next target SOC</source>
       <translation>Cargando hacia el siguiente SOC objetivo</translation>
     </message>
     <message id="dess_strategy_scheduled_charge_feedin">
-      <location filename="../../src/enums.cpp" line="1020"/>
+      <location filename="../../src/enums.cpp" line="1110"/>
       <source>Charging to target SOC, feeding in the rest</source>
       <translation>Cargando a SOC objetivo, inyectando el resto</translation>
     </message>
     <message id="dess_strategy_scheduled_charge_no_grid">
-      <location filename="../../src/enums.cpp" line="1023"/>
+      <location filename="../../src/enums.cpp" line="1113"/>
       <source>Charging to target SOC without grid</source>
       <translation>Cargando a SOC objetivo sin red</translation>
     </message>
     <message id="dess_strategy_scheduled_minimum_discharge">
-      <location filename="../../src/enums.cpp" line="1026"/>
+      <location filename="../../src/enums.cpp" line="1116"/>
       <source>Discharging at minimum rate</source>
       <translation>Descargando a velocidad mínima</translation>
     </message>
     <message id="dess_strategy_selfconsume_no_grid">
-      <location filename="../../src/enums.cpp" line="1029"/>
+      <location filename="../../src/enums.cpp" line="1119"/>
       <source>Charging from solar only</source>
       <translation>Cargando solo desde solar</translation>
     </message>
     <message id="dess_strategy_idle_no_opportunity">
-      <location filename="../../src/enums.cpp" line="1032"/>
+      <location filename="../../src/enums.cpp" line="1122"/>
       <source>Idle, no way to reach target SOC</source>
       <translation>Inactivo, no es posible alcanzar el SOC objetivo</translation>
     </message>
     <message id="dess_strategy_unscheduled_charge_catchup_targetsoc">
-      <location filename="../../src/enums.cpp" line="1035"/>
+      <location filename="../../src/enums.cpp" line="1125"/>
       <source>Catching up to target SOC</source>
       <translation>Recuperando para alcanzar el SOC objetivo</translation>
     </message>
     <message id="dess_strategy_selfconsume_increased_discharge">
-      <location filename="../../src/enums.cpp" line="1038"/>
+      <location filename="../../src/enums.cpp" line="1128"/>
       <source>Self-consumption, increased discharge</source>
       <translation>Autoconsumo, descarga incrementada</translation>
     </message>
     <message id="dess_strategy_keep_battery_charged">
-      <location filename="../../src/enums.cpp" line="1041"/>
+      <location filename="../../src/enums.cpp" line="1131"/>
       <source>Keeping battery charged</source>
       <translation>Manteniendo batería cargada</translation>
     </message>
     <message id="dess_strategy_scheduled_discharge_smooth_transition">
-      <location filename="../../src/enums.cpp" line="1044"/>
+      <location filename="../../src/enums.cpp" line="1134"/>
       <source>Discharging towards the next target SOC</source>
       <translation>Descargando hacia el siguiente SOC objetivo</translation>
     </message>
     <message id="dess_strategy_selfconsume_accept_below_targetsoc">
-      <location filename="../../src/enums.cpp" line="1047"/>
+      <location filename="../../src/enums.cpp" line="1137"/>
       <source>Self-consumption, below target SOC allowed</source>
       <translation>Autoconsumo, permitido por debajo del SOC objetivo</translation>
     </message>
     <message id="dess_strategy_idle_no_discharge_opportunity">
-      <location filename="../../src/enums.cpp" line="1050"/>
+      <location filename="../../src/enums.cpp" line="1140"/>
       <source>Idle, battery discharge to grid not allowed</source>
       <translation>Inactivo, descarga de batería a la red no permitida</translation>
     </message>
     <message id="dess_strategy_controlled_discharge_evcs">
-      <location filename="../../src/enums.cpp" line="1053"/>
+      <location filename="../../src/enums.cpp" line="1143"/>
       <source>Discharging to supply EV charging</source>
       <translation>Descargando para suministrar carga de VE</translation>
     </message>
     <message id="dess_strategy_charge_to_minsoc">
-      <location filename="../../src/enums.cpp" line="1056"/>
+      <location filename="../../src/enums.cpp" line="1146"/>
       <source>Charging to minimum SOC</source>
       <translation>Cargando hasta el SOC mínimo</translation>
     </message>
     <message id="dess_strategy_error_code">
-      <location filename="../../src/enums.cpp" line="1059"/>
+      <location filename="../../src/enums.cpp" line="1149"/>
       <source>Paused because of an error</source>
       <translation>Pausado debido a un error</translation>
     </message>
     <message id="dess_strategy_selfconsume_invalid_targetsoc">
-      <location filename="../../src/enums.cpp" line="1062"/>
+      <location filename="../../src/enums.cpp" line="1152"/>
       <source>Self-consumption, schedule has no valid target SOC</source>
       <translation>Autoconsumo, la programación no tiene un SOC objetivo válido</translation>
     </message>
     <message id="dess_error_dess_disabled">
-      <location filename="../../src/enums.cpp" line="1115"/>
+      <location filename="../../src/enums.cpp" line="1205"/>
       <source>Dynamic ESS disabled</source>
       <translation>Dynamic ESS desactivado</translation>
     </message>
     <message id="dess_strategy_selfconsume_unexpected_exception">
-      <location filename="../../src/enums.cpp" line="1068"/>
+      <location filename="../../src/enums.cpp" line="1158"/>
       <source>Self-consumption after an internal error</source>
       <translation>Autoconsumo tras un error interno</translation>
     </message>
@@ -12180,11 +12171,6 @@ PRECAUCIÓN: Úselo solo si lo requiere el proveedor de suministros.</translatio
       <source>Disabled</source>
       <translation type="unfinished">Deshabilitado</translation>
     </message>
-    <message id="switchable_output_function_alarm">
-      <location filename="../../src/enums.cpp" line="614"/>
-      <source>Alarm</source>
-      <translation type="unfinished">Alarma</translation>
-    </message>
     <message id="switchable_output_function_temperature">
       <location filename="../../src/enums.cpp" line="626"/>
       <source>Temperature</source>
@@ -12272,154 +12258,154 @@ PRECAUCIÓN: Úselo solo si lo requiere el proveedor de suministros.</translatio
       <translation type="unfinished">Ningún error</translation>
     </message>
     <message id="dess_strategy_dess_disabled">
-      <location filename="../../src/enums.cpp" line="1065"/>
+      <location filename="../../src/enums.cpp" line="1155"/>
       <source>Dynamic ESS disabled</source>
       <translation type="unfinished">Dynamic ESS desactivado</translation>
     </message>
     <message id="dess_strategy_selfconsume_faulty_chargerate">
-      <location filename="../../src/enums.cpp" line="1071"/>
+      <location filename="../../src/enums.cpp" line="1161"/>
       <source>Self-consumption, no charge rate available</source>
       <translation>Autoconsumo, tasa de carga no disponible</translation>
     </message>
     <message id="dess_strategy_unknown_operating_mode">
-      <location filename="../../src/enums.cpp" line="1074"/>
+      <location filename="../../src/enums.cpp" line="1164"/>
       <source>Unknown operating mode</source>
       <translation>Modo de funcionamiento desconocido</translation>
     </message>
     <message id="dess_strategy_ess_low_soc">
-      <location filename="../../src/enums.cpp" line="1077"/>
+      <location filename="../../src/enums.cpp" line="1167"/>
       <source>Battery below minimum SOC</source>
       <translation>Batería por debajo del SOC mínimo</translation>
     </message>
     <message id="dess_strategy_selfconsume_unexpected_situation">
-      <location filename="../../src/enums.cpp" line="1081"/>
+      <location filename="../../src/enums.cpp" line="1171"/>
       <source>Self-consumption, unexpected situation</source>
       <translation>Autoconsumo, situación inesperada</translation>
     </message>
     <message id="dess_strategy_no_window">
-      <location filename="../../src/enums.cpp" line="1084"/>
+      <location filename="../../src/enums.cpp" line="1174"/>
       <source>Self-consumption, no schedule for now</source>
       <translation>Autoconsumo, sin programación por ahora</translation>
     </message>
     <message id="dess_strategy_unknown">
-      <location filename="../../src/enums.cpp" line="1088"/>
+      <location filename="../../src/enums.cpp" line="1178"/>
       <source>Unknown (%1)</source>
       <extracomment>%1 = the reactive strategy number reported by Dynamic ESS</extracomment>
       <translation>Desconocido (%1)</translation>
     </message>
     <message id="dess_error_no_ess">
-      <location filename="../../src/enums.cpp" line="1100"/>
+      <location filename="../../src/enums.cpp" line="1190"/>
       <source>No ESS device found</source>
       <translation>No se encontró ningún dispositivo ESS</translation>
     </message>
     <message id="dess_error_ess_mode">
-      <location filename="../../src/enums.cpp" line="1103"/>
+      <location filename="../../src/enums.cpp" line="1193"/>
       <source>ESS mode not supported</source>
       <translation>Modo ESS no compatible</translation>
     </message>
     <message id="dess_error_no_matching_schedule">
-      <location filename="../../src/enums.cpp" line="1106"/>
+      <location filename="../../src/enums.cpp" line="1196"/>
       <source>No schedule for the current time</source>
       <translation>Sin programación para la hora actual</translation>
     </message>
     <message id="dess_error_soc_low">
-      <location filename="../../src/enums.cpp" line="1109"/>
+      <location filename="../../src/enums.cpp" line="1199"/>
       <source>Battery SOC or minimum SOC not available</source>
       <translation>SOC de batería o SOC mínimo no disponible</translation>
     </message>
     <message id="dess_error_battery_capacity_unset">
-      <location filename="../../src/enums.cpp" line="1112"/>
+      <location filename="../../src/enums.cpp" line="1202"/>
       <source>Battery capacity not set</source>
       <translation>Capacidad de la batería no definida</translation>
     </message>
     <message id="dess_error_charge_control_not_acquired">
-      <location filename="../../src/enums.cpp" line="1118"/>
+      <location filename="../../src/enums.cpp" line="1208"/>
       <source>Charge control not available</source>
       <translation>Control de carga no disponible</translation>
     </message>
     <message id="dess_error_hint_no_ess">
-      <location filename="../../src/enums.cpp" line="1129"/>
+      <location filename="../../src/enums.cpp" line="1219"/>
       <source>Dynamic ESS needs an ESS-capable inverter/charger.</source>
       <translation>Dynamic ESS necesita un inversor/cargador compatible con ESS.</translation>
     </message>
     <message id="dess_error_hint_ess_mode">
-      <location filename="../../src/enums.cpp" line="1132"/>
+      <location filename="../../src/enums.cpp" line="1222"/>
       <source>Set the ESS mode to Optimised. Keep batteries charged and External control are not supported.</source>
       <translation>Ajuste el modo ESS a Optimizado. Mantener baterías cargadas y Control externo no son compatibles.</translation>
     </message>
     <message id="dess_error_hint_no_matching_schedule_node_red">
-      <location filename="../../src/enums.cpp" line="1136"/>
+      <location filename="../../src/enums.cpp" line="1226"/>
       <source>Node-RED has not written a schedule for now. Check the flow that sets the Dynamic ESS schedule.</source>
       <translation>Node-RED no ha registrado una programación por ahora. Revise el flujo que define la programación de Dynamic ESS.</translation>
     </message>
     <message id="dess_error_hint_no_matching_schedule">
-      <location filename="../../src/enums.cpp" line="1139"/>
+      <location filename="../../src/enums.cpp" line="1229"/>
       <source>VRM has not sent a schedule for now. Check the internet connection of the GX device.</source>
       <translation>VRM no ha enviado una programación por ahora. Compruebe la conexión a internet del dispositivo GX.</translation>
     </message>
     <message id="dess_error_hint_soc_low">
-      <location filename="../../src/enums.cpp" line="1142"/>
+      <location filename="../../src/enums.cpp" line="1232"/>
       <source>The battery SOC or the minimum SOC of the system is not known, for example during a firmware update or when the battery monitor is not reporting.</source>
       <translation>No se conoce el SOC de la batería o el SOC mínimo del sistema, por ejemplo durante una actualización de firmware o si el monitor de baterías no responde.</translation>
     </message>
     <message id="dess_error_hint_battery_capacity_unset">
-      <location filename="../../src/enums.cpp" line="1145"/>
+      <location filename="../../src/enums.cpp" line="1235"/>
       <source>Set the battery capacity in the Dynamic ESS settings on the VRM Portal.</source>
       <translation>Defina la capacidad de la batería en los ajustes de Dynamic ESS en el Portal VRM.</translation>
     </message>
     <message id="dess_error_hint_charge_control_not_acquired">
-      <location filename="../../src/enums.cpp" line="1148"/>
+      <location filename="../../src/enums.cpp" line="1238"/>
       <source>Another function controls battery charging: ESS scheduled charge levels or load shedding.</source>
       <translation>Otra función controla la carga de la batería: niveles de carga programada de ESS o desconexión de cargas.</translation>
     </message>
     <message id="page_switchable_output_circuit">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="46"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="64"/>
       <source>Circuit</source>
       <translation>Circuito</translation>
     </message>
     <message id="page_switchable_output_enable_circuit_description">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="68"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="77"/>
       <source>All outputs in a circuit are controlled by the inputs in that same circuit.</source>
       <translation>Todas las salidas de un circuito se controlan mediante las entradas de ese mismo circuito.</translation>
     </message>
     <message id="page_switchable_output_enable_circuit">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="74"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="86"/>
       <source>Enable circuit</source>
       <translation>Activar circuito</translation>
     </message>
     <message id="page_switchable_output_circuit_number">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="85"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="100"/>
       <source>Circuit number</source>
       <translation>Número de circuito</translation>
     </message>
     <message id="settings_split_phase">
-      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="93"/>
+      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="102"/>
       <source>Split-phase</source>
       <translation>fase partida</translation>
     </message>
     <message id="settings_three_phase">
-      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="95"/>
+      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="104"/>
       <source>Three phase</source>
       <translation>trifásico</translation>
     </message>
     <message id="settings_firmware_container_update">
-      <location filename="../../pages/settings/PageSettingsFirmware.qml" line="61"/>
+      <location filename="../../pages/settings/PageSettingsFirmware.qml" line="71"/>
       <source>To update, pull a new container image.</source>
       <translation>Para actualizar, descargue una nueva imagen de contenedor.</translation>
     </message>
     <message id="settings_firmware_container_update_available">
-      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="106"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="119"/>
       <source>%1 is available. To update, pull the new container image.</source>
       <extracomment>%1 = firmware version</extracomment>
       <translation>%1 está disponible. Para actualizar, descargue la nueva imagen de contenedor.</translation>
     </message>
     <message id="pagesettingsintegrations_container_enable_large_features">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="218"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="249"/>
       <source>Pull the large container image to use Node-RED or Signal K</source>
       <translation>Descargue la imagen de contenedor grande para usar Node-RED o Signal K</translation>
     </message>
     <message id="common_words_unavailable_running_in_container">
-      <location filename="../../components/CommonWords.qml" line="627"/>
+      <location filename="../../components/CommonWords.qml" line="641"/>
       <source>Unavailable - running in container</source>
       <translation>No disponible: ejecutándose en contenedor</translation>
     </message>
@@ -12429,11 +12415,208 @@ PRECAUCIÓN: Úselo solo si lo requiere el proveedor de suministros.</translatio
       <extracomment>Seconds</extracomment>
       <translation>s</translation>
     </message>
+    <message id="settings_ess_dess_configured_in_vrm">
+      <location filename="../../pages/settings/PageSettingsDynamicEss.qml" line="187"/>
+      <source>Most of the Dynamic ESS configuration, such as the price formulas, is done on the VRM Portal. This needs a VRM user with Full control or Technician access to the installation.</source>
+      <translation>La mayor parte de la configuración de Dynamic ESS, como las fórmulas de precios, se realiza en el portal VRM. Se requiere un usuario de VRM con acceso de Control total o Técnico a la instalación.</translation>
+    </message>
+    <message id="common_words_emergency_charge">
+      <location filename="../../components/CommonWords.qml" line="208"/>
+      <source>Emergency charge</source>
+      <translation>Carga de emergencia</translation>
+    </message>
     <message id="plugin_card_load_failed">
-      <location filename="../../components/PluginCardLoader.qml" line="26"/>
+      <location filename="../../components/PluginCardLoader.qml" line="27"/>
       <source>Card from plugin %1 failed</source>
       <extracomment>%1 = the name of the plugin whose card could not be created</extracomment>
-      <translation type="unfinished"/>
+      <translation>Error en la tarjeta del plugin %1</translation>
+    </message>
+    <message id="emergency_charge_waiting">
+      <location filename="../../components/dialogs/EmergencyChargeSkipDialog.qml" line="14"/>
+      <source>Waiting</source>
+      <translation>Esperando</translation>
+    </message>
+    <message id="emergency_charge_skip_explain_from_main">
+      <location filename="../../components/dialogs/EmergencyChargeSkipDialog.qml" line="35"/>
+      <source>The charger is disabled to reduce load on the starter battery.</source>
+      <translation>El cargador está desactivado para reducir la carga de la batería de arranque.</translation>
+    </message>
+    <message id="emergency_charge_skip_explain_from_starter">
+      <location filename="../../components/dialogs/EmergencyChargeSkipDialog.qml" line="37"/>
+      <source>The charger is disabled to reduce load on the main battery.</source>
+      <translation>El cargador está desactivado para reducir la carga de la batería principal.</translation>
+    </message>
+    <message id="emergency_charge_skip_warning">
+      <location filename="../../components/dialogs/EmergencyChargeSkipDialog.qml" line="44"/>
+      <source>The vehicle may not start. Skip the countdown and restart the emergency charge if necessary.</source>
+      <translation>Es posible que el vehículo no arranque. Omita la cuenta atrás y reinicie la carga de emergencia si es necesario.</translation>
+    </message>
+    <message id="emergencychargestartdialog_start">
+      <location filename="../../components/dialogs/EmergencyChargeStartDialog.qml" line="15"/>
+      <source>Start emergency charge</source>
+      <translation>Iniciar carga de emergencia</translation>
+    </message>
+    <message id="emergencychargestartdialog_start_explanation_from_main">
+      <location filename="../../components/dialogs/EmergencyChargeStartDialog.qml" line="47"/>
+      <source>The main battery will be used to charge the starter battery. This process takes 15 minutes, followed by a 5-minute waiting period.</source>
+      <translation>La batería principal se utilizará para cargar la batería de arranque. Este proceso dura 15 minutos, seguido de un periodo de espera de 5 minutos.</translation>
+    </message>
+    <message id="emergencychargestartdialog_start_explanation_from_starter">
+      <location filename="../../components/dialogs/EmergencyChargeStartDialog.qml" line="49"/>
+      <source>The starter battery will be used to charge the main battery. This process takes 15 minutes, followed by a 5-minute waiting period.</source>
+      <translation>La batería de arranque se utilizará para cargar la batería principal. Este proceso dura 15 minutos, seguido de un periodo de espera de 5 minutos.</translation>
+    </message>
+    <message id="emergencychargestartdialog_start_conditions_from_main">
+      <location filename="../../components/dialogs/EmergencyChargeStartDialog.qml" line="57"/>
+      <source>Charging starts at 14.4V, max 2A, if main battery conditions permit.</source>
+      <translation>La carga se inicia a 14,4 V, máx. 2 A, si las condiciones de la batería principal lo permiten.</translation>
+    </message>
+    <message id="emergencychargestartdialog_start_conditions_from_starter">
+      <location filename="../../components/dialogs/EmergencyChargeStartDialog.qml" line="59"/>
+      <source>Charging starts at 14.4V, max 2A, if starter battery conditions permit.</source>
+      <translation>La carga se inicia a 14,4 V, máx. 2 A, si las condiciones de la batería de arranque lo permiten.</translation>
+    </message>
+    <message id="emergencychargestartdialog_start_understand_check">
+      <location filename="../../components/dialogs/EmergencyChargeStartDialog.qml" line="75"/>
+      <source>I understand the feature.</source>
+      <translation>Entiendo la función.</translation>
+    </message>
+    <message id="emergency_charge_stop_emergency_charge">
+      <location filename="../../components/dialogs/EmergencyChargeStopDialog.qml" line="12"/>
+      <source>Stop emergency charge</source>
+      <translation>Detener carga de emergencia</translation>
+    </message>
+    <message id="emergency_charge_stop_are_you_sure">
+      <location filename="../../components/dialogs/EmergencyChargeStopDialog.qml" line="24"/>
+      <source>The emergency charge is in progress. Do you want to stop it?</source>
+      <translation>La carga de emergencia está en curso. ¿Desea detenerla?</translation>
+    </message>
+    <message id="emergency_charge_battery_ready">
+      <location filename="../../pages/controlcards/EmergencyChargeCard.qml" line="49"/>
+      <source>Battery ready</source>
+      <translation>Batería lista</translation>
+    </message>
+    <message id="emergency_charge_card_main">
+      <location filename="../../pages/controlcards/EmergencyChargeCard.qml" line="151"/>
+      <source>Main</source>
+      <extracomment>The main battery</extracomment>
+      <translation>Principal</translation>
+    </message>
+    <message id="emergency_charge_card_battery_voltage_invalid">
+      <location filename="../../pages/controlcards/EmergencyChargeCard.qml" line="204"/>
+      <source>Set the input battery voltage using VictronConnect.</source>
+      <translation>Ajuste la tensión de entrada de la batería con VictronConnect.</translation>
+    </message>
+    <message id="emergency_charge_card_charging_detail_from_main">
+      <location filename="../../pages/controlcards/EmergencyChargeCard.qml" line="222"/>
+      <source>Charging starter battery from main.</source>
+      <translation>Cargando batería de arranque desde la principal.</translation>
+    </message>
+    <message id="emergency_charge_card_charging_detail_from_starter">
+      <location filename="../../pages/controlcards/EmergencyChargeCard.qml" line="224"/>
+      <source>Charging main battery from starter.</source>
+      <translation>Cargando batería principal desde la de arranque.</translation>
+    </message>
+    <message id="emergency_charge_card_blocked_detail">
+      <location filename="../../pages/controlcards/EmergencyChargeCard.qml" line="226"/>
+      <source>Battery ready to start engine. Device will resume operation soon.</source>
+      <translation>Batería lista para arrancar el motor. El dispositivo reanudará su funcionamiento pronto.</translation>
+    </message>
+    <message id="emergency_charge_card_remaining">
+      <location filename="../../pages/controlcards/EmergencyChargeCard.qml" line="253"/>
+      <source>remaining</source>
+      <translation>Restante</translation>
+    </message>
+    <message id="weather_partlycloudy">
+      <location filename="../../src/enums.cpp" line="997"/>
+      <source>Partly cloudy</source>
+      <translation>Parcialmente nublado</translation>
+    </message>
+    <message id="weather_cloudy">
+      <location filename="../../src/enums.cpp" line="1001"/>
+      <source>Cloudy</source>
+      <translation>Nublado</translation>
+    </message>
+    <message id="weather_overcast">
+      <location filename="../../src/enums.cpp" line="1005"/>
+      <source>Overcast</source>
+      <translation>Cubierto</translation>
+    </message>
+    <message id="weather_showers">
+      <location filename="../../src/enums.cpp" line="1009"/>
+      <source>Showers</source>
+      <translation>Chubascos</translation>
+    </message>
+    <message id="weather_rain">
+      <location filename="../../src/enums.cpp" line="1013"/>
+      <source>Rain</source>
+      <translation>Lluvia</translation>
+    </message>
+    <message id="weather_thunderstorm">
+      <location filename="../../src/enums.cpp" line="1017"/>
+      <source>Thunderstorm</source>
+      <translation>Tormenta</translation>
+    </message>
+    <message id="weather_snow">
+      <location filename="../../src/enums.cpp" line="1021"/>
+      <source>Snow</source>
+      <translation>Nieve</translation>
+    </message>
+    <message id="weather_fog">
+      <location filename="../../src/enums.cpp" line="1025"/>
+      <source>Fog</source>
+      <translation>Niebla</translation>
+    </message>
+    <message id="weather_outside">
+      <location filename="../../components/BriefSidePanelWeather.qml" line="29"/>
+      <source>Outside</source>
+      <translation>Exterior</translation>
+    </message>
+    <message id="weather_from_vrm">
+      <location filename="../../components/BriefSidePanelWeather.qml" line="63"/>
+      <source>From VRM, %1</source>
+      <extracomment>%1 = date/time when the displayed weather information was received from the server</extracomment>
+      <translation>Desde VRM, %1</translation>
+    </message>
+    <message id="settings_briefview_center_hide_temperature">
+      <location filename="../../components/listitems/ListBriefCenterDetails.qml" line="38"/>
+      <source>Hide temperature</source>
+      <translation>Ocultar temperatura</translation>
+    </message>
+    <message id="installerdialog_contact">
+      <location filename="../../components/dialogs/InstallerDialog.qml" line="38"/>
+      <source>Contact</source>
+      <translation>Contacto</translation>
+    </message>
+    <message id="installerdialog_phone">
+      <location filename="../../components/dialogs/InstallerDialog.qml" line="40"/>
+      <source>Phone</source>
+      <translation>Teléfono</translation>
+    </message>
+    <message id="installerdialog_email">
+      <location filename="../../components/dialogs/InstallerDialog.qml" line="42"/>
+      <source>Email</source>
+      <translation>Email</translation>
+    </message>
+    <message id="installerdialog_website">
+      <location filename="../../components/dialogs/InstallerDialog.qml" line="44"/>
+      <source>Website</source>
+      <translation>Sitio web</translation>
+    </message>
+    <message id="installerdialog_title">
+      <location filename="../../components/dialogs/InstallerDialog.qml" line="49"/>
+      <source>Installer info</source>
+      <translation>Info. de instalador</translation>
+    </message>
+    <message id="installerdialog_scan_for_website">
+      <location filename="../../components/dialogs/InstallerDialog.qml" line="352"/>
+      <source>Scan for website</source>
+      <translation>Escanear para web</translation>
+    </message>
+    <message id="vebus_device_alarm_group_warning">
+      <location filename="../../components/VeBusAlarmQuantityObjectModel.qml" line="44"/>
+      <source>Warning</source>
+      <translation type="unfinished">Advertencia</translation>
     </message>
     <message id="dc_input">
       <location filename="../../components/listitems/ListDcInputQuantityGroup.qml" line="16"/>
@@ -12458,17 +12641,17 @@ PRECAUCIÓN: Úselo solo si lo requiere el proveedor de suministros.</translatio
       <translation type="unfinished">Desconocido</translation>
     </message>
     <message id="brief_dc_input">
-      <location filename="../../pages/BriefSidePanel.qml" line="209"/>
+      <location filename="../../pages/BriefSidePanel.qml" line="216"/>
       <source>DC input</source>
       <translation type="unfinished">Entrada CC</translation>
     </message>
     <message id="brief_ac_loads">
-      <location filename="../../pages/BriefSidePanel.qml" line="240"/>
+      <location filename="../../pages/BriefSidePanel.qml" line="247"/>
       <source>AC Loads</source>
       <translation type="unfinished">Cargas CA</translation>
     </message>
     <message id="brief_dc_loads">
-      <location filename="../../pages/BriefSidePanel.qml" line="271"/>
+      <location filename="../../pages/BriefSidePanel.qml" line="278"/>
       <source>DC Loads</source>
       <translation type="unfinished">Cargas CC</translation>
     </message>
@@ -12478,17 +12661,17 @@ PRECAUCIÓN: Úselo solo si lo requiere el proveedor de suministros.</translatio
       <translation type="unfinished">Resumen</translation>
     </message>
     <message id="inverter_pv">
-      <location filename="../../pages/settings/devicelist/DevicePage_inverter.qml" line="52"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_inverter.qml" line="78"/>
       <source>PV</source>
       <translation type="unfinished">FV</translation>
     </message>
     <message id="inverter_total_yield">
-      <location filename="../../pages/settings/devicelist/DevicePage_inverter.qml" line="72"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_inverter.qml" line="92"/>
       <source>Total yield</source>
       <translation type="unfinished">Rendimiento total</translation>
     </message>
     <message id="inverter_system_yield">
-      <location filename="../../pages/settings/devicelist/DevicePage_inverter.qml" line="80"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_inverter.qml" line="104"/>
       <source>System yield</source>
       <translation type="unfinished">Rendimiento del sistema</translation>
     </message>
@@ -12507,11 +12690,6 @@ PRECAUCIÓN: Úselo solo si lo requiere el proveedor de suministros.</translatio
       <location filename="../../pages/vebusdevice/PageVeBusAlarmSettings.qml" line="20"/>
       <source>Alarms &amp; warnings</source>
       <translation type="unfinished">Alarmas &amp; avisos</translation>
-    </message>
-    <message id="vebus_device_alarm_group_warning">
-      <location filename="../../pages/vebusdevice/VeBusAlarm.qml" line="24"/>
-      <source>Warning</source>
-      <translation type="unfinished">Advertencia</translation>
     </message>
     <message id="gauges_battery">
       <location filename="../../components/Gauges.js" line="17"/>
@@ -14034,7 +14212,7 @@ PRECAUCIÓN: Úselo solo si lo requiere el proveedor de suministros.</translatio
   <context>
     <name>PageAcInSetup</name>
     <message>
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="136"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="163"/>
       <source>Set the switch in an unlocked position to modify the settings.</source>
       <translation>Poner el interruptor en una posición desbloqueada para modificar los ajustes.</translation>
     </message>
@@ -14149,39 +14327,39 @@ PRECAUCIÓN: Úselo solo si lo requiere el proveedor de suministros.</translatio
       <translation>mockConfig</translation>
     </message>
     <message>
-      <location filename="../../src/main.cpp" line="251"/>
+      <location filename="../../src/main.cpp" line="258"/>
       <source>Set to disable mock timers on startup</source>
       <translation>Establecer para desactivar los temporizadores simulados al inicio</translation>
     </message>
     <message>
-      <location filename="../../src/main.cpp" line="264"/>
+      <location filename="../../src/main.cpp" line="271"/>
       <source>Node-RED URL</source>
       <translation>URL de Node-RED</translation>
     </message>
     <message>
-      <location filename="../../src/main.cpp" line="265"/>
+      <location filename="../../src/main.cpp" line="272"/>
       <source>url</source>
       <comment>Node-RED URL</comment>
       <translation>url</translation>
     </message>
     <message>
-      <location filename="../../src/main.cpp" line="270"/>
+      <location filename="../../src/main.cpp" line="277"/>
       <source>Signal K URL</source>
       <translation>URL de Signal K</translation>
     </message>
     <message>
-      <location filename="../../src/main.cpp" line="271"/>
+      <location filename="../../src/main.cpp" line="278"/>
       <source>url</source>
       <comment>Signal K URL</comment>
       <translation>url</translation>
     </message>
     <message>
-      <location filename="../../src/main.cpp" line="276"/>
+      <location filename="../../src/main.cpp" line="283"/>
       <source>Color scheme (dark, light, auto, default)</source>
       <translation>Esquema de color (oscuro, claro, automático, predeterminado)</translation>
     </message>
     <message>
-      <location filename="../../src/main.cpp" line="277"/>
+      <location filename="../../src/main.cpp" line="284"/>
       <source>scheme</source>
       <comment>Color scheme value</comment>
       <translation>esquema</translation>
@@ -14198,12 +14376,12 @@ PRECAUCIÓN: Úselo solo si lo requiere el proveedor de suministros.</translatio
       <translation>pruebaIU</translation>
     </message>
     <message>
-      <location filename="../../src/main.cpp" line="288"/>
+      <location filename="../../src/main.cpp" line="295"/>
       <source>Window resolution as WxH, applied before the UI loads.</source>
       <translation>Resolución de ventana como AnxAl, aplicada antes de cargar la interfaz.</translation>
     </message>
     <message>
-      <location filename="../../src/main.cpp" line="289"/>
+      <location filename="../../src/main.cpp" line="296"/>
       <source>WxH</source>
       <comment>Window width and height</comment>
       <translation>AnxAl</translation>
@@ -14214,20 +14392,25 @@ PRECAUCIÓN: Úselo solo si lo requiere el proveedor de suministros.</translatio
       <translation>Guardar una imagen de la página indicada por --ui-test una vez mostrada</translation>
     </message>
     <message>
-      <location filename="../../src/main.cpp" line="282"/>
+      <location filename="../../src/main.cpp" line="289"/>
       <source>UI animations (true, false). Defaults to true if not supplied.</source>
       <translation>Animaciones de la interfaz de usuario (true, false). El valor predeterminado es true si no se especifica.</translation>
     </message>
     <message>
-      <location filename="../../src/main.cpp" line="283"/>
+      <location filename="../../src/main.cpp" line="290"/>
       <source>true|false</source>
       <comment>Animation value</comment>
       <translation>true|false</translation>
     </message>
     <message>
-      <location filename="../../src/main.cpp" line="256"/>
+      <location filename="../../src/main.cpp" line="263"/>
       <source>On a normal exit, print the uids that the UI requested but that are not provided by the loaded mock configuration. Note that this needs the application to quit through its event loop, so it prints nothing if the process is killed with a signal</source>
       <translation>Al salir normalmente, muestra los uids solicitados por la interfaz de usuario pero no proporcionados por la configuración de simulación cargada. Tenga en cuenta que esto requiere que la aplicación se cierre a través de su bucle de eventos, por lo que no imprimirá nada si el proceso se finaliza con una señal</translation>
+    </message>
+    <message>
+      <location filename="../../src/main.cpp" line="251"/>
+      <source>Run the UI test specified by --ui-test without saving or comparing images, and report the result on stdout/stderr. This provides a quick smoke test of the UI.</source>
+      <translation>Ejecuta la prueba de interfaz especificada por --ui-test sin guardar ni comparar imágenes y notifica el resultado en stdout/stderr. Proporciona una prueba rápida de la interfaz.</translation>
     </message>
   </context>
   <context>

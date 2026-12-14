@@ -4,17 +4,17 @@
   <context>
     <name/>
     <message id="page_switchable_output_switch_mode_disabled">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="109"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="127"/>
       <source>Disabled</source>
       <translation>Inaktiverad</translation>
     </message>
     <message id="common_words_inverter_overload">
-      <location filename="../../components/CommonWords.qml" line="308"/>
+      <location filename="../../components/CommonWords.qml" line="314"/>
       <source>Inverter overload</source>
       <translation>Växelriktare överbelastning</translation>
     </message>
     <message id="ev_power">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="60"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="73"/>
       <source>Power</source>
       <translation>Effekt</translation>
     </message>
@@ -29,7 +29,7 @@
       <translation>Automatisk</translation>
     </message>
     <message id="common_words_high_battery_voltage">
-      <location filename="../../components/CommonWords.qml" line="266"/>
+      <location filename="../../components/CommonWords.qml" line="272"/>
       <source>High battery voltage</source>
       <translation>Hög batterispänning</translation>
     </message>
@@ -39,7 +39,7 @@
       <translation>Växelriktare/ laddare</translation>
     </message>
     <message id="common_words_low_battery_voltage">
-      <location filename="../../components/CommonWords.qml" line="333"/>
+      <location filename="../../components/CommonWords.qml" line="339"/>
       <source>Low battery voltage</source>
       <translation>Låg batterispänning</translation>
     </message>
@@ -54,7 +54,7 @@
       <translation>Ingen</translation>
     </message>
     <message id="common_words_position_ac">
-      <location filename="../../components/CommonWords.qml" line="467"/>
+      <location filename="../../components/CommonWords.qml" line="473"/>
       <source>Position</source>
       <extracomment>AC input or output position</extracomment>
       <translation>Position</translation>
@@ -65,7 +65,7 @@
       <translation>Hastighet</translation>
     </message>
     <message id="common_words_state">
-      <location filename="../../components/CommonWords.qml" line="561"/>
+      <location filename="../../components/CommonWords.qml" line="575"/>
       <source>State</source>
       <translation>Status</translation>
     </message>
@@ -86,12 +86,12 @@
       <translation>Lägsta SOC</translation>
     </message>
     <message id="common_words_enter_password">
-      <location filename="../../components/CommonWords.qml" line="218"/>
+      <location filename="../../components/CommonWords.qml" line="224"/>
       <source>Enter password</source>
       <translation>Ange lösenord</translation>
     </message>
     <message id="common_words_grid">
-      <location filename="../../components/CommonWords.qml" line="257"/>
+      <location filename="../../components/CommonWords.qml" line="263"/>
       <source>Grid</source>
       <translation>Nät</translation>
     </message>
@@ -111,27 +111,27 @@
       <translation>Miljö</translation>
     </message>
     <message id="page_controllable_loads_preferences_general">
-      <location filename="../../pages/settings/PageControllableLoadsPreferences.qml" line="18"/>
+      <location filename="../../pages/settings/PageControllableLoadsPreferences.qml" line="19"/>
       <source>General</source>
       <translation>Allmänt</translation>
     </message>
     <message id="pagesettingssupportstate_firmware">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="342"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="362"/>
       <source>Firmware</source>
       <translation>Fast programvara</translation>
     </message>
     <message id="pagesettingsgeneral_date_and_time">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="221"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="244"/>
       <source>Date &amp; Time</source>
       <translation>Datum &amp; tid</translation>
     </message>
     <message id="settings_dvcc_dvcc">
-      <location filename="../../pages/settings/DvccCommonSettings.qml" line="17"/>
+      <location filename="../../pages/settings/DvccCommonSettings.qml" line="14"/>
       <source>DVCC</source>
       <translation>DVCC</translation>
     </message>
     <message id="common_words_ess">
-      <location filename="../../components/CommonWords.qml" line="233"/>
+      <location filename="../../components/CommonWords.qml" line="239"/>
       <source>ESS</source>
       <translation>ESS</translation>
     </message>
@@ -146,7 +146,7 @@
       <translation>Wi-Fi</translation>
     </message>
     <message id="settings_units_gps">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="65"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="72"/>
       <source>GPS</source>
       <extracomment>GPS units</extracomment>
       <translation>GPS</translation>
@@ -157,57 +157,57 @@
       <translation>Tankpump</translation>
     </message>
     <message id="controlcard_generator_subcard_button_manual_stop">
-      <location filename="../../components/GeneratorManualControlButton.qml" line="36"/>
+      <location filename="../../components/GeneratorManualControlButton.qml" line="34"/>
       <source>Manual Stop</source>
       <translation>Manuellt stopp</translation>
     </message>
     <message id="controlcard_generator_subcard_button_manual_start">
-      <location filename="../../components/GeneratorManualControlButton.qml" line="39"/>
+      <location filename="../../components/GeneratorManualControlButton.qml" line="37"/>
       <source>Manual Start</source>
       <translation>Manuel start</translation>
     </message>
     <message id="evcs_autostart">
-      <location filename="../../pages/evcs/EvChargerSetupPage.qml" line="22"/>
+      <location filename="../../pages/evcs/EvChargerSetupPage.qml" line="25"/>
       <source>Autostart</source>
       <translation>Autostart</translation>
     </message>
     <message id="settings_access_level">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="73"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="84"/>
       <source>Access level</source>
       <translation>Åtkomstnivå</translation>
     </message>
     <message id="settings_access_user">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="78"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="89"/>
       <source>User</source>
       <translation>Användare</translation>
     </message>
     <message id="settings_access_user_installer">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="80"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="91"/>
       <source>User &amp; Installer</source>
       <translation>Användare &amp; Installatör</translation>
     </message>
     <message id="settings_access_superuser">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="82"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="93"/>
       <source>Superuser</source>
       <translation>Superanvändare</translation>
     </message>
     <message id="settings_access_service">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="84"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="95"/>
       <source>Service</source>
       <translation>Tjänst</translation>
     </message>
     <message id="settings_dvcc_switch_reset_vebus_after_disabling_dvcc">
-      <location filename="../../pages/settings/DvccCommonSettings.qml" line="23"/>
+      <location filename="../../pages/settings/DvccCommonSettings.qml" line="20"/>
       <source>Make sure to also reset the VE.Bus system after disabling DVCC</source>
       <translation>Se till att även återställa VE.Bus-systemet efter att ha inaktiverat DVCC</translation>
     </message>
     <message id="settings_dvcc_limit_charge_current">
-      <location filename="../../pages/settings/DvccCommonSettings.qml" line="37"/>
+      <location filename="../../pages/settings/DvccCommonSettings.qml" line="34"/>
       <source>Limit charge current</source>
       <translation>Gräns laddningsström</translation>
     </message>
     <message id="settings_dvcc_max_charge_current">
-      <location filename="../../pages/settings/DvccCommonSettings.qml" line="49"/>
+      <location filename="../../pages/settings/DvccCommonSettings.qml" line="46"/>
       <source>Maximum charge current</source>
       <translation>Maximal laddningsström</translation>
     </message>
@@ -247,22 +247,22 @@
       <translation>Max: %1</translation>
     </message>
     <message id="settings_deviceinfo_connection">
-      <location filename="../../pages/settings/PageDeviceInfo.qml" line="24"/>
+      <location filename="../../pages/settings/PageDeviceInfo.qml" line="25"/>
       <source>Connection</source>
       <translation>Anslutning</translation>
     </message>
     <message id="settings_deviceinfo_product">
-      <location filename="../../pages/settings/PageDeviceInfo.qml" line="31"/>
+      <location filename="../../pages/settings/PageDeviceInfo.qml" line="34"/>
       <source>Product</source>
       <translation>Produkt</translation>
     </message>
     <message id="settings_deviceinfo_name">
-      <location filename="../../pages/settings/PageDeviceInfo.qml" line="38"/>
+      <location filename="../../pages/settings/PageDeviceInfo.qml" line="49"/>
       <source>Name</source>
       <translation type="unfinished">Namn</translation>
     </message>
     <message id="settings_deviceinfo_device_name">
-      <location filename="../../pages/settings/PageDeviceInfo.qml" line="84"/>
+      <location filename="../../pages/settings/PageDeviceInfo.qml" line="124"/>
       <source>Device name</source>
       <translation type="unfinished">Enhetsnamn</translation>
     </message>
@@ -272,12 +272,12 @@
       <translation>Namn</translation>
     </message>
     <message id="settings_deviceinfo_product_id">
-      <location filename="../../pages/settings/PageDeviceInfo.qml" line="49"/>
+      <location filename="../../pages/settings/PageDeviceInfo.qml" line="60"/>
       <source>Product ID</source>
       <translation>Produkt-id</translation>
     </message>
     <message id="settings_deviceinfo_hardware_version">
-      <location filename="../../pages/settings/PageDeviceInfo.qml" line="63"/>
+      <location filename="../../pages/settings/PageDeviceInfo.qml" line="89"/>
       <source>Hardware version</source>
       <translation>Maskinvaruversion</translation>
     </message>
@@ -302,47 +302,47 @@
       <translation>Generatorn hittades inte vid AC-ingången</translation>
     </message>
     <message id="settings_page_run_time_and_service_accumulated_running_time">
-      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="140"/>
+      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="156"/>
       <source>Accumulated running time since last test run</source>
       <translation>Sammanlagd drifttid sedan senaste provdrift</translation>
     </message>
     <message id="settings_page_run_time_and_service_time_to_next_test_run">
-      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="116"/>
+      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="128"/>
       <source>Time to next test run</source>
       <translation>Tid till nästa provdrift</translation>
     </message>
     <message id="settings_page_run_time_and_service_running_now">
-      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="133"/>
+      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="144"/>
       <source>Running now</source>
       <translation>I drift nu</translation>
     </message>
     <message id="common_words_manual_start">
-      <location filename="../../components/CommonWords.qml" line="358"/>
+      <location filename="../../components/CommonWords.qml" line="364"/>
       <source>Manual start</source>
       <translation>Manuel start</translation>
     </message>
     <message id="page_generator_conditions_start_generator">
-      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="74"/>
+      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="78"/>
       <source>Start generator</source>
       <translation>Starta generator</translation>
     </message>
     <message id="settings_page_run_time_and_service_daily_run_time">
-      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="69"/>
+      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="74"/>
       <source>Daily run time</source>
       <translation>Daglig drift</translation>
     </message>
     <message id="common_words_value_must_be_greater_than_stop_value">
-      <location filename="../../components/CommonWords.qml" line="636"/>
+      <location filename="../../components/CommonWords.qml" line="650"/>
       <source>Value must be greater than stop value</source>
       <translation>Värdet måste vara högre än stoppvärdet</translation>
     </message>
     <message id="common_words_value_must_be_lower_than_start_value">
-      <location filename="../../components/CommonWords.qml" line="639"/>
+      <location filename="../../components/CommonWords.qml" line="653"/>
       <source>Value must be lower than start value</source>
       <translation>Värdet måste vara lägre än startvärdet</translation>
     </message>
     <message id="settings_minmax_acout_max_power">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="124"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="151"/>
       <source>AC output</source>
       <translation>AC-utgång</translation>
     </message>
@@ -372,12 +372,12 @@
       <translation>Växelriktare AC-ut högsta fas</translation>
     </message>
     <message id="start_when_power_is_higher_than">
-      <location filename="../../pages/settings/PageGeneratorAcLoad.qml" line="46"/>
+      <location filename="../../pages/settings/PageGeneratorAcLoad.qml" line="52"/>
       <source>Start when power is higher than</source>
       <translation>Starta när effekten är högre än</translation>
     </message>
     <message id="stop_when_power_is_lower_than">
-      <location filename="../../pages/settings/PageGeneratorAcLoad.qml" line="78"/>
+      <location filename="../../pages/settings/PageGeneratorAcLoad.qml" line="97"/>
       <source>Stop when power is lower than</source>
       <translation>Stoppa när effekten är lägre än</translation>
     </message>
@@ -402,32 +402,32 @@
       <translation type="unfinished">Övervakare ej tillgänglig, ställ in en annan</translation>
     </message>
     <message id="page_generator_conditions_on_loss_of_communication">
-      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="68"/>
+      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="72"/>
       <source>On loss of communication</source>
       <translation>Vid kommunikationsförlust</translation>
     </message>
     <message id="page_generator_conditions_stop_generator">
-      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="72"/>
+      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="76"/>
       <source>Stop generator</source>
       <translation>Stoppa generator</translation>
     </message>
     <message id="page_generator_conditions_keep_generator_running">
-      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="76"/>
+      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="80"/>
       <source>Keep generator running</source>
       <translation>Håll generator i drift</translation>
     </message>
     <message id="page_generator_conditions_stop_generator_when_ac_input_available">
-      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="82"/>
+      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="88"/>
       <source>Stop generator when AC-input is available</source>
       <translation>Stoppa generator när AC-ingång är tillgänglig</translation>
     </message>
     <message id="page_generator_conditions_battery_soc">
-      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="105"/>
+      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="113"/>
       <source>Battery SOC</source>
       <translation>Batteri SOC</translation>
     </message>
     <message id="page_generator_conditions_periodic_run">
-      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="173"/>
+      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="195"/>
       <source>Periodic run</source>
       <translation type="unfinished">Periodisk drift</translation>
     </message>
@@ -437,12 +437,12 @@
       <translation>Hög temp. växelriktare</translation>
     </message>
     <message id="page_generator_conditions_start_on_high_temperature_warning">
-      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="141"/>
+      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="157"/>
       <source>Start on high temperature warning</source>
       <translation>Starta vid varning om hög temperatur</translation>
     </message>
     <message id="page_generator_conditions_start_on_overload_warning">
-      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="150"/>
+      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="168"/>
       <source>Start on overload warning</source>
       <translation>Starta vid överbelastningsvarning</translation>
     </message>
@@ -462,91 +462,91 @@
       <translation>%1 dag(ar)</translation>
     </message>
     <message id="page_generator_test_run_skip_run">
-      <location filename="../../pages/settings/PageGeneratorTestRun.qml" line="36"/>
+      <location filename="../../pages/settings/PageGeneratorTestRun.qml" line="38"/>
       <source>Skip run if has been running for</source>
       <translation>Skippa drift om den harvarit igång i</translation>
     </message>
     <message id="page_generator_test_run_start_always">
-      <location filename="../../pages/settings/PageGeneratorTestRun.qml" line="40"/>
+      <location filename="../../pages/settings/PageGeneratorTestRun.qml" line="42"/>
       <source>Start always</source>
       <translation>Starta alltid</translation>
     </message>
     <message id="page_generator_test_run_run_interval_start_date">
-      <location filename="../../pages/settings/PageGeneratorTestRun.qml" line="52"/>
+      <location filename="../../pages/settings/PageGeneratorTestRun.qml" line="56"/>
       <source>Run interval start date</source>
       <translation>Startdatum driftintervall</translation>
     </message>
     <message id="page_generator_test_run_run_duration">
-      <location filename="../../pages/settings/PageGeneratorTestRun.qml" line="63"/>
+      <location filename="../../pages/settings/PageGeneratorTestRun.qml" line="73"/>
       <source>Run duration (hh:mm)</source>
       <translation>Drifttid (hh:mm)</translation>
     </message>
     <message id="page_generator_test_run_run_until_fully_charged">
-      <location filename="../../pages/settings/PageGeneratorTestRun.qml" line="72"/>
+      <location filename="../../pages/settings/PageGeneratorTestRun.qml" line="86"/>
       <source>Run until battery is fully charged</source>
       <translation>Kör tills att batteriet är fulladdat.</translation>
     </message>
     <message id="settings_gps_ok_fix">
-      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="22"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="23"/>
       <source>GPS OK (fix)</source>
       <translation>GPS OK (fix)</translation>
     </message>
     <message id="settings_gps_ok_no_fix">
-      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="25"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="26"/>
       <source>GPS connected, but no GPS fix</source>
       <translation>GPS ansluten, men ingen GPS fix</translation>
     </message>
     <message id="settings_gps_not_connected">
-      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="28"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="29"/>
       <source>No GPS connected</source>
       <translation>Ingen GPS ansluten</translation>
     </message>
     <message id="settings_gps_latitude">
-      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="34"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="37"/>
       <source>Latitude</source>
       <translation>Latitud</translation>
     </message>
     <message id="settings_gps_longitude">
-      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="41"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="46"/>
       <source>Longitude</source>
       <translation>Longitud</translation>
     </message>
     <message id="settings_gps_speed_kmh">
-      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="56"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="63"/>
       <source>%1 km/h</source>
       <extracomment>GPS speed data, in kilometres per hour</extracomment>
       <translation>%1 km/h</translation>
     </message>
     <message id="settings_gps_speed_mph">
-      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="60"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="67"/>
       <source>%1 mph</source>
       <extracomment>GPS speed data, in miles per hour</extracomment>
       <translation>%1 mph</translation>
     </message>
     <message id="settings_gps_speed_kt">
-      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="64"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="71"/>
       <source>%1 kt</source>
       <extracomment>GPS speed data, in knots</extracomment>
       <translation>%1 kt</translation>
     </message>
     <message id="settings_gps_speed_ms">
-      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="68"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="75"/>
       <source>%1 m/s</source>
       <extracomment>GPS speed data, in metres per second</extracomment>
       <translation>%1 m/s</translation>
     </message>
     <message id="settings_gps_course">
-      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="75"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="87"/>
       <source>Course</source>
       <translation>Kurs</translation>
     </message>
     <message id="settings_gps_altitude">
-      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="83"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="96"/>
       <source>Altitude</source>
       <translation>Driftshöjd</translation>
     </message>
     <message id="settings_gps_num_satellites">
-      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="92"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_gps.qml" line="107"/>
       <source>Number of satellites</source>
       <translation>Antal satelliter</translation>
     </message>
@@ -556,17 +556,17 @@
       <translation type="unfinished">Börvärde nät</translation>
     </message>
     <message id="settings_ess_debug_ac_in_setpoint">
-      <location filename="../../pages/settings/PageHub4Debug.qml" line="48"/>
+      <location filename="../../pages/settings/PageHub4Debug.qml" line="49"/>
       <source>AC-In setpoint</source>
       <translation>Börvärde AC-in</translation>
     </message>
     <message id="settings_ess_debug_limits_i">
-      <location filename="../../pages/settings/PageHub4Debug.qml" line="76"/>
+      <location filename="../../pages/settings/PageHub4Debug.qml" line="81"/>
       <source>Limits (I)</source>
       <translation>Gränser (I)</translation>
     </message>
     <message id="settings_ess_debug_limits_p">
-      <location filename="../../pages/settings/PageHub4Debug.qml" line="100"/>
+      <location filename="../../pages/settings/PageHub4Debug.qml" line="107"/>
       <source>Limits (P)</source>
       <translation>Gränser (P)</translation>
     </message>
@@ -581,59 +581,59 @@
       <translation>Dold</translation>
     </message>
     <message id="settings_briefview_center_active_battery_monitor">
-      <location filename="../../components/listitems/ListBriefCenterDetails.qml" line="27"/>
+      <location filename="../../components/listitems/ListBriefCenterDetails.qml" line="76"/>
       <source>Active battery monitor</source>
       <translation>Aktiv batteriövervakare</translation>
     </message>
     <message id="settings_system_enter_user_defined_name">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="49"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="53"/>
       <source>Enter name</source>
       <translation>Ange namn</translation>
     </message>
     <message id="settings_continuous_scan">
-      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="187"/>
+      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="199"/>
       <source>Continuous scanning</source>
       <translation>Kontinuerlig skanning</translation>
     </message>
     <message id="settings_io_bluetooth_adapters">
-      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="159"/>
+      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="171"/>
       <source>Bluetooth adapters</source>
       <translation>Bluetooth-adaptrar</translation>
     </message>
     <message id="settings_pincode">
-      <location filename="../../pages/settings/PageSettingsBluetooth.qml" line="42"/>
+      <location filename="../../pages/settings/PageSettingsBluetooth.qml" line="49"/>
       <source>Pincode</source>
       <translation>Pinkod</translation>
     </message>
     <message id="settings_bluetooth_remove_existing_pairing_info">
-      <location filename="../../pages/settings/PageSettingsBluetooth.qml" line="52"/>
+      <location filename="../../pages/settings/PageSettingsBluetooth.qml" line="58"/>
       <source>It might be necessary to remove existing pairing information before connecting.</source>
       <translation>Det kan vara nödvändigt att ta bort befintlig parningsinformation innan du ansluter.</translation>
     </message>
     <message id="settings_cgwacs_phase_type">
-      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="73"/>
-      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="86"/>
+      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="80"/>
+      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="96"/>
       <source>Phase type</source>
       <translation>Fastyp</translation>
     </message>
     <message id="settings_single_phase">
-      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="79"/>
-      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="91"/>
+      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="85"/>
+      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="100"/>
       <source>Single phase</source>
       <translation>Enfas</translation>
     </message>
     <message id="settings_multi_phase">
-      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="81"/>
+      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="87"/>
       <source>Multi phase</source>
       <translation>Flerfas</translation>
     </message>
     <message id="settings_pv_inverter_on_phase_2">
-      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="102"/>
+      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="119"/>
       <source>PV inverter on phase 2</source>
       <translation>PV-växelriktare i fas 2</translation>
     </message>
     <message id="settings_canbus_profile">
-      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="45"/>
+      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="46"/>
       <source>CAN-bus profile</source>
       <translation>CAN-busprofil</translation>
     </message>
@@ -668,77 +668,77 @@
       <translation>Enheter</translation>
     </message>
     <message id="settings_canbus_nmea2000out">
-      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="66"/>
+      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="74"/>
       <source>NMEA2000-out</source>
       <translation>NMEA2000-out</translation>
     </message>
     <message id="settings_canbus_unique_id_select">
-      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="103"/>
+      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="128"/>
       <source>Unique identity number selector</source>
       <translation>Väljare av unikt identitetsnummer</translation>
     </message>
     <message id="settings_canbus_unique_id_wait">
-      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="132"/>
+      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="156"/>
       <source>Please wait, changing and checking the unique number takes a while</source>
       <translation>Vänligen vänta, det tar en stund att ändra och kontrollera det unika numret</translation>
     </message>
     <message id="settings_canbus_unique_id_vecan_description">
-      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="119"/>
+      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="143"/>
       <source>Above selector sets which block of unique identity numbers to use for the NAME Unique Identity Numbers in the PGN 60928 NAME field. Change only when using multiple GX Devices in one VE.Can network.</source>
       <translation>Väljaren ovan fastställer vilket block av unika identitetsnummer som ska användas för de unika identitetsnumren NAME i fältet PGN 60928 NAME. Ändra endast det när du använder flera GX-enheter i ett VE.Can-nät.</translation>
     </message>
     <message id="settings_canbus_unique_id_conflict">
-      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="144"/>
+      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="199"/>
       <source>There is another device connected with this unique number, please select a new number.</source>
       <translation>Det finns en annan ansluten enhet med samma unika nummer, vänligen välj ett annat nummer.</translation>
     </message>
     <message id="settings_canbus_unique_id_ok">
-      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="147"/>
+      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="202"/>
       <source>OK: No other device is connected with this unique number.</source>
       <translation>OK: Ingen annan enhet är kopplad till detta unika nummer.</translation>
     </message>
     <message id="common_words_network_status">
-      <location filename="../../components/CommonWords.qml" line="402"/>
+      <location filename="../../components/CommonWords.qml" line="408"/>
       <source>Network status</source>
       <translation>Nätverksstatus</translation>
     </message>
     <message id="settings_adaptive_brightness">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="20"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="23"/>
       <source>Adaptive brightness</source>
       <translation>Anpassningsbar ljusstyrka</translation>
     </message>
     <message id="settings_brightness">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="28"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="34"/>
       <source>Brightness</source>
       <translation>Ljusstyrka</translation>
     </message>
     <message id="settings_display_off_time">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="36"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="45"/>
       <source>Display off time</source>
       <translation>Tid skärmsläckning</translation>
     </message>
     <message id="settings_displayoff_10sec">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="42"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="51"/>
       <source>10 sec</source>
       <translation>10 sek</translation>
     </message>
     <message id="settings_displayoff_30sec">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="44"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="53"/>
       <source>30 sec</source>
       <translation>30 sek</translation>
     </message>
     <message id="settings_1_min">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="115"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="136"/>
       <source>1 min</source>
       <translation>1 min</translation>
     </message>
     <message id="settings_10_min">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="119"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="140"/>
       <source>10 min</source>
       <translation>10 min</translation>
     </message>
     <message id="settings_30_min">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="123"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="144"/>
       <source>30 min</source>
       <translation>30 min</translation>
     </message>
@@ -748,29 +748,29 @@
       <translation>Aldrig</translation>
     </message>
     <message id="settings_display_dark_mode">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="65"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="75"/>
       <source>Dark</source>
       <extracomment>Dark colors mode</extracomment>
       <translation>Mörk</translation>
     </message>
     <message id="settings_display_light_mode">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="68"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="78"/>
       <source>Light</source>
       <extracomment>Light colors mode</extracomment>
       <translation>Ljus</translation>
     </message>
     <message id="settings_language">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="150"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="171"/>
       <source>Language</source>
       <translation>Språk</translation>
     </message>
     <message id="settings_language_changing_language">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="201"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="222"/>
       <source>Changing language</source>
       <translation>Byter språk</translation>
     </message>
     <message id="settings_units_energy">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="40"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="45"/>
       <source>Electrical power display</source>
       <translation>Elektrisk effektindikator</translation>
     </message>
@@ -781,109 +781,109 @@
       <translation>Nivå %1</translation>
     </message>
     <message id="settings_units_celsius">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="21"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="22"/>
       <source>Celsius</source>
       <translation>Celsius (°C)</translation>
     </message>
     <message id="settings_units_fahrenheit">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="23"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="24"/>
       <source>Fahrenheit</source>
       <translation>Fahrenheit (F)</translation>
     </message>
     <message id="settings_dvcc_instructions">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="18"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="65"/>
       <source>&lt;b&gt;CAUTION:&lt;/b&gt; Read the manual before adjusting.</source>
       <translation>&lt;b&gt;OBS:&lt;/b&gt; Läs manualen innan justering</translation>
     </message>
     <message id="settings_dvcc_limit_managed_battery_charge_voltage">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="39"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="93"/>
       <source>Limit managed battery charge voltage</source>
       <translation>Gräns laddningsspänning reglerat batteri</translation>
     </message>
     <message id="settings_dvcc_max_charge_voltage">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="51"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="109"/>
       <source>Maximum charge voltage</source>
       <translation>Maximal laddningsspänning</translation>
     </message>
     <message id="settings_dvcc_shared_voltage_sense">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="61"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="122"/>
       <source>SVS - Shared voltage sense</source>
       <translation>SVS - delad spänningssensor</translation>
     </message>
     <message id="settings_dvcc_shared_temp_sense">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="70"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="137"/>
       <source>STS - Shared temperature sense</source>
       <translation>STS - Shared temperature sense (delad temperatursensor)</translation>
     </message>
     <message id="settings_tank_unavailable_sensor">
-      <location filename="../../pages/settings/PageSettingsTankPump.qml" line="70"/>
+      <location filename="../../pages/settings/PageSettingsTankPump.qml" line="77"/>
       <source>Unavailable sensor, set another</source>
       <translation>Sensor ej tillgänglig, ställ in en annan</translation>
     </message>
-    <message id="settings_system_unavailable_sensor">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="81"/>
-      <source>Unavailable sensor, set another</source>
-      <translation type="unfinished">Sensor ej tillgänglig, ställ in en annan</translation>
-    </message>
     <message id="settings_dvcc_used_sensor">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="126"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="204"/>
       <source>Used sensor</source>
       <translation>Använd sensor</translation>
     </message>
     <message id="settings_dvcc_scs_status">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="144"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="227"/>
       <source>SCS status</source>
       <translation>SCS-status</translation>
     </message>
     <message id="settings_dvcc_scs_disabled_external_control">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="152"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="234"/>
       <source>Disabled (external control)</source>
       <translation>Avaktiverad (extern kontroll)</translation>
     </message>
     <message id="settings_dvcc_scs_disabled_no_chargers">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="154"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="236"/>
       <source>Disabled (no chargers)</source>
       <translation>Inaktiverad (inga laddare)</translation>
     </message>
     <message id="settings_dvcc_scs_disabled_no_battery_monitor">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="156"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="238"/>
       <source>Disabled (no battery monitor)</source>
       <translation>Avaktiverad (ingen batteriövervakare)</translation>
     </message>
     <message id="settings_dvcc_auto_selection">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="166"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="31"/>
       <source>Automatic selection</source>
       <translation>Automatiskt val</translation>
     </message>
     <message id="settings_dvcc_no_bms_control">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="168"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="33"/>
       <source>No BMS control</source>
       <translation>Ingen BMS Control</translation>
     </message>
+    <message id="settings_system_unavailable_sensor">
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="153"/>
+      <source>Unavailable sensor, set another</source>
+      <translation type="unfinished">Sensor ej tillgänglig, ställ in en annan</translation>
+    </message>
     <message id="settings_dvcc_controlling_bms">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="172"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="254"/>
       <source>Controlling BMS</source>
       <translation>Styr BMS</translation>
     </message>
     <message id="settings_dvcc_unavailable_bms">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="178"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="260"/>
       <source>Unavailable, set another</source>
       <extracomment>Shown when BMS instance is invalid</extracomment>
       <translation>Ej tillgänglig, ställ in en annan</translation>
     </message>
     <message id="settings_dvcc_auto_selected">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="208"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="273"/>
       <source>Auto selected</source>
       <translation>Autovald</translation>
     </message>
     <message id="settings_dvcc_auto_selected_none">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="214"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="278"/>
       <source>None</source>
       <extracomment>Indicates no option is selected</extracomment>
       <translation type="unfinished">Ingen</translation>
     </message>
     <message id="settings_build_date_time">
-      <location filename="../../pages/settings/PageSettingsFirmware.qml" line="27"/>
+      <location filename="../../pages/settings/PageSettingsFirmware.qml" line="25"/>
       <source>Build date/time</source>
       <translation>Tillv. datum/tid</translation>
     </message>
@@ -893,121 +893,121 @@
       <translation>Onlineuppdateringar</translation>
     </message>
     <message id="settings_install_firmware_from_sd_usb">
-      <location filename="../../pages/settings/PageSettingsFirmware.qml" line="43"/>
+      <location filename="../../pages/settings/PageSettingsFirmware.qml" line="47"/>
       <source>Install firmware from SD/USB</source>
       <translation>Installera fast programvara från SD/USB</translation>
     </message>
     <message id="settings_stored_backup_firmware">
-      <location filename="../../pages/settings/PageSettingsFirmware.qml" line="52"/>
+      <location filename="../../pages/settings/PageSettingsFirmware.qml" line="59"/>
       <source>Stored backup firmware</source>
       <translation>Sparad kopia av fast programvara</translation>
     </message>
     <message id="settings_firmware_check_for_updates_on_sd_usb">
-      <location filename="../../pages/settings/PageSettingsFirmwareOffline.qml" line="19"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOffline.qml" line="17"/>
       <source>Check for updates on SD/USB</source>
       <translation>Sök efter uppdateringar på SD/USB</translation>
     </message>
     <message id="settings_firmware_found">
-      <location filename="../../pages/settings/PageSettingsFirmwareOffline.qml" line="27"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOffline.qml" line="28"/>
       <source>Firmware found</source>
       <translation>Programvara hittad</translation>
     </message>
     <message id="settings_firmware_offline_installing">
-      <location filename="../../pages/settings/PageSettingsFirmwareOffline.qml" line="32"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOffline.qml" line="33"/>
       <source>Installing %1</source>
       <extracomment>%1 = firmware version</extracomment>
       <translation>Installerar %1</translation>
     </message>
     <message id="settings_firmware_build_date_time">
-      <location filename="../../pages/settings/PageSettingsFirmwareOffline.qml" line="48"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOffline.qml" line="53"/>
       <source>Firmware build date/time</source>
       <translation>Programvara skapad datum/tid</translation>
     </message>
     <message id="settings_auto_update">
-      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="21"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="25"/>
       <source>Auto update</source>
       <translation>Automatisk uppdatering</translation>
     </message>
     <message id="settings_firmware_check_only">
-      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="27"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="31"/>
       <source>Check only</source>
       <translation>Enbart sökning</translation>
     </message>
     <message id="settings_firmware_check_and_update">
-      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="29"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="33"/>
       <source>Check and update</source>
       <translation>Sökning och uppdatering</translation>
     </message>
     <message id="settings_update_feed">
-      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="35"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="41"/>
       <source>Update feed</source>
       <translation>Uppdateringsflöde</translation>
     </message>
     <message id="common_words_image_type">
-      <location filename="../../components/CommonWords.qml" line="291"/>
+      <location filename="../../components/CommonWords.qml" line="297"/>
       <source>Image type</source>
       <translation>Bildtyp</translation>
     </message>
     <message id="iochannel_invert_normal">
-      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="58"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="69"/>
       <source>Normal</source>
       <translation>vanlig</translation>
     </message>
     <message id="common_words_firmware_type_large">
-      <location filename="../../components/CommonWords.qml" line="241"/>
+      <location filename="../../components/CommonWords.qml" line="247"/>
       <source>Large</source>
       <extracomment>The firmware type for large images</extracomment>
       <translation>Stor</translation>
     </message>
     <message id="settings_firmware_check_for_updates">
-      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="68"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="74"/>
       <source>Check for updates</source>
       <translation>Sök efter uppdateringar</translation>
     </message>
     <message id="settings_firmware_update_available">
-      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="74"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="84"/>
       <source>Update available</source>
       <translation>Uppdatering tillgänglig</translation>
     </message>
     <message id="settings_firmware_online_installing_progress">
-      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="80"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="90"/>
       <source>Installing %1 %2%</source>
       <extracomment>Firmware update progress. %1 = firmware version, %2 = current update progress</extracomment>
       <translation>Installerar %1 %2%</translation>
     </message>
     <message id="settings_firmware_online_installing">
-      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="84"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="94"/>
       <source>Installing %1...</source>
       <extracomment>%1 = firmware version</extracomment>
       <translation type="unfinished">Installerar %1...</translation>
     </message>
     <message id="settings_firmware_update_build_date_time">
-      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="112"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="129"/>
       <source>Update build date/time</source>
       <translation>Uppdatera tillv. datum/tid</translation>
     </message>
     <message id="settings_rssystem_inverters">
-      <location filename="../../pages/settings/devicelist/DevicePage_acsystem.qml" line="99"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_acsystem.qml" line="119"/>
       <source>Inverters</source>
       <translation>Växelriktare</translation>
     </message>
     <message id="page_settings_fronius_inverters">
-      <location filename="../../pages/settings/PageSettingsFronius.qml" line="30"/>
+      <location filename="../../pages/settings/PageSettingsFronius.qml" line="31"/>
       <source>Inverters</source>
       <translation type="unfinished">Växelriktare</translation>
     </message>
     <message id="page_settings_fronius_find_pv_inverters">
-      <location filename="../../pages/settings/PageSettingsFronius.qml" line="36"/>
+      <location filename="../../pages/settings/PageSettingsFronius.qml" line="39"/>
       <source>Find PV inverters</source>
       <translation>Hitta solcellsväxelriktare</translation>
     </message>
     <message id="page_settings_fronius_detected_ip_addresses">
-      <location filename="../../pages/settings/PageSettingsFronius.qml" line="44"/>
+      <location filename="../../pages/settings/PageSettingsFronius.qml" line="49"/>
       <source>Detected IP addresses</source>
       <translation>Hittade IP-adress</translation>
     </message>
     <message id="page_settings_fronius_add_ip_address_manually">
-      <location filename="../../pages/settings/PageSettingsFronius.qml" line="50"/>
+      <location filename="../../pages/settings/PageSettingsFronius.qml" line="57"/>
       <source>Add IP address manually</source>
       <translation type="unfinished">Lägg till IP-adress manuellt</translation>
     </message>
@@ -1017,37 +1017,37 @@
       <translation>Lägg till IP-adress manuellt</translation>
     </message>
     <message id="page_settings_fronius_tcp_port">
-      <location filename="../../pages/settings/PageSettingsFronius.qml" line="56"/>
+      <location filename="../../pages/settings/PageSettingsFronius.qml" line="68"/>
       <source>TCP port</source>
       <translation>TCP port</translation>
     </message>
     <message id="page_settings_fronius_inverter_multiphase">
-      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="36"/>
+      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="39"/>
       <source>Multiphase</source>
       <translation>Flerfas</translation>
     </message>
     <message id="page_settings_fronius_inverter_l1">
-      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="46"/>
+      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="51"/>
       <source>L1</source>
       <translation>L1</translation>
     </message>
     <message id="page_settings_fronius_inverter_l2">
-      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="48"/>
+      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="53"/>
       <source>L2</source>
       <translation>L2</translation>
     </message>
     <message id="page_settings_fronius_inverter_l3">
-      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="50"/>
+      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="55"/>
       <source>L3</source>
       <translation>L3</translation>
     </message>
     <message id="page_settings_fronius_inverter_split_phase">
-      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="52"/>
+      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="57"/>
       <source>Split-phase (L1+L2)</source>
       <translation>Delad fas (L1+L2)</translation>
     </message>
     <message id="page_settings_fronius_inverter_show">
-      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="59"/>
+      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="68"/>
       <source>Show</source>
       <translation>Visa</translation>
     </message>
@@ -1108,17 +1108,17 @@
       <translation>AC-In2 --</translation>
     </message>
     <message id="settings_remote_support">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="315"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="332"/>
       <source>Remote support</source>
       <translation>Fjärrsupport</translation>
     </message>
     <message id="settings_remote_support_tunnel">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="321"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="342"/>
       <source>Remote support tunnel</source>
       <translation>Fjärrsupporttunnel</translation>
     </message>
     <message id="settings_remote_ip_and_support">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="330"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="354"/>
       <source>Remote support IP and port</source>
       <translation>Fjärrstödd IP och port</translation>
     </message>
@@ -1128,7 +1128,7 @@
       <translation>Starta om nu</translation>
     </message>
     <message id="settings_audible_alarm">
-      <location filename="../../pages/settings/PageSettingsAlarmsAndFeedback.qml" line="18"/>
+      <location filename="../../pages/settings/PageSettingsAlarmsAndFeedback.qml" line="22"/>
       <source>Audible alarm</source>
       <translation>Ljudlarm</translation>
     </message>
@@ -1138,291 +1138,291 @@
       <translation>Demoinställning</translation>
     </message>
     <message id="page_settings_demo_ess">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="300"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="323"/>
       <source>ESS demo</source>
       <translation>ESS-demo</translation>
     </message>
     <message id="page_settings_demo_1">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="302"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="325"/>
       <source>Boat/Motorhome demo 1</source>
       <translation>Båt/Husbil demo 1</translation>
     </message>
     <message id="page_settings_demo_2">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="304"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="327"/>
       <source>Boat/Motorhome demo 2</source>
       <translation>Båt/husbil demo 2</translation>
     </message>
     <message id="page_dc_gensets_settings_conditions">
-      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="43"/>
+      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="44"/>
       <source>Conditions</source>
       <translation>Villkor</translation>
     </message>
     <message id="dc-gensets-minimum-runtime">
-      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="156"/>
+      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="162"/>
       <source>Minimum run time</source>
       <translation>Minsta drifttid</translation>
     </message>
-    <message id="page_settings_generator_conditions">
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="34"/>
-      <source>Conditions</source>
-      <translation type="unfinished">Villkor</translation>
-    </message>
-    <message id="page_settings_generator_minimum_run_time">
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="40"/>
-      <source>Minimum run time</source>
-      <translation type="unfinished">Minsta drifttid</translation>
-    </message>
     <message id="page_settings_generator_warm_up_time">
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="66"/>
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="174"/>
       <source>Warm-up time</source>
       <translation>Uppvärmningstid</translation>
     </message>
     <message id="page_settings_generator_cool_down_time">
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="77"/>
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="187"/>
       <source>Cool-down time</source>
       <translation>Nedkylningstid</translation>
     </message>
     <message id="page_settings_generator_detect_generator_at_ac_input">
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="105"/>
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="60"/>
       <source>Detect generator at AC input</source>
       <translation>Hitta generator vid AC-ingång</translation>
     </message>
+    <message id="page_settings_generator_conditions">
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="31"/>
+      <source>Conditions</source>
+      <translation type="unfinished">Villkor</translation>
+    </message>
+    <message id="page_settings_generator_minimum_run_time">
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="39"/>
+      <source>Minimum run time</source>
+      <translation type="unfinished">Minsta drifttid</translation>
+    </message>
     <message id="page_settings_generator_detect_generator_not_set">
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="113"/>
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="67"/>
       <source>None of the AC inputs is set to generator. Go to the system setup page and set the correct AC input to generator in order to enable this functionality.</source>
       <translation>Ingen av AC-ingångarna är inställda på generator. Gå till sidan för systeminställningar och ställ in rätt AC-ingång pål generatorn för att aktivera den här funktionen.</translation>
     </message>
     <message id="page_settings_generator_detect_generator_set">
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="117"/>
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="71"/>
       <source>An alarm will be triggered when no power from the generator is detected at the inverter AC input. Make sure that the correct AC input is set to generator on the system setup page.</source>
       <translation>Ett larm utlöses när ingen ström känns av vid växelriktarens AC-ingång. Säkerställ att rätt AC-ingång är inställd på generator på sidan för systeminställningar.</translation>
     </message>
     <message id="page_settings_generator_quiet_hours_start_time">
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="173"/>
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="137"/>
       <source>Quiet hours start time</source>
       <translation>Starttid tysta timmar</translation>
     </message>
     <message id="page_settings_generator_quiet_hours_end_time">
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="181"/>
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="148"/>
       <source>Quiet hours end time</source>
       <translation>Sluttid tysta timmar</translation>
     </message>
     <message id="page_settings_generator_run_time_and_service">
-      <location filename="../../components/PageGensetModel.qml" line="263"/>
-      <location filename="../../pages/settings/PageGenerator.qml" line="106"/>
+      <location filename="../../components/PageGensetModel.qml" line="290"/>
+      <location filename="../../pages/settings/PageGenerator.qml" line="120"/>
       <source>Run time and service</source>
       <translation>Drifttid och service</translation>
     </message>
     <message id="page_settings_run_time_and_service_reset_daily_run_time_counters">
-      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="89"/>
+      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="96"/>
       <source>Reset daily run time counters</source>
       <translation>Återställ räknare för daglig drift</translation>
     </message>
     <message id="page_settings_run_time_and_service_runtime_counter_reset">
-      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="99"/>
+      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="106"/>
       <source>The daily runtime counter has been reset</source>
       <translation>Räknaren för daglig drift har återställts</translation>
     </message>
     <message id="page_settings_run_time_and_service_runtime_counter_cant_reset_while_running">
-      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="102"/>
+      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="109"/>
       <source>It is not possible to modify the counters while the generator is running</source>
       <translation>Det går inte att ändra räknarna när generatorn är i drift</translation>
     </message>
     <message id="page_settings_generator_service_interval">
-      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="159"/>
+      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="179"/>
       <source>Generator service interval (hours)</source>
       <translation>Generatorserviceintervall (timmar)</translation>
     </message>
     <message id="page_settings_run_time_and_service_service_time_interval">
-      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="168"/>
+      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="188"/>
       <source>Service time interval set to %1h. Use the 'Reset service timer' button to reset the service timer.</source>
       <translation>Servicetidsintervall inställt till %1t. Använd knappen ”Återställa servicetimer” för att återställa servicetimern.</translation>
     </message>
     <message id="page_settings_run_time_and_service_reset_service_timer">
-      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="179"/>
+      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="204"/>
       <source>Reset service timer</source>
       <translation>Återställa servicetimer</translation>
     </message>
     <message id="components_volumeunit_volume">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="35"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="38"/>
       <source>Volume</source>
       <extracomment>Title for a list of units of volume (e.g. cubic metres, litres, gallons)</extracomment>
       <translation type="unfinished">Volym</translation>
     </message>
     <message id="settings_gps_format">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="71"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="80"/>
       <source>Format</source>
       <extracomment>Format of reported GPS data</extracomment>
       <translation>Format</translation>
     </message>
     <message id="settings_gps_format_dms_example">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="77"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="86"/>
       <source>52° 20' 41.6" N, 5° 13' 12.3" E</source>
       <extracomment>Example of GPS data in the 'Degrees, Minutes, Seconds' format</extracomment>
       <translation>52° 20' 41.6" N, 5° 13' 12.3" E</translation>
     </message>
     <message id="settings_gps_format_dd_example">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="80"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="89"/>
       <source>52.34489, 5.22008</source>
       <extracomment>Example of GPS data in the 'Decimal Degrees' format</extracomment>
       <translation>52.34489, 5.22008</translation>
     </message>
     <message id="settings_gps_format_dm_example">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="83"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="92"/>
       <source>52° 20.693 N, 5° 13.205 E</source>
       <extracomment>Example of GPS data in the 'Degrees Minutes' format</extracomment>
       <translation>52° 20.693 N, 5° 13.205 E</translation>
     </message>
     <message id="settings_gps_format_mph">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="99"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="110"/>
       <source>Miles per hour</source>
       <translation>Miles per timme</translation>
     </message>
     <message id="settings_gps_format_kt">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="101"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="112"/>
       <source>Knots</source>
       <translation>Knop</translation>
     </message>
     <message id="page_settings_gsm_internet">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="52"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="55"/>
       <source>Internet</source>
       <translation>Internet</translation>
     </message>
     <message id="page_settings_gsm_carrier">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="61"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="67"/>
       <source>Carrier</source>
       <translation>Operatör</translation>
     </message>
     <message id="page_settings_gsm_error_message">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="93"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="106"/>
       <source>It may be necessary to configure the APN settings below in this page, contact your operator for details.
 If that doesn't work, check sim-card in a phone to make sure that there is credit and/or it is registered to be used for data.</source>
       <translation>Det kan vara nödvändigt att konfigurera APN-inställningarna längre ned på denna sida. Kontakta din operatör för detaljer.
 Om det inte fungerar, testa simkortet i en telefon för att säkerställa att det finns saldo och/eller att det är registrerat för datatrafik.</translation>
     </message>
     <message id="page_settings_gsm_allow_roaming">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="99"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="113"/>
       <source>Allow roaming</source>
       <translation>Tillåt roaming</translation>
     </message>
     <message id="page_settings_gsm_sim_status">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="106"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="122"/>
       <source>Sim status</source>
       <translation>Sim status</translation>
     </message>
     <message id="page_settings_gsm_sim_not_inserted">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="111"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="127"/>
       <source>SIM not inserted</source>
       <translation>SIM-kortet är inte inmatat</translation>
     </message>
     <message id="page_settings_gsm_pin_required">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="114"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="130"/>
       <source>PIN required</source>
       <translation>PIN-kod krävs</translation>
     </message>
     <message id="page_settings_gsm_puk_required">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="117"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="133"/>
       <source>PUK required</source>
       <translation>PUK-kod krävs</translation>
     </message>
     <message id="page_settings_gsm_sim_failure">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="120"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="136"/>
       <source>SIM failure</source>
       <translation>SIM-fel</translation>
     </message>
     <message id="page_settings_gsm_sim_busy">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="123"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="139"/>
       <source>SIM busy</source>
       <translation>SIM upptaget</translation>
     </message>
     <message id="page_settings_gsm_wrong_sim">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="126"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="142"/>
       <source>Wrong SIM</source>
       <translation>Fel SIM</translation>
     </message>
     <message id="page_settings_gsm_wrong_pin">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="129"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="145"/>
       <source>Wrong PIN</source>
       <translation>Fel PIN-kod</translation>
     </message>
     <message id="page_settings_gsm_ok">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="132"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="148"/>
       <source>OK</source>
       <translation type="unfinished">Ok</translation>
     </message>
     <message id="page_settings_gsm_unknown_error">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="135"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="151"/>
       <source>Unknown error</source>
       <translation type="unfinished">Okänt fel</translation>
     </message>
     <message id="page_settings_gsm_unknown_state">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="160"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="181"/>
       <source>Unknown</source>
       <translation type="unfinished">Okänd</translation>
     </message>
     <message id="page_settings_gsm_unknown_value">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="166"/>
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="189"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="187"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="214"/>
       <source>Unknown</source>
       <translation type="unfinished">Okänd</translation>
     </message>
     <message id="page_settings_gsm_offline">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="180"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="205"/>
       <source>Offline</source>
       <translation type="unfinished">Offline</translation>
     </message>
     <message id="page_settings_gsm_connecting">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="183"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="208"/>
       <source>Connecting</source>
       <translation type="unfinished">Ansluter...</translation>
     </message>
     <message id="page_settings_gsm_connected">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="186"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="211"/>
       <source>Connected</source>
       <translation type="unfinished">Ansluten</translation>
     </message>
     <message id="page_settings_gsm_pin">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="198"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="228"/>
       <source>PIN</source>
       <translation>PIN</translation>
     </message>
     <message id="page_settings_gsm_apn">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="214"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="247"/>
       <source>APN</source>
       <translation>APN</translation>
     </message>
     <message id="page_settings_gsm_default">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="216"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="249"/>
       <source>Default</source>
       <translation>Standard</translation>
     </message>
     <message id="page_settings_gsm_use_default_apn">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="230"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="322"/>
       <source>Use default APN</source>
       <translation>Använd standard APN</translation>
     </message>
     <message id="page_settings_gsm_apn_name">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="242"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="339"/>
       <source>APN name</source>
       <translation>APN namn</translation>
     </message>
     <message id="page_settings_gsm_use_authentication">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="256"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="261"/>
       <source>Use authentication</source>
       <translation>Använd verifiering</translation>
     </message>
     <message id="page_settings_gsm_user_name">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="271"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="281"/>
       <source>User name</source>
       <translation>Användarnamn</translation>
     </message>
     <message id="page_settings_gsm_imei">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="286"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="303"/>
       <source>IMEI</source>
       <translation>IMEI</translation>
     </message>
     <message id="dess_strategy_scheduled_selfconsume">
-      <location filename="../../src/enums.cpp" line="990"/>
+      <location filename="../../src/enums.cpp" line="1080"/>
       <source>Self-consumption</source>
       <translation>Egenkonsumtion</translation>
     </message>
@@ -1437,32 +1437,32 @@ Om det inte fungerar, testa simkortet i en telefon för att säkerställa att de
       <translation>Ingen ESS-assistent hittades</translation>
     </message>
     <message id="settings_ess_grid_metering">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="58"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="64"/>
       <source>Grid metering</source>
       <translation>Nätmätning</translation>
     </message>
     <message id="settings_ess_external_meter">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="63"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="68"/>
       <source>External meter</source>
       <translation>Extern mätare</translation>
     </message>
     <message id="settings_ess_multiphase_regulation">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="106"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="125"/>
       <source>Multiphase regulation</source>
       <translation>Flerfasreglering</translation>
     </message>
     <message id="settings_ess_phase_compensation">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="113"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="130"/>
       <source>Total of all phases</source>
       <translation>Totalt för alla faser</translation>
     </message>
     <message id="settings_ess_individual_phase">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="115"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="132"/>
       <source>Individual phase</source>
       <translation>Individuell fas</translation>
     </message>
     <message id="settings_ess_multiphase_total_notif">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="124"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="141"/>
       <source>The total of all phases is intelligently regulated to achieve the grid setpoint (system efficiency is optimised).
 
 Use unless prohibited by the utility provider.</source>
@@ -1471,63 +1471,63 @@ Use unless prohibited by the utility provider.</source>
 Använd såvida det inte är förbjudet av elleverantören.</translation>
     </message>
     <message id="settings_ess_min_soc">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="133"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="153"/>
       <source>Minimum SOC (unless grid fails)</source>
       <translation type="unfinished">Lägsta SoC (om inte nätet felar)</translation>
     </message>
     <message id="settings_ess_active_soc_limit">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="151"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="174"/>
       <source>Active SOC limit</source>
       <translation type="unfinished">Nuvarande SoC-gräns</translation>
     </message>
     <message id="settings_ess_battery_life_sustain">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="177"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="202"/>
       <source>Sustain</source>
       <translation type="unfinished">Upprätthålla</translation>
     </message>
     <message id="settings_ess_battery_life_recharge">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="179"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="204"/>
       <source>Recharge</source>
       <translation type="unfinished">Laddar</translation>
     </message>
     <message id="settings_ess_scheduled_charge_levels">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="276"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="331"/>
       <source>Scheduled charge levels</source>
       <translation type="unfinished">Schemalagda laddningsnivåer</translation>
     </message>
     <message id="settings_ess_active">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="279"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="334"/>
       <source>Active (%1)</source>
       <translation type="unfinished">Aktiv (%1)</translation>
     </message>
     <message id="settings_ess_inactive">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="281"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="336"/>
       <source>Inactive</source>
       <translation type="unfinished">Inaktiv</translation>
     </message>
     <message id="settings_ess_dynamic">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="315"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="367"/>
       <source>Dynamic ESS</source>
       <translation type="unfinished">Dynamic ESS</translation>
     </message>
     <message id="settings_rs_ess_min_soc">
-      <location filename="../../pages/settings/devicelist/rs/PageRsSystemEss.qml" line="34"/>
+      <location filename="../../pages/settings/devicelist/rs/PageRsSystemEss.qml" line="43"/>
       <source>Minimum SOC (unless grid fails)</source>
       <translation>Lägsta SoC (om inte nätet felar)</translation>
     </message>
     <message id="settings_rs_active_soc_limit">
-      <location filename="../../pages/settings/devicelist/rs/PageRsSystemEss.qml" line="51"/>
+      <location filename="../../pages/settings/devicelist/rs/PageRsSystemEss.qml" line="63"/>
       <source>Active SOC limit</source>
       <translation>Nuvarande SoC-gräns</translation>
     </message>
     <message id="settings_ess_peak_shaving">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="267"/>
-      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="48"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="318"/>
+      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="49"/>
       <source>Peak shaving</source>
       <translation>Topplastutjämning</translation>
     </message>
     <message id="settings_ess_above_minimum_soc_only">
-      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="53"/>
+      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="54"/>
       <source>Above minimum SOC only</source>
       <translation>Endast över lägsta SoC</translation>
     </message>
@@ -1537,17 +1537,17 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>Alltid</translation>
     </message>
     <message id="settings_ess_battery_life_discharge_disabled">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="173"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="198"/>
       <source>Discharge disabled</source>
       <translation>Urladdning inaktiverad</translation>
     </message>
     <message id="settings_ess_battery_life_slow_charge">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="175"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="200"/>
       <source>Slow charge</source>
       <translation>Långsam laddning</translation>
     </message>
     <message id="ev_charging_state_sustain">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="84"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="97"/>
       <source>Sustain</source>
       <translation>Upprätthålla</translation>
     </message>
@@ -1557,57 +1557,57 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>Laddar</translation>
     </message>
     <message id="settings_ess_limit_charge_power">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="187"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="219"/>
       <source>Limit charge power</source>
       <translation>Gräns laddningseffekt</translation>
     </message>
     <message id="settings_ess_max_charge_power">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="205"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="239"/>
       <source>Maximum charge power</source>
       <translation>Maximal laddningseffekt</translation>
     </message>
     <message id="settings_ess_limit_inverter_power">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="218"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="258"/>
       <source>Limit inverter power</source>
       <translation>Gräns växelriktareffekt</translation>
     </message>
     <message id="settings_ess_max_inverter_power">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="236"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="279"/>
       <source>Maximum inverter power</source>
       <translation>Högsta växelriktareffekt</translation>
     </message>
     <message id="settings_ess_grid_setpoint">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="247"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="293"/>
       <source>Grid setpoint</source>
       <translation>Börvärde nät</translation>
     </message>
     <message id="settings_ess_grid_feed_in">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="256"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="305"/>
       <source>Grid feed-in</source>
       <translation>Nätinmatning</translation>
     </message>
     <message id="settings_ess_ac_coupled_pv">
-      <location filename="../../pages/settings/PageSettingsHub4Feedin.qml" line="20"/>
+      <location filename="../../pages/settings/PageSettingsHub4Feedin.qml" line="31"/>
       <source>AC-coupled PV - feed in excess</source>
       <translation>AC-kopplad PV – matning i överflöd</translation>
     </message>
     <message id="settings_ess_dc_coupled_pv">
-      <location filename="../../pages/settings/PageSettingsHub4Feedin.qml" line="30"/>
+      <location filename="../../pages/settings/PageSettingsHub4Feedin.qml" line="48"/>
       <source>DC-coupled PV - feed in excess</source>
       <translation>DC-kopplad solcell – matning i överflöd</translation>
     </message>
     <message id="settings_ess_limit_system_feed_in">
-      <location filename="../../pages/settings/PageSettingsHub4Feedin.qml" line="45"/>
+      <location filename="../../pages/settings/PageSettingsHub4Feedin.qml" line="62"/>
       <source>Limit system feed-in</source>
       <translation>Begränsa systemets inmatning</translation>
     </message>
     <message id="settings_ess_max_feed_in">
-      <location filename="../../pages/settings/PageSettingsHub4Feedin.qml" line="61"/>
+      <location filename="../../pages/settings/PageSettingsHub4Feedin.qml" line="82"/>
       <source>Maximum feed-in</source>
       <translation>Maximal inmatning</translation>
     </message>
     <message id="settings_ess_feed_in_limiting_active">
-      <location filename="../../pages/settings/PageSettingsHub4Feedin.qml" line="73"/>
+      <location filename="../../pages/settings/PageSettingsHub4Feedin.qml" line="100"/>
       <source>Feed-in limiting active</source>
       <translation>Inmatningsbegränsning aktiv</translation>
     </message>
@@ -1652,20 +1652,20 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>CO2-larm</translation>
     </message>
     <message id="pagesettingssupportstate_signal_k">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="464"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="494"/>
       <source>Signal K</source>
       <translation>Signal K</translation>
     </message>
     <message id="pagesettingssupportstate_node_red">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="478"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="505"/>
       <source>Node-RED</source>
       <translation>Node-RED</translation>
     </message>
     <message id="settings_large_enabled_safe_mode">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="247"/>
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="252"/>
-      <location filename="../../pages/settings/PageSettingsNodeRed.qml" line="24"/>
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="482"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="282"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="287"/>
+      <location filename="../../pages/settings/PageSettingsNodeRed.qml" line="27"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="509"/>
       <source>Enabled (safe mode)</source>
       <translation>Aktiverad (säkert läge)</translation>
     </message>
@@ -1676,292 +1676,292 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>Fördröjd med %1s</translation>
     </message>
     <message id="settings_vrm_portal_mode_confirm_title">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="75"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="89"/>
       <source>Are you sure?</source>
       <translation type="unfinished">Är du säker`?</translation>
     </message>
     <message id="settings_vrm_portal_id">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="87"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="105"/>
       <source>VRM Portal ID</source>
       <translation>VRM-portal-id</translation>
     </message>
     <message id="settings_log_interval">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="112"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="133"/>
       <source>Log interval</source>
       <translation>Loggningsintervall</translation>
     </message>
     <message id="settings_5_min">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="117"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="138"/>
       <source>5 min</source>
       <translation>5 min</translation>
     </message>
     <message id="settings_15_min">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="121"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="142"/>
       <source>15 min</source>
       <translation>15 min</translation>
     </message>
     <message id="settings_1_hr">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="125"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="146"/>
       <source>1 hour</source>
       <translation>1 timme</translation>
     </message>
     <message id="settings_2_hr">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="127"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="148"/>
       <source>2 hours</source>
       <translation>2 timmar</translation>
     </message>
     <message id="settings_4_hr">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="129"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="150"/>
       <source>4 hours</source>
       <translation>4 timmar</translation>
     </message>
     <message id="settings_12_hr">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="131"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="152"/>
       <source>12 hours</source>
       <translation>12 timmar</translation>
     </message>
     <message id="settings_1_day">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="133"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="154"/>
       <source>1 day</source>
       <translation>1 dag</translation>
     </message>
     <message id="settings_https_enabled">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="143"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="168"/>
       <source>Use secure connection (HTTPS)</source>
       <translation>Använd säker anslutning (HTTPS)</translation>
     </message>
     <message id="ev_last_contact">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="111"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="131"/>
       <source>Last contact</source>
       <translation>Senaste kontakt</translation>
     </message>
     <message id="settings_connection_error_150">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="211"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="240"/>
       <source>#150 Unexpected response text</source>
       <translation>#150 Oväntad responstext</translation>
     </message>
     <message id="settings_connection_error_151">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="214"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="243"/>
       <source>#151 Unexpected HTTP response</source>
       <translation>#151 Oväntad HTTP-respons</translation>
     </message>
     <message id="settings_connection_error_152">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="217"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="246"/>
       <source>#152 Connection timeout</source>
       <translation>#152 Anslutningsuppehåll</translation>
     </message>
     <message id="settings_connection_error_153">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="220"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="249"/>
       <source>#153 Connection error</source>
       <translation>#153 Anslutningsfel</translation>
     </message>
     <message id="settings_connection_error_154">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="223"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="252"/>
       <source>#154 DNS failure</source>
       <translation>#154 DNS-fel</translation>
     </message>
     <message id="settings_connection_error_155">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="226"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="255"/>
       <source>#155 Routing error</source>
       <translation>#155 Dirigeringsfel</translation>
     </message>
     <message id="settings_connection_error_156">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="229"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="258"/>
       <source>#156 VRM unavailable</source>
       <translation>#156 VRM ej tillgänglig</translation>
     </message>
     <message id="settings_connection_error_157">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="232"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="261"/>
       <source>#159 Unknown error</source>
       <translation>#159 Okänt fel</translation>
     </message>
     <message id="settings_vrm_error_message">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="249"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="281"/>
       <source>Error message: 
 %1</source>
       <translation>Felmeddelande: 
 %1</translation>
     </message>
     <message id="settings_no_contact_reboot">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="274"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="308"/>
       <source>Reboot device when no contact</source>
       <translation>Starta om enheten om ingen kontakt</translation>
     </message>
     <message id="settings_vrm_no_contact_reset_delay">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="284"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="322"/>
       <source>No contact reset delay (hh:mm)</source>
       <translation>Återställningsfördröjning om ingen kontakt (hh:mm)</translation>
     </message>
     <message id="settings_vrm_storage_location">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="290"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="330"/>
       <source>Storage location</source>
       <translation>Lagringsplats</translation>
     </message>
     <message id="settings_vrm_no_buffer_active">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="292"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="332"/>
       <source>No buffer active</source>
       <translation>Ingen buffert aktiv</translation>
     </message>
     <message id="settings_vrm_internal_storage">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="295"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="335"/>
       <source>Internal storage</source>
       <translation>Intern lagring</translation>
     </message>
     <message id="settings_vrm_transferring">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="297"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="337"/>
       <source>Transferring</source>
       <translation>Överför</translation>
     </message>
     <message id="settings_vrm_external_storage">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="299"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="339"/>
       <source>External storage</source>
       <translation>Extern lagring</translation>
     </message>
     <message id="settings_vrm_unknown_error">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="308"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="353"/>
       <source>Unknown error</source>
       <translation type="unfinished">Okänt fel</translation>
     </message>
     <message id="settings_vrm_no_error">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="311"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="356"/>
       <source>No error</source>
       <translation type="unfinished">Inget fel</translation>
     </message>
     <message id="settings_vrm_no_space_error">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="313"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="358"/>
       <source>No space left on storage</source>
       <translation>Inget utrymme kvar för lagring</translation>
     </message>
     <message id="settings_vrm_io_error">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="315"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="360"/>
       <source>IO error</source>
       <translation>IO fel</translation>
     </message>
     <message id="settings_vrm_mount_error">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="317"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="362"/>
       <source>Mount error</source>
       <translation>Monteringsfel</translation>
     </message>
     <message id="settings_vrm_storage_contains_firmware_error">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="319"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="364"/>
       <source>Contains firmware image. Not using.</source>
       <translation>Innehåller firmware bild. Används inte.</translation>
     </message>
     <message id="settings_vrm_storage_not_writable_error">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="321"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="366"/>
       <source>SD card / USB stick not writable</source>
       <translation>SD-kort/ USB-minne inte skrivbart</translation>
     </message>
     <message id="settings_vrm_free_disk_space">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="330"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="376"/>
       <source>Free disk space</source>
       <translation>Fritt diskutrymme</translation>
     </message>
     <message id="settings_vrm_byte">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="333"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="379"/>
       <source>byte</source>
       <translation>byte</translation>
     </message>
     <message id="settings_vrm_bytes">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="335"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="381"/>
       <source>bytes</source>
       <translation>bytes</translation>
     </message>
     <message id="settings_vrm_stored_records">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="343"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="393"/>
       <source>Stored records</source>
       <translation>Sparade poster</translation>
     </message>
     <message id="settings_vrm_records_count">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="346"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="396"/>
       <source>%1 records</source>
       <translation>%1 poster</translation>
     </message>
     <message id="settings_vrm_oldest_record_age">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="354"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="404"/>
       <source>Oldest record age</source>
       <translation>Äldsta poster</translation>
     </message>
     <message id="settings_modbus_no_errors">
-      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="74"/>
+      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="89"/>
       <source>No errors reported</source>
       <translation>Inga fel rapporterade</translation>
     </message>
     <message id="settings_modbus_time_of_last_error">
-      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="81"/>
+      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="99"/>
       <source>Time of last error</source>
       <translation>Tidpunkt för senaste fel</translation>
     </message>
     <message id="settings_modbus_available_services">
-      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="67"/>
+      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="79"/>
       <source>Available services</source>
       <translation>Tillgängliga tjänster</translation>
     </message>
     <message id="page_switchable_output_function">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="167"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="210"/>
       <source>Function</source>
       <translation>Funktion</translation>
     </message>
-    <message id="settings_relay_alarm_relay">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="56"/>
+    <message id="switchable_output_function_alarm">
+      <location filename="../../src/enums.cpp" line="614"/>
       <source>Alarm relay</source>
       <translation>Larmrelä</translation>
     </message>
     <message id="settings_relay_normally_open">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="83"/>
+      <location filename="../../pages/settings/PageSettingsRelay.qml" line="14"/>
       <source>Normally open</source>
       <translation>Normalt öppen</translation>
     </message>
     <message id="settings_relay_normally_closed">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="85"/>
+      <location filename="../../pages/settings/PageSettingsRelay.qml" line="16"/>
       <source>Normally closed</source>
       <translation>Normalt stängd</translation>
     </message>
     <message id="settings_relay_temp_control_rules">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="119"/>
+      <location filename="../../pages/settings/PageSettingsRelay.qml" line="126"/>
       <source>Temperature control rules</source>
       <translation>Temperaturkontrollregler</translation>
     </message>
     <message id="settings_relay_activate_on_temp">
-      <location filename="../../pages/settings/PageSettingsRelayTempSensors.qml" line="107"/>
+      <location filename="../../pages/settings/PageSettingsRelayTempSensors.qml" line="110"/>
       <source>Relay activation on temperature</source>
       <translation>Reläaktivering på temperatur</translation>
     </message>
     <message id="settings_relay_no_temperature_relay">
-      <location filename="../../pages/settings/PageSettingsRelayTempSensors.qml" line="131"/>
+      <location filename="../../pages/settings/PageSettingsRelayTempSensors.qml" line="140"/>
       <source>No relay is configured to be activated by temperature. Go to the relay settings page located in the main settings menu and set the relay function to "Temperature".</source>
       <translation>Inget relä är inställt för att aktiveras på grund av temperatur. Gå till reläinställningssidan som finns i huvudmenyn för inställningar och ställ in reläfunktionen på "Temperatur".</translation>
     </message>
     <message id="settings_firmware_version_switch_option">
-      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="51"/>
+      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="50"/>
       <source>This option allows you to switch between the current and the previous firmware version. No internet or sdcard needed.</source>
       <translation>Detta val ger dig möjlighet att växla mellan den nuvarande och den tidigare programvaruversionen. Inget internet eller sd-kort krävs.</translation>
     </message>
     <message id="settings_firmware_current_version">
-      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="95"/>
+      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="99"/>
       <source>Firmware %1 (%2)</source>
       <extracomment>%1 = current firmware version, %2 = current firmware build number</extracomment>
       <translation>Fast programvara %1 (%2)</translation>
     </message>
     <message id="settings_firmware_rebooting_to">
-      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="81"/>
+      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="82"/>
       <source>Rebooting to %1</source>
       <extracomment>%1 = backup version</extracomment>
       <translation>Startar om till %1</translation>
     </message>
     <message id="settings_firmware_backup_version">
-      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="59"/>
+      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="61"/>
       <source>Firmware %1 (%2)</source>
       <extracomment>%1 = backup version, %2 = backup version build number</extracomment>
       <translation type="unfinished">Fast programvara %1 (%2)</translation>
     </message>
     <message id="settings_firmware_switching_not_possible">
-      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="85"/>
+      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="86"/>
       <source>Switching firmware version is not possible when auto update is set to "Check and update". Set auto update to "Disabled" or "Check only" to enable this option.</source>
       <translation>Det är inte möjligt att ändra fast programvaruversion när automatisk uppdatering är inställd på "Check and update" (kontrollera och uppdatera). Ställ in den automatiska uppdateringen på "Disabled" (inaktiv) eller "Check only" (Endast kontroll) för att aktivera det alternativet.</translation>
     </message>
     <message id="settings_firmware_backup_not_available">
-      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="102"/>
+      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="109"/>
       <source>Backup firmware not available</source>
       <translation>Kopia på fast programvara ej tillgänglig</translation>
     </message>
@@ -1971,7 +1971,7 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>Landström</translation>
     </message>
     <message id="settings_system_name_vehicle">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="18"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="22"/>
       <source>Vehicle</source>
       <translation>Fordon</translation>
     </message>
@@ -1981,22 +1981,22 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>Båt</translation>
     </message>
     <message id="settings_system_name">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="25"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="29"/>
       <source>System name</source>
       <translation>Systemnamn</translation>
     </message>
     <message id="settings_tcpip_auto">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="104"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="122"/>
       <source>Automatic</source>
       <translation>Automatisk</translation>
     </message>
     <message id="settings_system_name_user_defined">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="40"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="44"/>
       <source>User defined</source>
       <translation>Användardefinerad</translation>
     </message>
     <message id="settings_system_user_defined_name">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="47"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="51"/>
       <source>User-defined name</source>
       <translation>Användardefinierat namn</translation>
     </message>
@@ -2006,22 +2006,22 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation type="unfinished">Nät</translation>
     </message>
     <message id="settings_system_ac_input_1">
-      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="42"/>
+      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="45"/>
       <source>AC input 1</source>
       <translation>AC-ingång 1</translation>
     </message>
     <message id="settings_system_ac_input_2">
-      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="51"/>
+      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="58"/>
       <source>AC input 2</source>
       <translation>AC-ingång 2</translation>
     </message>
     <message id="settings_system_monitor_for_grid_failure">
-      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="93"/>
+      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="106"/>
       <source>Monitor for grid failure</source>
       <translation>Övervakare för nätfel</translation>
     </message>
     <message id="settings_system_monitor_for_shore_disconnect">
-      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="95"/>
+      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="108"/>
       <source>Monitor for shore disconnect</source>
       <translation>Övervakare för bortkoppling landström</translation>
     </message>
@@ -2031,27 +2031,27 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>Autovald</translation>
     </message>
     <message id="settings_system_status_sync_vebus_soc_with_battery">
-      <location filename="../../pages/settings/PageSettingsSystemStatus.qml" line="16"/>
+      <location filename="../../pages/settings/PageSettingsSystemStatus.qml" line="17"/>
       <source>Synchronise VE.Bus SOC with battery</source>
       <translation>Synkronisera VE.Bus SOC med batteri</translation>
     </message>
     <message id="settings_system_status_solar_charger_vebus">
-      <location filename="../../pages/settings/PageSettingsSystemStatus.qml" line="23"/>
+      <location filename="../../pages/settings/PageSettingsSystemStatus.qml" line="26"/>
       <source>Use solar charger current to improve VE.Bus SOC</source>
       <translation>Använd solcellsladdarström för att förbättra VE.Bus-laddningsstatus</translation>
     </message>
     <message id="settings_system_status_solar_charger_voltage_control">
-      <location filename="../../pages/settings/PageSettingsSystemStatus.qml" line="30"/>
+      <location filename="../../pages/settings/PageSettingsSystemStatus.qml" line="35"/>
       <source>Solar charger voltage control</source>
       <translation>Solcellsladdare spänningskontroll</translation>
     </message>
     <message id="settings_system_status_solar_charger_current_control">
-      <location filename="../../pages/settings/PageSettingsSystemStatus.qml" line="37"/>
+      <location filename="../../pages/settings/PageSettingsSystemStatus.qml" line="44"/>
       <source>Solar charger current control</source>
       <translation>Solcellsladdare strömkontroll</translation>
     </message>
     <message id="settings_system_status_bms_params">
-      <location filename="../../pages/settings/PageSettingsSystemStatus.qml" line="44"/>
+      <location filename="../../pages/settings/PageSettingsSystemStatus.qml" line="53"/>
       <source>BMS control</source>
       <translation type="unfinished">BMS-kontroll</translation>
     </message>
@@ -2061,139 +2061,139 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>BMS-kontroll</translation>
     </message>
     <message id="settings_pump_function_not_enabled">
-      <location filename="../../pages/settings/PageSettingsTankPump.qml" line="38"/>
+      <location filename="../../pages/settings/PageSettingsTankPump.qml" line="39"/>
       <source>Tank pump start/stop function is not enabled. Go to relay settings and set function to "Tank pump".</source>
       <translation>Tankpumpens start-/stoppfunktion är inte aktiv. Gå till reläinställningarna och ställ in funktionen på "Tankpump".</translation>
     </message>
     <message id="settings_pump_state">
-      <location filename="../../pages/settings/PageSettingsTankPump.qml" line="47"/>
+      <location filename="../../pages/settings/PageSettingsTankPump.qml" line="50"/>
       <source>Pump state</source>
       <translation>Pumpstatus</translation>
     </message>
     <message id="settings_pump_auto">
-      <location filename="../../pages/settings/PageSettingsTankPump.qml" line="56"/>
+      <location filename="../../pages/settings/PageSettingsTankPump.qml" line="61"/>
       <source>Auto</source>
       <translation type="unfinished">Automatisk</translation>
     </message>
     <message id="settings_tank_sensor">
-      <location filename="../../pages/settings/PageSettingsTankPump.qml" line="67"/>
+      <location filename="../../pages/settings/PageSettingsTankPump.qml" line="74"/>
       <source>Tank sensor</source>
       <translation>Tanksensor</translation>
     </message>
     <message id="settings_tank_start_level">
-      <location filename="../../pages/settings/PageSettingsTankPump.qml" line="90"/>
+      <location filename="../../pages/settings/PageSettingsTankPump.qml" line="99"/>
       <source>Start level</source>
       <translation>Startnivå</translation>
     </message>
     <message id="settings_tank_stop_level">
-      <location filename="../../pages/settings/PageSettingsTankPump.qml" line="99"/>
+      <location filename="../../pages/settings/PageSettingsTankPump.qml" line="110"/>
       <source>Stop level</source>
       <translation>Stoppnivå</translation>
     </message>
     <message id="settings_tcpip_connection_lost">
-      <location filename="../../pages/settings/PageSettingsTcpIp.qml" line="28"/>
+      <location filename="../../pages/settings/PageSettingsTcpIp.qml" line="29"/>
       <source>Connection lost</source>
       <translation>Anslutning förlorad</translation>
     </message>
     <message id="settings_tcpip_connection_unplugged">
       <location filename="../../pages/settings/PageSettingsConnectivity.qml" line="39"/>
-      <location filename="../../pages/settings/PageSettingsTcpIp.qml" line="30"/>
+      <location filename="../../pages/settings/PageSettingsTcpIp.qml" line="31"/>
       <source>Unplugged</source>
       <translation>Urkopplad</translation>
     </message>
     <message id="settings_tcpip_name">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="17"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="20"/>
       <source>Name</source>
       <translation type="unfinished">Namn</translation>
     </message>
     <message id="settings_tcpip_hidden">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="22"/>
-      <location filename="../../pages/settings/PageSettingsWifi.qml" line="195"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="25"/>
+      <location filename="../../pages/settings/PageSettingsWifi.qml" line="196"/>
       <source>[Hidden]</source>
       <translation>[Dold]</translation>
     </message>
     <message id="settings_tcpip_connect_to_network">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="45"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="55"/>
       <source>Connect to network?</source>
       <translation>Anslutning till nätverk?</translation>
     </message>
     <message id="settings_tcpip_connect">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="47"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="57"/>
       <source>Connect</source>
       <translation>Begär åtkomst</translation>
     </message>
     <message id="settings_tcpip_forget_network">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="58"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="70"/>
       <source>Forget network?</source>
       <translation>Glöm nätverk?</translation>
     </message>
     <message id="settings_tcpip_forget">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="60"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="72"/>
       <source>Forget</source>
       <translation>Glöm</translation>
     </message>
     <message id="settings_tcpip_forget_confirm">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="72"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="83"/>
       <source>Are you sure that you want to forget this network?</source>
       <translation>Är du säker på att du vill ta bort detta nätverk?</translation>
     </message>
     <message id="settings_tcpip_mac_address">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="92"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="110"/>
       <source>MAC address</source>
       <translation>MAC-adress</translation>
     </message>
     <message id="settings_tcpip_ip_config">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="100"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="118"/>
       <source>IP configuration</source>
       <translation>IP-konfigurering</translation>
     </message>
     <message id="settings_tcpip_manual">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="106"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="124"/>
       <source>Manual</source>
       <translation type="unfinished">Manuell</translation>
     </message>
     <message id="settings_tcpip_off">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="108"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="126"/>
       <source>Off</source>
       <translation type="unfinished">Av</translation>
     </message>
     <message id="settings_tcpip_fixed">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="110"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="128"/>
       <source>Fixed</source>
       <translation>Fast</translation>
     </message>
     <message id="settings_tcpip_netmask">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="170"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="198"/>
       <source>Netmask</source>
       <translation>Nätmask</translation>
     </message>
     <message id="settings_tcpip_gateway">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="179"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="222"/>
       <source>Gateway</source>
       <translation>Gateway</translation>
     </message>
     <message id="settings_tcpip_dns_server">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="201"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="233"/>
       <source>DNS server</source>
       <translation>DNS-server</translation>
     </message>
     <message id="settings_tcpip_link_local">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="220"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="257"/>
       <source>Link-local IP address</source>
       <translation>Link-local IP-adress</translation>
     </message>
     <message id="settings_vecan_instance_zero_warning">
-      <location filename="../../pages/settings/PageSettingsVecanDevice.qml" line="36"/>
+      <location filename="../../pages/settings/PageSettingsVecanDevice.qml" line="44"/>
       <source>Careful, for ESS systems, as well as systems with a managed battery, the CAN-bus device instance must remain configured to 0. See GX manual for more information.</source>
       <translation>Försiktighet! För ESS-system såväl som för system med ett hanterat batteri, måste CAN-buss-enhetens instans förbli konfigurerad till 0. Se GX-manual för mer information.</translation>
     </message>
     <message id="settings_wifi_no_access_points">
-      <location filename="../../pages/settings/PageSettingsWifi.qml" line="185"/>
+      <location filename="../../pages/settings/PageSettingsWifi.qml" line="186"/>
       <source>No access points</source>
       <translation>Inga åtkomstpunkter</translation>
     </message>
     <message id="settings_wifi_no_wifi_adapter_connected">
-      <location filename="../../pages/settings/PageSettingsWifi.qml" line="187"/>
+      <location filename="../../pages/settings/PageSettingsWifi.qml" line="188"/>
       <source>No Wi-Fi adapter connected</source>
       <translation>Ingen Wi-Fi adapter ansluten</translation>
     </message>
@@ -2203,7 +2203,7 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>Skapa åtkomstpunkt</translation>
     </message>
     <message id="settings_wifi_networks">
-      <location filename="../../pages/settings/PageSettingsWifi.qml" line="177"/>
+      <location filename="../../pages/settings/PageSettingsWifi.qml" line="178"/>
       <source>Wi-Fi networks</source>
       <translation>Wi-Fi-nätverk</translation>
     </message>
@@ -2213,53 +2213,53 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>Är du säker på att du vill inaktivera åtkomstpunkten?</translation>
     </message>
     <message id="settings_tz_local">
-      <location filename="../../pages/settings/PageTzInfo.qml" line="88"/>
+      <location filename="../../pages/settings/PageTzInfo.qml" line="89"/>
       <source>Local</source>
       <extracomment>Local date and time settings</extracomment>
       <translation type="unfinished">Lokal</translation>
     </message>
     <message id="settings_tz_time_zone">
-      <location filename="../../pages/settings/PageTzInfo.qml" line="112"/>
+      <location filename="../../pages/settings/PageTzInfo.qml" line="121"/>
       <source>Time zone</source>
       <translation>Tidszon</translation>
     </message>
     <message id="settings_tz_africa">
-      <location filename="../../pages/settings/PageTzInfo.qml" line="220"/>
+      <location filename="../../pages/settings/PageTzInfo.qml" line="233"/>
       <source>Africa</source>
       <translation>Afrika</translation>
     </message>
     <message id="settings_tz_america">
-      <location filename="../../pages/settings/PageTzInfo.qml" line="226"/>
+      <location filename="../../pages/settings/PageTzInfo.qml" line="239"/>
       <source>America</source>
       <translation>Amerika</translation>
     </message>
     <message id="settings_tz_asia">
-      <location filename="../../pages/settings/PageTzInfo.qml" line="244"/>
+      <location filename="../../pages/settings/PageTzInfo.qml" line="257"/>
       <source>Asia</source>
       <translation>Asien</translation>
     </message>
     <message id="settings_tz_atlantic">
-      <location filename="../../pages/settings/PageTzInfo.qml" line="250"/>
+      <location filename="../../pages/settings/PageTzInfo.qml" line="263"/>
       <source>Atlantic</source>
       <translation>Atlanten</translation>
     </message>
     <message id="settings_tz_ustralia">
-      <location filename="../../pages/settings/PageTzInfo.qml" line="256"/>
+      <location filename="../../pages/settings/PageTzInfo.qml" line="269"/>
       <source>Australia</source>
       <translation>Australien</translation>
     </message>
     <message id="settings_tz_europe">
-      <location filename="../../pages/settings/PageTzInfo.qml" line="262"/>
+      <location filename="../../pages/settings/PageTzInfo.qml" line="275"/>
       <source>Europe</source>
       <translation>Europa</translation>
     </message>
     <message id="settings_tz_indian">
-      <location filename="../../pages/settings/PageTzInfo.qml" line="268"/>
+      <location filename="../../pages/settings/PageTzInfo.qml" line="281"/>
       <source>Indian</source>
       <translation>Indisk</translation>
     </message>
     <message id="settings_tz_pacific">
-      <location filename="../../pages/settings/PageTzInfo.qml" line="274"/>
+      <location filename="../../pages/settings/PageTzInfo.qml" line="287"/>
       <source>Pacific</source>
       <translation>Stilla havstid</translation>
     </message>
@@ -2279,6 +2279,11 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <source>VRM instance changes will not be applied until the device is rebooted.</source>
       <translation>Ändringar på VRM-instans kommer inte att tillämpas förrän enheten startas om.</translation>
     </message>
+    <message id="settings_vrm_device_instances_close">
+      <location filename="../../pages/settings/PageVrmDeviceInstances.qml" line="149"/>
+      <source>Close</source>
+      <translation type="unfinished">Stäng</translation>
+    </message>
     <message id="settings_vrm_device_instances_rebooting">
       <location filename="../../pages/settings/PageVrmDeviceInstances.qml" line="163"/>
       <source>Device is rebooting...</source>
@@ -2290,46 +2295,46 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>Enheten har startats om.</translation>
     </message>
     <message id="settings_accharger_low_battery_voltage_alarm">
-      <location filename="../../pages/settings/devicelist/DevicePage_charger.qml" line="96"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_charger.qml" line="114"/>
       <source>Low battery voltage alarm</source>
       <translation>Larm låg batterispänning</translation>
     </message>
     <message id="settings_accharger_high_battery_voltage_alarm">
-      <location filename="../../pages/settings/devicelist/DevicePage_charger.qml" line="105"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_charger.qml" line="125"/>
       <source>High battery voltage alarm</source>
       <translation>Larm hög batterispänning</translation>
     </message>
     <message id="common_words_last_error">
-      <location filename="../../components/CommonWords.qml" line="734"/>
+      <location filename="../../components/CommonWords.qml" line="748"/>
       <source>Last error</source>
       <extracomment>Details of last error</extracomment>
       <translation>Senaste fel</translation>
     </message>
     <message id="common_words_2nd_last_error">
-      <location filename="../../components/CommonWords.qml" line="737"/>
+      <location filename="../../components/CommonWords.qml" line="751"/>
       <source>2nd last error</source>
       <extracomment>Details of 2nd last error</extracomment>
       <translation>2:a senaste fel</translation>
     </message>
     <message id="common_words_3rd_last_error">
-      <location filename="../../components/CommonWords.qml" line="740"/>
+      <location filename="../../components/CommonWords.qml" line="754"/>
       <source>3rd last error</source>
       <extracomment>Details of 3rd last error</extracomment>
       <translation>3:e senaste fel</translation>
     </message>
     <message id="common_words_4th_last_error">
-      <location filename="../../components/CommonWords.qml" line="743"/>
+      <location filename="../../components/CommonWords.qml" line="757"/>
       <source>4th last error</source>
       <extracomment>Details of 4th last error</extracomment>
       <translation>4:e senaste fel</translation>
     </message>
     <message id="charger_networked">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="22"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="26"/>
       <source>Networked</source>
       <translation>Nätverkad</translation>
     </message>
     <message id="charger_mode_setting">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="37"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="47"/>
       <source>Mode setting</source>
       <translation>Lägesinställning</translation>
     </message>
@@ -2340,52 +2345,52 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>Fristående</translation>
     </message>
     <message id="charger_standalone">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="45"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="55"/>
       <source>Standalone</source>
       <translation type="unfinished">Fristående</translation>
     </message>
     <message id="charger_charge">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="48"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="58"/>
       <source>Charge</source>
       <translation>Belastning</translation>
     </message>
     <message id="charger_external_control">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="51"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="61"/>
       <source>External control</source>
       <translation type="unfinished">Extern kontroll</translation>
     </message>
     <message id="charger_charge_hub_1">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="54"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="64"/>
       <source>Charge &amp; HUB-1</source>
       <translation>Laddning &amp; HUB-1</translation>
     </message>
     <message id="charger_bms">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="57"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="67"/>
       <source>BMS</source>
       <translation>BMS</translation>
     </message>
     <message id="charger_charge_bms">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="60"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="70"/>
       <source>Charge &amp; BMS</source>
       <translation>Laddning &amp; BMS</translation>
     </message>
     <message id="charger_ext_control_bms">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="63"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="73"/>
       <source>Ext. Control &amp; BMS</source>
       <translation>Extern kontroll &amp; BMS</translation>
     </message>
     <message id="charger_charge_hub_1_bms">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="66"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="76"/>
       <source>Charge, Hub-1 &amp; BMS</source>
       <translation>Laddning, hubb-1 &amp; BMS</translation>
     </message>
     <message id="charger_master_setting">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="77"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="91"/>
       <source>Master setting</source>
       <translation>Masterinställning</translation>
     </message>
     <message id="charger_slave">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="85"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="99"/>
       <source>Slave</source>
       <translation type="unfinished">Slav</translation>
     </message>
@@ -2396,37 +2401,37 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>Slav</translation>
     </message>
     <message id="charger_group_master">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="88"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="102"/>
       <source>Group master</source>
       <translation>Gruppmaster</translation>
     </message>
     <message id="charger_charge_master">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="91"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="105"/>
       <source>Charge master</source>
       <translation>Laddningsmaster</translation>
     </message>
     <message id="charger_group_charge_master">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="94"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="108"/>
       <source>Group &amp; Charge master</source>
       <translation>Grupp - &amp; laddningsmaster</translation>
     </message>
     <message id="charger_charge_voltage">
-      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="105"/>
+      <location filename="../../pages/solar/PageSolarParallelOperation.qml" line="123"/>
       <source>Charge voltage</source>
       <translation>Laddningsspänning</translation>
     </message>
     <message id="common_words_reset">
-      <location filename="../../components/CommonWords.qml" line="493"/>
+      <location filename="../../components/CommonWords.qml" line="499"/>
       <source>Reset</source>
       <translation>Återställ</translation>
     </message>
     <message id="solarcharger_load">
-      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="231"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="254"/>
       <source>Load</source>
       <translation>Belastning</translation>
     </message>
     <message id="charger_networked_operation">
-      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="286"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="336"/>
       <source>Networked operation</source>
       <translation>Nätverksdrift</translation>
     </message>
@@ -2494,13 +2499,13 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>Session</translation>
     </message>
     <message id="common_words_locale_time">
-      <location filename="../../components/CommonWords.qml" line="319"/>
+      <location filename="../../components/CommonWords.qml" line="325"/>
       <source>Time</source>
       <extracomment>The time setting for the locale</extracomment>
       <translation>Tid</translation>
     </message>
     <message id="evcs_charge_mode">
-      <location filename="../../pages/settings/devicelist/DevicePage_evcharger.qml" line="126"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_evcharger.qml" line="128"/>
       <source>Charge mode</source>
       <translation>Laddningsläge</translation>
     </message>
@@ -2520,12 +2525,12 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>Lägre elpris under timmar med lägre belastning eller om du vill säkerställa att din elbil är fulladdad och körklar vid en viss tid.</translation>
     </message>
     <message id="evcs_lock_charger_display">
-      <location filename="../../pages/evcs/EvChargerSetupPage.qml" line="28"/>
+      <location filename="../../pages/evcs/EvChargerSetupPage.qml" line="36"/>
       <source>Lock charger display</source>
       <translation>Lås laddarskärm</translation>
     </message>
     <message id="settings_rvc_configuration">
-      <location filename="../../pages/settings/PageSettingsRvcDevice.qml" line="65"/>
+      <location filename="../../pages/settings/PageSettingsRvcDevice.qml" line="83"/>
       <source>Configuration</source>
       <translation>Inställning</translation>
     </message>
@@ -2541,39 +2546,39 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>Linjeinstans</translation>
     </message>
     <message id="settings_rvc_charger_instance">
-      <location filename="../../pages/settings/PageSettingsRvcDeviceConfiguration.qml" line="33"/>
+      <location filename="../../pages/settings/PageSettingsRvcDeviceConfiguration.qml" line="37"/>
       <source>Charger instance</source>
       <translation>Laddarinstans</translation>
     </message>
     <message id="settings_rvc_inverter_instance">
-      <location filename="../../pages/settings/PageSettingsRvcDeviceConfiguration.qml" line="40"/>
+      <location filename="../../pages/settings/PageSettingsRvcDeviceConfiguration.qml" line="48"/>
       <source>Inverter instance</source>
       <translation>Växelriktarinstans</translation>
     </message>
     <message id="settings_rvc_dc_source_#_instance">
-      <location filename="../../pages/settings/PageSettingsRvcDeviceConfiguration.qml" line="81"/>
+      <location filename="../../pages/settings/PageSettingsRvcDeviceConfiguration.qml" line="98"/>
       <source>DC source #%1 instance</source>
       <extracomment>%1 = number of this DC source</extracomment>
       <translation>Instans för DC-källa #%1</translation>
     </message>
     <message id="settings_rvc_dc_source_instance">
-      <location filename="../../pages/settings/PageSettingsRvcDeviceConfiguration.qml" line="83"/>
+      <location filename="../../pages/settings/PageSettingsRvcDeviceConfiguration.qml" line="100"/>
       <source>DC source instance</source>
       <translation>DC-källinstans</translation>
     </message>
     <message id="settings_rvc_dc_source_#_priority">
-      <location filename="../../pages/settings/PageSettingsRvcDeviceConfiguration.qml" line="93"/>
+      <location filename="../../pages/settings/PageSettingsRvcDeviceConfiguration.qml" line="110"/>
       <source>DC source #%1 priority</source>
       <extracomment>%1 = number of this DC source</extracomment>
       <translation>Prioritet för DC-källa #%1</translation>
     </message>
     <message id="settings_rvc_dc_source_priority">
-      <location filename="../../pages/settings/PageSettingsRvcDeviceConfiguration.qml" line="95"/>
+      <location filename="../../pages/settings/PageSettingsRvcDeviceConfiguration.qml" line="112"/>
       <source>DC source priority</source>
       <translation>DC-källinstans prioritet</translation>
     </message>
     <message id="settings_rvc_tank_instance">
-      <location filename="../../pages/settings/PageSettingsRvcDeviceConfiguration.qml" line="105"/>
+      <location filename="../../pages/settings/PageSettingsRvcDeviceConfiguration.qml" line="127"/>
       <source>Tank instance</source>
       <translation>Tankinstans</translation>
     </message>
@@ -2583,12 +2588,12 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>RV-C-enheter</translation>
     </message>
     <message id="settings_page_debug_enable_fps_visualizer">
-      <location filename="../../pages/settings/debug/PageDebug.qml" line="49"/>
+      <location filename="../../pages/settings/debug/PageDebug.qml" line="56"/>
       <source>Enable frame-rate visualiser</source>
       <translation>Aktivera bildrutevisualiserare</translation>
     </message>
     <message id="common_words_unsupported">
-      <location filename="../../components/CommonWords.qml" line="630"/>
+      <location filename="../../components/CommonWords.qml" line="644"/>
       <source>Unsupported</source>
       <translation>Stöds ej</translation>
     </message>
@@ -2603,48 +2608,48 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>Ta bort ej anslutna enheter</translation>
     </message>
     <message id="devicelist_unsupporteddevices_found">
-      <location filename="../../pages/settings/devicelist/DevicePage_unsupported.qml" line="18"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_unsupported.qml" line="19"/>
       <source>Unsupported device found</source>
       <translation>Enhet som ej stöds har hittats</translation>
     </message>
     <message id="batterysettingrelay_relay_function">
-      <location filename="../../pages/settings/devicelist/battery/BatterySettingsRelayModel.qml" line="26"/>
+      <location filename="../../pages/settings/devicelist/battery/BatterySettingsRelayModel.qml" line="34"/>
       <source>Relay function</source>
       <translation>Reläfunktion</translation>
     </message>
     <message id="batterysettingrelay_alarm">
-      <location filename="../../pages/settings/devicelist/battery/BatterySettingsRelayModel.qml" line="31"/>
+      <location filename="../../pages/settings/devicelist/battery/BatterySettingsRelayModel.qml" line="39"/>
       <source>Alarm</source>
       <extracomment>Relay function is 'alarm'</extracomment>
       <translation type="unfinished">Larm</translation>
     </message>
     <message id="batterysettingrelay_charger_or_generator_start_stop">
-      <location filename="../../pages/settings/devicelist/battery/BatterySettingsRelayModel.qml" line="33"/>
+      <location filename="../../pages/settings/devicelist/battery/BatterySettingsRelayModel.qml" line="41"/>
       <source>Charger or generator start/stop</source>
       <translation>Laddare eller generator start/stopp</translation>
     </message>
     <message id="batterysettingrelay_manual_control">
-      <location filename="../../pages/settings/devicelist/battery/BatterySettingsRelayModel.qml" line="35"/>
+      <location filename="../../pages/settings/devicelist/battery/BatterySettingsRelayModel.qml" line="43"/>
       <source>Manual control</source>
       <translation type="unfinished">Manuell styrning</translation>
     </message>
     <message id="batterysettingrelay_fuse_blown">
-      <location filename="../../pages/settings/devicelist/battery/BatterySettingsRelayModel.qml" line="122"/>
+      <location filename="../../pages/settings/devicelist/battery/BatterySettingsRelayModel.qml" line="161"/>
       <source>Fuse blown</source>
       <translation type="unfinished">Säkring gått</translation>
     </message>
     <message id="common_words_manual_control">
-      <location filename="../../components/CommonWords.qml" line="355"/>
+      <location filename="../../components/CommonWords.qml" line="361"/>
       <source>Manual control</source>
       <translation>Manuell styrning</translation>
     </message>
     <message id="batterysettingrelay_always_open_dont_use_the_relay">
-      <location filename="../../pages/settings/devicelist/battery/BatterySettingsRelayModel.qml" line="37"/>
+      <location filename="../../pages/settings/devicelist/battery/BatterySettingsRelayModel.qml" line="45"/>
       <source>Always open (don't use the relay)</source>
       <translation>Alltid öppen (använd inte reläet)</translation>
     </message>
     <message id="batterysettingrelay_low_state_of_charge_setting_note">
-      <location filename="../../pages/settings/devicelist/battery/BatterySettingsRelayModel.qml" line="51"/>
+      <location filename="../../pages/settings/devicelist/battery/BatterySettingsRelayModel.qml" line="67"/>
       <source>Note that changing the Low state-of-charge setting also changes the Time-to-go discharge floor setting in the battery menu.</source>
       <translation>Observera att om du ändrar inställningen för "låg laddningsstatus" ändrar du även inställningen för "urladdningsgräns för tid kvar" i batterimenyn</translation>
     </message>
@@ -2654,58 +2659,58 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>Säkring gått</translation>
     </message>
     <message id="batterydiagnostics_status_leds">
-      <location filename="../../pages/settings/devicelist/battery/Page48TlDiagnostics.qml" line="25"/>
+      <location filename="../../pages/settings/devicelist/battery/Page48TlDiagnostics.qml" line="26"/>
       <source>Status LEDs</source>
       <translation>Status LED-lampor</translation>
     </message>
     <message id="batterydiagnostics_none">
-      <location filename="../../pages/settings/devicelist/battery/Page48TlDiagnostics.qml" line="51"/>
+      <location filename="../../pages/settings/devicelist/battery/Page48TlDiagnostics.qml" line="54"/>
       <source>None</source>
       <extracomment>Indicates no alarm is set</extracomment>
       <translation type="unfinished">Ingen</translation>
     </message>
     <message id="batterydiagnostics_heater">
-      <location filename="../../pages/settings/devicelist/battery/Page48TlDiagnostics.qml" line="64"/>
+      <location filename="../../pages/settings/devicelist/battery/Page48TlDiagnostics.qml" line="71"/>
       <source>Heater</source>
       <translation>Värmare</translation>
     </message>
     <message id="common_words_switch">
-      <location filename="../../components/CommonWords.qml" line="588"/>
+      <location filename="../../components/CommonWords.qml" line="602"/>
       <source>Switch</source>
       <extracomment>Change the mode value</extracomment>
       <translation>Brytare</translation>
     </message>
     <message id="devicelist_battery_initializing">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="40"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="47"/>
       <source>Initialising</source>
       <translation>Initierar</translation>
     </message>
     <message id="devicelist_battery_shutdown">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="51"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="58"/>
       <source>Shutdown</source>
       <extracomment>Status is 'Shutdown'</extracomment>
       <translation>Avstängning</translation>
     </message>
     <message id="devicelist_battery_updating">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="55"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="62"/>
       <source>Updating</source>
       <extracomment>Status is 'Updating'</extracomment>
       <translation>Uppdaterar</translation>
     </message>
     <message id="devicelist_battery_going_to_run">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="61"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="68"/>
       <source>Going to run</source>
       <extracomment>Status is 'Going to run'</extracomment>
       <translation>Kommer att köras</translation>
     </message>
     <message id="devicelist_battery_contactor_check">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="69"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="76"/>
       <source>Contactor check</source>
       <extracomment>Status is 'Contactor check'</extracomment>
       <translation>Kontroll kontaktdon</translation>
     </message>
     <message id="batteryalarms_state_of_health">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="66"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="98"/>
       <source>State of health</source>
       <translation>Hälsostatus</translation>
     </message>
@@ -2715,107 +2720,107 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>Batteritemperatur</translation>
     </message>
     <message id="battery_air_temp">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="194"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="220"/>
       <source>Air temperature</source>
       <translation>Lufttemperatur</translation>
     </message>
     <message id="battery_starter_voltage">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="201"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="232"/>
       <source>Starter voltage</source>
       <translation>Starterspänning</translation>
     </message>
     <message id="battery_buss_voltage">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="249"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="302"/>
       <source>Bus voltage</source>
       <translation>Busspänning</translation>
     </message>
     <message id="battery_top_section_voltage">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="217"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="255"/>
       <source>Top section voltage</source>
       <translation>Spänning toppsektion</translation>
     </message>
     <message id="battery_bank_error_communication">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="93"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="106"/>
       <source>Communication error</source>
       <translation type="unfinished">Kommunikationsfel</translation>
     </message>
     <message id="battery_state_of_health">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="179"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="197"/>
       <source>State of health</source>
       <translation type="unfinished">Hälsostatus</translation>
     </message>
     <message id="battery_bus_voltage">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="209"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="244"/>
       <source>Bus voltage</source>
       <translation type="unfinished">Busspänning</translation>
     </message>
     <message id="battery_bottom_section_voltage">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="225"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="266"/>
       <source>Bottom section voltage</source>
       <translation>Spänning bottensektion</translation>
     </message>
     <message id="battery_mid_point_deviation">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="233"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="278"/>
       <source>Mid-point deviation</source>
       <translation>Avvikelse mittpunkt</translation>
     </message>
     <message id="battery_consumed_amphours">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="241"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="290"/>
       <source>Consumed AmpHours</source>
       <translation>Förbrukade amp-timmar</translation>
     </message>
     <message id="battery_time_to_go">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="257"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="314"/>
       <source>Time-to-go</source>
       <translation>Tid kvar</translation>
     </message>
     <message id="battery_details">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="288"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="351"/>
       <source>Details</source>
       <translation>Uppgifter</translation>
     </message>
     <message id="battery_module_level_alarms">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="312"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="376"/>
       <source>Module level alarms</source>
       <translation>Larm för modulnivå</translation>
     </message>
-    <message id="battery_settings_diagnostics">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="347"/>
+    <message id="common_words_diagnostics">
+      <location filename="../../components/CommonWords.qml" line="193"/>
       <source>Diagnostics</source>
       <translation>Diagnostik</translation>
     </message>
     <message id="battery_settings_fuses">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="372"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="439"/>
       <source>Fuses</source>
       <translation>Säkringar</translation>
     </message>
     <message id="battery_settings_io">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="388"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="453"/>
       <source>IO</source>
       <translation>IO</translation>
     </message>
     <message id="pagesettingsgeneral_system">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="109"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="118"/>
       <source>System</source>
       <translation>System</translation>
     </message>
     <message id="battery_settings_parameters">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="418"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="484"/>
       <source>Parameters</source>
       <translation>Parametrar</translation>
     </message>
     <message id="battery_redetecting_the_battery_note">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="451"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="505"/>
       <source>Redetecting the battery may take up time 60 seconds. Meanwhile the name of the battery may be incorrect.</source>
       <translation>Detekteringen av batteriet kan ta upp till 60 sekunder. Under tiden kan batteriets namn visas inkorrekt.</translation>
     </message>
     <message id="batteryalarms_high_charge_current">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="38"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="54"/>
       <source>High charge current</source>
       <translation>Hög laddningsström</translation>
     </message>
     <message id="batteryalarms_high_discharge_current">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="52"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="76"/>
       <source>High discharge current</source>
       <translation>Hög urladdningsström</translation>
     </message>
@@ -2825,214 +2830,214 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>Låg SOC</translation>
     </message>
     <message id="batteryalarms_high_battery_voltage">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="24"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="32"/>
       <source>High battery voltage</source>
       <translation type="unfinished">Hög batterispänning</translation>
     </message>
     <message id="batteryalarms_low_soc">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="59"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="87"/>
       <source>Low SOC</source>
       <translation type="unfinished">Låg SOC</translation>
     </message>
     <message id="batteryalarms_low_starter_voltage">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="73"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="109"/>
       <source>Low starter voltage</source>
       <translation>Låg starterspänning</translation>
     </message>
     <message id="batteryalarms_high_starter_voltage">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="80"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="120"/>
       <source>High starter voltage</source>
       <translation>Hög starterspänning</translation>
     </message>
     <message id="batteryalarms_battery_temperature_sensor">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="99"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="151"/>
       <source>Battery temperature sensor</source>
       <translation>Batteritemperatursensor</translation>
     </message>
     <message id="batteryalarms_mid_point_voltage">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="106"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="162"/>
       <source>Mid-point voltage</source>
       <translation>Spänning mittpunkt</translation>
     </message>
     <message id="batteryalarms_fuse_blown">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="113"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="173"/>
       <source>Fuse blown</source>
       <translation type="unfinished">Säkring gått</translation>
     </message>
     <message id="batteryalarms_high_internal_temperature">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="120"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="184"/>
       <source>High internal temperature</source>
       <translation>Hög invändig temperatur</translation>
     </message>
     <message id="batteryalarms_low_charge_temperature">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="127"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="195"/>
       <source>Low charge temperature</source>
       <translation>Låg laddningstemperatur</translation>
     </message>
     <message id="batteryalarms_high_charge_temperature">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="134"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="206"/>
       <source>High charge temperature</source>
       <translation>Hög laddningstemperatur</translation>
     </message>
     <message id="batteryalarms_internal_failure">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="141"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="217"/>
       <source>Internal failure</source>
       <translation>Internt fel</translation>
     </message>
     <message id="batteryalarms_circuit_breaker_tripped">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="148"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="228"/>
       <source>Circuit breaker tripped</source>
       <translation>Automatsäkring utlöst</translation>
     </message>
     <message id="batteryalarms_cell_imbalance">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="155"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="239"/>
       <source>Cell imbalance</source>
       <translation>Cellobalans</translation>
     </message>
     <message id="batteryalarms_low_cell_voltage">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="162"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="250"/>
       <source>Low cell voltage</source>
       <translation>Låg cellspänning</translation>
     </message>
     <message id="batterydetails_lowest_cell_voltage">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="19"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="22"/>
       <source>Lowest cell voltage</source>
       <translation>Lägsta cellspänning</translation>
     </message>
     <message id="batterydetails_highest_cell_voltage">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="29"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="36"/>
       <source>Highest cell voltage</source>
       <translation>Högsta cellspänning</translation>
     </message>
     <message id="batterydetails_minimum_cell_temperature">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="39"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="50"/>
       <source>Minimum cell temperature</source>
       <translation>Lägsta celltemperatur</translation>
     </message>
     <message id="batterydetails_maximum_cell_temperature">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="49"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="64"/>
       <source>Maximum cell temperature</source>
       <translation>Högsta celltemperatur</translation>
     </message>
     <message id="batterydetails_modules">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="69"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="88"/>
       <source>Battery modules</source>
       <translation>Batterimoduler</translation>
     </message>
     <message id="devicelist_batterydetails_modules_online">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="62"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="81"/>
       <source>%1 online</source>
       <extracomment>%1 = number of battery modules that are online</extracomment>
       <translation>%1 online</translation>
     </message>
     <message id="devicelist_batterydetails_modules_offline">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="66"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="85"/>
       <source>%1 offline</source>
       <extracomment>%1 = number of battery modules that are offline</extracomment>
       <translation>%1 offline</translation>
     </message>
     <message id="batterydetails_number_of_modules_blocking_charge_discharge">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="79"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="101"/>
       <source>Number of modules blocking charge / discharge</source>
       <translation>Antal moduler som blockerar laddning/ urladdning</translation>
     </message>
     <message id="batteryalarms_deepest_discharge">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="19"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="22"/>
       <source>Deepest discharge</source>
       <translation>Djupaste urladdning</translation>
     </message>
     <message id="batteryhistory_last_discharge">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="27"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="33"/>
       <source>Last discharge</source>
       <translation>Senaste urladdning</translation>
     </message>
     <message id="batteryhistory_average_discharge">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="35"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="44"/>
       <source>Average discharge</source>
       <translation>Genomsnittlig urladdning</translation>
     </message>
     <message id="batteryhistory_total_charge_cycles">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="43"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="55"/>
       <source>Total charge cycles</source>
       <translation>Totalt antal laddningscykler</translation>
     </message>
     <message id="batteryhistory_number_of_full_discharges">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="50"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="65"/>
       <source>Number of full discharges</source>
       <translation>Antal kompletta urladdningar</translation>
     </message>
     <message id="batteryhistory_cumulative_ah_drawn">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="57"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="75"/>
       <source>Cumulative Ah drawn</source>
       <translation>Kumulativt dragna ampere</translation>
     </message>
     <message id="batteryhistory_minimum_cell_voltage">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="79"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="106"/>
       <source>Minimum cell voltage</source>
       <translation>Lägsta cellspänning</translation>
     </message>
     <message id="batteryhistory_maximum_cell_voltage">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="88"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="118"/>
       <source>Maximum cell voltage</source>
       <translation>Högsta cellspänning</translation>
     </message>
     <message id="batteryhistory_time_since_last_full_charge">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="97"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="130"/>
       <source>Time since last full charge</source>
       <translation>Tid sedan senaste fulladdning</translation>
     </message>
     <message id="batteryhistory_synchronisation_count">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="104"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="140"/>
       <source>Synchronisation count</source>
       <translation>Synkroniseringsräkning</translation>
     </message>
     <message id="batteryhistory_low_starter_bat_voltage_alarms">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="123"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="168"/>
       <source>Low starter battery voltage alarms</source>
       <translation>Larm om låg startbatterispänning</translation>
     </message>
     <message id="batteryhistory_minimum_starter_bat_voltage">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="137"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="188"/>
       <source>Minimum starter battery voltage</source>
       <translation>Lägsta startbatterispänning</translation>
     </message>
     <message id="batteryhistory_maximum_starter_bat_voltage">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="145"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="199"/>
       <source>Maximum starter battery voltage</source>
       <translation>Högsta startbatterispänning</translation>
     </message>
     <message id="batteryhistory_discharged_energy">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="165"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="230"/>
       <source>Discharged energy</source>
       <translation>Urladdad energi</translation>
     </message>
     <message id="batteryhistory_charged_energy">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="173"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="241"/>
       <source>Charged energy</source>
       <translation>Laddad energi</translation>
     </message>
     <message id="batteryparameters_charge_voltage_limit_cvl">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryParameters.qml" line="18"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryParameters.qml" line="19"/>
       <source>Charge Voltage Limit (CVL)</source>
       <translation>Laddningsspänningsgräns (CVL)</translation>
     </message>
     <message id="batteryparameters_charge_current_limit_ccl">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryParameters.qml" line="25"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryParameters.qml" line="28"/>
       <source>Charge Current Limit (CCL)</source>
       <translation>Laddningsströmgräns (CCL)</translation>
     </message>
     <message id="batteryparameters_discharge_current_limit_dcl">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryParameters.qml" line="32"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryParameters.qml" line="37"/>
       <source>Discharge Current Limit (DCL)</source>
       <translation>Urladdningsströmgräns (DCL)</translation>
     </message>
     <message id="batterysettings_battery_bank">
-      <location filename="../../pages/settings/devicelist/battery/PageBatterySettings.qml" line="46"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatterySettings.qml" line="34"/>
       <source>Battery bank</source>
       <translation>Batteribank</translation>
     </message>
     <message id="batterysettings_relay_on_battery_monitor">
-      <location filename="../../pages/settings/devicelist/battery/PageBatterySettings.qml" line="64"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatterySettings.qml" line="59"/>
       <source>Relay (on battery monitor)</source>
       <translation>Relä (på batteriövervakare)</translation>
     </message>
@@ -3047,72 +3052,72 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation type="unfinished">Återställ</translation>
     </message>
     <message id="batterysettings_confirm_restore_factory_defaults">
-      <location filename="../../pages/settings/devicelist/battery/PageBatterySettings.qml" line="87"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatterySettings.qml" line="85"/>
       <source>Restore factory defaults?</source>
       <translation>Återställ till fabriksinställningar?</translation>
     </message>
     <message id="devicelist_tanksetup_capacity">
-      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="18"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="19"/>
       <source>Capacity</source>
       <translation>Kapacitet</translation>
     </message>
     <message id="batterysettingsbattery_capacity">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="36"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="44"/>
       <source>Capacity</source>
       <translation type="unfinished">Kapacitet</translation>
     </message>
     <message id="batterysettingsbattery_charged_voltage">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="45"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="57"/>
       <source>Charged voltage</source>
       <translation>Laddad spänning</translation>
     </message>
     <message id="batterysettingsbattery_tail_current">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="56"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="72"/>
       <source>Tail current</source>
       <translation>Svansström</translation>
     </message>
     <message id="batterysettingsbattery_charged_detection_time">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="67"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="87"/>
       <source>Charged detection time</source>
       <translation>Laddad detekteringstid</translation>
     </message>
     <message id="batterysettingsbattery_peukert_exponent">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="76"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="100"/>
       <source>Peukert exponent</source>
       <translation>Peukerts exponent</translation>
     </message>
     <message id="batterysettingsbattery_charge_efficiency_factor">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="86"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="114"/>
       <source>Charge efficiency factor</source>
       <translation>Laddningseffektivitetsfaktor</translation>
     </message>
     <message id="batterysettingsbattery_current_threshold">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="95"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="127"/>
       <source>Current threshold</source>
       <translation>Strömtröskel</translation>
     </message>
     <message id="batterysettingsbattery_time_to_go_averaging_period">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="106"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="142"/>
       <source>Time-to-go averaging period</source>
       <translation>Medelvärde kvarvarande tid</translation>
     </message>
     <message id="batterysettingsbattery_time_to_go_discharge_floor">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="126"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="165"/>
       <source>Time-to-go discharge floor</source>
       <translation>Kvarvarande urladdningsgolv</translation>
     </message>
     <message id="batterysettingsbattery_current_offset">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="135"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="178"/>
       <source>Current offset</source>
       <translation>Strömoffset</translation>
     </message>
     <message id="batterysettingsbattery_synchronise_state_of_charge_to_100%">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="142"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="189"/>
       <source>Synchronise state-of-charge to 100%</source>
       <translation>Synkroniseringstillstånd för laddning till 100 %</translation>
     </message>
     <message id="batterysettingsbattery_calibrate_zero_current">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="158"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="204"/>
       <source>Calibrate zero current</source>
       <translation>Kalibrera nollström</translation>
     </message>
@@ -3157,32 +3162,32 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>Har gått</translation>
     </message>
     <message id="lynxiondiagnostics_shutdowns_due_error">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonDiagnostics.qml" line="19"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonDiagnostics.qml" line="23"/>
       <source>Shutdowns due error</source>
       <translation>Avstängning på grund av fel</translation>
     </message>
     <message id="lynxiondiagnostics_last_error">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonDiagnostics.qml" line="30"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonDiagnostics.qml" line="35"/>
       <source>Last error</source>
       <translation type="unfinished">Senaste fel</translation>
     </message>
     <message id="lynxiondiagnostics_2nd_last_error">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonDiagnostics.qml" line="32"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonDiagnostics.qml" line="37"/>
       <source>2nd last error</source>
       <translation type="unfinished">2:a senaste fel</translation>
     </message>
     <message id="lynxiondiagnostics_3rd_last_error">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonDiagnostics.qml" line="34"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonDiagnostics.qml" line="39"/>
       <source>3rd last error</source>
       <translation type="unfinished">3:e senaste fel</translation>
     </message>
     <message id="lynxiondiagnostics_4th_last_error">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonDiagnostics.qml" line="36"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonDiagnostics.qml" line="41"/>
       <source>4th last error</source>
       <translation type="unfinished">4:e senaste fel</translation>
     </message>
     <message id="lynxionio_external_relay">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonIo.qml" line="38"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonIo.qml" line="50"/>
       <source>External relay</source>
       <translation>Utvändigt relä</translation>
     </message>
@@ -3192,42 +3197,42 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>Batterier</translation>
     </message>
     <message id="lynxionsystem_parallel">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="30"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="37"/>
       <source>Parallel</source>
       <translation>Parallell</translation>
     </message>
     <message id="lynxionsystem_series">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="36"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="45"/>
       <source>Series</source>
       <translation>Serie</translation>
     </message>
     <message id="lynxionsystem_min_max_cell_voltage">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="48"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="66"/>
       <source>Min/max cell voltage</source>
       <translation>Lägsta/högsta cellspänning</translation>
     </message>
     <message id="lynxionsystem_min_max_cell_temperature">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="68"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="90"/>
       <source>Min/max cell temperature</source>
       <translation>Lägsta/högsta celltemperatur</translation>
     </message>
     <message id="lynxionsystem_balancer_balanced">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="107"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="121"/>
       <source>Balanced</source>
       <translation type="unfinished">Balanserat</translation>
     </message>
     <message id="lynxionsystem_balancer_balancing">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="110"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="124"/>
       <source>Balancing</source>
       <translation type="unfinished">Balansering</translation>
     </message>
     <message id="lynxionsystem_balancer_imbalance">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="113"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="127"/>
       <source>Imbalance</source>
       <translation type="unfinished">Obalans</translation>
     </message>
     <message id="lynxionsystem_balancer_unknown">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="117"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="131"/>
       <source>Unknown</source>
       <translation type="unfinished">Okänd</translation>
     </message>
@@ -3237,22 +3242,22 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>Balansering</translation>
     </message>
     <message id="page-dc-gensets-output">
-      <location filename="../../pages/settings/PageDcGensets.qml" line="52"/>
+      <location filename="../../pages/settings/PageDcGensets.qml" line="64"/>
       <source>Output</source>
       <translation>Utgång</translation>
     </message>
     <message id="alternator_wakespeed_field_drive">
-      <location filename="../../pages/settings/devicelist/dc-in/PageAlternatorModel.qml" line="68"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageAlternatorModel.qml" line="101"/>
       <source>Field drive</source>
       <translation>Fältdrift</translation>
     </message>
     <message id="alternator_wakespeed_engine_speed">
-      <location filename="../../pages/settings/devicelist/dc-in/PageAlternatorModel.qml" line="91"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageAlternatorModel.qml" line="136"/>
       <source>Engine speed</source>
       <translation>Motorvarvtal</translation>
     </message>
     <message id="dcmeter_aux_voltage">
-      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterModel.qml" line="37"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterModel.qml" line="48"/>
       <source>Aux voltage</source>
       <translation>Aux-spänning</translation>
     </message>
@@ -3262,142 +3267,142 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>inga larm</translation>
     </message>
     <message id="dcmeter_alarms_low_voltage">
-      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterAlarms.qml" line="31"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterAlarms.qml" line="28"/>
       <source>Low voltage</source>
       <translation>Låg spänning</translation>
     </message>
     <message id="dcmeter_alarms_high_voltage">
-      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterAlarms.qml" line="40"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterAlarms.qml" line="39"/>
       <source>High voltage</source>
       <translation>Högspänning</translation>
     </message>
     <message id="dcmeter_alarms_low_aux_voltage">
-      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterAlarms.qml" line="49"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterAlarms.qml" line="50"/>
       <source>Low aux voltage</source>
       <translation>Låg aux-spänning</translation>
     </message>
     <message id="dcmeter_alarms_high_aux_voltage">
-      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterAlarms.qml" line="58"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterAlarms.qml" line="61"/>
       <source>High aux voltage</source>
       <translation>Hög aux-spänning</translation>
     </message>
     <message id="dcmeter_history_low_aux_voltage_alarms">
-      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterHistory.qml" line="57"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterHistory.qml" line="77"/>
       <source>Low aux voltage alarms</source>
       <translation>Larm låg aux-spänning</translation>
     </message>
     <message id="dcmeter_history_high_aux_voltage_alarms">
-      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterHistory.qml" line="64"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterHistory.qml" line="88"/>
       <source>High aux voltage alarms</source>
       <translation>Larm hög aux-spänning</translation>
     </message>
     <message id="dcmeter_history_minimum_aux_voltage">
-      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterHistory.qml" line="71"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterHistory.qml" line="99"/>
       <source>Minimum aux voltage</source>
       <translation>Lägsta aux-spänning</translation>
     </message>
     <message id="dcmeter_history_maximum_aux_voltage">
-      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterHistory.qml" line="79"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterHistory.qml" line="111"/>
       <source>Maximum aux voltage</source>
       <translation>Högsta aux-spänning</translation>
     </message>
     <message id="dcmeter_history_produced_energy">
-      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterHistory.qml" line="99"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterHistory.qml" line="145"/>
       <source>Produced energy</source>
       <translation>Producerad energi</translation>
     </message>
     <message id="dcmeter_history_consumed_energy">
-      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterHistory.qml" line="107"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageDcMeterHistory.qml" line="157"/>
       <source>Consumed energy</source>
       <translation>Förbrukad energi</translation>
     </message>
     <message id="devicelist_tankalarm_enable_alarm">
-      <location filename="../../pages/settings/devicelist/tank/PageTankAlarm.qml" line="18"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankAlarm.qml" line="19"/>
       <source>Enable alarm</source>
       <translation>Aktivera larm</translation>
     </message>
     <message id="devicelist_tankalarm_active_level">
-      <location filename="../../pages/settings/devicelist/tank/PageTankAlarm.qml" line="24"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankAlarm.qml" line="27"/>
       <source>Active level</source>
       <translation>Aktiv nivå</translation>
     </message>
     <message id="devicelist_tankalarm_restore_level">
-      <location filename="../../pages/settings/devicelist/tank/PageTankAlarm.qml" line="33"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankAlarm.qml" line="38"/>
       <source>Restore level</source>
       <translation>Återställ nivå</translation>
     </message>
     <message id="devicelist_tankalarm_delay">
-      <location filename="../../pages/settings/devicelist/tank/PageTankAlarm.qml" line="42"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankAlarm.qml" line="49"/>
       <source>Delay</source>
       <translation>Fördröjning</translation>
     </message>
     <message id="devicelist_tanksensor_level">
-      <location filename="../../pages/settings/devicelist/DevicePage_tank.qml" line="26"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_tank.qml" line="29"/>
       <source>Level</source>
       <translation>Nivå</translation>
     </message>
     <message id="devicelist_tanksensor_remaining">
-      <location filename="../../pages/settings/devicelist/DevicePage_tank.qml" line="33"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_tank.qml" line="38"/>
       <source>Remaining</source>
       <translation>Återstående</translation>
     </message>
     <message id="devicelist_tanksensor_sensor_battery">
-      <location filename="../../pages/settings/devicelist/DevicePage_tank.qml" line="48"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_tank.qml" line="63"/>
       <source>Sensor battery</source>
       <translation type="unfinished">Sensorbatteri</translation>
     </message>
     <message id="temperature_sensor_battery">
-      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="121"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="160"/>
       <source>Sensor battery</source>
       <translation>Sensorbatteri</translation>
     </message>
     <message id="devicelist_tanksetup_sensor_type">
-      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="31"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="37"/>
       <source>Sensor type</source>
       <translation>Sensortyp</translation>
     </message>
     <message id="devicelist_tanksetup_standard">
-      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="44"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="53"/>
       <source>Standard</source>
       <translation>Standard</translation>
     </message>
     <message id="settings_ble_bridge_access_custom">
-      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="213"/>
+      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="225"/>
       <source>Custom</source>
       <translation>Anpassa</translation>
     </message>
     <message id="devicelist_tanksetup_custom">
-      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="53"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="61"/>
       <source>Custom</source>
       <translation type="unfinished">Anpassa</translation>
     </message>
     <message id="devicelist_tanksetup_sensor_value_when_empty">
-      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="59"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="72"/>
       <source>Sensor value when empty</source>
       <translation>Sensorvärde när tom</translation>
     </message>
     <message id="devicelist_tanksetup_fluid_type">
-      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="79"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="97"/>
       <source>Fluid type</source>
       <translation>Vätsketyp</translation>
     </message>
     <message id="devicelist_tanksetup_butane_ratio">
-      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="88"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="111"/>
       <source>Butane ratio</source>
       <translation>Butanproportion</translation>
     </message>
     <message id="devicelist_tanksetup_custom_shape">
-      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="98"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="127"/>
       <source>Custom shape</source>
       <translation>Anpassad form</translation>
     </message>
     <message id="devicelist_tanksetup_averaging_time">
-      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="114"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="142"/>
       <source>Averaging time</source>
       <translation>Genomsnittlig tid</translation>
     </message>
     <message id="devicelist_tanksetup_sensor_value">
-      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="122"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="154"/>
       <source>Sensor value</source>
       <translation>Sensorvärde</translation>
     </message>
@@ -3418,24 +3423,24 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>Lägg till punkt</translation>
     </message>
     <message id="devicelist_tankshape_sensor_level">
-      <location filename="../../pages/settings/devicelist/tank/PageTankShape.qml" line="234"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankShape.qml" line="236"/>
       <source>Sensor level</source>
       <extracomment>The sensor level (as a percentage) for this tank shape point</extracomment>
       <translation>Sensornivå</translation>
     </message>
     <message id="devicelist_tankshape_volume">
-      <location filename="../../pages/settings/devicelist/tank/PageTankShape.qml" line="273"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankShape.qml" line="275"/>
       <source>Volume</source>
       <extracomment>The volume (as a percentage) for this tank shape point</extracomment>
       <translation type="unfinished">Volym</translation>
     </message>
     <message id="devicelist_tankshape_duplicate_sensor_level">
-      <location filename="../../pages/settings/devicelist/tank/PageTankShape.qml" line="349"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankShape.qml" line="351"/>
       <source>Duplicate sensor level values are not allowed.</source>
       <translation>Dubbletter av sensornivåvärden är inte tillåtna.</translation>
     </message>
     <message id="devicelist_tankshape_volume_not_increasing">
-      <location filename="../../pages/settings/devicelist/tank/PageTankShape.qml" line="355"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankShape.qml" line="357"/>
       <source>Volume values must be increasing.</source>
       <translation>Volymvärden måste öka.</translation>
     </message>
@@ -3465,33 +3470,33 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>Låst</translation>
     </message>
     <message id="ac-in-setup_phase_configuration">
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="113"/>
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="144"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="135"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="174"/>
       <source>Phase configuration</source>
       <translation>Faskonfiguration</translation>
     </message>
     <message id="ac-in-setup_switch_position">
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="129"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="153"/>
       <source>Switch position</source>
       <translation>Brytarläge</translation>
     </message>
     <message id="ac-in-setup_single_phase">
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="149"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="178"/>
       <source>Single phase</source>
       <translation type="unfinished">Enfas</translation>
     </message>
     <message id="ac-in-setup_two_phase">
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="151"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="180"/>
       <source>2-phase</source>
       <translation>Tvåfas</translation>
     </message>
     <message id="ac-in-setup_three_phase">
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="153"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="182"/>
       <source>3-phase</source>
       <translation>Trefas</translation>
     </message>
     <message id="ac-in-setup_devices">
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="180"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="220"/>
       <source>Devices</source>
       <translation type="unfinished">Enheter</translation>
     </message>
@@ -3502,42 +3507,42 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>AC</translation>
     </message>
     <message id="common_words_engine">
-      <location filename="../../components/CommonWords.qml" line="211"/>
+      <location filename="../../components/CommonWords.qml" line="217"/>
       <source>Engine</source>
       <translation>Motor</translation>
     </message>
     <message id="devicelist_motordrive_coolanttemperature">
-      <location filename="../../pages/settings/devicelist/DevicePage_motordrive.qml" line="75"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_motordrive.qml" line="84"/>
       <source>Coolant temperature</source>
       <translation>Kylmedelstemperatur</translation>
     </message>
     <message id="page-engine_load">
-      <location filename="../../pages/settings/PageEngine.qml" line="24"/>
+      <location filename="../../pages/settings/PageEngine.qml" line="30"/>
       <source>Load</source>
       <translation type="unfinished">Belastning</translation>
     </message>
     <message id="page-engine_coolant_temperature">
-      <location filename="../../pages/settings/PageEngine.qml" line="48"/>
+      <location filename="../../pages/settings/PageEngine.qml" line="66"/>
       <source>Coolant temperature</source>
       <translation type="unfinished">Kylmedelstemperatur</translation>
     </message>
     <message id="page-engine_exhaust_temperature">
-      <location filename="../../pages/settings/PageEngine.qml" line="56"/>
+      <location filename="../../pages/settings/PageEngine.qml" line="78"/>
       <source>Exhaust temperature</source>
       <translation>Avgastemperatur</translation>
     </message>
     <message id="page-engine_winding_temperature">
-      <location filename="../../pages/settings/PageEngine.qml" line="63"/>
+      <location filename="../../pages/settings/PageEngine.qml" line="90"/>
       <source>Winding temperature</source>
       <translation>Lindningstemperatur</translation>
     </message>
     <message id="page-engine_starter_battery_voltage">
-      <location filename="../../pages/settings/PageEngine.qml" line="77"/>
+      <location filename="../../pages/settings/PageEngine.qml" line="114"/>
       <source>Starter battery voltage</source>
       <translation>Startbatterispänning</translation>
     </message>
     <message id="page-engine_number_of_starts">
-      <location filename="../../pages/settings/PageEngine.qml" line="85"/>
+      <location filename="../../pages/settings/PageEngine.qml" line="126"/>
       <source>Number of starts</source>
       <translation>Antal starter</translation>
     </message>
@@ -3554,19 +3559,19 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>Inget fel (%1)</translation>
     </message>
     <message id="ac-in-modeldefault_energy_x">
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInModel.qml" line="147"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInModel.qml" line="169"/>
       <source>Energy L%1</source>
       <extracomment>%1 = phase number (1-3)</extracomment>
       <translation>Energi L%1</translation>
     </message>
     <message id="ac-in-modeldefault_phase_sequence_l3_first">
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInModel.qml" line="191"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInModel.qml" line="224"/>
       <source>L1-L3-L2</source>
       <extracomment>Phase sequence L1-L3-L2</extracomment>
       <translation>L1-L3-L2</translation>
     </message>
     <message id="ac-in-modeldefault_phase_sequence_ordered">
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInModel.qml" line="194"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInModel.qml" line="227"/>
       <source>L1-L2-L3</source>
       <extracomment>Phase sequence L1-L2-L3</extracomment>
       <translation>L1-L2-L3</translation>
@@ -3589,13 +3594,13 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>CT %1</translation>
     </message>
     <message id="smappeect_phase_none">
-      <location filename="../../pages/settings/devicelist/ac-in/PageSmappeeCTSetup.qml" line="53"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageSmappeeCTSetup.qml" line="56"/>
       <source>None</source>
       <extracomment>Indicates no phase</extracomment>
       <translation type="unfinished">Ingen</translation>
     </message>
     <message id="smappeect_flashing_led_indicates_this_ct">
-      <location filename="../../pages/settings/devicelist/ac-in/PageSmappeeCTSetup.qml" line="62"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageSmappeeCTSetup.qml" line="67"/>
       <source>Flashing LED indicates this CT</source>
       <translation>Blinkande LED indikerar denna CT</translation>
     </message>
@@ -3605,17 +3610,17 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>Smappee-bussenheter</translation>
     </message>
     <message id="common_words_setting_disabled_when_dmc_connected">
-      <location filename="../../components/CommonWords.qml" line="760"/>
+      <location filename="../../components/CommonWords.qml" line="774"/>
       <source>This setting is disabled when a Digital Multi Control is connected.</source>
       <translation>Den här inställningen är inaktiv när en Digital Multi Control är ansluten.</translation>
     </message>
     <message id="common_words_setting_disabled_when_bms_connected">
-      <location filename="../../components/CommonWords.qml" line="749"/>
+      <location filename="../../components/CommonWords.qml" line="763"/>
       <source>This setting is disabled when a VE.Bus BMS is connected.</source>
       <translation>Den här inställningen är inaktiv när en VE.Bus BMS är ansluten.</translation>
     </message>
     <message id="settings_multirs_ac_in_phase">
-      <location filename="../../pages/settings/devicelist/DevicePage_multi.qml" line="148"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_multi.qml" line="185"/>
       <source>AC in %1</source>
       <extracomment>%1 = phase name (e.g. L1, L2, L3)</extracomment>
       <translation>AC in %1</translation>
@@ -3626,22 +3631,22 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>DC</translation>
     </message>
     <message id="iochannel_invert_inverted">
-      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="60"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="71"/>
       <source>Inverted</source>
       <translation>Omvänd</translation>
     </message>
     <message id="digitalinput_enable_alarm">
-      <location filename="../../pages/settings/devicelist/DevicePage_digitalinput.qml" line="45"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_digitalinput.qml" line="53"/>
       <source>Enable alarm</source>
       <translation type="unfinished">Aktivera larm</translation>
     </message>
     <message id="digitalinput_inverted">
-      <location filename="../../pages/settings/devicelist/DevicePage_digitalinput.qml" line="51"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_digitalinput.qml" line="64"/>
       <source>Inverted</source>
       <translation type="unfinished">Omvänd</translation>
     </message>
     <message id="digitalinput_invert_alarm_logic">
-      <location filename="../../pages/settings/devicelist/DevicePage_digitalinput.qml" line="58"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_digitalinput.qml" line="75"/>
       <source>Invert alarm logic</source>
       <translation>Växla larmlogik</translation>
     </message>
@@ -3651,27 +3656,27 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>Strålning</translation>
     </message>
     <message id="page_meteo_cell_temperature">
-      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="48"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="53"/>
       <source>Cell temperature</source>
       <translation>Celltemperatur</translation>
     </message>
     <message id="page_meteo_external_temperature_1">
-      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="57"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="67"/>
       <source>External temperature (1)</source>
       <translation>Utvändig temperatur (1)</translation>
     </message>
     <message id="page_meteo_external_temperature">
-      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="59"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="69"/>
       <source>External temperature</source>
       <translation>Extern temperatur</translation>
     </message>
     <message id="page_meteo_external_temperature_2">
-      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="70"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="84"/>
       <source>External temperature (2)</source>
       <translation>Utvändig temperatur (2)</translation>
     </message>
     <message id="page_meteo_wind_speed">
-      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="78"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="97"/>
       <source>Wind speed</source>
       <translation>Vindhastighet</translation>
     </message>
@@ -3681,12 +3686,12 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>Automatisk avkänning</translation>
     </message>
     <message id="page_meteo_settings_wind_speed_sensor">
-      <location filename="../../pages/settings/devicelist/PageMeteoSettings.qml" line="24"/>
+      <location filename="../../pages/settings/devicelist/PageMeteoSettings.qml" line="25"/>
       <source>Wind speed sensor</source>
       <translation>Vindhastighetsgivare</translation>
     </message>
     <message id="page_meteo_settings_external_temperature_sensor">
-      <location filename="../../pages/settings/devicelist/PageMeteoSettings.qml" line="31"/>
+      <location filename="../../pages/settings/devicelist/PageMeteoSettings.qml" line="34"/>
       <source>External temperature sensor</source>
       <translation>Extern temperaturgivare</translation>
     </message>
@@ -3696,17 +3701,17 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>Aggregat</translation>
     </message>
     <message id="pulsecounter_setup_inverted">
-      <location filename="../../pages/settings/devicelist/pulsemeter/PagePulseCounterSetup.qml" line="21"/>
+      <location filename="../../pages/settings/devicelist/pulsemeter/PagePulseCounterSetup.qml" line="24"/>
       <source>Inverted</source>
       <translation type="unfinished">Omvänd</translation>
     </message>
     <message id="pulsecounter_setup_multiplier">
-      <location filename="../../pages/settings/devicelist/pulsemeter/PagePulseCounterSetup.qml" line="27"/>
+      <location filename="../../pages/settings/devicelist/pulsemeter/PagePulseCounterSetup.qml" line="32"/>
       <source>Multiplier</source>
       <translation>Multiplicera</translation>
     </message>
     <message id="pulsecounter_setup_reset_counter">
-      <location filename="../../pages/settings/devicelist/pulsemeter/PagePulseCounterSetup.qml" line="35"/>
+      <location filename="../../pages/settings/devicelist/pulsemeter/PagePulseCounterSetup.qml" line="42"/>
       <source>Reset counter</source>
       <translation>Återställ räknare</translation>
     </message>
@@ -3716,32 +3721,32 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>Sensorbatteri lågt</translation>
     </message>
     <message id="temperature_humidity">
-      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="63"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="77"/>
       <source>Humidity</source>
       <translation>Luftfuktighet</translation>
     </message>
     <message id="temperature_pressure">
-      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="71"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="89"/>
       <source>Pressure</source>
       <translation>Tryck</translation>
     </message>
     <message id="temperature_offset">
-      <location filename="../../pages/settings/devicelist/temperature/PageTemperatureSensorSetup.qml" line="43"/>
+      <location filename="../../pages/settings/devicelist/temperature/PageTemperatureSensorSetup.qml" line="51"/>
       <source>Offset</source>
       <translation>Offset</translation>
     </message>
     <message id="temperature_scale">
-      <location filename="../../pages/settings/devicelist/temperature/PageTemperatureSensorSetup.qml" line="52"/>
+      <location filename="../../pages/settings/devicelist/temperature/PageTemperatureSensorSetup.qml" line="64"/>
       <source>Scale</source>
       <translation>Skala</translation>
     </message>
     <message id="temperature_sensor_voltage">
-      <location filename="../../pages/settings/devicelist/temperature/PageTemperatureSensorSetup.qml" line="63"/>
+      <location filename="../../pages/settings/devicelist/temperature/PageTemperatureSensorSetup.qml" line="79"/>
       <source>Sensor voltage</source>
       <translation>Sensorspänning</translation>
     </message>
     <message id="common_words_product_page">
-      <location filename="../../components/CommonWords.qml" line="473"/>
+      <location filename="../../components/CommonWords.qml" line="479"/>
       <source>Product page</source>
       <translation>Produktsida</translation>
     </message>
@@ -3751,64 +3756,69 @@ Använd såvida det inte är förbjudet av elleverantören.</translation>
       <translation>AC-sensor %1 %2</translation>
     </message>
     <message id="vebus_mk3_new_version_available">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="34"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="38"/>
       <source>A new MK3 version is available.
 NOTE: The update might temporarily stop the system.</source>
       <translation>En ny MK3-version finns tillgänglig.
 OBS: Uppdateringen kan tillfälligt stoppa systemet.</translation>
     </message>
     <message id="vebus_device_update_the_mk3">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="40"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="47"/>
       <source>Update the MK3</source>
       <translation>Uppdatera MK3</translation>
     </message>
     <message id="vebus_device_updating_the_mk3">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="48"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="54"/>
       <source>Updating the MK3, values will reappear after the update is complete</source>
       <translation>Uppdaterar MK3, värden visar åter efter att uppdateringen har slutförts</translation>
     </message>
     <message id="vebus_device_charging_the_battery_to_100">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="86"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="99"/>
       <source>Charging the battery to 100%</source>
       <translation>Laddning av batteriet till 100%</translation>
     </message>
     <message id="vebus_device_in_progress">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="78"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="88"/>
       <source>In progress</source>
       <translation>Pågående</translation>
     </message>
     <message id="vebus_device_press_update">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="43"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="50"/>
       <source>Update</source>
       <extracomment>Trigger an update action</extracomment>
       <translation type="unfinished">Uppdatera</translation>
     </message>
     <message id="vebus_device_charging_to_100">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="76"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="86"/>
       <source>Charging the battery to 100%</source>
       <translation type="unfinished">Laddning av batteriet till 100%</translation>
     </message>
     <message id="vebus_device_charge_the_battery_to_100">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="89"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="102"/>
       <source>Charge the battery to 100%</source>
       <translation>Ladda batteriet till 100%.</translation>
     </message>
+    <message id="vebus_device_page_advanced">
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="174"/>
+      <source>Advanced</source>
+      <translation type="unfinished">Avancerad</translation>
+    </message>
     <message id="vebus_device_return_to_normal_operation">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="98"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="294"/>
       <source>The system will return to normal operation, prioritising renewable energy.
 Do you want to continue?</source>
       <translation>Systemet kommer att återgå till normal drift och prioritera förnybar energi.
 Vill du fortsätta?</translation>
     </message>
     <message id="vebus_device_use_shore_power">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="119"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="316"/>
       <source>Shore power will be used when available and the "Solar &amp; wind priority" option will be ignored.
 Do you want to continue?</source>
       <translation>Landström kommer att användas när den är tillgänglig och alternativet "Sol- och vindprioritet" kommer att ignoreras.
 Vill du fortsätta?</translation>
     </message>
     <message id="ebus_device_use_shore_power_once">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="124"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="321"/>
       <source>Shore power will be used to complete a full battery charge for one time.
 After the charging process is complete, the system will return to normal operation, prioritising solar and wind energy.
 Do you want to continue?</source>
@@ -3817,22 +3827,17 @@ När laddningen är klar återgår systemet till normal drift och prioriterar so
 Vill du fortsätta?</translation>
     </message>
     <message id="vebus_device_page_dc_voltage">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="152"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="111"/>
       <source>DC Voltage</source>
       <translation>DC-spänning</translation>
     </message>
     <message id="vebus_device_page_dc_current">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="159"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="120"/>
       <source>DC Current</source>
       <translation>DC-ström</translation>
     </message>
-    <message id="vebus_device_page_advanced">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="199"/>
-      <source>Advanced</source>
-      <translation type="unfinished">Avancerad</translation>
-    </message>
     <message id="pagecontrollableloads_battery_advanced">
-      <location filename="../../pages/settings/PageControllableLoadsBattery.qml" line="35"/>
+      <location filename="../../pages/settings/PageControllableLoadsBattery.qml" line="43"/>
       <source>Advanced</source>
       <translation>Avancerad</translation>
     </message>
@@ -3842,112 +3847,112 @@ Vill du fortsätta?</translation>
       <translation>Larminställning</translation>
     </message>
     <message id="vebus_device_bms_not_found">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="233"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="219"/>
       <source>A BMS assistant is installed configured for a VE.Bus BMS, but the VE.Bus BMS is not found!</source>
       <translation>En BMS-assistent har installerats och konfigurerats för en VE.Bus BMS, men VE-Bus BMS hittas inte!</translation>
     </message>
     <message id="vebus_device_vebus_bms">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="239"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="228"/>
       <source>VE.Bus BMS</source>
       <translation>VE.Bus BMS</translation>
     </message>
     <message id="vebus_device_warning">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="102"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="101"/>
       <source>Warning: Activating equalisation in an ESS system with solar chargers can cause charging the battery at high voltage with a too high current.</source>
       <translation>Varning: Aktivering av utjämning i ett ESS-system med solcellsladdare kan leda till att batteriet laddas vid hög spänning med för hög ström.</translation>
     </message>
     <message id="vebus_device_switch_to_float">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="106"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="105"/>
       <source>The system will automatically switch over to float once the Equalisation charge has been completed.</source>
       <translation>Systemet slår automatiskt över till float när utjämningsladdningen har slutförts.</translation>
     </message>
     <message id="vebus_device_interrupt_equalization">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="113"/>
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="165"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="112"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="302"/>
       <source>Interrupt equalisation</source>
       <translation>Avbryt utjämning</translation>
     </message>
     <message id="vebus_device_equalization">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="115"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="114"/>
       <source>Equalisation</source>
       <translation>Utjämning</translation>
     </message>
     <message id="vebus_device_interrupting">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="119"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="118"/>
       <source>Interrupting...</source>
       <translation>Avbryter ...</translation>
     </message>
     <message id="vebus_device_starting">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="122"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="121"/>
       <source>Starting...</source>
       <translation>Startar...</translation>
     </message>
+    <message id="vebus_device_ess_relay_test_completed">
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="232"/>
+      <source>Completed</source>
+      <translation type="unfinished">Avslutad</translation>
+    </message>
+    <message id="vebus_device_ess_relay_test_pending">
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="234"/>
+      <source>Pending</source>
+      <translation type="unfinished">Avvaktar</translation>
+    </message>
     <message id="vebus_device_interrupt_and_restart_absorption">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="169"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="306"/>
       <source>Interrupt and restart absorption</source>
       <translation>Avbryt och återstarta absorption</translation>
     </message>
     <message id="vebus_device_interrupt_and_go_to_float">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="175"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="312"/>
       <source>Interrupt and go to float</source>
       <translation>Avbryt och gå till float</translation>
     </message>
     <message id="vebus_device_interrupt">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="126"/>
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="181"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="125"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="318"/>
       <source>Interrupt</source>
       <extracomment>Interrupt the equalization process</extracomment>
       <translation>Avbryt</translation>
     </message>
     <message id="vebus_device_do_not_interrupt">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="187"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="324"/>
       <source>Do not interrupt</source>
       <translation>Avbryt inte</translation>
     </message>
     <message id="vebus_device_redectect_vebus_system">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="212"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="163"/>
       <source>Redetect VE.Bus system</source>
       <translation>Återupptäck VE.Bus-systemet</translation>
     </message>
     <message id="vebus_device_redetecting">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="215"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="166"/>
       <source>Redetecting...</source>
       <translation>Detekterar på nytt...</translation>
     </message>
     <message id="vebus_device_restart_vebus_system">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="223"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="176"/>
       <source>Restart VE.Bus system</source>
       <translation>Starta om VE.Bus-systemet</translation>
     </message>
     <message id="vebus_device_restarting">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="226"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="179"/>
       <source>Restarting...</source>
       <translation>Startar om...</translation>
     </message>
     <message id="vebus_device_ac_input_1_ignored">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="248"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="206"/>
       <source>AC input 1 ignored</source>
       <translation>AC-ingång 1 ignorerad</translation>
     </message>
     <message id="vebus_device_ac_input_2_ignored">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="256"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="218"/>
       <source>AC input 2 ignored</source>
       <translation>AC-ingång 2 ignorerad</translation>
     </message>
     <message id="vebus_device_ess_relay_test">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="264"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="229"/>
       <source>ESS Relay test</source>
       <translation>ESS-relätest</translation>
-    </message>
-    <message id="vebus_device_ess_relay_test_completed">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="268"/>
-      <source>Completed</source>
-      <translation type="unfinished">Avslutad</translation>
-    </message>
-    <message id="vebus_device_ess_relay_test_pending">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="270"/>
-      <source>Pending</source>
-      <translation type="unfinished">Avvaktar</translation>
     </message>
     <message id="cycle_history_completed">
       <location filename="../../pages/settings/devicelist/dc-in/ListCycleHistoryItem.qml" line="31"/>
@@ -3955,22 +3960,22 @@ Vill du fortsätta?</translation>
       <translation>Avslutad</translation>
     </message>
     <message id="common_words_pending">
-      <location filename="../../components/CommonWords.qml" line="453"/>
+      <location filename="../../components/CommonWords.qml" line="459"/>
       <source>Pending</source>
       <translation>Avvaktar</translation>
     </message>
     <message id="vebus_diagnostics">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="316"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="274"/>
       <source>VE.Bus diagnostics</source>
       <translation>VE.Bus diagnostik</translation>
     </message>
     <message id="vebus_veice_network_quality_counter">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="335"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="285"/>
       <source>Network quality counter Phase L%1, device %2 (%3)</source>
       <translation>Nätverkskvalitetsräknare Fas L%1, enhet %2 (%3)</translation>
     </message>
     <message id="vebus_device_error_8_11_report">
-      <location filename="../../pages/vebusdevice/PageVeBusAlarms.qml" line="62"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAlarms.qml" line="40"/>
       <source>VE.Bus Error 8 / 11 report</source>
       <translation>VE.Bus-fel 8 / 11 rapport</translation>
     </message>
@@ -3985,84 +3990,84 @@ Vill du fortsätta?</translation>
       <translation>Larm &amp; varningar</translation>
     </message>
     <message id="vebus_device_bms_error">
-      <location filename="../../pages/vebusdevice/PageVeBusBms.qml" line="31"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBms.qml" line="39"/>
       <source>BMS Error</source>
       <translation>BMS-fel</translation>
     </message>
     <message id="vebus_device_serial_numbers">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="283"/>
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="287"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="278"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="282"/>
       <source>Serial numbers</source>
       <translation>Serienummer</translation>
     </message>
     <message id="vebus_device_last_vebus_error_11_report">
-      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="33"/>
+      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="30"/>
       <source>Last VE.Bus Error 11 report #%1</source>
       <translation>Senaste VE.Bus-fel 11 rapport #%1</translation>
     </message>
     <message id="vebus_device_bf_safety_test_in_progress">
-      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="40"/>
+      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="41"/>
       <source>BF safety test in progress</source>
       <translation>BF-säkerhetstest utförs</translation>
     </message>
     <message id="vebus_device_bf_safety_test_ok">
-      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="47"/>
+      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="51"/>
       <source>BF safety test OK</source>
       <translation>BF-säkerhetstest OK</translation>
     </message>
     <message id="vebus_device_ac0_ac1_mismatch">
-      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="59"/>
+      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="66"/>
       <source>AC0 /AC1 mismatch</source>
       <translation>Avvikelse AC0 /AC1</translation>
     </message>
     <message id="vebus_device_communication_error">
-      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="66"/>
+      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="76"/>
       <source>Communication error</source>
       <translation>Kommunikationsfel</translation>
     </message>
     <message id="vebus_device_ground_relay_error">
-      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="73"/>
+      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="86"/>
       <source>GND Relay Error</source>
       <translation>GND-reläfel</translation>
     </message>
     <message id="vebus_device_umains_mismatch">
-      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="80"/>
+      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="96"/>
       <source>UMains mismatch</source>
       <translation>Avvikelse nät</translation>
     </message>
     <message id="vebus_device_period_time_mismatch">
-      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="87"/>
+      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="106"/>
       <source>Period Time mismatch</source>
       <translation>Avvikelse Period Tid</translation>
     </message>
     <message id="vebus_device_drive_of_bf_relay_mismatch">
-      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="94"/>
+      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="116"/>
       <source>Drive of BF relay mismatch</source>
       <translation>Avvikelse i styrning av BF-relä</translation>
     </message>
     <message id="vebus_device_error_pe2_open">
-      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="101"/>
+      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="126"/>
       <source>Error: PE2 open</source>
       <translation>Fel: PE2 öppen</translation>
     </message>
     <message id="vebus_device_error_pe2_closed">
-      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="108"/>
+      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="136"/>
       <source>Error: PE2 closed</source>
       <translation>Fel: PE2 stängd</translation>
     </message>
     <message id="vebus_device_failing_step">
-      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="115"/>
+      <location filename="../../pages/vebusdevice/PageVeBusError11Device.qml" line="146"/>
       <source>Failing step: %1</source>
       <translation>Felande steg: %1</translation>
     </message>
     <message id="common_words_vebus_device_phase_x_device_x_index_x">
-      <location filename="../../components/CommonWords.qml" line="649"/>
+      <location filename="../../components/CommonWords.qml" line="663"/>
       <source>Phase L%1, device %2 (%3)</source>
       <extracomment>eg. 'Phase L1, device 3 (6)', where '(6)' is the index into the list of reported values</extracomment>
       <translation>Fas L%1, enhet %2 (%3)</translation>
     </message>
     <message id="vebus_error_11_reporting_requires_v454">
-      <location filename="../../pages/vebusdevice/PageVeBusError11View.qml" line="25"/>
+      <location filename="../../pages/vebusdevice/PageVeBusError11View.qml" line="24"/>
       <source>VE.Bus Error 11 reporting requires minimum VE.Bus firmware version 454.</source>
       <translation>VE.Bus fel 11 rapportering kräver minst VE.Bus-fast programvaruversion 454</translation>
     </message>
@@ -4138,7 +4143,7 @@ Vill du fortsätta?</translation>
       <translation>Fel spänningsavkänning</translation>
     </message>
     <message id="rssystemalarms_overload">
-      <location filename="../../pages/settings/devicelist/rs/PageRsSystemAlarms.qml" line="48"/>
+      <location filename="../../pages/settings/devicelist/rs/PageRsSystemAlarms.qml" line="73"/>
       <source>Overload</source>
       <translation>Överbelastning</translation>
     </message>
@@ -4154,7 +4159,7 @@ Vill du fortsätta?</translation>
       <translation>Spänningssensor</translation>
     </message>
     <message id="rssystemalarms_phase_rotation">
-      <location filename="../../pages/settings/devicelist/rs/PageRsSystemAlarms.qml" line="27"/>
+      <location filename="../../pages/settings/devicelist/rs/PageRsSystemAlarms.qml" line="54"/>
       <source>Phase rotation</source>
       <translation>Fasrotation</translation>
     </message>
@@ -4190,7 +4195,7 @@ Vill du fortsätta?</translation>
       <translation type="unfinished">Lägsta SOC</translation>
     </message>
     <message id="ess_unless_grid_fails">
-      <location filename="../../components/dialogs/ESSMinimumSOCDialog.qml" line="37"/>
+      <location filename="../../components/dialogs/ESSMinimumSOCDialog.qml" line="39"/>
       <source>Unless grid fails</source>
       <extracomment>Shown below the minimum state of charge, as configured by the user</extracomment>
       <translation>Om inte nätet slutar fungerar</translation>
@@ -4311,7 +4316,7 @@ Vill du fortsätta?</translation>
       <translation>Laddningsström</translation>
     </message>
     <message id="ev_charging_state_charging">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="81"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="94"/>
       <source>Charging</source>
       <translation>Laddar</translation>
     </message>
@@ -4360,7 +4365,7 @@ Vill du fortsätta?</translation>
       <translation>Enhet</translation>
     </message>
     <message id="ev_charging_state_discharging">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="90"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="103"/>
       <source>Discharging</source>
       <translation>laddar ur</translation>
     </message>
@@ -4370,17 +4375,17 @@ Vill du fortsätta?</translation>
       <translation>Frånkopplad</translation>
     </message>
     <message id="common_words_enable">
-      <location filename="../../components/CommonWords.qml" line="205"/>
+      <location filename="../../components/CommonWords.qml" line="211"/>
       <source>Enable</source>
       <translation>Aktivera</translation>
     </message>
     <message id="common_words_enabled">
-      <location filename="../../components/CommonWords.qml" line="208"/>
+      <location filename="../../components/CommonWords.qml" line="214"/>
       <source>Enabled</source>
       <translation>Aktiverad</translation>
     </message>
     <message id="common_words_energy">
-      <location filename="../../components/CommonWords.qml" line="215"/>
+      <location filename="../../components/CommonWords.qml" line="221"/>
       <source>Energy</source>
       <extracomment>Amount of charged energy</extracomment>
       <translation>Energi</translation>
@@ -4392,17 +4397,17 @@ Vill du fortsätta?</translation>
       <translation>Fel</translation>
     </message>
     <message id="common_words_error_colon">
-      <location filename="../../components/CommonWords.qml" line="224"/>
+      <location filename="../../components/CommonWords.qml" line="230"/>
       <source>Error:</source>
       <translation>Fel:</translation>
     </message>
     <message id="common_words_error_code">
-      <location filename="../../components/CommonWords.qml" line="227"/>
+      <location filename="../../components/CommonWords.qml" line="233"/>
       <source>Error code</source>
       <translation>Felkod</translation>
     </message>
     <message id="common_words_firmware_version">
-      <location filename="../../components/CommonWords.qml" line="244"/>
+      <location filename="../../components/CommonWords.qml" line="250"/>
       <source>Firmware version</source>
       <translation>Programvaruversion</translation>
     </message>
@@ -4412,38 +4417,38 @@ Vill du fortsätta?</translation>
       <translation>Generator</translation>
     </message>
     <message id="common_words_high_battery_temperature">
-      <location filename="../../components/CommonWords.qml" line="263"/>
+      <location filename="../../components/CommonWords.qml" line="269"/>
       <source>High battery temperature</source>
       <translation>Hög batteritemperatur</translation>
     </message>
     <message id="common_words_high_level_alarm">
-      <location filename="../../components/CommonWords.qml" line="270"/>
+      <location filename="../../components/CommonWords.qml" line="276"/>
       <source>High level alarm</source>
       <extracomment>An alarm that triggers when the level is too high</extracomment>
       <translation>Larm hög nivå</translation>
     </message>
     <message id="common_words_high_starter_battery_voltage">
-      <location filename="../../components/CommonWords.qml" line="273"/>
+      <location filename="../../components/CommonWords.qml" line="279"/>
       <source>High starter battery voltage</source>
       <translation>Hög startbatterispänning</translation>
     </message>
     <message id="common_words_high_temperature">
-      <location filename="../../components/CommonWords.qml" line="276"/>
+      <location filename="../../components/CommonWords.qml" line="282"/>
       <source>High temperature</source>
       <translation>Hög temperatur</translation>
     </message>
     <message id="common_words_high_voltage_alarms">
-      <location filename="../../components/CommonWords.qml" line="279"/>
+      <location filename="../../components/CommonWords.qml" line="285"/>
       <source>High voltage alarms</source>
       <translation>Högspänningslarm</translation>
     </message>
     <message id="common_words_history">
-      <location filename="../../components/CommonWords.qml" line="282"/>
+      <location filename="../../components/CommonWords.qml" line="288"/>
       <source>History</source>
       <translation>Historik</translation>
     </message>
     <message id="common_words_x_hours">
-      <location filename="../../components/CommonWords.qml" line="285"/>
+      <location filename="../../components/CommonWords.qml" line="291"/>
       <source>%1 Hour(s)</source>
       <translation>%1 timme(timmar)</translation>
     </message>
@@ -4454,78 +4459,78 @@ Vill du fortsätta?</translation>
       <translation>Viloläge</translation>
     </message>
     <message id="scheduled_charge_inactive">
-      <location filename="../../pages/settings/devicelist/rs/PageRsSystemEss.qml" line="64"/>
+      <location filename="../../pages/settings/devicelist/rs/PageRsSystemEss.qml" line="79"/>
       <source>Inactive</source>
       <translation>Inaktiv</translation>
     </message>
     <message id="common_words_ip_address">
-      <location filename="../../components/CommonWords.qml" line="311"/>
+      <location filename="../../components/CommonWords.qml" line="317"/>
       <source>IP address</source>
       <translation>IP-adress</translation>
     </message>
     <message id="common_words_low_battery_temperature">
-      <location filename="../../components/CommonWords.qml" line="330"/>
+      <location filename="../../components/CommonWords.qml" line="336"/>
       <source>Low battery temperature</source>
       <translation>Låg batteritemperartur</translation>
     </message>
     <message id="common_words_low_level_alarm">
-      <location filename="../../components/CommonWords.qml" line="337"/>
+      <location filename="../../components/CommonWords.qml" line="343"/>
       <source>Low level alarm</source>
       <extracomment>An alarm that triggers when the level is too low</extracomment>
       <translation>Larm låg nivå</translation>
     </message>
     <message id="common_words_low_starter_battery_voltage">
-      <location filename="../../components/CommonWords.qml" line="340"/>
+      <location filename="../../components/CommonWords.qml" line="346"/>
       <source>Low starter battery voltage</source>
       <translation>Låg startbatterispänning</translation>
     </message>
     <message id="common_words_low_state_of_charge">
-      <location filename="../../components/CommonWords.qml" line="343"/>
+      <location filename="../../components/CommonWords.qml" line="349"/>
       <source>Low state-of-charge</source>
       <translation>Lågt laddningsstatus</translation>
     </message>
     <message id="common_words_low_temperature">
-      <location filename="../../components/CommonWords.qml" line="346"/>
+      <location filename="../../components/CommonWords.qml" line="352"/>
       <source>Low temperature</source>
       <translation>Låg temperatur</translation>
     </message>
     <message id="common_words_low_voltage_alarms">
-      <location filename="../../components/CommonWords.qml" line="349"/>
+      <location filename="../../components/CommonWords.qml" line="355"/>
       <source>Low voltage alarms</source>
       <translation>Lågspänningslarm</translation>
     </message>
     <message id="common_words_manufacturer">
-      <location filename="../../components/CommonWords.qml" line="364"/>
+      <location filename="../../components/CommonWords.qml" line="370"/>
       <source>Manufacturer</source>
       <translation>Tillverkare</translation>
     </message>
     <message id="common_words_maximum_temperature">
-      <location filename="../../components/CommonWords.qml" line="377"/>
+      <location filename="../../components/CommonWords.qml" line="383"/>
       <source>Maximum temperature</source>
       <translation>Högsta temperatur</translation>
     </message>
     <message id="common_words_maximum_voltage">
-      <location filename="../../components/CommonWords.qml" line="380"/>
+      <location filename="../../components/CommonWords.qml" line="386"/>
       <source>Maximum voltage</source>
       <translation>Maximal spänning</translation>
     </message>
     <message id="common_words_minimum_temperature">
-      <location filename="../../components/CommonWords.qml" line="390"/>
+      <location filename="../../components/CommonWords.qml" line="396"/>
       <source>Minimum temperature</source>
       <translation>Lägsta temperatur</translation>
     </message>
     <message id="common_words_minimum_voltage">
-      <location filename="../../components/CommonWords.qml" line="393"/>
+      <location filename="../../components/CommonWords.qml" line="399"/>
       <source>Minimum voltage</source>
       <translation>Minimispänning</translation>
     </message>
     <message id="common_words_mode">
-      <location filename="../../components/CommonWords.qml" line="396"/>
+      <location filename="../../components/CommonWords.qml" line="402"/>
       <source>Mode</source>
       <translation>Läge</translation>
     </message>
     <message id="common_words_model_name">
-      <location filename="../../components/CommonWords.qml" line="399"/>
+      <location filename="../../components/CommonWords.qml" line="405"/>
       <source>Model name</source>
       <translation>Modellnamn</translation>
     </message>
@@ -4535,7 +4540,7 @@ Vill du fortsätta?</translation>
       <translation>Nej</translation>
     </message>
     <message id="dess_error_none">
-      <location filename="../../src/enums.cpp" line="1097"/>
+      <location filename="../../src/enums.cpp" line="1187"/>
       <source>No error</source>
       <translation>Inget fel</translation>
     </message>
@@ -4545,12 +4550,12 @@ Vill du fortsätta?</translation>
       <translation>Inte tillgänglig</translation>
     </message>
     <message id="common_words_not_connected">
-      <location filename="../../components/CommonWords.qml" line="421"/>
+      <location filename="../../components/CommonWords.qml" line="427"/>
       <source>Not connected</source>
       <translation>Ej ansluten</translation>
     </message>
     <message id="common_words_offline">
-      <location filename="../../components/CommonWords.qml" line="431"/>
+      <location filename="../../components/CommonWords.qml" line="437"/>
       <source>Offline</source>
       <translation>Offline</translation>
     </message>
@@ -4565,7 +4570,7 @@ Vill du fortsätta?</translation>
       <translation>På</translation>
     </message>
     <message id="common_words_online">
-      <location filename="../../components/CommonWords.qml" line="440"/>
+      <location filename="../../components/CommonWords.qml" line="446"/>
       <source>Online</source>
       <translation>Online</translation>
     </message>
@@ -4575,44 +4580,44 @@ Vill du fortsätta?</translation>
       <translation>Öppen</translation>
     </message>
     <message id="common_words_password">
-      <location filename="../../components/CommonWords.qml" line="456"/>
+      <location filename="../../components/CommonWords.qml" line="462"/>
       <source>Password</source>
       <translation>Lösenord</translation>
     </message>
     <message id="common_words_phase">
-      <location filename="../../components/CommonWords.qml" line="463"/>
+      <location filename="../../components/CommonWords.qml" line="469"/>
       <source>Phase</source>
       <translation>Fas</translation>
     </message>
     <message id="common_words_pv_inverter">
-      <location filename="../../components/CommonWords.qml" line="476"/>
+      <location filename="../../components/CommonWords.qml" line="482"/>
       <source>PV Inverter</source>
       <translation>Solcellsväxelriktare</translation>
     </message>
     <message id="common_words_pv_power">
-      <location filename="../../components/CommonWords.qml" line="480"/>
+      <location filename="../../components/CommonWords.qml" line="486"/>
       <source>PV Power</source>
       <extracomment>Photovoltaic power (for a solar charger or tracker)</extracomment>
       <translation>Solcellseffekt</translation>
     </message>
     <message id="common_words_quiet_hours">
-      <location filename="../../components/CommonWords.qml" line="483"/>
+      <location filename="../../components/CommonWords.qml" line="489"/>
       <source>Quiet hours</source>
       <translation>Tysta timmar</translation>
     </message>
     <message id="common_words_relay">
-      <location filename="../../components/CommonWords.qml" line="490"/>
+      <location filename="../../components/CommonWords.qml" line="496"/>
       <source>Relay</source>
       <extracomment>Relay switch</extracomment>
       <translation>Relä</translation>
     </message>
     <message id="common_words_reboot">
-      <location filename="../../components/CommonWords.qml" line="499"/>
+      <location filename="../../components/CommonWords.qml" line="505"/>
       <source>Reboot</source>
       <translation>Omstart</translation>
     </message>
     <message id="common_words_remove">
-      <location filename="../../components/CommonWords.qml" line="502"/>
+      <location filename="../../components/CommonWords.qml" line="508"/>
       <source>Remove</source>
       <translation>Ta bort</translation>
     </message>
@@ -4622,12 +4627,12 @@ Vill du fortsätta?</translation>
       <translation>I drift</translation>
     </message>
     <message id="common_words_scanning">
-      <location filename="../../components/CommonWords.qml" line="513"/>
+      <location filename="../../components/CommonWords.qml" line="519"/>
       <source>Scanning %1%</source>
       <translation>Skannar %1 %</translation>
     </message>
     <message id="common_words_serial_number">
-      <location filename="../../components/CommonWords.qml" line="516"/>
+      <location filename="../../components/CommonWords.qml" line="522"/>
       <source>Serial number</source>
       <translation>Serienummer</translation>
     </message>
@@ -4637,12 +4642,12 @@ Vill du fortsätta?</translation>
       <translation>Inställningar</translation>
     </message>
     <message id="common_words_setup">
-      <location filename="../../components/CommonWords.qml" line="522"/>
+      <location filename="../../components/CommonWords.qml" line="528"/>
       <source>Setup</source>
       <translation>Inställning</translation>
     </message>
     <message id="common_words_signal_strength">
-      <location filename="../../components/CommonWords.qml" line="525"/>
+      <location filename="../../components/CommonWords.qml" line="531"/>
       <source>Signal strength</source>
       <translation>Signalstyrka</translation>
     </message>
@@ -4653,32 +4658,32 @@ Vill du fortsätta?</translation>
       <translation>Standby</translation>
     </message>
     <message id="common_words_start_after_condition_reached_for">
-      <location filename="../../components/CommonWords.qml" line="549"/>
+      <location filename="../../components/CommonWords.qml" line="559"/>
       <source>Start after the condition is reached for</source>
       <translation>Starta efter att villkoret har uppnåtts i</translation>
     </message>
     <message id="common_words_start_time">
-      <location filename="../../components/CommonWords.qml" line="552"/>
+      <location filename="../../components/CommonWords.qml" line="562"/>
       <source>Start time</source>
       <translation>Starttid</translation>
     </message>
     <message id="common_words_start_value_during_quiet_hours">
-      <location filename="../../components/CommonWords.qml" line="555"/>
+      <location filename="../../components/CommonWords.qml" line="565"/>
       <source>Start value during quiet hours</source>
       <translation>Starta värde under tysta timmar</translation>
     </message>
     <message id="common_words_start_when_warning_is_active_for">
-      <location filename="../../components/CommonWords.qml" line="558"/>
+      <location filename="../../components/CommonWords.qml" line="568"/>
       <source>Start when warning is active for</source>
       <translation>Starta när varningen har varit aktiv i</translation>
     </message>
     <message id="common_words_state_of_charge">
-      <location filename="../../components/CommonWords.qml" line="564"/>
+      <location filename="../../components/CommonWords.qml" line="578"/>
       <source>State of charge</source>
       <translation>Laddningsstatus</translation>
     </message>
     <message id="common_words_status">
-      <location filename="../../components/CommonWords.qml" line="567"/>
+      <location filename="../../components/CommonWords.qml" line="581"/>
       <source>Status</source>
       <translation>Status</translation>
     </message>
@@ -4689,12 +4694,12 @@ Vill du fortsätta?</translation>
       <translation>Start (%1)</translation>
     </message>
     <message id="common_words_stop_value_during_quiet_hours">
-      <location filename="../../components/CommonWords.qml" line="578"/>
+      <location filename="../../components/CommonWords.qml" line="592"/>
       <source>Stop value during quiet hours</source>
       <translation>Stoppa värde under tysta timmar</translation>
     </message>
     <message id="common_words_stop_after_the_condition_is_reached_for">
-      <location filename="../../components/CommonWords.qml" line="581"/>
+      <location filename="../../components/CommonWords.qml" line="595"/>
       <source>Stop after the condition is reached for</source>
       <translation>Stoppa när villkoret har uppnåtts i</translation>
     </message>
@@ -4709,22 +4714,22 @@ Vill du fortsätta?</translation>
       <translation>Temperatur</translation>
     </message>
     <message id="common_words_temperature_sensor">
-      <location filename="../../components/CommonWords.qml" line="594"/>
+      <location filename="../../components/CommonWords.qml" line="608"/>
       <source>Temperature sensor</source>
       <translation>Temperatursensor</translation>
     </message>
     <message id="common_words_today">
-      <location filename="../../components/CommonWords.qml" line="600"/>
+      <location filename="../../components/CommonWords.qml" line="614"/>
       <source>Today</source>
       <translation>Idag</translation>
     </message>
     <message id="common_words_total">
-      <location filename="../../components/CommonWords.qml" line="603"/>
+      <location filename="../../components/CommonWords.qml" line="617"/>
       <source>Total</source>
       <translation>Totalt</translation>
     </message>
     <message id="common_words_tracker">
-      <location filename="../../components/CommonWords.qml" line="610"/>
+      <location filename="../../components/CommonWords.qml" line="624"/>
       <source>Tracker</source>
       <extracomment>Solar tracker</extracomment>
       <translation>Övervakning</translation>
@@ -4735,32 +4740,32 @@ Vill du fortsätta?</translation>
       <translation>Sort</translation>
     </message>
     <message id="common_words_unique_id_number">
-      <location filename="../../components/CommonWords.qml" line="620"/>
+      <location filename="../../components/CommonWords.qml" line="634"/>
       <source>Unique Identity Number</source>
       <translation>Unikt identitetsnummer</translation>
     </message>
     <message id="ev_charging_state_unknown">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="96"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="109"/>
       <source>Unknown</source>
       <translation>Okänd</translation>
     </message>
     <message id="common_words_vebus_error">
-      <location filename="../../components/CommonWords.qml" line="645"/>
+      <location filename="../../components/CommonWords.qml" line="659"/>
       <source>VE.Bus Error</source>
       <translation>Fel VE.Bus</translation>
     </message>
     <message id="common_words_voltage">
-      <location filename="../../components/CommonWords.qml" line="652"/>
+      <location filename="../../components/CommonWords.qml" line="666"/>
       <source>Voltage</source>
       <translation>Spänning</translation>
     </message>
     <message id="common_words_vrm_instance">
-      <location filename="../../components/CommonWords.qml" line="658"/>
+      <location filename="../../components/CommonWords.qml" line="672"/>
       <source>VRM instance</source>
       <translation>VRM-instans</translation>
     </message>
     <message id="common_words_when_warning_is_cleared_stop_after">
-      <location filename="../../components/CommonWords.qml" line="664"/>
+      <location filename="../../components/CommonWords.qml" line="678"/>
       <source>When warning is cleared stop after</source>
       <translation>När varning försvinner, stoppa efter</translation>
     </message>
@@ -4770,12 +4775,12 @@ Vill du fortsätta?</translation>
       <translation>Ja</translation>
     </message>
     <message id="common_words_yesterday">
-      <location filename="../../components/CommonWords.qml" line="670"/>
+      <location filename="../../components/CommonWords.qml" line="684"/>
       <source>Yesterday</source>
       <translation>Igår</translation>
     </message>
     <message id="common_words_yield_kwh">
-      <location filename="../../components/CommonWords.qml" line="674"/>
+      <location filename="../../components/CommonWords.qml" line="688"/>
       <source>Yield</source>
       <extracomment>Solar charger yield, in kWh (kilowatt hours)</extracomment>
       <translation>Utbyte</translation>
@@ -4791,7 +4796,7 @@ Vill du fortsätta?</translation>
       <translation>Starta nu</translation>
     </message>
     <message id="controlcard_generator_startdialog_timed_run">
-      <location filename="../../components/dialogs/GeneratorStartDialog.qml" line="47"/>
+      <location filename="../../components/dialogs/GeneratorStartDialog.qml" line="49"/>
       <source>Timed run</source>
       <translation>Klockad drift</translation>
     </message>
@@ -4801,18 +4806,18 @@ Vill du fortsätta?</translation>
       <translation>Stoppa nu</translation>
     </message>
     <message id="controlcard_generator_stopdialog_total_run_time">
-      <location filename="../../components/dialogs/GeneratorStopDialog.qml" line="56"/>
+      <location filename="../../components/dialogs/GeneratorStopDialog.qml" line="58"/>
       <source>Total Run Time</source>
       <translation>Total drifttid</translation>
     </message>
     <message id="controlcard_generator_stopdialog_set_time">
-      <location filename="../../components/dialogs/GeneratorStopDialog.qml" line="75"/>
+      <location filename="../../components/dialogs/GeneratorStopDialog.qml" line="77"/>
       <source>Set Time %1</source>
       <extracomment>%1 = the total time (in hours, minutes, seconds) that the generator will run for, as set by the user</extracomment>
       <translation>Ställ in tid %1</translation>
     </message>
     <message id="controlcard_generator_stopdialog_description">
-      <location filename="../../components/dialogs/GeneratorStopDialog.qml" line="87"/>
+      <location filename="../../components/dialogs/GeneratorStopDialog.qml" line="89"/>
       <source>Generator will keep running if an autostart condition is met.</source>
       <translation>Generatorn fortsätter att vara i drift om villkoren för autostart uppfylls.</translation>
     </message>
@@ -4826,8 +4831,8 @@ Vill du fortsätta?</translation>
       <source>Cancel</source>
       <translation>Avbryt</translation>
     </message>
-    <message id="settings_vrm_device_instances_close">
-      <location filename="../../pages/settings/PageVrmDeviceInstances.qml" line="149"/>
+    <message id="installerdialog_close">
+      <location filename="../../components/dialogs/InstallerDialog.qml" line="52"/>
       <source>Close</source>
       <translation>Stäng</translation>
     </message>
@@ -4981,22 +4986,22 @@ Vill du fortsätta?</translation>
       <translation>Råvatten</translation>
     </message>
     <message id="listItem_no_access">
-      <location filename="../../components/listitems/core/ListSetting.qml" line="84"/>
+      <location filename="../../components/listitems/core/ListSetting.qml" line="88"/>
       <source>Setting locked for access level</source>
       <translation>Inställning låst för åtkomstnivå</translation>
     </message>
     <message id="settings_access_incorrect_password">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="91"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="102"/>
       <source>Incorrect password</source>
       <translation>Felaktigt lösenord</translation>
     </message>
     <message id="welcome_brief_title">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="81"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="80"/>
       <source>Brief</source>
       <translation>Sammanfattning</translation>
     </message>
     <message id="welcome_overview_title">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="90"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="89"/>
       <source>Overview</source>
       <translation>Översikt</translation>
     </message>
@@ -5006,7 +5011,7 @@ Vill du fortsätta?</translation>
       <translation>Nivåer</translation>
     </message>
     <message id="common_words_notifications">
-      <location filename="../../components/CommonWords.qml" line="425"/>
+      <location filename="../../components/CommonWords.qml" line="431"/>
       <source>Notifications</source>
       <extracomment>The 'Notifications' page</extracomment>
       <translation>Meddelanden</translation>
@@ -5030,102 +5035,102 @@ Vill du fortsätta?</translation>
       <translation>%1t %2m sen</translation>
     </message>
     <message id="cgwacs_battery_schedule_every_day">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="17"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="18"/>
       <source>Every day</source>
       <translation>Varje dag</translation>
     </message>
     <message id="cgwacs_battery_schedule_weekdays">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="19"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="20"/>
       <source>Weekdays</source>
       <translation>Veckodagar</translation>
     </message>
     <message id="cgwacs_battery_schedule_weekends">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="21"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="22"/>
       <source>Weekends</source>
       <translation>Helger</translation>
     </message>
     <message id="cgwacs_battery_schedule_monday">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="25"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="26"/>
       <source>Monday</source>
       <translation>Måndag</translation>
     </message>
     <message id="cgwacs_battery_schedule_tuesday">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="27"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="28"/>
       <source>Tuesday</source>
       <translation>Tisdag</translation>
     </message>
     <message id="cgwacs_battery_schedule_wednesday">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="29"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="30"/>
       <source>Wednesday</source>
       <translation>Onsdag</translation>
     </message>
     <message id="cgwacs_battery_schedule_thursday">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="31"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="32"/>
       <source>Thursday</source>
       <translation>Torsdag</translation>
     </message>
     <message id="cgwacs_battery_schedule_friday">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="33"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="34"/>
       <source>Friday</source>
       <translation>Fredag</translation>
     </message>
     <message id="cgwacs_battery_schedule_saturday">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="35"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="36"/>
       <source>Saturday</source>
       <translation>Lördag</translation>
     </message>
     <message id="cgwacs_battery_schedule_sunday">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="37"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="38"/>
       <source>Sunday</source>
       <translation>Söndag</translation>
     </message>
     <message id="cgwacs_battery_schedule_format_no_soc">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="70"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="71"/>
       <source>%1 %2 (%3)</source>
       <translation>%1 %2 (%3)</translation>
     </message>
     <message id="cgwacs_battery_schedule_format_soc">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="73"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="74"/>
       <source>%1 %2 (%3 or %4%)</source>
       <translation>%1 %2 (%3 eller %4%)</translation>
     </message>
     <message id="cgwacs_battery_schedule_name">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="79"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="80"/>
       <source>Schedule %1</source>
       <translation>Schema %1</translation>
     </message>
     <message id="cgwacs_battery_schedule_day">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="128"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="132"/>
       <source>Day</source>
       <translation>Dag</translation>
     </message>
     <message id="cgwacs_battery_schedule_day_not_set">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="132"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="135"/>
       <source>Not set</source>
       <translation>Ej inställt</translation>
     </message>
     <message id="cgwacs_battery_schedule_soc_limit">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="155"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="166"/>
       <source>SOC limit</source>
       <translation>Laddningstatusgräns</translation>
     </message>
     <message id="cgwacs_battery_schedule_self_consumption_above_limit">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="166"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="180"/>
       <source>Self-consumption above limit</source>
       <translation>Egenförbrukning över gräns</translation>
     </message>
     <message id="cgwacs_battery_schedule_pv">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="171"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="184"/>
       <source>PV</source>
       <translation type="unfinished">PV</translation>
     </message>
     <message id="settings_multirs_pv">
-      <location filename="../../pages/settings/devicelist/DevicePage_multi.qml" line="183"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_multi.qml" line="220"/>
       <source>PV</source>
       <translation>PV</translation>
     </message>
     <message id="cgwacs_battery_schedule_pv_and_battery">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="173"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="186"/>
       <source>PV &amp; Battery</source>
       <translation>Solceller och batteri</translation>
     </message>
@@ -5146,12 +5151,12 @@ Vill du fortsätta?</translation>
       <translation type="unfinished">Larm</translation>
     </message>
     <message id="clear_history_button_clear_history">
-      <location filename="../../components/listitems/ListClearHistoryButton.qml" line="15"/>
+      <location filename="../../components/listitems/ListItemClearHistoryComponent.qml" line="33"/>
       <source>Clear History</source>
       <translation>Rensa historik</translation>
     </message>
     <message id="clear_history_button_clearing">
-      <location filename="../../components/listitems/ListClearHistoryButton.qml" line="19"/>
+      <location filename="../../components/listitems/ListItemClearHistoryComponent.qml" line="37"/>
       <source>Clearing</source>
       <translation>Rensar</translation>
     </message>
@@ -5171,7 +5176,7 @@ Vill du fortsätta?</translation>
       <translation>Relätillstånd</translation>
     </message>
     <message id="common_words_batteryhistory_reset_history_on_the_monitor_itself">
-      <location filename="../../components/CommonWords.qml" line="496"/>
+      <location filename="../../components/CommonWords.qml" line="502"/>
       <source>Reset history on the monitor itself</source>
       <translation>Återställ historik på själva monitorn</translation>
     </message>
@@ -5456,7 +5461,7 @@ Vill du fortsätta?</translation>
       <translation>Fel MQTT-protokoll nivå 5</translation>
     </message>
     <message id="common_words_silence_alarm">
-      <location filename="../../components/CommonWords.qml" line="528"/>
+      <location filename="../../components/CommonWords.qml" line="534"/>
       <source>Silence alarm</source>
       <translation>Tysta larm</translation>
     </message>
@@ -5819,7 +5824,7 @@ Vill du fortsätta?</translation>
       <translation>Strömförsörjningsläge</translation>
     </message>
     <message id="ev_charging_state_wake_up">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="87"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="100"/>
       <source>Wake up</source>
       <translation>Vakna</translation>
     </message>
@@ -5854,7 +5859,7 @@ Vill du fortsätta?</translation>
       <translation>Test</translation>
     </message>
     <message id="settings_rs_ess_dess">
-      <location filename="../../pages/settings/devicelist/rs/PageRsSystemEss.qml" line="91"/>
+      <location filename="../../pages/settings/devicelist/rs/PageRsSystemEss.qml" line="109"/>
       <source>Dynamic ESS</source>
       <translation>Dynamic ESS</translation>
     </message>
@@ -5893,12 +5898,12 @@ Vill du fortsätta?</translation>
       <translation>Endast växelriktare</translation>
     </message>
     <message id="charger_alarms_short_circuit_alarm">
-      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="309"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="354"/>
       <source>Short circuit alarm</source>
       <translation>Kortslutningslarm</translation>
     </message>
     <message id="settings_ess_use_this_option_for_systems_no_peak_shaving">
-      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="56"/>
+      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="57"/>
       <source>Use this option in systems that do not perform peak shaving.</source>
       <translation>Använd det här alternativet i system som inte utför topplastutjämning.</translation>
     </message>
@@ -5913,17 +5918,17 @@ Vill du fortsätta?</translation>
       <translation>Total drifttid</translation>
     </message>
     <message id="page_settings_run_time_and_service_generator_total_run_time">
-      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="55"/>
+      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="59"/>
       <source>Generator total run time (hours)</source>
       <translation>Generatorns totala drifttid (timmar)</translation>
     </message>
     <message id="settings_minmax_dc_input">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="111"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="132"/>
       <source>DC input</source>
       <translation>DC-ingång</translation>
     </message>
     <message id="ess_recommended">
-      <location filename="../../components/dialogs/ESSMinimumSOCDialog.qml" line="69"/>
+      <location filename="../../components/dialogs/ESSMinimumSOCDialog.qml" line="71"/>
       <source>For Lithium batteries, below 10% charge is not recommended. For other battery types, check the datasheet for the minimum level recommended by the manufacturer.</source>
       <translation>För litiumbatterier rekommenderas inte en nivå under 10 % laddning. För andra batterityper, kolla databladet för att se tillverkarens rekommenderade lägsta nivå.</translation>
     </message>
@@ -5938,12 +5943,12 @@ Vill du fortsätta?</translation>
       <translation>Starta och stoppa generatorn baserat på de inställda villkoren för autostart.</translation>
     </message>
     <message id="generator_dialog_disabled">
-      <location filename="../../components/GeneratorManualControlButton.qml" line="105"/>
+      <location filename="../../components/GeneratorManualControlButton.qml" line="103"/>
       <source>Generator start/stop disabled</source>
       <translation>Generator start/stopp inaktiverad</translation>
     </message>
     <message id="generator_dialog_remote_start_disabled">
-      <location filename="../../components/GeneratorManualControlButton.qml" line="108"/>
+      <location filename="../../components/GeneratorManualControlButton.qml" line="106"/>
       <source>The remote start functionality is disabled on the genset. The GX will not be able to start or stop the genset now. Enable it on the genset control panel.</source>
       <translation>Funktionen för fjärrstart av generatorn är inaktiverad. GX kommer inte kunna starta eller stoppa generatorn nu. Aktivera den på generatorns kontrollpanel.</translation>
     </message>
@@ -5960,17 +5965,17 @@ Vill du fortsätta?</translation>
       <translation>Växelriktare/ laddare (%1)</translation>
     </message>
     <message id="settings_page_debug_quit_application">
-      <location filename="../../pages/settings/debug/PageDebug.qml" line="24"/>
+      <location filename="../../pages/settings/debug/PageDebug.qml" line="25"/>
       <source>Quit application</source>
       <translation>Lämna applikation</translation>
     </message>
     <message id="genset_controller_requires_helper_relay">
-      <location filename="../../components/PageGensetModel.qml" line="66"/>
+      <location filename="../../components/PageGensetModel.qml" line="72"/>
       <source>This genset controller requires a helper relay to be controlled but the helper relay is not configured. Please configure Relay 1 under Settings → Relay to "Connected genset helper relay".</source>
       <translation>Denna generatorregulator kräver ett hjälprelä för att kunna styras men hjälpreläet är inte konfigurerat. Konfigurera Relä 1 i Inställningar → Relä till "Hjälprelä för ansluten generator".</translation>
     </message>
     <message id="settings_page_relay_generator_run_time">
-      <location filename="../../pages/settings/PageGenerator.qml" line="67"/>
+      <location filename="../../pages/settings/PageGenerator.qml" line="75"/>
       <source>Current run time</source>
       <translation>Nuvarande drifttid</translation>
     </message>
@@ -5980,73 +5985,73 @@ Vill du fortsätta?</translation>
       <translation>Kontrollstatus</translation>
     </message>
     <message id="ac-in-genset_control_error_code">
-      <location filename="../../components/PageGensetModel.qml" line="103"/>
-      <location filename="../../pages/settings/PageDcGensets.qml" line="46"/>
+      <location filename="../../components/PageGensetModel.qml" line="128"/>
+      <location filename="../../pages/settings/PageDcGensets.qml" line="56"/>
       <source>Control error code</source>
       <translation>Kontrollfelkod</translation>
     </message>
     <message id="page-dc-genset-genset_status">
-      <location filename="../../pages/settings/PageDcGenset.qml" line="21"/>
+      <location filename="../../pages/settings/PageDcGenset.qml" line="22"/>
       <source>Genset status</source>
       <translation>Generatorstatus</translation>
     </message>
     <message id="ac-in-genset_error">
-      <location filename="../../components/PageGensetModel.qml" line="121"/>
+      <location filename="../../components/PageGensetModel.qml" line="148"/>
       <source>Genset error codes</source>
       <translation>Felkoder för generator</translation>
     </message>
     <message id="page-dc-genset-remote_start_mode">
-      <location filename="../../pages/settings/PageDcGenset.qml" line="36"/>
+      <location filename="../../pages/settings/PageDcGenset.qml" line="44"/>
       <source>Remote start mode</source>
       <translation>Fjärrstartsläge</translation>
     </message>
     <message id="page-engine_oil_pressure">
-      <location filename="../../pages/settings/PageEngine.qml" line="32"/>
+      <location filename="../../pages/settings/PageEngine.qml" line="42"/>
       <source>Oil pressure</source>
       <translation>Oljetryck</translation>
     </message>
     <message id="page-engine_oil_temperature">
-      <location filename="../../pages/settings/PageEngine.qml" line="40"/>
+      <location filename="../../pages/settings/PageEngine.qml" line="54"/>
       <source>Oil temperature</source>
       <translation>Oljetemperatur</translation>
     </message>
     <message id="genset_heatsink_temperature">
-      <location filename="../../pages/settings/PageEngine.qml" line="70"/>
+      <location filename="../../pages/settings/PageEngine.qml" line="102"/>
       <source>Heatsink temperature</source>
       <translation>Kylflänstemperatur</translation>
     </message>
     <message id="settings_page_genset_generator_run_time">
-      <location filename="../../components/PageGensetModel.qml" line="90"/>
+      <location filename="../../components/PageGensetModel.qml" line="108"/>
       <source>Current run time</source>
       <translation type="unfinished">Nuvarande drifttid</translation>
     </message>
     <message id="ac-in-genset_status">
-      <location filename="../../components/PageGensetModel.qml" line="110"/>
+      <location filename="../../components/PageGensetModel.qml" line="136"/>
       <source>Genset status</source>
       <translation type="unfinished">Generatorstatus</translation>
     </message>
     <message id="ac-in-genset_remote_start_mode">
-      <location filename="../../components/PageGensetModel.qml" line="219"/>
+      <location filename="../../components/PageGensetModel.qml" line="242"/>
       <source>Remote start mode</source>
       <translation type="unfinished">Fjärrstartsläge</translation>
     </message>
     <message id="page_genset_model_dc_genset_settings">
-      <location filename="../../components/PageGensetModel.qml" line="276"/>
+      <location filename="../../components/PageGensetModel.qml" line="312"/>
       <source>DC genset settings</source>
       <translation>Inställningar för DC-generator</translation>
     </message>
     <message id="genset_charge_voltage">
-      <location filename="../../components/PageGensetModel.qml" line="303"/>
+      <location filename="../../components/PageGensetModel.qml" line="327"/>
       <source>Charge voltage</source>
       <translation type="unfinished">Laddningsspänning</translation>
     </message>
     <message id="genset_charge_voltage_controlled_by_bms">
-      <location filename="../../components/PageGensetModel.qml" line="314"/>
+      <location filename="../../components/PageGensetModel.qml" line="341"/>
       <source>The charge voltage is currently controlled by the BMS.</source>
       <translation>Laddningsspänningen styrs för närvarande av BMS.</translation>
     </message>
     <message id="genset_charge_current_limit">
-      <location filename="../../components/PageGensetModel.qml" line="320"/>
+      <location filename="../../components/PageGensetModel.qml" line="351"/>
       <source>Charge current limit</source>
       <translation>Laddströmbegränsning</translation>
     </message>
@@ -6056,77 +6061,77 @@ Vill du fortsätta?</translation>
       <translation>BMS-kontrollen är automatiskt påslagen när en BMS finns tillgänglig. Återställ den om systemkonfigurationen har ändrats eller om det inte finns någon BMS.</translation>
     </message>
     <message id="battery_bank_error">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="87"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="102"/>
       <source>Battery bank error</source>
       <translation>Batteribanksfel</translation>
     </message>
     <message id="battery_bank_error_voltage_not_supported">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="96"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="109"/>
       <source>Battery voltage not supported</source>
       <translation>Batterispänning stöds ej</translation>
     </message>
     <message id="battery_bank_error_incorrect_number_of_batteries">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="99"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="112"/>
       <source>Incorrect number of batteries</source>
       <translation>Felaktigt antal batterier</translation>
     </message>
     <message id="battery_bank_error_invalid_configuration">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="102"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="115"/>
       <source>Invalid battery configuration</source>
       <translation>Ogiltig batterikonfiguration</translation>
     </message>
     <message id="devicelist_battery_system_voltage">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="152"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="165"/>
       <source>System voltage</source>
       <translation>Systemspänning [V]</translation>
     </message>
     <message id="devicelist_battery_number_of_bmses">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="166"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="178"/>
       <source>Number of BMSes</source>
       <translation>Antal BMS</translation>
     </message>
     <message id="batteryalarms_high_cell_voltage">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="31"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="43"/>
       <source>High cell voltage</source>
       <translation>Hög cellspänning</translation>
     </message>
     <message id="batteryalarms_high_current">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="45"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="65"/>
       <source>High current</source>
       <translation>Hög ström</translation>
     </message>
     <message id="batteryalarms_contactor">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="176"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="272"/>
       <source>Bad contactor</source>
       <translation>Dåligt kontaktdon</translation>
     </message>
     <message id="batterydetails_connection_information">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="99"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="127"/>
       <source>Connection information</source>
       <translation>Anslutningsinformation</translation>
     </message>
     <message id="batteryhistory_high_starter_bat_voltage_alarms">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="130"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryHistory.qml" line="178"/>
       <source>High starter battery voltage alarms</source>
       <translation>Larm om hög startbatterispänning</translation>
     </message>
     <message id="batterysettingsbattery_time_to_go_discharge_note">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="115"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="155"/>
       <source>Note that changing the Time-to-go discharge floor setting also changes the Low state-of-charge setting in the relay menu.</source>
       <translation>Observera att om du ändrar miniminivån för "tid kvar urladdning" ändrar du även inställningen för "låg laddningsstatus" i relämenyn</translation>
     </message>
     <message id="lynxionsystem_cells_per_battery">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="42"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="53"/>
       <source>Cells per battery</source>
       <translation>Celler per batteri</translation>
     </message>
     <message id="lynxionsystem_balancing">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="92"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="104"/>
       <source>Balancing</source>
       <translation type="unfinished">Balansering</translation>
     </message>
     <message id="lynxionsystem_balancer_status">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="100"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="116"/>
       <source>Balancer status</source>
       <translation>Balanserarstatus</translation>
     </message>
@@ -6141,42 +6146,42 @@ Vill du fortsätta?</translation>
       <translation>Obalans</translation>
     </message>
     <message id="alternator_wakespeed_utilization">
-      <location filename="../../pages/settings/devicelist/dc-in/PageAlternatorModel.qml" line="76"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageAlternatorModel.qml" line="113"/>
       <source>Utilisation</source>
       <translation>Utnyttjande</translation>
     </message>
     <message id="alternator_wakespeed_operation_time">
-      <location filename="../../pages/settings/devicelist/dc-in/DcHistorySettingsColumn.qml" line="36"/>
+      <location filename="../../pages/settings/devicelist/dc-in/DcOverallHistoryModel.qml" line="20"/>
       <source>Operation time</source>
       <translation>Drifttid</translation>
     </message>
     <message id="alternator_wakespeed_charged_ah">
-      <location filename="../../pages/settings/devicelist/dc-in/DcHistorySettingsColumn.qml" line="44"/>
+      <location filename="../../pages/settings/devicelist/dc-in/DcOverallHistoryModel.qml" line="32"/>
       <source>Charged Ah</source>
       <translation>Laddad Ah</translation>
     </message>
     <message id="alternator_wakespeed_cycles_started">
-      <location filename="../../pages/settings/devicelist/dc-in/DcHistorySettingsColumn.qml" line="53"/>
+      <location filename="../../pages/settings/devicelist/dc-in/DcOverallHistoryModel.qml" line="45"/>
       <source>Cycles started</source>
       <translation>Påbörjade cykler</translation>
     </message>
     <message id="alternator_wakespeed_cycles_completed">
-      <location filename="../../pages/settings/devicelist/dc-in/DcHistorySettingsColumn.qml" line="60"/>
+      <location filename="../../pages/settings/devicelist/dc-in/DcOverallHistoryModel.qml" line="56"/>
       <source>Cycles completed</source>
       <translation>Slutförda cykler</translation>
     </message>
     <message id="alternator_wakespeed_nr_of_power_ups">
-      <location filename="../../pages/settings/devicelist/dc-in/DcHistorySettingsColumn.qml" line="67"/>
+      <location filename="../../pages/settings/devicelist/dc-in/DcOverallHistoryModel.qml" line="67"/>
       <source>Number of power-ups</source>
       <translation>Antal uppstarter</translation>
     </message>
     <message id="alternator_wakespeed_nr_of_deep_discharges">
-      <location filename="../../pages/settings/devicelist/dc-in/DcHistorySettingsColumn.qml" line="74"/>
+      <location filename="../../pages/settings/devicelist/dc-in/DcOverallHistoryModel.qml" line="78"/>
       <source>Number of deep discharges</source>
       <translation>Antal djupa urladdningar</translation>
     </message>
     <message id="alternator_wakespeed_charge_cycle_history">
-      <location filename="../../pages/settings/devicelist/dc-in/DcHistorySettingsColumn.qml" line="95"/>
+      <location filename="../../pages/settings/devicelist/dc-in/ListDcCycleHistoryComponent.qml" line="19"/>
       <source>Charge cycle history</source>
       <translation>Laddningscykelhistorik</translation>
     </message>
@@ -6192,17 +6197,17 @@ Vill du fortsätta?</translation>
       <translation>Generator</translation>
     </message>
     <message id="page_meteo_wind_direction">
-      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="87"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="110"/>
       <source>Wind direction</source>
       <translation>Vindriktning</translation>
     </message>
     <message id="page_meteo_daily_yield">
-      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="104"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="135"/>
       <source>Today's yield</source>
       <translation>Dagens avkastning</translation>
     </message>
     <message id="devicelist_tanksetup_sensor_value_when_full">
-      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="69"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="86"/>
       <source>Sensor value when full</source>
       <translation>Sensorvärde vid full</translation>
     </message>
@@ -6213,72 +6218,72 @@ Vill du fortsätta?</translation>
       <translation>Förhindra start tills %1 är högre än</translation>
     </message>
     <message id="page_generator_conditions_tank_service">
-      <location filename="../../pages/settings/GeneratorCondition.qml" line="77"/>
+      <location filename="../../pages/settings/GeneratorCondition.qml" line="96"/>
       <source>Tank service</source>
       <translation>Tankservice</translation>
     </message>
     <message id="page_generator_conditions_unavailable_tank_service_set_another">
-      <location filename="../../pages/settings/GeneratorCondition.qml" line="79"/>
+      <location filename="../../pages/settings/GeneratorCondition.qml" line="98"/>
       <source>Unavailable tank service, set another</source>
       <translation>Otillgänglig tanktjänst, ställ in en annan</translation>
     </message>
     <message id="settings_generator_condition_skip_warmup">
-      <location filename="../../pages/settings/GeneratorCondition.qml" line="193"/>
+      <location filename="../../pages/settings/GeneratorCondition.qml" line="222"/>
       <source>Skip generator warm-up</source>
       <translation>Hoppa över generatoruruppvärmning</translation>
     </message>
     <message id="settings_generator_condition_tank_level_enable_warning">
-      <location filename="../../pages/settings/GeneratorCondition.qml" line="200"/>
+      <location filename="../../pages/settings/GeneratorCondition.qml" line="232"/>
       <source>Trigger warning when the generator is stopped</source>
       <translation>Utlös varning när generatorn stoppas</translation>
     </message>
     <message id="settings_page_relay_generator_auto_start_enabled">
-      <location filename="../../pages/settings/PageGenerator.qml" line="54"/>
+      <location filename="../../pages/settings/PageGenerator.qml" line="57"/>
       <source>Autostart functionality</source>
       <translation>Autostart-funktion</translation>
     </message>
     <message id="page_generator_conditions_make_sure_generator_is_not_connected">
-      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="97"/>
+      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="103"/>
       <source>Make sure that the generator is not connected to AC input %1 when using this option</source>
       <translation>Säkerställ att generatorn inte är ansluten till AC-ingång %1 när du använder detta alternativ.</translation>
     </message>
     <message id="page_generator_conditions_inverter_high_temperature">
-      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="139"/>
+      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="155"/>
       <source>Inverter high temperature</source>
       <translation type="unfinished">Hög temp. växelriktare</translation>
     </message>
     <message id="page_generator_conditions_tank_level">
-      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="159"/>
+      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="179"/>
       <source>Tank level</source>
       <translation>Tanknivå</translation>
     </message>
     <message id="page_generator_conditions_stop_on_tank_level">
-      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="162"/>
+      <location filename="../../pages/settings/PageGeneratorConditions.qml" line="182"/>
       <source>Stop on tank level</source>
       <translation>Stopp på tanknivå</translation>
     </message>
     <message id="settings_page_run_time_and_service_time_to_service">
-      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="149"/>
+      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="168"/>
       <source>Runtime until service</source>
       <translation>Drifttid till service</translation>
     </message>
     <message id="page_settings_run_time_and_service_service_time_disabled">
-      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="172"/>
+      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="192"/>
       <source>Service timer disabled.</source>
       <translation>Servicetimer inaktiverad.</translation>
     </message>
     <message id="page_settings_run_time_and_service_service_timer_has_been_reset">
-      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="185"/>
+      <location filename="../../pages/settings/PageGeneratorRuntimeService.qml" line="209"/>
       <source>The service timer has been reset</source>
       <translation>Servicetimern har återställts.</translation>
     </message>
     <message id="settings_generator_function_not_enabled">
-      <location filename="../../pages/settings/PageRelayGenerator.qml" line="24"/>
+      <location filename="../../pages/settings/PageRelayGenerator.qml" line="25"/>
       <source>Generator start/stop function is not enabled, go to relay settings and set function to "Genset start/stop"</source>
       <translation>Generatorns start/stopp-funktion är inte på, gå till reläinställningarna och ändra funktionen till "Generator start/stopp"</translation>
     </message>
     <message id="settings_continuous_scan_may_interfere">
-      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="193"/>
+      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="205"/>
       <source>Continuous scanning may interfere with Wi-Fi operation.</source>
       <translation>Kontinuerlig skanning kan störa Wi-Fi-funktionen.</translation>
     </message>
@@ -6298,105 +6303,105 @@ Vill du fortsätta?</translation>
       <translation>Aktiv men inga tjänster (500 kbit/s)</translation>
     </message>
     <message id="pagesettingsgeneral_data_units">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="141"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="165"/>
       <source>Data units</source>
       <translation>Dataenheter</translation>
     </message>
     <message id="settings_brief_page">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="127"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="147"/>
       <source>Brief page</source>
       <translation>Kort sida</translation>
     </message>
     <message id="settings_displayoff_1min">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="46"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="55"/>
       <source>1 min</source>
       <translation type="unfinished">1 min</translation>
     </message>
     <message id="settings_displayoff_10min">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="48"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="57"/>
       <source>10 min</source>
       <translation type="unfinished">10 min</translation>
     </message>
     <message id="settings_displayoff_30min">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="50"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="59"/>
       <source>30 min</source>
       <translation type="unfinished">30 min</translation>
     </message>
     <message id="settings_displayoff_never">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="52"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="61"/>
       <source>Never</source>
       <translation type="unfinished">Aldrig</translation>
     </message>
     <message id="settings_remote_console_appearance_auto">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="112"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="129"/>
       <source>Auto</source>
       <translation type="unfinished">Automatisk</translation>
     </message>
     <message id="settings_brief_view_start_page">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="119"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="137"/>
       <source>Start page</source>
       <translation type="unfinished">Startsida</translation>
     </message>
     <message id="pagesettingsgeneral_boat_page">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="135"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="157"/>
       <source>Boat page</source>
       <translation type="unfinished">Båtsida</translation>
     </message>
     <message id="settings_display_minmax">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="147"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="173"/>
       <source>Minimum and maximum gauge ranges</source>
       <translation>Högsta och lägsta mätarintervaller</translation>
     </message>
     <message id="settings_startpage_name">
-      <location filename="../../pages/settings/PageSettingsDisplayStartPage.qml" line="38"/>
+      <location filename="../../pages/settings/PageSettingsDisplayStartPage.qml" line="39"/>
       <source>Start page</source>
       <translation>Startsida</translation>
     </message>
     <message id="settings_display_onscreen_ui">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="169"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="203"/>
       <source>User interface</source>
       <translation>Användargränssnitt</translation>
     </message>
     <message id="settings_display_remote_console_ui">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="171"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="205"/>
       <source>User interface (Remote Console)</source>
       <translation>Användargränssnitt (Remote Console)</translation>
     </message>
     <message id="settings_display_classic_ui">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="179"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="212"/>
       <source>Classic UI</source>
       <translation>Klassiskt användargränssnitt</translation>
     </message>
     <message id="settings_display_new_ui">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="184"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="217"/>
       <source>New UI</source>
       <translation>Nytt användargränssnitt</translation>
     </message>
     <message id="settings_restarting_app">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="215"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="248"/>
       <source>Restarting application...</source>
       <translation>Startar om applikation ...</translation>
     </message>
     <message id="settings_app_restarted">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="218"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="251"/>
       <source>%1 updated</source>
       <extracomment>%1 = The name of the setting being updated</extracomment>
       <translation>%1 uppdaterat</translation>
     </message>
     <message id="settings_switch_ui">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="222"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="255"/>
       <source>User interface will switch to %1.</source>
       <extracomment>%1 = the UI version that the system is switching to</extracomment>
       <translation>Användargränssnitt växlar till %1.</translation>
     </message>
     <message id="settings_has_switched_ui">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="226"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="259"/>
       <source>%1 is set to %2</source>
       <extracomment>%1 = The name of the setting being updated %2 = the UI version that the system has switched to.</extracomment>
       <translation>%1 är inställt på %2</translation>
     </message>
     <message id="pagesettingsgeneral_access_and_security">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="126"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="139"/>
       <source>Access &amp; Security</source>
       <translation>Åtkomst och säkerhet</translation>
     </message>
@@ -6416,52 +6421,52 @@ Vill du fortsätta?</translation>
       <translation type="unfinished">Rensa</translation>
     </message>
     <message id="pagesettingsgeneral_firmware">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="114"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="125"/>
       <source>Firmware</source>
       <translation type="unfinished">Fast programvara</translation>
     </message>
     <message id="pagesettingsgeneral_preferences">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="132"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="147"/>
       <source>Preferences</source>
       <translation type="unfinished">Preferenser</translation>
     </message>
     <message id="pagesettingsgeneral_display_and_appearance">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="137"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="154"/>
       <source>Display &amp; Appearance</source>
       <translation>Visning och utseende</translation>
     </message>
     <message id="pagesettingsgeneral_alarms_and_feedback">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="143"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="162"/>
       <source>Alarms &amp; Feedback</source>
       <translation>Larm och återkoppling</translation>
     </message>
     <message id="settings_language_change_failed">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="204"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="225"/>
       <source>Failed to change language!</source>
       <translation>Kunde inte byta språk!</translation>
     </message>
     <message id="settings_language_change_succeeded">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="207"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="228"/>
       <source>Successfully changed language!</source>
       <translation>Språket har ändrats!</translation>
     </message>
     <message id="settings_language_please_wait">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="209"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="230"/>
       <source>Please wait while the language is changed.</source>
       <translation>Vänta medan språket byts.</translation>
     </message>
     <message id="pagesettingsgeneral_documentation">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="232"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="259"/>
       <source>Documentation</source>
       <translation type="unfinished">Dokumentation</translation>
     </message>
     <message id="pagesettingsgeneral_support_status">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="240"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="271"/>
       <source>Support status</source>
       <translation type="unfinished">Supportstatus</translation>
     </message>
     <message id="settings_demo_mode">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="293"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="316"/>
       <source>Demo mode</source>
       <translation type="unfinished">Demoinställning</translation>
     </message>
@@ -6532,79 +6537,79 @@ Vill du fortsätta?</translation>
       <translation>Visa procentantal</translation>
     </message>
     <message id="settings_dvcc_charge_current_limits">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="30"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="80"/>
       <source>Charge current limits</source>
       <translation>Laddningsströmbegränsningar</translation>
     </message>
     <message id="settings_firmware_official_release">
-      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="39"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="45"/>
       <source>Official release</source>
       <translation>Officiell publicering</translation>
     </message>
     <message id="settings_firmware_beta_release">
-      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="41"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="47"/>
       <source>Beta release</source>
       <translation>Betautgåva</translation>
     </message>
     <message id="settings_firmware_testing_internal">
-      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="44"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="50"/>
       <source>Testing (Victron internal)</source>
       <extracomment>Select the 'Testing' update feed</extracomment>
       <translation>Testning (Internt Victron)</translation>
     </message>
     <message id="settings_firmware_develop_internal">
-      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="47"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="53"/>
       <source>Develop (Victron internal)</source>
       <extracomment>Select the 'Develop' update feed</extracomment>
       <translation>Utveckling (Internt Victron)</translation>
     </message>
     <message id="page_settings_fronius_inverter_dynamic_power_limiting">
-      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="65"/>
+      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="78"/>
       <source>Dynamic power limiting</source>
       <translation>Dynamisk effektbegränsning</translation>
     </message>
     <message id="page_settings_fronius_inverter_power_limiting_label">
-      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="73"/>
+      <location filename="../../pages/settings/PageSettingsFroniusInverter.qml" line="85"/>
       <source>This PV inverter has support for power limiting. Disable this setting if it interferes with normal operation.</source>
       <translation>Denna PV-växelriktare har stöd för effektbegränsning. Avaktivera den här inställningen om den stör normal drift.</translation>
     </message>
     <message id="settings_local_network_security_profile">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="144"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="157"/>
       <source>Local network security profile</source>
       <translation>Lokal nätverkssäkerhetsprofil</translation>
     </message>
     <message id="settings_security_profile_indeterminate">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="149"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="162"/>
       <source>Please select...</source>
       <translation>Var vänlig välj...</translation>
     </message>
     <message id="settings_security_profile_secured">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="153"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="166"/>
       <source>Secured</source>
       <translation>Säkrad</translation>
     </message>
     <message id="settings_security_profile_secured_caption">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="156"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="169"/>
       <source>Password protected and the network communication is encrypted</source>
       <translation>Lösenordet är skyddat och nätverkskommunikationen är krypterad</translation>
     </message>
     <message id="settings_security_profile_weak">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="161"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="174"/>
       <source>Weak</source>
       <translation>Svag</translation>
     </message>
     <message id="settings_security_profile_weak_caption">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="164"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="177"/>
       <source>Password protected, but the network communication is not encrypted</source>
       <translation>Lösenordet är skyddat men nätverkskommunikationen är inte krypterad</translation>
     </message>
     <message id="settings_security_profile_unsecured">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="169"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="182"/>
       <source>Unsecured</source>
       <translation>Osäkrad</translation>
     </message>
     <message id="settings_security_profile_unsecured_caption">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="172"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="185"/>
       <source>No password and the network communication is not encrypted</source>
       <translation>Inget lösenord och nätverkskommunikationen är inte krypterad</translation>
     </message>
@@ -6614,22 +6619,22 @@ Vill du fortsätta?</translation>
       <translation>Lösenordet måste innehålla minst 8 tecken</translation>
     </message>
     <message id="settings_security_profile_secured_title">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="243"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="251"/>
       <source>Select 'Secured' profile?</source>
       <translation>Välja ”säkrad” profil?</translation>
     </message>
     <message id="settings_security_profile_weak_title">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="246"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="254"/>
       <source>Select 'Weak' profile?</source>
       <translation>Välja ”svag” profil?</translation>
     </message>
     <message id="settings_security_profile_unsecured_title">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="249"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="257"/>
       <source>Select 'Unsecured' profile?</source>
       <translation>Välja ”osäkrad” profil?</translation>
     </message>
     <message id="settings_security_profile_secured_description">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="260"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="268"/>
       <source>• Local network services are password protected
 • The network communication is encrypted
 • A secure connection with VRM is enabled
@@ -6640,91 +6645,91 @@ Vill du fortsätta?</translation>
 • Osäkra inställningar kan inte aktiveras</translation>
     </message>
     <message id="settings_security_profile_weak_description">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="263"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="271"/>
       <source>• Local network services are password protected
 • Unencrypted access to local websites is enabled as well (HTTP/HTTPS)</source>
       <translation>• Lokala nätverkstjänster är lösenordsskyddade
 • Även okrypterad åtkomst till lokala webbsidor är aktiverad (HTTP/HTTPS)</translation>
     </message>
     <message id="settings_security_profile_unsecured_description">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="266"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="274"/>
       <source>• Local network services do not need a password
 • Unencrypted access to local websites is enabled as well (HTTP/HTTPS)</source>
       <translation>• Lokala nätverkstjänster kräver inget lösenord
 • Även okrypterad åtkomst till lokala webbsidor är aktiverad (HTTP/HTTPS)</translation>
     </message>
     <message id="access_and_security_page_will_reload">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="138"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="151"/>
       <source>Page will automatically reload in 5 seconds</source>
       <translation>Sidan kommer automatiskt att laddas på nytt om 5 sekunder</translation>
     </message>
     <message id="settings_security_too_short_password">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="179"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="192"/>
       <source>Password needs to be at least 8 characters long</source>
       <translation type="unfinished">Lösenordet måste innehålla minst 8 tecken</translation>
     </message>
     <message id="settings_security_profile_update">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="207"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="220"/>
       <source>Update</source>
       <translation type="unfinished">Uppdatera</translation>
     </message>
     <message id="settings_root_password">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="285"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="297"/>
       <source>Root password</source>
       <translation>Root-lösenord</translation>
     </message>
     <message id="settings_root_enter_password">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="288"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="299"/>
       <source>Enter password</source>
       <translation type="unfinished">Ange lösenord</translation>
     </message>
     <message id="settings_root_too_short_password">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="293"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="304"/>
       <source>Password needs to be at least 8 characters long</source>
       <translation type="unfinished">Lösenordet måste innehålla minst 8 tecken</translation>
     </message>
     <message id="settings_root_password_changed_to">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="299"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="310"/>
       <source>Root password changed to %1</source>
       <translation>Root-lösenord ändrat till %1</translation>
     </message>
     <message id="settings_enable_ssh_on_lan">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="306"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="321"/>
       <source>Enable SSH on LAN</source>
       <translation>Aktivera SSH på LAN</translation>
     </message>
     <message id="settings_logout">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="337"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="366"/>
       <source>Logout</source>
       <translation>Utloggning</translation>
     </message>
     <message id="settings_logout_now">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="339"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="368"/>
       <source>Log out now</source>
       <translation>Logga ut nu</translation>
     </message>
     <message id="settings_logout_dialog_title">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="351"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="376"/>
       <source>Log out?</source>
       <translation>Logga ut?</translation>
     </message>
     <message id="settings_logout_dialog_description">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="353"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="378"/>
       <source>This will disconnect all local network connections.</source>
       <translation>Detta kopplar från alla lokala nätverksanslutningar.</translation>
     </message>
     <message id="settings_logout_dialog_accept_text">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="355"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="380"/>
       <source>Log out</source>
       <translation>Logga ut</translation>
     </message>
     <message id="settings_enable_status_leds">
-      <location filename="../../pages/settings/PageSettingsAlarmsAndFeedback.qml" line="30"/>
+      <location filename="../../pages/settings/PageSettingsAlarmsAndFeedback.qml" line="33"/>
       <source>Enable status LEDs</source>
       <translation>Aktivera status-LED</translation>
     </message>
     <message id="settings_page_debug_application_version">
-      <location filename="../../pages/settings/debug/PageDebug.qml" line="16"/>
+      <location filename="../../pages/settings/debug/PageDebug.qml" line="17"/>
       <source>Application version</source>
       <translation>Applikationsversion</translation>
     </message>
@@ -6734,207 +6739,207 @@ Vill du fortsätta?</translation>
       <translation>Avsluta</translation>
     </message>
     <message id="settings_page_debug_display_cpu_usage">
-      <location filename="../../pages/settings/debug/PageDebug.qml" line="56"/>
+      <location filename="../../pages/settings/debug/PageDebug.qml" line="67"/>
       <source>Display CPU usage</source>
       <translation>Visa processoranvändning</translation>
     </message>
     <message id="settings_page_generator_warm_up_cool_down">
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="48"/>
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="49"/>
       <source>Warm-up &amp; cool-down</source>
       <translation>Uppvärmning och nedkylning</translation>
     </message>
     <message id="page_settings_generator_stop_time">
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="88"/>
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="200"/>
       <source>Generator stop time</source>
       <translation>Stopptid generator</translation>
     </message>
     <message id="page_settings_generator_detect_generator_at_dc">
-      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="163"/>
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="138"/>
+      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="173"/>
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="94"/>
       <source>Alarm if DC generator is not providing power</source>
       <translation>Larm om DC-generatorn inte levererar ström</translation>
     </message>
     <message id="page_settings_generator_detect_at_dc_in_generator_set">
-      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="165"/>
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="144"/>
+      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="175"/>
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="99"/>
       <source>An alarm will be triggered when the DC genset does not reach at least 5A within the first 5 minutes after starting</source>
       <translation>Ett larm utlöses när DC-generatorn inte uppnår minst 5 A inom de första 5 minuterna efter start.</translation>
     </message>
     <message id="page_settings_generator_alarm_when_not_in_auto_start">
-      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="172"/>
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="152"/>
+      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="183"/>
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="109"/>
       <source>Alarm when generator is not in autostart mode</source>
       <translation>Larm när generatorn inte är i autostart-läge</translation>
     </message>
     <message id="page_settings_generator_alarm_info">
-      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="174"/>
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="158"/>
+      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="185"/>
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="115"/>
       <source>An alarm will be triggered when autostart function is left disabled for more than 10 minutes</source>
       <translation>Ett larm utlöses när autostart-funktionen har varit inaktiv i över 10 minuter</translation>
     </message>
     <message id="settings_units_amps_exceptions">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="50"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="55"/>
       <source>Note: If current cannot be displayed (for example, when showing a total for combined AC and DC sources) then power will be shown instead.</source>
       <translation>Obs: Om ström inte kan visas (exempelvis när totalvärdet för de kombinerade AC- och DC-källorna visas) visas effekt istället.</translation>
     </message>
     <message id="settings_ess_always">
-      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="60"/>
+      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="61"/>
       <source>Always</source>
       <translation type="unfinished">Alltid</translation>
     </message>
     <message id="settings_ess_use_this_option_for_peak_shaving">
-      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="63"/>
+      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="64"/>
       <source>Use this option for peak shaving.</source>
       <translation>Använd detta alternativ för topplastutjämning.</translation>
     </message>
     <message id="settings_ess_use_this_option_for_peak_shaving_no_grid_meter">
-      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="73"/>
+      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="74"/>
       <source>The peak shaving threshold is set using the AC input current limit setting. See documentation for further information.</source>
       <translation>Gränsvärdet för topplastutjämning är inställt med inställningen för strömbegränsning av AC-ingång. Se dokumentationen för ytterligare information.</translation>
     </message>
     <message id="settings_ess_use_this_option_for_peak_shaving_with_grid_meter">
-      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="76"/>
+      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="77"/>
       <source>The peak shaving thresholds for import and export can be changed on this screen. See documentation for further information.</source>
       <translation>Topplastutjämningsgränsen för import och export kan ändras på den här skärmen. Se dokumentationen för ytterligare information.</translation>
     </message>
     <message id="settings_ess_limit_system_ac_import_current">
-      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="86"/>
+      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="92"/>
       <source>Limit system AC import current</source>
       <translation>Gräns för systemets AC-importström</translation>
     </message>
     <message id="settings_ess_limit_ac_import_restrictions">
-      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="100"/>
+      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="105"/>
       <source>To use this feature, Grid metering must be set to External meter, and an up to date ESS assistant must be installed.</source>
       <translation>För att använda den här funktionen måste nätmätning vara inställd på Extern mätare och en uppdaterad ESS-assistent måste vara installerad.</translation>
     </message>
     <message id="settings_ess_max_system_import_current">
-      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="105"/>
+      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="110"/>
       <source>Maximum system import current (per phase)</source>
       <translation>Högsta systemimportström (per fas)</translation>
     </message>
     <message id="settings_ess_limit_system_ac_export_current">
-      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="119"/>
+      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="130"/>
       <source>Limit system AC export current</source>
       <translation>Gräns för systemets AC-exportström</translation>
     </message>
     <message id="settings_ess_limit_ac_export_restrictions">
-      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="133"/>
+      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="143"/>
       <source>Grid metering must be set to External meter to use this feature.</source>
       <translation>Nätmätning måste vara inställd på Extern mätare för att använda den här funktionen.</translation>
     </message>
     <message id="settings_ess_max_system_export_current">
-      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="138"/>
+      <location filename="../../pages/settings/PageSettingsHub4Peakshaving.qml" line="148"/>
       <source>Maximum system export current (per phase)</source>
       <translation>Högsta systemexportström (per fas)</translation>
     </message>
     <message id="settings_ess_self_consumption_battery">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="93"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="103"/>
       <source>Self-consumption from battery</source>
       <translation>Egen förbrukning från batteri</translation>
     </message>
     <message id="settings_ess_all_system_loads">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="98"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="107"/>
       <source>All system loads</source>
       <translation>Alla systembelastningar</translation>
     </message>
     <message id="settings_ess_only_critical_loads">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="100"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="109"/>
       <source>Only critical loads</source>
       <translation>Endast kritiska laster</translation>
     </message>
     <message id="settings_rs_scheduled_charge_levels">
-      <location filename="../../pages/settings/devicelist/rs/PageRsSystemEss.qml" line="59"/>
+      <location filename="../../pages/settings/devicelist/rs/PageRsSystemEss.qml" line="74"/>
       <source>Scheduled charge levels</source>
       <translation>Schemalagda laddningsnivåer</translation>
     </message>
     <message id="scheduled_charge_active">
-      <location filename="../../pages/settings/devicelist/rs/PageRsSystemEss.qml" line="62"/>
+      <location filename="../../pages/settings/devicelist/rs/PageRsSystemEss.qml" line="77"/>
       <source>Active (%1)</source>
       <translation>Aktiv (%1)</translation>
     </message>
     <message id="pagesettingsintegrations_energy_meters">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="29"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="67"/>
       <source>Energy meters via RS485</source>
       <translation>Energimätare via RS485</translation>
     </message>
     <message id="pagesettingsintegrations_physical_io">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="71"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="121"/>
       <source>Physical I/O</source>
       <translation>Fysiskt in/ut</translation>
     </message>
     <message id="pagesettingsintegrations_relays">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="115"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="163"/>
       <source>Relays</source>
       <translation>Reläer</translation>
     </message>
     <message id="pagesettingsintegrations_digital_io">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="129"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="175"/>
       <source>Digital I/O</source>
       <translation>Digitalt in/ut</translation>
     </message>
     <message id="page_settings_nodered_factory_reset">
-      <location filename="../../pages/settings/PageSettingsNodeRed.qml" line="31"/>
-      <location filename="../../pages/settings/PageSettingsNodeRed.qml" line="45"/>
+      <location filename="../../pages/settings/PageSettingsNodeRed.qml" line="35"/>
+      <location filename="../../pages/settings/PageSettingsNodeRed.qml" line="48"/>
       <source>Node-RED factory reset</source>
       <translation>Node-RED fabriksåterställning</translation>
     </message>
     <message id="page_settings_nodered_factory_reset_confirmation">
-      <location filename="../../pages/settings/PageSettingsNodeRed.qml" line="47"/>
+      <location filename="../../pages/settings/PageSettingsNodeRed.qml" line="50"/>
       <source>Are you sure that you want to reset Node-RED to factory defaults? This will delete all of your flows.</source>
       <translation>Är du säker på att du vill återställa Node-RED till fabriksinställningarna? Detta kommer att radera alla dina flöden.</translation>
     </message>
     <message id="settings_vrm_portal_readonly">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="53"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="67"/>
       <source>Read-only</source>
       <translation>Skrivskyddad</translation>
     </message>
     <message id="settings_vrm_portal_full">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="55"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="69"/>
       <source>Full</source>
       <translation>Full</translation>
     </message>
     <message id="vebus_device_restart_vebus_system_restart_confirmation_title">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="237"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="190"/>
       <source>Are you sure?</source>
       <translation>Är du säker`?</translation>
     </message>
     <message id="settings_vrm_portal_mode_confirm_description">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="77"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="91"/>
       <source>Changing this setting to Read-only or Off will lock you out.</source>
       <translation>Genom att ändra inställningen till skrivskyddad eller Av blir du utestängd.</translation>
     </message>
     <message id="settings_last_contact">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="155"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="178"/>
       <source>Last contact</source>
       <translation type="unfinished">Senaste kontakt</translation>
     </message>
     <message id="settings_connection_status">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="199"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="225"/>
       <source>Connection status</source>
       <translation>Anslutningsstatus</translation>
     </message>
     <message id="settings_connection_error_https_channel">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="240"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="269"/>
       <source>Connection status (HTTPS channel)</source>
       <translation>Anslutningsstatus (HTTPS-kanal)</translation>
     </message>
     <message id="settings_connection_error_http_channel">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="242"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="271"/>
       <source>Connection status (HTTP channel)</source>
       <translation>Anslutningsstatus (HTTP-kanal)</translation>
     </message>
     <message id="settings_connection_error_rpc_channel">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="267"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="300"/>
       <source>Connection status (MQTT RPC channel)</source>
       <translation>Anslutningsstatus (MQTT RPC-kanal)</translation>
     </message>
-    <message id="settings_relay_genset_start_stop">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="58"/>
+    <message id="switchable_output_function_generator_startstop">
+      <location filename="../../src/enums.cpp" line="617"/>
       <source>Genset start/stop</source>
       <translation>Generator start/stopp</translation>
     </message>
-    <message id="settings_relay_genset_helper_relay">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="60"/>
+    <message id="switchable_output_function_genset_helper">
+      <location filename="../../src/enums.cpp" line="629"/>
       <source>Connected genset helper relay</source>
       <translation>Hjälprelä för ansluten generator</translation>
     </message>
@@ -6944,47 +6949,47 @@ Vill du fortsätta?</translation>
       <translation>Inga temperatursensorer har lagts till ännu.</translation>
     </message>
     <message id="settings_system_name_boat">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="20"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="24"/>
       <source>Boat</source>
       <translation type="unfinished">Båt</translation>
     </message>
     <message id="settings_system_name_auto">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="31"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="35"/>
       <source>Automatic</source>
       <translation type="unfinished">Automatisk</translation>
     </message>
     <message id="pagesettingssystem_energy_storage_System">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="101"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="105"/>
       <source>Energy Storage System</source>
       <translation>Energilagringssystem</translation>
     </message>
     <message id="pagesettingssystem_batteries_and_bms">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="119"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="124"/>
       <source>Batteries and Battery Management Systems (BMS)</source>
       <translation>Batterier och batterihanteringssystem (BMS)</translation>
     </message>
     <message id="pagesettingssystem_distributed_voltage_and_current_control">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="133"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="139"/>
       <source>Distributed Voltage and Current Control (DVCC)</source>
       <translation>Kontroll av distribuerad spänning och ström (DVCC)</translation>
     </message>
     <message id="settings_system_ac_position">
-      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="58"/>
+      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="67"/>
       <source>Position of AC loads</source>
       <translation>AC-belastningarnas position</translation>
     </message>
     <message id="settings_system_ac_input_only">
-      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="64"/>
+      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="73"/>
       <source>AC input only</source>
       <translation>Endast AC-ingång</translation>
     </message>
     <message id="settings_system_ac_output_only">
-      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="71"/>
+      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="80"/>
       <source>AC output only</source>
       <translation>Endast AC-utgång</translation>
     </message>
     <message id="settings_system_ac_input_and_output">
-      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="77"/>
+      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="86"/>
       <source>AC input &amp; output</source>
       <translation>AC-ingång och utgång</translation>
     </message>
@@ -6994,155 +6999,155 @@ Vill du fortsätta?</translation>
       <translation>Batterimätningar</translation>
     </message>
     <message id="settings_system_system_status">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="146"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="158"/>
       <source>System status</source>
       <translation>Systemstatus</translation>
     </message>
     <message id="settings_tcpip_wired">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="20"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="23"/>
       <source>Wired</source>
       <translation>Kopplat</translation>
     </message>
     <message id="settings_tz_antarctica">
-      <location filename="../../pages/settings/PageTzInfo.qml" line="232"/>
+      <location filename="../../pages/settings/PageTzInfo.qml" line="245"/>
       <source>Antarctica</source>
       <translation>Antarktis</translation>
     </message>
     <message id="settings_tz_arctic">
-      <location filename="../../pages/settings/PageTzInfo.qml" line="238"/>
+      <location filename="../../pages/settings/PageTzInfo.qml" line="251"/>
       <source>Arctic</source>
       <translation>Arktis</translation>
     </message>
     <message id="settings_all_connected_devices">
-      <location filename="../../pages/SettingsPage.qml" line="86"/>
+      <location filename="../../pages/SettingsPage.qml" line="89"/>
       <source>All connected devices</source>
       <translation>Alla anslutna enheter</translation>
     </message>
     <message id="settings_general">
-      <location filename="../../pages/SettingsPage.qml" line="94"/>
+      <location filename="../../pages/SettingsPage.qml" line="97"/>
       <source>General</source>
       <translation type="unfinished">Allmänt</translation>
     </message>
     <message id="settings_connectivity">
-      <location filename="../../pages/SettingsPage.qml" line="105"/>
+      <location filename="../../pages/SettingsPage.qml" line="108"/>
       <source>Connectivity</source>
       <translation>Anslutningsmöjligheter</translation>
     </message>
     <message id="settings_ethernet_wifi_bluetooth_vecan">
-      <location filename="../../pages/SettingsPage.qml" line="107"/>
+      <location filename="../../pages/SettingsPage.qml" line="110"/>
       <source>Ethernet, Wi-Fi, Bluetooth, VE.Can</source>
       <translation>Ethernet, WiFi, Bluetooth, VE.Can</translation>
     </message>
     <message id="settings_vrm">
-      <location filename="../../pages/SettingsPage.qml" line="114"/>
+      <location filename="../../pages/SettingsPage.qml" line="117"/>
       <source>VRM</source>
       <translation type="unfinished">VRM</translation>
     </message>
     <message id="settings_advanced">
-      <location filename="../../pages/SettingsPage.qml" line="123"/>
+      <location filename="../../pages/SettingsPage.qml" line="126"/>
       <source>Advanced</source>
       <translation type="unfinished">Avancerad</translation>
     </message>
     <message id="settings_integrations">
-      <location filename="../../pages/SettingsPage.qml" line="128"/>
+      <location filename="../../pages/SettingsPage.qml" line="131"/>
       <source>Integrations</source>
       <translation type="unfinished">Integrationer</translation>
     </message>
     <message id="common_words_vrm">
-      <location filename="../../components/CommonWords.qml" line="655"/>
+      <location filename="../../components/CommonWords.qml" line="669"/>
       <source>VRM</source>
       <translation>VRM</translation>
     </message>
     <message id="settings_remote_monitoring_portal">
-      <location filename="../../pages/SettingsPage.qml" line="116"/>
+      <location filename="../../pages/SettingsPage.qml" line="119"/>
       <source>Remote monitoring portal</source>
       <translation>Fjärrövervakningsportal</translation>
     </message>
     <message id="pagesettingssupportstate_integrations">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="445"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="475"/>
       <source>Integrations</source>
       <translation>Integrationer</translation>
     </message>
     <message id="settings_acdcsystem_ess_dvcc_battery">
-      <location filename="../../pages/SettingsPage.qml" line="139"/>
+      <location filename="../../pages/SettingsPage.qml" line="142"/>
       <source>AC/DC system, ESS, DVCC, Battery...</source>
       <translation>AC/DC-system, ESS, DVCC, batteri...</translation>
     </message>
     <message id="settings_debug_and_develop">
-      <location filename="../../pages/SettingsPage.qml" line="146"/>
+      <location filename="../../pages/SettingsPage.qml" line="149"/>
       <source>Debug &amp; Develop</source>
       <translation>Felsökning och utveckling</translation>
     </message>
     <message id="settings_profilingtools_debugstatistics_appversion">
-      <location filename="../../pages/SettingsPage.qml" line="148"/>
+      <location filename="../../pages/SettingsPage.qml" line="151"/>
       <source>Profiling tools, debug statistics, app version...</source>
       <translation>Profileringsverktyg, felsökningsstatistik, appversion...</translation>
     </message>
     <message id="settings_system_setup">
-      <location filename="../../pages/SettingsPage.qml" line="137"/>
+      <location filename="../../pages/SettingsPage.qml" line="140"/>
       <source>System Setup</source>
       <translation>Systeminstallation</translation>
     </message>
     <message id="settings_vrm_device_instances">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="106"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="123"/>
       <source>VRM device instances</source>
       <translation>VRM enhetsinstanser</translation>
     </message>
     <message id="solarcharger_not_supported">
-      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="65"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="76"/>
       <source>Unfortunately the connected MPPT Solar Charger is not compatible.</source>
       <translation>Tyvärr är den anslutna MPPT-solcellsladdaren inte kompatibel.</translation>
     </message>
     <message id="solarcharger_not_supported_reason_70_15">
-      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="69"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="80"/>
       <source>The 70/15 needs to be from year/week 1308 or later. MPPT 70/15's currently shipped from our warehouse are compatible.</source>
       <translation>MPPT 70/15 måste vara från år/vecka 1308 eller senare. MPPT 70/15 som skickas från vårt lager nu är kompatibla.</translation>
     </message>
     <message id="solarcharger_not_supported_reason_version">
-      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="72"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="83"/>
       <source>The firmware version in the MPPT Solar Charger must be v1.09 or later. Contact Victron Service for update instructions and files.</source>
       <translation>Den fasta programvaruversionen i MPPT-solcellsladdaren måste vara v1.09 eller senare. Kontakta Victrons kundtjänst för uppdateringsinstruktioner och filer.</translation>
     </message>
     <message id="solarcharger_pv">
-      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="100"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="117"/>
       <source>PV</source>
       <extracomment>PV power for solar charger</extracomment>
       <translation type="unfinished">PV</translation>
     </message>
     <message id="solarcharger_total_power">
-      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="125"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="135"/>
       <source>Total PV power</source>
       <translation type="unfinished">Total solcellseffekt</translation>
     </message>
     <message id="solarcharger_total_yield">
-      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="209"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="228"/>
       <source>Total yield</source>
       <extracomment>Solar charger total yield</extracomment>
       <translation type="unfinished">Totalt utbyte</translation>
     </message>
     <message id="solarcharger_system_yield">
-      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="218"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="241"/>
       <source>System yield</source>
       <extracomment>Solar charger system yield</extracomment>
       <translation type="unfinished">Systemutbyte</translation>
     </message>
     <message id="settings_multirs_total_pv_power">
-      <location filename="../../pages/settings/devicelist/DevicePage_multi.qml" line="202"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_multi.qml" line="239"/>
       <source>Total PV power</source>
       <translation>Total solcellseffekt</translation>
     </message>
     <message id="settings_multirs_total_yield">
-      <location filename="../../pages/settings/devicelist/DevicePage_multi.qml" line="61"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_multi.qml" line="83"/>
       <source>Total yield</source>
       <translation>Totalt utbyte</translation>
     </message>
     <message id="settings_multirs_system_yield">
-      <location filename="../../pages/settings/devicelist/DevicePage_multi.qml" line="69"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_multi.qml" line="94"/>
       <source>System yield</source>
       <translation>Systemutbyte</translation>
     </message>
     <message id="charger_alarms_high_temperature_alarm">
-      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="307"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_solarcharger.qml" line="352"/>
       <source>High temperature alarm</source>
       <translation>Larm för hög temperatur</translation>
     </message>
@@ -7158,32 +7163,32 @@ Vill du fortsätta?</translation>
       <translation>BMS kontrollerad</translation>
     </message>
     <message id="page_vebus_charge_battery">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="101"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="297"/>
       <source>Charge battery</source>
       <translation>Ladda batteriet</translation>
     </message>
     <message id="vebus_device_update_firmware">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="138"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="136"/>
       <source>This feature requires firmware version 400 or higher. Contact your installer to update your Multi/Quattro.</source>
       <translation>Den här funktionen kräver fasta programvaruversion 400 eller högre. Kontakta din installatör för att uppdatera din Multi/Quattro.</translation>
     </message>
     <message id="vebus_device_charger_not_ready">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="144"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="142"/>
       <source>Charger not ready, equalisation cannot be started</source>
       <translation>Laddaren är inte redo, utjämning kan inte påbörjas</translation>
     </message>
     <message id="vebus_device_no_equalisation_during_bulk">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="148"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="146"/>
       <source>Equalisation cannot be triggered during bulk charge state</source>
       <translation>Utjämning kan inte aktiveras under bulkladdningsläget.</translation>
     </message>
     <message id="vebus_device_restart_vebus_system_restart_confirmation_description">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="239"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="192"/>
       <source>Restarting the VE.Bus system will reset any inverter on the bus, and result in a loss of power to their outputs.</source>
       <translation>En omstart av VE.Bus-systemet återställer alla växelriktare på bussen och leder till effektbortfall på deras utgångar.</translation>
     </message>
     <message id="common_words_dynamic_power_limit">
-      <location filename="../../components/CommonWords.qml" line="681"/>
+      <location filename="../../components/CommonWords.qml" line="695"/>
       <source>Dynamic power limit</source>
       <translation>Dynamisk effektgräns</translation>
     </message>
@@ -7220,6 +7225,12 @@ Vill du fortsätta?</translation>
       <extracomment>"Charging" state</extracomment>
       <translation type="unfinished">Laddar</translation>
     </message>
+    <message id="common_words_clear_action">
+      <location filename="../../components/CommonWords.qml" line="143"/>
+      <source>Clear</source>
+      <extracomment>Trigger an action that clears a value</extracomment>
+      <translation type="unfinished">Rensa</translation>
+    </message>
     <message id="common_words_closed_status">
       <location filename="../../components/CommonWords.qml" line="151"/>
       <source>Closed</source>
@@ -7242,260 +7253,260 @@ Vill du fortsätta?</translation>
       <translation>Daglig historik</translation>
     </message>
     <message id="common_words_disabled">
-      <location filename="../../components/CommonWords.qml" line="193"/>
+      <location filename="../../components/CommonWords.qml" line="196"/>
       <source>Disabled</source>
       <translation type="unfinished">Inaktiverad</translation>
     </message>
     <message id="common_words_discharging">
-      <location filename="../../components/CommonWords.qml" line="196"/>
+      <location filename="../../components/CommonWords.qml" line="199"/>
       <source>Discharging</source>
       <translation type="unfinished">laddar ur</translation>
     </message>
     <message id="common_words_disconnected">
-      <location filename="../../components/CommonWords.qml" line="199"/>
+      <location filename="../../components/CommonWords.qml" line="202"/>
       <source>Disconnected</source>
       <translation type="unfinished">Frånkopplad</translation>
     </message>
     <message id="common_words_error">
-      <location filename="../../components/CommonWords.qml" line="221"/>
+      <location filename="../../components/CommonWords.qml" line="227"/>
       <source>Error</source>
       <translation type="unfinished">Fel</translation>
     </message>
     <message id="common_words_error_not_a_number">
-      <location filename="../../components/CommonWords.qml" line="230"/>
+      <location filename="../../components/CommonWords.qml" line="236"/>
       <source>'%1' is not a number.</source>
       <translation>”%1” är inte ett nummer.</translation>
     </message>
     <message id="common_words_firmware_type_normal">
-      <location filename="../../components/CommonWords.qml" line="237"/>
+      <location filename="../../components/CommonWords.qml" line="243"/>
       <source>Normal</source>
       <extracomment>The firmware type for normal images</extracomment>
       <translation type="unfinished">vanlig</translation>
     </message>
     <message id="common_words_generator">
-      <location filename="../../components/CommonWords.qml" line="250"/>
+      <location filename="../../components/CommonWords.qml" line="256"/>
       <source>Generator</source>
       <translation type="unfinished">Generator</translation>
     </message>
     <message id="common_words_gx_device_relays">
-      <location filename="../../components/CommonWords.qml" line="260"/>
+      <location filename="../../components/CommonWords.qml" line="266"/>
       <source>GX device relays</source>
       <translation type="unfinished">GX-enhetens reläer</translation>
     </message>
     <message id="common_words_idle">
-      <location filename="../../components/CommonWords.qml" line="288"/>
+      <location filename="../../components/CommonWords.qml" line="294"/>
       <source>Idle</source>
       <translation type="unfinished">Viloläge</translation>
     </message>
     <message id="common_words_inactive_status">
-      <location filename="../../components/CommonWords.qml" line="295"/>
+      <location filename="../../components/CommonWords.qml" line="301"/>
       <source>Inactive</source>
       <extracomment>Status is 'inactive'</extracomment>
       <translation type="unfinished">Inaktiv</translation>
     </message>
     <message id="common_words_input_current_limit">
-      <location filename="../../components/CommonWords.qml" line="298"/>
+      <location filename="../../components/CommonWords.qml" line="304"/>
       <source>Input current limit</source>
       <translation>Gräns ingångsström</translation>
     </message>
     <message id="common_words_inverter_charger">
-      <location filename="../../components/CommonWords.qml" line="301"/>
+      <location filename="../../components/CommonWords.qml" line="307"/>
       <source>Inverter / Charger</source>
       <translation type="unfinished">Växelriktare/ laddare</translation>
     </message>
     <message id="common_words_inverter_mode_eco">
-      <location filename="../../components/CommonWords.qml" line="305"/>
+      <location filename="../../components/CommonWords.qml" line="311"/>
       <source>Eco</source>
       <extracomment>Inverter 'Eco' mode</extracomment>
       <translation>Eco</translation>
     </message>
     <message id="common_words_manual">
-      <location filename="../../components/CommonWords.qml" line="352"/>
+      <location filename="../../components/CommonWords.qml" line="358"/>
       <source>Manual</source>
       <translation type="unfinished">Manuell</translation>
     </message>
     <message id="common_words_manual_stop">
-      <location filename="../../components/CommonWords.qml" line="361"/>
+      <location filename="../../components/CommonWords.qml" line="367"/>
       <source>Manual stop</source>
       <translation>Manuellt stopp</translation>
     </message>
     <message id="common_words_maximum_current">
-      <location filename="../../components/CommonWords.qml" line="371"/>
+      <location filename="../../components/CommonWords.qml" line="377"/>
       <source>Maximum current</source>
       <translation>Högsta ström</translation>
     </message>
     <message id="common_words_maximum_power">
-      <location filename="../../components/CommonWords.qml" line="374"/>
+      <location filename="../../components/CommonWords.qml" line="380"/>
       <source>Maximum power</source>
       <translation>Högsta effekt</translation>
     </message>
     <message id="common_words_minimum_current">
-      <location filename="../../components/CommonWords.qml" line="387"/>
+      <location filename="../../components/CommonWords.qml" line="393"/>
       <source>Minimum current</source>
       <translation>Lägsta ström</translation>
     </message>
     <message id="common_words_no">
-      <location filename="../../components/CommonWords.qml" line="405"/>
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="248"/>
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="430"/>
+      <location filename="../../components/CommonWords.qml" line="411"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="266"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="458"/>
       <source>No</source>
       <translation type="unfinished">Nej</translation>
     </message>
     <message id="common_words_no_error">
-      <location filename="../../components/CommonWords.qml" line="408"/>
+      <location filename="../../components/CommonWords.qml" line="414"/>
       <source>No error</source>
       <translation type="unfinished">Inget fel</translation>
     </message>
     <message id="common_words_none_option">
-      <location filename="../../components/CommonWords.qml" line="411"/>
+      <location filename="../../components/CommonWords.qml" line="417"/>
       <source>None</source>
       <translation type="unfinished">Ingen</translation>
     </message>
     <message id="common_words_none_errors">
-      <location filename="../../components/CommonWords.qml" line="415"/>
+      <location filename="../../components/CommonWords.qml" line="421"/>
       <source>None</source>
       <extracomment>Indicates there are no errors</extracomment>
       <translation type="unfinished">Ingen</translation>
     </message>
     <message id="common_words_not_available">
-      <location filename="../../components/CommonWords.qml" line="418"/>
+      <location filename="../../components/CommonWords.qml" line="424"/>
       <source>Not available</source>
       <translation type="unfinished">Inte tillgänglig</translation>
     </message>
     <message id="common_words_off">
-      <location filename="../../components/CommonWords.qml" line="428"/>
+      <location filename="../../components/CommonWords.qml" line="434"/>
       <source>Off</source>
       <translation type="unfinished">Av</translation>
     </message>
     <message id="common_words_ok">
-      <location filename="../../components/CommonWords.qml" line="434"/>
+      <location filename="../../components/CommonWords.qml" line="440"/>
       <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="36"/>
       <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="40"/>
       <source>OK</source>
       <translation type="unfinished">Ok</translation>
     </message>
     <message id="common_words_on">
-      <location filename="../../components/CommonWords.qml" line="437"/>
+      <location filename="../../components/CommonWords.qml" line="443"/>
       <source>On</source>
       <translation type="unfinished">På</translation>
     </message>
     <message id="common_words_open_status">
-      <location filename="../../components/CommonWords.qml" line="444"/>
+      <location filename="../../components/CommonWords.qml" line="450"/>
       <source>Open</source>
       <extracomment>Status is 'open'</extracomment>
       <translation type="unfinished">Öppen</translation>
     </message>
     <message id="common_words_open_circuit">
-      <location filename="../../components/CommonWords.qml" line="447"/>
+      <location filename="../../components/CommonWords.qml" line="453"/>
       <source>Open circuit</source>
       <translation>Öppen krets</translation>
     </message>
     <message id="common_words_overall_history">
-      <location filename="../../components/CommonWords.qml" line="450"/>
+      <location filename="../../components/CommonWords.qml" line="456"/>
       <source>Overall history</source>
       <translation>Total historik</translation>
     </message>
     <message id="common_words_power_watts">
-      <location filename="../../components/CommonWords.qml" line="460"/>
+      <location filename="../../components/CommonWords.qml" line="466"/>
       <source>Power</source>
       <extracomment>Electric power, as measured in Watts</extracomment>
       <translation type="unfinished">Effekt</translation>
     </message>
     <message id="common_words_running_status">
-      <location filename="../../components/CommonWords.qml" line="506"/>
+      <location filename="../../components/CommonWords.qml" line="512"/>
       <source>Running</source>
       <extracomment>Status = "running"</extracomment>
       <translation type="unfinished">I drift</translation>
     </message>
     <message id="common_words_settings">
-      <location filename="../../components/CommonWords.qml" line="519"/>
+      <location filename="../../components/CommonWords.qml" line="525"/>
       <source>Settings</source>
       <translation type="unfinished">Inställningar</translation>
     </message>
     <message id="common_words_soc">
-      <location filename="../../components/CommonWords.qml" line="532"/>
+      <location filename="../../components/CommonWords.qml" line="542"/>
       <source>SOC %1</source>
       <extracomment>State of charge (as a percentage). %1 = the SOC value</extracomment>
       <translation>SoC %1</translation>
     </message>
     <message id="common_words_speed">
-      <location filename="../../components/CommonWords.qml" line="539"/>
+      <location filename="../../components/CommonWords.qml" line="549"/>
       <source>Speed</source>
       <extracomment>A speed measurement value</extracomment>
       <translation type="unfinished">Hastighet</translation>
     </message>
     <message id="common_words_standby">
-      <location filename="../../components/CommonWords.qml" line="542"/>
+      <location filename="../../components/CommonWords.qml" line="552"/>
       <source>Standby</source>
       <translation type="unfinished">Standby</translation>
     </message>
     <message id="common_words_startup_status">
-      <location filename="../../components/CommonWords.qml" line="571"/>
+      <location filename="../../components/CommonWords.qml" line="585"/>
       <source>Startup (%1)</source>
       <extracomment>Status = "start up". %1 = the startup status number</extracomment>
       <translation type="unfinished">Start (%1)</translation>
     </message>
     <message id="common_words_stopped">
-      <location filename="../../components/CommonWords.qml" line="584"/>
+      <location filename="../../components/CommonWords.qml" line="598"/>
       <source>Stopped</source>
       <translation type="unfinished">Stoppad</translation>
     </message>
     <message id="common_words_temperature">
-      <location filename="../../components/CommonWords.qml" line="591"/>
+      <location filename="../../components/CommonWords.qml" line="605"/>
       <source>Temperature</source>
       <translation type="unfinished">Temperatur</translation>
     </message>
     <message id="common_words_type">
-      <location filename="../../components/CommonWords.qml" line="613"/>
+      <location filename="../../components/CommonWords.qml" line="627"/>
       <source>Type</source>
       <translation type="unfinished">Sort</translation>
     </message>
     <message id="common_words_unknown_status">
-      <location filename="../../components/CommonWords.qml" line="624"/>
+      <location filename="../../components/CommonWords.qml" line="638"/>
       <location filename="../../src/enums.cpp" line="981"/>
       <source>Unknown</source>
       <extracomment>Status = "unknown"</extracomment>
       <translation type="unfinished">Okänd</translation>
     </message>
     <message id="common_words_yes">
-      <location filename="../../components/CommonWords.qml" line="667"/>
+      <location filename="../../components/CommonWords.qml" line="681"/>
       <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="148"/>
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="248"/>
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="428"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="266"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="456"/>
       <source>Yes</source>
       <translation type="unfinished">Ja</translation>
     </message>
     <message id="common_words_yield_today">
-      <location filename="../../components/CommonWords.qml" line="678"/>
+      <location filename="../../components/CommonWords.qml" line="692"/>
       <source>Yield Today</source>
       <extracomment>Solar charger yield for today, in kWh (kilowatt hours)</extracomment>
       <translation>Produktion idag</translation>
     </message>
     <message id="common_words_format_error">
-      <location filename="../../components/CommonWords.qml" line="728"/>
+      <location filename="../../components/CommonWords.qml" line="742"/>
       <source>#%1 %2</source>
       <extracomment>%1 = error number, %2 = text description of this error</extracomment>
       <translation>#%1 %2</translation>
     </message>
     <message id="common_words_bms_disabled_go_to_redetect">
-      <location filename="../../components/CommonWords.qml" line="754"/>
+      <location filename="../../components/CommonWords.qml" line="768"/>
       <source>%1 %2</source>
       <extracomment>%1 = the translated text of common_words_setting_disabled_when_bms_connected %2 = the translated text of common_words_go_to_redetect_system</extracomment>
       <translation type="unfinished">%1 %2</translation>
     </message>
     <message id="common_words_dmc_disabled_go_to_redetect">
-      <location filename="../../components/CommonWords.qml" line="765"/>
+      <location filename="../../components/CommonWords.qml" line="779"/>
       <source>%1 %2</source>
       <extracomment>%1 = the translated text of common_words_setting_disabled_when_dmc_connected %2 = the translated text of common_words_go_to_redetect_system</extracomment>
       <translation type="unfinished">%1 %2</translation>
     </message>
     <message id="generator_start_dialog_will_stop_in_x">
-      <location filename="../../components/dialogs/GeneratorStartDialog.qml" line="87"/>
+      <location filename="../../components/dialogs/GeneratorStartDialog.qml" line="89"/>
       <source>Generator will stop in %1 unless autostart conditions are enabled that keep it running.</source>
       <translation>Generatorn stoppar om %1 om inte villkor för autostart är aktiverade och håller den igång.</translation>
     </message>
     <message id="generator_start_dialog_will_run_until_manually_stopped">
-      <location filename="../../components/dialogs/GeneratorStartDialog.qml" line="89"/>
+      <location filename="../../components/dialogs/GeneratorStartDialog.qml" line="91"/>
       <source>Generator will run until manually stopped, unless autostart conditions are enabled that keep it running.</source>
       <translation>Generatorn fortsätter att vara i drift tills den stoppas manuellt om inte villkor för autostart är aktiverade och håller den igång.</translation>
     </message>
@@ -7510,17 +7521,17 @@ Vill du fortsätta?</translation>
       <translation>Bekräfta</translation>
     </message>
     <message id="cgwacs_battery_schedule_monthly">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="23"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="24"/>
       <source>Monthly</source>
       <translation>Varje månad</translation>
     </message>
     <message id="cgwacs_battery_schedule_duration">
-      <location filename="../../components/listitems/ListChargeSchedule.qml" line="144"/>
+      <location filename="../../components/listitems/ListChargeSchedule.qml" line="154"/>
       <source>Duration</source>
       <translation>Varaktighet</translation>
     </message>
     <message id="settings_relay_deactivation_value">
-      <location filename="../../components/TemperatureRelaySettings.qml" line="86"/>
+      <location filename="../../components/TemperatureRelaySettings.qml" line="84"/>
       <source>Deactivation value</source>
       <translation>Inaktiveringsvärde</translation>
     </message>
@@ -7754,7 +7765,7 @@ Om generatorn för närvarande är igång på grund av ett autostartvillkor komm
       <translation>ESS-läge</translation>
     </message>
     <message id="settings_briefview_center_details">
-      <location filename="../../components/listitems/ListBriefCenterDetails.qml" line="20"/>
+      <location filename="../../components/listitems/ListBriefCenterDetails.qml" line="31"/>
       <source>Centre details</source>
       <translation>Centrumuppgifter</translation>
     </message>
@@ -7786,7 +7797,7 @@ Om generatorn för närvarande är igång på grund av ett autostartvillkor komm
       <translation>Läget är fastställt i systemkonfigurationen. Det kan inte justeras.</translation>
     </message>
     <message id="listlink_open_link">
-      <location filename="../../components/listitems/ListLink.qml" line="68"/>
+      <location filename="../../components/listitems/ListLink.qml" line="33"/>
       <source>Open link</source>
       <translation>Öppna länk</translation>
     </message>
@@ -7915,23 +7926,23 @@ Note that this menu only shows Carlo Gavazzi meters connected over RS485. For an
 Observera att denna meny endast visar Carlo Gavazzi-mätare anslutna över RS485. För alla andra mätare, inklusive Carlo Gavazzi-mätare anslutna över Ethernet, se menyn för Modbus TCP/UDP-enheter istället.</translation>
     </message>
     <message id="settings_minmax_autorange">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="17"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="42"/>
       <source>Auto-ranging</source>
       <extracomment>Whether to adjust the min/max values in the range dynamically, based on the lowest and highest values observed on the system.</extracomment>
       <translation>Autointervaller</translation>
     </message>
     <message id="settings_minmax_reset">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="26"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="53"/>
       <source>Reset all range values to zero</source>
       <translation>Återställ alla värden till noll</translation>
     </message>
     <message id="settings_minmax_reset_are_you_sure">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="39"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="66"/>
       <source>Are you sure that you want to reset all the values to zero?</source>
       <translation>Är du säker på att du vill återställa alla värden till noll?</translation>
     </message>
     <message id="settings_minmax_ac_in_not_available">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="81"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="102"/>
       <source>%1 (not available)</source>
       <extracomment>%1 = 'AC input 1' or 'AC input 2'</extracomment>
       <translation>%1 (ej tillgänglig)</translation>
@@ -7942,27 +7953,27 @@ Observera att denna meny endast visar Carlo Gavazzi-mätare anslutna över RS485
       <translation>%1 (%2)</translation>
     </message>
     <message id="settings_minmax_acout_max_acin1">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="130"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="161"/>
       <source>Maximum current: AC in 1 connected</source>
       <translation>Maximal ström: AC-in 1 ansluten</translation>
     </message>
     <message id="settings_minmax_acout_max_acin2">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="139"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="174"/>
       <source>Maximum current: AC in 2 connected</source>
       <translation>Maximal ström: AC-in 2 ansluten</translation>
     </message>
     <message id="settings_minmax_acout_max">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="148"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="187"/>
       <source>Maximum current: no AC inputs</source>
       <translation>Högsta ström: inga AC-ingångar</translation>
     </message>
     <message id="settings_minmax_dc_out">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="156"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="197"/>
       <source>DC output</source>
       <translation>DC-utgång</translation>
     </message>
     <message id="common_words_solar">
-      <location filename="../../components/CommonWords.qml" line="535"/>
+      <location filename="../../components/CommonWords.qml" line="545"/>
       <source>Solar</source>
       <translation>Solceller</translation>
     </message>
@@ -7975,47 +7986,47 @@ Observera att denna meny endast visar Carlo Gavazzi-mätare anslutna över RS485
       </translation>
     </message>
     <message id="settings_startpage_none">
-      <location filename="../../pages/settings/PageSettingsDisplayStartPage.qml" line="54"/>
+      <location filename="../../pages/settings/PageSettingsDisplayStartPage.qml" line="55"/>
       <source>None</source>
       <translation type="unfinished">Ingen</translation>
     </message>
     <message id="settings_startpage_description">
-      <location filename="../../pages/settings/PageSettingsDisplayStartPage.qml" line="63"/>
+      <location filename="../../pages/settings/PageSettingsDisplayStartPage.qml" line="64"/>
       <source>Go to this page when the application starts.</source>
       <translation>Gå till den här sidan när applikationen startar.</translation>
     </message>
     <message id="settings_startpage_timeout">
-      <location filename="../../pages/settings/PageSettingsDisplayStartPage.qml" line="74"/>
+      <location filename="../../pages/settings/PageSettingsDisplayStartPage.qml" line="77"/>
       <source>Timeout</source>
       <translation>Timeout</translation>
     </message>
     <message id="settings_startpage_timeout_description">
-      <location filename="../../pages/settings/PageSettingsDisplayStartPage.qml" line="79"/>
+      <location filename="../../pages/settings/PageSettingsDisplayStartPage.qml" line="82"/>
       <source>Revert to the start page when the application is inactive.</source>
       <translation>Återgå till startsidan när applikationen är inaktiv.</translation>
     </message>
     <message id="settings_startpage_auto_description">
-      <location filename="../../pages/settings/PageSettingsDisplayStartPage.qml" line="104"/>
+      <location filename="../../pages/settings/PageSettingsDisplayStartPage.qml" line="111"/>
       <source>After one minute of inactivity, select the current page as the start page, if it is in this list.</source>
       <translation>Efter en minuts inaktivitet, välj strömsidan som startsidan, om den är med på den här listan.</translation>
     </message>
     <message id="settings_ess_target_soc">
-      <location filename="../../pages/settings/PageSettingsDynamicEss.qml" line="152"/>
+      <location filename="../../pages/settings/PageSettingsDynamicEss.qml" line="172"/>
       <source>Target SOC</source>
       <translation>Mål SOC</translation>
     </message>
     <message id="page_settings_modbus_scan_for_devices">
-      <location filename="../../pages/settings/PageSettingsModbus.qml" line="37"/>
+      <location filename="../../pages/settings/PageSettingsModbus.qml" line="39"/>
       <source>Scan for devices</source>
       <translation>Scanna för enheter</translation>
     </message>
     <message id="page_settings_modbus_saved_devices">
-      <location filename="../../pages/settings/PageSettingsModbus.qml" line="45"/>
+      <location filename="../../pages/settings/PageSettingsModbus.qml" line="48"/>
       <source>Saved devices</source>
       <translation>Sparade enheter</translation>
     </message>
     <message id="common_words_discovered_devices">
-      <location filename="../../components/CommonWords.qml" line="202"/>
+      <location filename="../../components/CommonWords.qml" line="205"/>
       <source>Discovered devices</source>
       <translation>Upptäckta enheter</translation>
     </message>
@@ -8025,32 +8036,32 @@ Observera att denna meny endast visar Carlo Gavazzi-mätare anslutna över RS485
       <translation>Lägg till Modbus TCP/UDP-enhet</translation>
     </message>
     <message id="modbus_add_device_tcp">
-      <location filename="../../pages/settings/PageSettingsModbusAddDevice.qml" line="29"/>
+      <location filename="../../pages/settings/PageSettingsModbusAddDevice.qml" line="30"/>
       <source>TCP</source>
       <translation>TCP</translation>
     </message>
     <message id="modbus_add_device_udp">
-      <location filename="../../pages/settings/PageSettingsModbusAddDevice.qml" line="31"/>
+      <location filename="../../pages/settings/PageSettingsModbusAddDevice.qml" line="32"/>
       <source>UDP</source>
       <translation>UDP</translation>
     </message>
     <message id="modbus_add_device_protocol">
-      <location filename="../../pages/settings/PageSettingsModbusAddDevice.qml" line="34"/>
+      <location filename="../../pages/settings/PageSettingsModbusAddDevice.qml" line="35"/>
       <source>Protocol</source>
       <translation>Protokoll</translation>
     </message>
     <message id="modbus_add_device_unit">
-      <location filename="../../pages/settings/PageSettingsModbusAddDevice.qml" line="55"/>
+      <location filename="../../pages/settings/PageSettingsModbusAddDevice.qml" line="56"/>
       <source>Unit</source>
       <translation>Enhet</translation>
     </message>
     <message id="modbus_add_unit_invalid">
-      <location filename="../../pages/settings/PageSettingsModbusAddDevice.qml" line="61"/>
+      <location filename="../../pages/settings/PageSettingsModbusAddDevice.qml" line="62"/>
       <source>%1 is not a valid unit number. Use a number between 1-247.</source>
       <translation type="unfinished">%1 ä inte ett giltigt nummer. Använd ett nummer mellan 1-247.</translation>
     </message>
     <message id="page_settings_fronius_unitid_invalid">
-      <location filename="../../pages/settings/PageSettingsFroniusAddLocation.qml" line="35"/>
+      <location filename="../../pages/settings/PageSettingsFroniusAddLocation.qml" line="36"/>
       <source>%1 is not a valid unit number. Use a number between 1-247.</source>
       <translation>%1 ä inte ett giltigt nummer. Använd ett nummer mellan 1-247.</translation>
     </message>
@@ -8086,37 +8097,37 @@ Observera att denna meny endast visar Carlo Gavazzi-mätare anslutna över RS485
       <translation>Nej, %1 är tillgänglig</translation>
     </message>
     <message id="pagesettingssupportstate_device_model">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="224"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="234"/>
       <source>Device model</source>
       <translation>Enhetsmodell</translation>
     </message>
     <message id="pagesettingssupportstate_hq_serial_number">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="232"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="247"/>
       <source>HQ serial number</source>
       <translation>HQ Serienummer</translation>
     </message>
     <message id="pagesettingssupportstate_data_free_space">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="240"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="256"/>
       <source>Data partition free space</source>
       <translation>Tillgänglig utrymme datapartition</translation>
     </message>
     <message id="pagesettingssupportstate_installed_firmware_version">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="347"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="369"/>
       <source>Installed firmware version</source>
       <translation>Installerad fast programvaruversion</translation>
     </message>
     <message id="pagesettingssupportstate_installed_image_type">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="353"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="376"/>
       <source>Installed image type</source>
       <translation>Installerad bildtyp</translation>
     </message>
     <message id="pagesettingssupportstate_user_ssh_key_present">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="247"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="265"/>
       <source>User SSH key present</source>
       <translation>Användares SSH-nyckel finns</translation>
     </message>
     <message id="pagesettingssupportstate_modifications">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="253"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="273"/>
       <source>Modifications</source>
       <translation>Ändringar</translation>
     </message>
@@ -8136,18 +8147,18 @@ Observera att denna meny endast visar Carlo Gavazzi-mätare anslutna över RS485
       <translation>Hitta en lokal återförsäljare</translation>
     </message>
     <message id="settings_accharger_battery">
-      <location filename="../../pages/settings/devicelist/DevicePage_charger.qml" line="61"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_charger.qml" line="65"/>
       <source>Battery %1</source>
       <extracomment>%1 = battery number</extracomment>
       <translation>Batteri %1</translation>
     </message>
     <message id="settings_accharger_current">
-      <location filename="../../pages/settings/devicelist/DevicePage_charger.qml" line="88"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_charger.qml" line="102"/>
       <source>AC current</source>
       <translation>AC-ström</translation>
     </message>
     <message id="devicelist_motordrive_motorrpm">
-      <location filename="../../pages/settings/devicelist/DevicePage_motordrive.qml" line="45"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_motordrive.qml" line="37"/>
       <source>Motor RPM</source>
       <translation>Motor RPM</translation>
     </message>
@@ -8203,22 +8214,22 @@ Observera att denna meny endast visar Carlo Gavazzi-mätare anslutna över RS485
       <translation>Batteri (V&lt;sub&gt;start&lt;/sub&gt;/V&lt;sub&gt;end&lt;/sub&gt;)</translation>
     </message>
     <message id="inverter_maximum_pv_voltage">
-      <location filename="../../pages/settings/devicelist/inverter/PageSolarStats.qml" line="18"/>
+      <location filename="../../pages/settings/devicelist/inverter/PageSolarStats.qml" line="20"/>
       <source>Maximum PV voltage</source>
       <translation>Maximal solcellsspänning</translation>
     </message>
     <message id="inverter_maximum_battery_voltage">
-      <location filename="../../pages/settings/devicelist/inverter/PageSolarStats.qml" line="26"/>
+      <location filename="../../pages/settings/devicelist/inverter/PageSolarStats.qml" line="28"/>
       <source>Maximum battery voltage</source>
       <translation>Maximal batterispänning</translation>
     </message>
     <message id="inverter_minimum_battery_voltage">
-      <location filename="../../pages/settings/devicelist/inverter/PageSolarStats.qml" line="34"/>
+      <location filename="../../pages/settings/devicelist/inverter/PageSolarStats.qml" line="36"/>
       <source>Minimum battery voltage</source>
       <translation>Lägsta batterispänning</translation>
     </message>
     <message id="settings_multirs_ac_out_phase">
-      <location filename="../../pages/settings/devicelist/DevicePage_multi.qml" line="155"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_multi.qml" line="192"/>
       <source>AC out %1</source>
       <extracomment>%1 = phase name (e.g. L1, L2, L3)</extracomment>
       <translation>AC-out %1</translation>
@@ -8229,12 +8240,12 @@ Observera att denna meny endast visar Carlo Gavazzi-mätare anslutna över RS485
       <translation>Inga larm att konfigurera</translation>
     </message>
     <message id="rssystem_system_alarms">
-      <location filename="../../pages/settings/devicelist/DevicePage_acsystem.qml" line="74"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_acsystem.qml" line="88"/>
       <source>System alarms</source>
       <translation>Systemlarm</translation>
     </message>
     <message id="rs_no_system_alarms">
-      <location filename="../../pages/settings/devicelist/rs/PageRsSystemAlarms.qml" line="60"/>
+      <location filename="../../pages/settings/devicelist/rs/PageRsSystemAlarms.qml" line="85"/>
       <source>No system alarms</source>
       <translation>Inga systemlarm</translation>
     </message>
@@ -8248,18 +8259,19 @@ Observera att denna meny endast visar Carlo Gavazzi-mätare anslutna över RS485
       <source>What's New</source>
       <translation>Nyheter</translation>
     </message>
-    <message id="welcome_skip">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="44"/>
+    <message id="common_words_skip">
+      <location filename="../../components/CommonWords.qml" line="538"/>
       <source>Skip</source>
+      <extracomment>Skip a particular action</extracomment>
       <translation>Hoppa över</translation>
     </message>
     <message id="welcome_landing_title">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="63"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="62"/>
       <source>Welcome!</source>
       <translation>Välkommen!</translation>
     </message>
     <message id="welcome_landing_text">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="69"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="68"/>
       <source>We’re excited to introduce a completely redesigned interface that enhances both the usability and aesthetics of your GX.
 
 With streamlined navigation and a fresh look, everything you love is now even easier to access and more visually appealing.</source>
@@ -8268,73 +8280,73 @@ With streamlined navigation and a fresh look, everything you love is now even ea
 Med strömlinjeformad navigering och en fräsch look blir allting du älskar ännu enklare att nå och mer visuellt tilltalande.</translation>
     </message>
     <message id="welcome_colors_title">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="73"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="72"/>
       <source>Dark - light mode</source>
       <translation>Mörkt - ljust läge</translation>
     </message>
     <message id="welcome_colors_text">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="77"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="76"/>
       <source>Different environments call for different display settings. Dark and Light Modes ensure the best viewing experience no matter where you are.</source>
       <translation>Olika omgivningar kräver olika skärminställningar. Mörkt eller ljust läge säkerställer att du får den bästa visuella upplevelsen oavsett var du befinner dig.</translation>
     </message>
     <message id="welcome_brief_text">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="86"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="85"/>
       <source>All the key information you need, presented in a clean and simple layout. The centrepiece is a customisable widget featuring rings, giving you quick access to your system insights at a glance.</source>
       <translation>All viktig information du behöver presenteras i en ren och enkel layout. Huvudelementet är en anpassningsbar widget som innehåller ringar, vilket ger dig snabb tillgång till dina systeminsikter med ett ögonkast.</translation>
     </message>
     <message id="welcome_overview_text">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="94"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="93"/>
       <source>Gain greater control with our updated Overview panel, featuring real-time system data — all in one place for easy monitoring.</source>
       <translation>Få bättre kontroll med vår uppdaterade översiktspanel som innehåller systemdata i realtid - allt på en plats för enkel övervakning.</translation>
     </message>
-    <message id="welcome_controls_title">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="98"/>
-      <source>Controls</source>
-      <translation type="unfinished">Kontroller:</translation>
-    </message>
     <message id="controlcards_empty_title">
-      <location filename="../../pages/ControlCardsPage.qml" line="176"/>
+      <location filename="../../pages/ControlCardsPage.qml" line="223"/>
       <source>Controls</source>
       <translation>Kontroller:</translation>
     </message>
+    <message id="welcome_controls_title">
+      <location filename="../../pages/welcome/WelcomeView.qml" line="97"/>
+      <source>Controls</source>
+      <translation type="unfinished">Kontroller:</translation>
+    </message>
     <message id="welcome_controls_text">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="101"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="100"/>
       <source>All the day to day controls are now combined together in the new Controls pane. Accessible from anywhere by tapping the dedicated button on top left of the display.</source>
       <translation>Alla dag-för-dag-kontroller finns nu kombinerade tillsammans i den nya kontrollpanelen. Tillgänglig var som helst ifrån genom att klicka på den tillhörande knappen längst upp till vänster på skärmen.</translation>
     </message>
     <message id="welcome_units_title">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="105"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="104"/>
       <source>Watts &amp; Amps</source>
       <translation>Watt och ampere</translation>
     </message>
     <message id="welcome_units_text">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="109"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="108"/>
       <source>You can now switch between Watts and Amps. Choose the unit that best fits your preference.</source>
       <translation>Du kan nu växla mellan watt och ampere. Välj den enhet som passar dig bäst.</translation>
     </message>
     <message id="welcome_more_title">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="113"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="112"/>
       <source>Learn more</source>
       <translation>Mer information</translation>
     </message>
     <message id="welcome_more_text_wasm">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="118"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="117"/>
       <source>Access the link below to find out more about the Renewed UI.&lt;br /&gt;&lt;br /&gt;&lt;a href="%1"&gt;%1&lt;/a&gt;</source>
       <extracomment>%1 = link to URL with more information</extracomment>
       <translation>Gå till länken nedan för att läsa mer om det förnyade gränssnittet.&lt;br /&gt;&lt;br /&gt;&lt;a href="%1"&gt;%1&lt;/a&gt;</translation>
     </message>
     <message id="welcome_more_text">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="120"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="119"/>
       <source>Scan the QR code to find out more about the Renewed UI.</source>
       <translation>Skanna QR-koden för att läsa mer om det förnyade gränssnittet.</translation>
     </message>
     <message id="welcome_done">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="136"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="135"/>
       <source>Done</source>
       <translation>Genomfört</translation>
     </message>
     <message id="welcome_next">
-      <location filename="../../pages/welcome/WelcomeView.qml" line="138"/>
+      <location filename="../../pages/welcome/WelcomeView.qml" line="137"/>
       <source>Next</source>
       <translation>Nästa</translation>
     </message>
@@ -8379,19 +8391,19 @@ Med strömlinjeformad navigering och en fräsch look blir allting du älskar än
       <translation>NV</translation>
     </message>
     <message id="genset_controller_multiple_genset_controllers">
-      <location filename="../../components/PageGensetModel.qml" line="73"/>
+      <location filename="../../components/PageGensetModel.qml" line="82"/>
       <source>Multiple genset controllers detected.
 The GX device can only control one connected genset and takes the one with the lowest VRM instance number. To avoid unexpected behaviour, make sure that only one unit is available to the GX device.</source>
       <translation>Flera generatorregulatorer har upptäckts.
 GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VRM-instansnumret. Säkerställ att endast en enhet är tillgänglig för GX-enheten för att undvika oväntat beteende.</translation>
     </message>
     <message id="settings_tz_etc">
-      <location filename="../../pages/settings/PageTzInfo.qml" line="280"/>
+      <location filename="../../pages/settings/PageTzInfo.qml" line="293"/>
       <source>Other</source>
       <translation>Annat</translation>
     </message>
     <message id="settings_minmax_boat_page">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="181"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="234"/>
       <source>Boat page</source>
       <translation>Båtsida</translation>
     </message>
@@ -8401,7 +8413,7 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>Typ som ej stöds: %1</translation>
     </message>
     <message id="common_words_press">
-      <location filename="../../components/CommonWords.qml" line="470"/>
+      <location filename="../../components/CommonWords.qml" line="476"/>
       <source>Press</source>
       <translation>Tryck</translation>
     </message>
@@ -8416,7 +8428,7 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>%1 ändrad till generatortjänst</translation>
     </message>
     <message id="settings_minmax_max_rpm">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="220"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="291"/>
       <source>Max RPM</source>
       <translation>Högsta varv/min</translation>
     </message>
@@ -8431,7 +8443,7 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>Grupp</translation>
     </message>
     <message id="page_switchable_output_fuse_rating">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="151"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="187"/>
       <source>Fuse rating</source>
       <translation>Säkringskapacitet</translation>
     </message>
@@ -8441,12 +8453,12 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>RPM</translation>
     </message>
     <message id="common_words_time_to_go">
-      <location filename="../../components/CommonWords.qml" line="597"/>
+      <location filename="../../components/CommonWords.qml" line="611"/>
       <source>Time To Go</source>
       <translation>Återstående tid</translation>
     </message>
     <message id="backup_and_restore">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="306"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="260"/>
       <source>Backup &amp; Restore</source>
       <translation>Säkerhetskopiering och återställning</translation>
     </message>
@@ -8713,72 +8725,72 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>Stöds ej</translation>
     </message>
     <message id="backup_name">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="323"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="326"/>
       <source>Backup name</source>
       <translation>Namn på säkerhetskopia</translation>
     </message>
     <message id="vebus_backup_backup_name">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="328"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="331"/>
       <source>Enter backup name</source>
       <translation>Ange namn på säkerhetskopia</translation>
     </message>
     <message id="backup_name_empty">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="332"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="335"/>
       <source>File name cannot be empty</source>
       <translation>Filnamn kan inte vara tomt</translation>
     </message>
     <message id="backup_name_invalid">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="337"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="340"/>
       <source>Invalid file name. Avoid using special characters</source>
       <translation>Ogiltigt filnamn. Undvik att använda specialtecken</translation>
     </message>
     <message id="vebus_backup_backing_up">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="355"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="358"/>
       <source>Backing up...</source>
       <translation>Säkerhetskopierar ...</translation>
     </message>
     <message id="vebus_backup_restore">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="368"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="371"/>
       <source>Restore</source>
       <translation>Återställ</translation>
     </message>
     <message id="vebus_backup_select_backup_file_to_restore">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="371"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="374"/>
       <source>Select backup file to restore</source>
       <translation>Välj säkerhetskopiafil för återställning</translation>
     </message>
     <message id="vebus_backup_restoring">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="391"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="394"/>
       <source>Restoring...</source>
       <translation>Återställer ...</translation>
     </message>
     <message id="vebus_backup_delete">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="426"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="429"/>
       <source>Delete</source>
       <translation>Ta bort</translation>
     </message>
     <message id="vebus_backup_select_backup_file_to_delete">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="407"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="410"/>
       <source>Select backup file to delete</source>
       <translation>Välj säkerhetskopiafil för borttagning</translation>
     </message>
     <message id="vebus_backup_deleting">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="428"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="431"/>
       <source>Deleting...</source>
       <translation>Tar bort ...</translation>
     </message>
     <message id="vebus_backup_firmware_version_specific_message">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="475"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="478"/>
       <source>Note: Backup files are VE.Bus firmware version specific and can only be used to restore settings on products with matching firmware versions</source>
       <translation>Obs: Säkerhetskopiafiler är specifika för VE.Bus fasta programvaruversion och kan endast användas för att återställa inställningar på produkter med överensstämmande programvaruversion</translation>
     </message>
     <message id="settings_security_profile_change_password">
-      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="205"/>
+      <location filename="../../pages/settings/PageSettingsAccessAndSecurity.qml" line="218"/>
       <source>Change password</source>
       <translation>Byt lösenord</translation>
     </message>
     <message id="pagesettingssupportstate_update">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="384"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="413"/>
       <source>Update</source>
       <extracomment>Update the firmware version</extracomment>
       <translation>Uppdatera</translation>
@@ -8789,33 +8801,33 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>Dokumentation</translation>
     </message>
     <message id="common_words_ac_input_number">
-      <location filename="../../components/CommonWords.qml" line="690"/>
+      <location filename="../../components/CommonWords.qml" line="704"/>
       <source>AC input %1</source>
       <extracomment>%1 = number of the AC input</extracomment>
       <translation>AC-ingång %1</translation>
     </message>
     <message id="settings_security_profile_change_password_description">
-      <location filename="../../components/dialogs/SecurityProfilePasswordDialog.qml" line="69"/>
+      <location filename="../../components/dialogs/SecurityProfilePasswordDialog.qml" line="71"/>
       <source>Please enter a new GX password:</source>
       <translation>Ange ett nytt GX-lösenord:</translation>
     </message>
     <message id="settings_security_profile_enter_new_password">
-      <location filename="../../components/dialogs/SecurityProfilePasswordDialog.qml" line="84"/>
+      <location filename="../../components/dialogs/SecurityProfilePasswordDialog.qml" line="86"/>
       <source>Enter new password</source>
       <translation>Ange nytt lösenord</translation>
     </message>
     <message id="settings_dvcc_control_mk3_usb_inverter_charger_system">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="239"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="303"/>
       <source>Control MK3-USB connected inverter/charger system</source>
       <translation>Kontrollera MK3-USB-anslutet växelriktar-/laddarsystem</translation>
     </message>
     <message id="settings_dvcc_control_mk3_usb_inverter_charger_system_caption">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="244"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="306"/>
       <source>Enable this setting when having a secondary MultiPlus or Quattro system powered by the same battery bank as the main inverter/charger system. When this setting is enabled, this secondary system will use the CVL and DCL parameters of the selected BMS.</source>
       <translation>Aktivera denna inställning när du har ett andra MultiPlus- eller Quattro-system som förses med ström från samma batteribank som det huvudsakliga växelriktar-/laddarsystemet. När denna inställning är aktiv använder det andra systemet CVL- och DCL-parametrarna för de valda BMS:erna.</translation>
     </message>
     <message id="settings_access_control_display_firmware">
-      <location filename="../../pages/SettingsPage.qml" line="96"/>
+      <location filename="../../pages/SettingsPage.qml" line="99"/>
       <source>Access control, Display, Firmware, Support</source>
       <translation>Åtkomstkontroll, display, fast programvara, support</translation>
     </message>
@@ -8846,7 +8858,7 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>Anslut ett Victron Energy GX GSM- eller GX LTE 4G-modem för att aktivera mobildataanslutning.</translation>
     </message>
     <message id="page_settings_no_cellular_modem_connected">
-      <location filename="../../pages/settings/PageSettingsConnectivity.qml" line="85"/>
+      <location filename="../../pages/settings/PageSettingsConnectivity.qml" line="86"/>
       <source>No cellular modem connected</source>
       <translation>Inget mobilmodem är anslutet</translation>
     </message>
@@ -8856,17 +8868,17 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>Aktiv SOC-gräns: %1%</translation>
     </message>
     <message id="settings_modbus_access_rights">
-      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="49"/>
+      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="58"/>
       <source>Access permissions</source>
       <translation>Behörigheter</translation>
     </message>
     <message id="settings_modbus_access_readwrite">
-      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="57"/>
+      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="65"/>
       <source>Write allowed</source>
       <translation>Skrivbehörighet</translation>
     </message>
     <message id="settings_modbus_access_readonly">
-      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="54"/>
+      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="62"/>
       <source>Read only</source>
       <translation>Skrivskyddad</translation>
     </message>
@@ -8966,49 +8978,49 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation type="unfinished">Okänd</translation>
     </message>
     <message id="pagesettingssupportstate_support_status">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="217"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="225"/>
       <source>Support status</source>
       <translation>Supportstatus</translation>
     </message>
     <message id="pagesettingssupportstate_custom_startup_scripts">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="258"/>
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="423"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="280"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="451"/>
       <source>Custom startup scripts</source>
       <translation>Anpassade startskript</translation>
     </message>
     <message id="pagesettingssupportstate_disable_custom_startup_scripts">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="265"/>
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="276"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="291"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="301"/>
       <source>Disable custom startup scripts</source>
       <translation>Inaktivera anpassade startskript</translation>
     </message>
     <message id="pagesettingssupportstate_disable_custom_startup_scripts_description">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="278"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="303"/>
       <source>Press 'OK' to disable custom startup scripts and reboot</source>
       <translation>Tryck på 'OK' för att inaktivera anpassade startskript och starta om</translation>
     </message>
     <message id="pagesettingssupportstate_re_enable_custom_startup_scripts">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="299"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="324"/>
       <source>Re-enable custom startup scripts</source>
       <translation type="unfinished">Aktivera anpassade startskript igen</translation>
     </message>
     <message id="pagesettingssupportstate_reenable_and_reboot_now">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="312"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="334"/>
       <source>Re-enable custom startup scripts</source>
       <translation>Aktivera anpassade startskript igen</translation>
     </message>
     <message id="pagesettingssupportstate_press_ok_to_reenable_and_reboot">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="314"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="336"/>
       <source>Press 'OK' to re-enable custom startup scripts and reboot</source>
       <translation>Tryck på 'OK' för att återaktivera anpassade startskript och starta om</translation>
     </message>
     <message id="pagesettingssupportstate_latest_official_firmware_installed">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="358"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="384"/>
       <source>Latest official firmware version installed?</source>
       <translation>Senaste officiella firmwareversionen installerad?</translation>
     </message>
     <message id="pagesettingssupportstate_disable_also_custom_startup_scripts">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="425"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="453"/>
       <source>Disable also custom startup scripts?</source>
       <translation>Inaktivera även anpassade startskript?</translation>
     </message>
@@ -9018,17 +9030,17 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>Anslut en kompatibel Bluetooth USB-dongel för att aktivera Bluetooth-anslutning.</translation>
     </message>
     <message id="settings_ess_batteryLife_state">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="162"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="189"/>
       <source>BatteryLife state</source>
       <translation>BatteryLife-status</translation>
     </message>
     <message id="pagesettingsconnectivity_bluetooth_for_victronconnect_app">
-      <location filename="../../pages/settings/PageSettingsConnectivity.qml" line="60"/>
+      <location filename="../../pages/settings/PageSettingsConnectivity.qml" line="61"/>
       <source>Bluetooth (for VictronConnect App)</source>
       <translation>Bluetooth (för VictronConnect-appen)</translation>
     </message>
     <message id="pagesettingsconnectivity_bluetooth_not_available">
-      <location filename="../../pages/settings/PageSettingsConnectivity.qml" line="67"/>
+      <location filename="../../pages/settings/PageSettingsConnectivity.qml" line="68"/>
       <source>No Bluetooth available</source>
       <translation>Ingen Bluetooth tillgänglig</translation>
     </message>
@@ -9058,45 +9070,45 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>Modifierad</translation>
     </message>
     <message id="pagesettingssupportstate_disable_and_reboot_now">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="267"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="293"/>
       <source>Disable and reboot now</source>
       <translation>Inaktivera och starta om nu</translation>
     </message>
     <message id="pagesettingssupportstate_re_enable_and_reboot_now">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="301"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="326"/>
       <source>Re-enable and reboot now</source>
       <translation>Återaktivera och starta om nu</translation>
     </message>
     <message id="pagesettingssupportstate_update_firmware_to_fix_modified_state">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="366"/>
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="399"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="395"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="427"/>
       <source>Update the firmware to fix the modified state</source>
       <translation>Uppdatera den fasta programvaran för att åtgärda det modifierade läget</translation>
     </message>
     <message id="pagesettingssupportstate_updating_progress">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="372"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="401"/>
       <source>Updating %1 %2%</source>
       <extracomment>Firmware update firmwareProgressItem. %1 = firmware version, %2 = current update progress</extracomment>
       <translation>Uppdaterar %1 %2%</translation>
     </message>
     <message id="pagesettingssupportstate_updating">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="376"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="405"/>
       <source>Updating %1...</source>
       <extracomment>%1 = firmware version</extracomment>
       <translation>Uppdaterar %1...</translation>
     </message>
     <message id="pagesettingssupportstate_update_firmware_to_fix_modified_state_description">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="401"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="429"/>
       <source>This will download and update rootfs with the latest official firmware.&lt;br&gt;Internet connectivity is required.&lt;br&gt;Press 'OK' to continue.</source>
       <translation>Detta kommer att ladda ner och uppdatera rootfs med den senaste officiella programvaran.&lt;br&gt;Internetanslutning krävs.&lt;br&gt;Tryck på 'OK' för att fortsätta.</translation>
     </message>
     <message id="settings_gps_format_kmh">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="95"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="106"/>
       <source>Kilometres per hour</source>
       <translation>Kilometer per timme</translation>
     </message>
     <message id="settings_gps_format_ms">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="97"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="108"/>
       <source>Metres per second</source>
       <translation>Meter per sekund</translation>
     </message>
@@ -9111,7 +9123,7 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>Liter</translation>
     </message>
     <message id="settings_ui_animations_description">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="158"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="189"/>
       <source>Disable to reduce CPU usage</source>
       <translation>Inaktivera för att minska CPU-användningen</translation>
     </message>
@@ -9126,109 +9138,109 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>BatteryLife justerar dynamiskt batteriets lägsta laddningsnivå för att förhindra djupa urladdningar och säkerställa regelbundna fulladdningar, vilket bidrar till att förlänga batteriets livslängd och upprätthålla systemets tillförlitlighet.</translation>
     </message>
     <message id="settings_canbus_rvc_reverse_current_polarity">
-      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="91"/>
+      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="110"/>
       <source>Reverse current polarity</source>
       <translation>Omvänd strömpolaritet</translation>
     </message>
     <message id="settings_canbus_rvc_reverse_current_polarity_description">
-      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="95"/>
+      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="112"/>
       <source>When enabled, the current polarity in the CHARGER_AC_STATUS_1, CHARGER_STATUS_2, INVERTER_AC_STATUS_1, and SOLAR_CONTROLLER_BATTERY_STATUS DGNs is reversed.</source>
       <translation>När detta är aktiverat omvänds strömpolariteten i DGN:erna CHARGER_AC_STATUS_1, CHARGER_STATUS_2, INVERTER_AC_STATUS_1 och SOLAR_CONTROLLER_BATTERY_STATUS.</translation>
     </message>
     <message id="settings_gx_display_appearance">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="59"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="69"/>
       <source>GX display appearance</source>
       <translation>GX-skärmens utseende</translation>
     </message>
     <message id="settings_remote_console_appearance">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="74"/>
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="105"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="88"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="122"/>
       <source>Remote Console appearance</source>
       <translation>Remote Console-utseende</translation>
     </message>
     <message id="settings_remote_console_forced">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="78"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="92"/>
       <source>Forced by %2 to %1</source>
       <extracomment>%1 = "dark", "light" or "auto" %2 = "VRM" or "app"</extracomment>
       <translation>Tvingad av %2 till %1</translation>
     </message>
     <message id="settings_remote_console_forced_appearance_dark">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="82"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="96"/>
       <source>dark</source>
       <extracomment>Forced by app to %1</extracomment>
       <translation>mörk</translation>
     </message>
     <message id="settings_remote_console_forced_appearance_light">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="86"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="100"/>
       <source>light</source>
       <extracomment>Forced by app to %1</extracomment>
       <translation>ljus</translation>
     </message>
     <message id="settings_remote_console_forced_appearance_auto">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="89"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="103"/>
       <source>auto</source>
       <extracomment>Forced by app to %1</extracomment>
       <translation>auto</translation>
     </message>
     <message id="settings_remote_console_forced_by_vrm">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="94"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="108"/>
       <source>VRM</source>
       <extracomment>Forced by %2 to dark</extracomment>
       <translation type="unfinished">VRM</translation>
     </message>
     <message id="settings_remote_console_forced_by_app">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="97"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="111"/>
       <source>app</source>
       <extracomment>Forced by %2 to dark</extracomment>
       <translation>app</translation>
     </message>
     <message id="settings_remote_console_appearance_same_as_gx_display">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="110"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="127"/>
       <source>Same as GX display</source>
       <translation>Samma som GX-skärm</translation>
     </message>
     <message id="page_settings_gsm_registration_status">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="143"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="164"/>
       <source>Registration status</source>
       <translation>Registreringsstatus</translation>
     </message>
     <message id="page_settings_gsm_not_registered_not_searching">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="148"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="169"/>
       <source>Not registered, not searching for operator</source>
       <translation>Inte registrerad, söker inte efter operatör</translation>
     </message>
     <message id="page_settings_gsm_registered_home_network">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="151"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="172"/>
       <source>Registered, home network</source>
       <translation>Registrerad, hemnätverk</translation>
     </message>
     <message id="page_settings_gsm_not_registered_searching">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="154"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="175"/>
       <source>Not registered, searching for operator</source>
       <translation>Inte registrerad, söker efter operatör</translation>
     </message>
     <message id="page_settings_gsm_registration_denied">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="157"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="178"/>
       <source>Registration denied</source>
       <translation>Registrering nekad</translation>
     </message>
     <message id="page_settings_gsm_registered_roaming">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="163"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="184"/>
       <source>Registered, roaming</source>
       <translation>Registrerad, roaming</translation>
     </message>
     <message id="page_settings_gsm_data_link_status">
-      <location filename="../../pages/settings/PageSettingsGsm.qml" line="175"/>
+      <location filename="../../pages/settings/PageSettingsGsm.qml" line="200"/>
       <source>Data link (PPP) status</source>
       <translation>Datalänkstatus (PPP)</translation>
     </message>
     <message id="settings_large_access_signal_k">
-      <location filename="../../pages/settings/PageSettingsSignalK.qml" line="24"/>
+      <location filename="../../pages/settings/PageSettingsSignalK.qml" line="32"/>
       <source>Access Signal K</source>
       <translation>Åtkomst Signal K</translation>
     </message>
     <message id="settings_large_access_node_red">
-      <location filename="../../pages/settings/PageSettingsNodeRed.qml" line="56"/>
+      <location filename="../../pages/settings/PageSettingsNodeRed.qml" line="63"/>
       <source>Access Node-RED</source>
       <translation>Åtkomst Node-RED</translation>
     </message>
@@ -9328,7 +9340,7 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>Uppdatera enheter</translation>
     </message>
     <message id="common_words_total_power">
-      <location filename="../../components/CommonWords.qml" line="606"/>
+      <location filename="../../components/CommonWords.qml" line="620"/>
       <source>Total power</source>
       <translation>Total effekt</translation>
     </message>
@@ -9345,7 +9357,7 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>Status: %1</translation>
     </message>
     <message id="page_switchable_output_polarity">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="278"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="337"/>
       <source>Polarity</source>
       <translation>Polaritet</translation>
     </message>
@@ -9360,34 +9372,34 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>Lösenord uppdaterat</translation>
     </message>
     <message id="common_words_max">
-      <location filename="../../components/CommonWords.qml" line="368"/>
+      <location filename="../../components/CommonWords.qml" line="374"/>
       <source>Max</source>
       <extracomment>Short for Maximum</extracomment>
       <translation>Max</translation>
     </message>
     <message id="common_words_min">
-      <location filename="../../components/CommonWords.qml" line="384"/>
+      <location filename="../../components/CommonWords.qml" line="390"/>
       <source>Min</source>
       <extracomment>Short for Minimum</extracomment>
       <translation>Min</translation>
     </message>
     <message id="settings_ess_deprecated">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="335"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="391"/>
       <source>Deprecated settings</source>
       <translation>Föråldrade inställningar</translation>
     </message>
     <message id="settings_ess_max_charge_percentage">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="342"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="403"/>
       <source>Battery charge limit (% of CCL)</source>
       <translation>Batteriladdningsgräns (% av CCL)</translation>
     </message>
     <message id="settings_ess_max_discharge_percentage">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="353"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="419"/>
       <source>Battery discharge limit (% of DCL)</source>
       <translation>Batteriurladdningsgräns (% av DCL)</translation>
     </message>
     <message id="vebus_device_bms_message">
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="227"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="210"/>
       <source>A VE.Bus BMS automatically turns the system off when needed to protect the battery. Controlling the system from the GX device is therefore not possible.</source>
       <translation>En VE.Bus BMS stänger automatiskt av systemet vid behov för att skydda batteriet. Det är därför inte möjligt att styra systemet från GX-enheten.</translation>
     </message>
@@ -9402,18 +9414,18 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>Inaktivera automatiskt läge först</translation>
     </message>
     <message id="pagesettingsintegrations_venus_os_enable_large_features">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="220"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="251"/>
       <source>Enable the Venus OS Large firmware to use Node-RED or Signal-K</source>
       <translation>Aktivera Venus OS Large-firmware för att använda Node-RED eller Signal-K</translation>
     </message>
     <message id="settings_relays_sensors_tanks">
-      <location filename="../../pages/SettingsPage.qml" line="130"/>
+      <location filename="../../pages/SettingsPage.qml" line="133"/>
       <source>Relays, Sensors, PV Inverters, Modbus, Node-RED</source>
       <translation>Reläer, sensorer, solcellsväxelriktare, Modbus, Node-RED</translation>
     </message>
     <message id="vebus_device_page_microgrid_parameters">
-      <location filename="../../pages/invertercharger/OverviewInverterChargerPage.qml" line="146"/>
-      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="187"/>
+      <location filename="../../pages/invertercharger/OverviewInverterChargerPage.qml" line="169"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_vebus.qml" line="166"/>
       <source>Microgrid parameters</source>
       <translation>Mikronätsparametrar</translation>
     </message>
@@ -9433,139 +9445,139 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>Aktivt läge</translation>
     </message>
     <message id="page_microgrid_hybrid_droop_parameters">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="176"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="189"/>
       <source>Hybrid droop parameters</source>
       <translation>Hybrid droop-parametrar</translation>
     </message>
     <message id="page_microgrid_reference_active_power_p0">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="182"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="201"/>
       <source>Reference active power (P&lt;sub&gt;0&lt;/sub&gt;)</source>
       <translation>Referens aktiv effekt (P&lt;sub&gt;0&lt;/sub&gt;)</translation>
     </message>
     <message id="page_microgrid_reference_frequency_f0">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="196"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="218"/>
       <source>Reference frequency (f&lt;sub&gt;0&lt;/sub&gt;)</source>
       <translation>Referensfrekvens (f&lt;sub&gt;0&lt;/sub&gt;)</translation>
     </message>
     <message id="page_microgrid_frequency_droop_slope">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="210"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="236"/>
       <source>Frequency droop slope (droop&lt;sub&gt;fP&lt;/sub&gt;)</source>
       <translation>Frekvens droop-lutning (droop&lt;sub&gt;fP&lt;/sub&gt;)</translation>
     </message>
     <message id="page_microgrid_reference_reactive_power">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="224"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="254"/>
       <source>Reference reactive power (Q&lt;sub&gt;0&lt;/sub&gt;)</source>
       <translation>Referens reaktiv effekt (Q&lt;sub&gt;0&lt;/sub&gt;)</translation>
     </message>
     <message id="page_microgrid_reference_voltage">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="238"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="271"/>
       <source>Reference Voltage (U&lt;sub&gt;0&lt;/sub&gt;)</source>
       <translation>Referensspänning (U&lt;sub&gt;0&lt;/sub&gt;)</translation>
     </message>
     <message id="page_microgrid_voltage_droop_slope">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="253"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="291"/>
       <source>Voltage droop slope (droop&lt;sub&gt;UQ&lt;/sub&gt;)</source>
       <translation>Spännings droop-lutning (droop&lt;sub&gt;UQ&lt;/sub&gt;)</translation>
     </message>
     <message id="page_microgrid_minimum_and_maximum_parameters">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="266"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="304"/>
       <source>Minimum and maximum parameters</source>
       <translation>Minimi- och maximiparametrar</translation>
     </message>
     <message id="page_microgrid_allowed_active_power_range">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="272"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="319"/>
       <source>Allowed active power range</source>
       <translation>Tillåtet aktivt effektområde</translation>
     </message>
     <message id="page_microgrid_allowed_reactive_power_range">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="294"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="350"/>
       <source>Allowed reactive power range</source>
       <translation>Tillåtet reaktivt effektområde</translation>
     </message>
     <message id="page_microgrid_p_q_direct_drive_settings">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="348"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="413"/>
       <source>P-Q direct drive settings</source>
       <translation>P-Q direktstyrningsinställningar</translation>
     </message>
     <message id="page_microgrid_active_power_setpoint_p">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="353"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="420"/>
       <source>Active power setpoint (P)</source>
       <translation>Börvärde för aktiv effekt (P)</translation>
     </message>
     <message id="page_microgrid_reactive_power_setpoint_q">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="360"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="429"/>
       <source>Reactive power setpoint (Q)</source>
       <translation>Börvärde för reaktiv effekt (Q)</translation>
     </message>
     <message id="page_microgrid_allowed_frequency_range">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="367"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="438"/>
       <source>Allowed frequency range</source>
       <translation>Tillåtet frekvensområde</translation>
     </message>
     <message id="page_microgrid_allowed_voltage_range">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="375"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="448"/>
       <source>Allowed voltage range</source>
       <translation>Tillåtet spänningsområde</translation>
     </message>
     <message id="page_microgrid_v_f_direct_drive_settings">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="392"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="468"/>
       <source>V-f direct drive settings</source>
       <translation>V-f direktstyrningsinställningar</translation>
     </message>
     <message id="page_microgrid_voltage_setpoint">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="397"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="475"/>
       <source>Voltage setpoint (U)</source>
       <translation>Börvärde för spänning (U)</translation>
     </message>
     <message id="page_microgrid_frequency_setpoint">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="404"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="484"/>
       <source>Frequency setpoint (f)</source>
       <translation>Börvärde för frekvens (f)</translation>
     </message>
     <message id="temperature_pm25">
       <location filename="../../components/AirQualityGaugePanel.qml" line="252"/>
-      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="79"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="101"/>
       <source>PM2.5</source>
       <translation>PM2.5</translation>
     </message>
     <message id="temperature_co2">
       <location filename="../../components/AirQualityGaugePanel.qml" line="261"/>
-      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="87"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="113"/>
       <source>CO₂</source>
       <translation>CO₂</translation>
     </message>
     <message id="temperature_short_circuited">
-      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="28"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="31"/>
       <source>Short circuited</source>
       <translation type="unfinished">Kortsluten</translation>
     </message>
     <message id="temperature_reverse_polarity">
-      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="31"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="34"/>
       <source>Reverse polarity</source>
       <translation type="unfinished">Omvänd polaritet</translation>
     </message>
     <message id="temperature_sensor_battery_low">
-      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="34"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="37"/>
       <source>Sensor battery low</source>
       <translation type="unfinished">Sensorbatteri lågt</translation>
     </message>
     <message id="temperature_voc">
-      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="95"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="125"/>
       <source>VOC index</source>
       <translation>VOC-index</translation>
     </message>
     <message id="temperature_nox">
-      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="103"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="137"/>
       <source>NOx index</source>
       <translation>NOx-index</translation>
     </message>
     <message id="temperature_luminosity">
-      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="111"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="149"/>
       <source>Luminosity</source>
       <translation>Ljusstyrka</translation>
     </message>
     <message id="temperature_sensor_battery_status_low">
-      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="145"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="179"/>
       <source>Low</source>
       <translation type="unfinished">Låg</translation>
     </message>
@@ -9575,7 +9587,7 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>Förbikopplad</translation>
     </message>
     <message id="common_words_auto_status">
-      <location filename="../../components/CommonWords.qml" line="696"/>
+      <location filename="../../components/CommonWords.qml" line="710"/>
       <source>Auto (%1)</source>
       <extracomment>%1 = status such as 'On' or 'Off'</extracomment>
       <translation>Auto (%1)</translation>
@@ -9586,12 +9598,12 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>Tvingad</translation>
     </message>
     <message id="page_settings_fronius_modbus_settings">
-      <location filename="../../pages/settings/PageSettingsFronius.qml" line="68"/>
+      <location filename="../../pages/settings/PageSettingsFronius.qml" line="83"/>
       <source>Modbus port and unit ID settings</source>
       <translation>Modbus-port och enhets-ID-inställningar</translation>
     </message>
     <message id="pagesettingsintegrations_uiplugin_integrates_with_devicelist">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="323"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="362"/>
       <source>Integrates with the device list</source>
       <translation>Integreras med enhetslistan</translation>
     </message>
@@ -9601,12 +9613,12 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>Färg</translation>
     </message>
     <message id="common_words_value_must_be_greater_than_start_value">
-      <location filename="../../components/CommonWords.qml" line="633"/>
+      <location filename="../../components/CommonWords.qml" line="647"/>
       <source>Value must be greater than start value</source>
       <translation>Värdet måste vara större än startvärdet</translation>
     </message>
     <message id="common_words_value_must_be_lower_than_stop_value">
-      <location filename="../../components/CommonWords.qml" line="642"/>
+      <location filename="../../components/CommonWords.qml" line="656"/>
       <source>Value must be lower than stop value</source>
       <translation>Värdet måste vara lägre än stoppvärdet</translation>
     </message>
@@ -9645,7 +9657,7 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>RGB + W-färghjul</translation>
     </message>
     <message id="listlink_show_qr_code">
-      <location filename="../../components/listitems/ListLink.qml" line="89"/>
+      <location filename="../../components/listitems/ListLink.qml" line="90"/>
       <source>Show QR code</source>
       <translation>Visa QR-kod</translation>
     </message>
@@ -9660,12 +9672,12 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>Lägg till Modbus-port och enhets-ID</translation>
     </message>
     <message id="page_settings_fronius_add_modbus_unitid">
-      <location filename="../../pages/settings/PageSettingsFroniusAddLocation.qml" line="29"/>
+      <location filename="../../pages/settings/PageSettingsFroniusAddLocation.qml" line="30"/>
       <source>Unit ID</source>
       <translation>Enhets-ID</translation>
     </message>
     <message id="page_settings_fronius_add_modbus_location_button">
-      <location filename="../../pages/settings/PageSettingsFroniusAddLocation.qml" line="43"/>
+      <location filename="../../pages/settings/PageSettingsFroniusAddLocation.qml" line="44"/>
       <source>Add</source>
       <translation>Lägg till</translation>
     </message>
@@ -9696,18 +9708,18 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>CANopen E-drive (500 kbit/s)</translation>
     </message>
     <message id="page_microgrid_from_p1_to_p2">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="73"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="79"/>
       <source>%1%2 to %3%4</source>
       <extracomment>Describes a range from one quantity to another, e.g. "30W to 60W". The first argument is the first quantity, the second argument is the units of the first quantity, the third argument is the second quantity, the fourth argument is the units of the second quantity.</extracomment>
       <translation>%1%2 till %3%4</translation>
     </message>
     <message id="settings_ac-in-setup_changed_role">
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="85"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="97"/>
       <source>%1 changed role, the devices list has been updated</source>
       <translation>%1 ändrade roll, enhetslistan har uppdaterats</translation>
     </message>
     <message id="page_meteo_estimated_power">
-      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="95"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="122"/>
       <source>Estimated power</source>
       <translation>Uppskattad effekt</translation>
     </message>
@@ -9717,129 +9729,129 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>Enhetslista</translation>
     </message>
     <message id="page_switchable_output_switch_mode">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="102"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="122"/>
       <source>Switch mode</source>
       <translation>Brytarläge</translation>
     </message>
     <message id="page_switchable_output_switch_mode_linear">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="111"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="129"/>
       <source>Permanent on</source>
       <translation>Permanent på</translation>
     </message>
     <message id="page_switchable_output_switch_mode_optical">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="113"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="131"/>
       <source>Switching</source>
       <translation>Brytning</translation>
     </message>
     <message id="page_switchable_output_dim_mode">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="119"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="143"/>
       <source>Dim mode</source>
       <translation>Dimningsläge</translation>
     </message>
     <message id="page_switchable_output_dim_mode_disabled">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="126"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="148"/>
       <source>Dimming disabled</source>
       <translation>Dimning inaktiverad</translation>
     </message>
     <message id="page_switchable_output_dim_mode_linear">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="128"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="150"/>
       <source>Linear</source>
       <translation>Linjär</translation>
     </message>
     <message id="page_switchable_output_dim_mode_optical">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="130"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="152"/>
       <source>Optical curve</source>
       <translation>Optisk kurva</translation>
     </message>
     <message id="page_switchable_output_fuse_detection_mode">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="136"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="164"/>
       <source>Fuse detection mode</source>
       <translation>Säkringsdetekteringsläge</translation>
     </message>
     <message id="page_switchable_output_fuse_detection_mode_only_when_off">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="145"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="172"/>
       <source>Only when the output is off</source>
       <translation>Endast när utgången är avstängd</translation>
     </message>
     <message id="page_switchable_output_startup_state">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="214"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="270"/>
       <source>Startup switch state</source>
       <translation>Startbrytarens tillstånd</translation>
     </message>
     <message id="page_switchable_output_startup_state_restore_from_memory">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="223"/>
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="230"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="277"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="289"/>
       <source>Restore from memory</source>
       <translation>Återställ från minnet</translation>
     </message>
     <message id="page_switchable_output_startup_dim_level">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="229"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="288"/>
       <source>Startup dim level</source>
       <translation type="unfinished">Startdimningsnivå</translation>
     </message>
     <message id="settings_dvcc_startup_dim_level">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="262"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="315"/>
       <source>Startup dim level</source>
       <translation>Startdimningsnivå</translation>
     </message>
     <message id="page_switchable_output_restore_dim_level">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="251"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="301"/>
       <source>Restore dim level from memory</source>
       <translation>Återställ dimningsnivå från minnet</translation>
     </message>
     <message id="page_switchable_output_polarity_normal">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="285"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="342"/>
       <source>Normal</source>
       <translation type="unfinished">vanlig</translation>
     </message>
     <message id="page_switchable_output_polarity_inverted">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="287"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="344"/>
       <source>Inverted</source>
       <translation type="unfinished">Omvänd</translation>
     </message>
     <message id="settings_dvcc_output_limit_min">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="293"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="356"/>
       <source>Output limit min</source>
       <translation>Uteffekt lägsta gräns</translation>
     </message>
     <message id="settings_dvcc_output_limit_max">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="306"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="373"/>
       <source>Output limit max</source>
       <translation>Uteffekt högsta gräns</translation>
     </message>
     <message id="control_cards_title">
-      <location filename="../../pages/ControlCardsPage.qml" line="21"/>
+      <location filename="../../pages/ControlCardsPage.qml" line="23"/>
       <source>Controls</source>
       <translation type="unfinished">Kontroller:</translation>
     </message>
     <message id="controlcards_empty_desc1">
-      <location filename="../../pages/ControlCardsPage.qml" line="178"/>
+      <location filename="../../pages/ControlCardsPage.qml" line="225"/>
       <source>No compatible devices found</source>
       <translation>Inga kompatibla enheter hittades</translation>
     </message>
     <message id="controlcards_empty_desc2">
-      <location filename="../../pages/ControlCardsPage.qml" line="180"/>
+      <location filename="../../pages/ControlCardsPage.qml" line="227"/>
       <source>Connect devices that support this function</source>
       <translation>Anslut enheter som stöder denna funktion</translation>
     </message>
     <message id="settings_vrm_device_registration">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="95"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="115"/>
       <source>VRM device registration</source>
       <translation>VRM enhetsregistrering</translation>
     </message>
     <message id="common_words_go_to_redetect_system">
-      <location filename="../../components/CommonWords.qml" line="254"/>
+      <location filename="../../components/CommonWords.qml" line="260"/>
       <source>If it was recently disconnected, go to Settings → Devices → %1 → Advanced, and select 'Redetect VE.Bus system'.</source>
       <extracomment>%1 = name of the device</extracomment>
       <translation>Om den nyligen kopplats bort, gå till Inställningar → Enheter → %1 → Avancerat och välj 'Återupptäck VE.Bus-system'.</translation>
     </message>
     <message id="settings_canbus_nmea2000out_alerts">
-      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="75"/>
+      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="86"/>
       <source>NMEA2000 outbound alerts</source>
       <translation>NMEA2000 utgående varningar</translation>
     </message>
     <message id="settings_logging_vrm_portal">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="45"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="59"/>
       <source>VRM Portal access level</source>
       <translation>VRM-portalens åtkomstnivå</translation>
     </message>
@@ -9889,18 +9901,18 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>Extern kontroll, överhettad</translation>
     </message>
     <message id="page_meteo_configuration_required">
-      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="20"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="28"/>
       <source>Configuration required</source>
       <translation>Konfiguration krävs</translation>
     </message>
     <message id="page_meteo_config_caption">
-      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="28"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_meteo.qml" line="32"/>
       <source>Setup is needed for power estimation. For instructions, open the QR code to scan it with your portable device.&lt;br /&gt;Or insert the link: %1</source>
       <extracomment>%1 = url text</extracomment>
       <translation>Inställning krävs för effektuppskattning. För instruktioner, öppna QR-koden och skanna den med din bärbara enhet.&lt;br /&gt;Eller infoga länken: %1</translation>
     </message>
     <message id="ev_target_soc">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="36"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="39"/>
       <source>Target state of charge</source>
       <translation>Måltillstånd för laddning</translation>
     </message>
@@ -9910,52 +9922,52 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>intervall</translation>
     </message>
     <message id="ev_range">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="43"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="48"/>
       <source>Range</source>
       <translation type="unfinished">intervall</translation>
     </message>
     <message id="ev_battery_capacity">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="53"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="60"/>
       <source>Battery capacity</source>
       <translation>Batterikapacitet</translation>
     </message>
     <message id="ev_charging_state">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="69"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="82"/>
       <source>Charging state</source>
       <translation>Laddningstillstånd</translation>
     </message>
     <message id="ev_charging_state_not_charging">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="75"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="88"/>
       <source>Not charging</source>
       <translation>Laddar inte</translation>
     </message>
     <message id="ev_charging_state_low_power">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="78"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="91"/>
       <source>Low power mode</source>
       <translation>Lågeffektläge</translation>
     </message>
     <message id="ev_charging_state_scheduled_charging">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="93"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="106"/>
       <source>Scheduled charging</source>
       <translation>Schemalagd laddning</translation>
     </message>
     <message id="ev_at_site">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="104"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="119"/>
       <source>At site</source>
       <translation>På plats</translation>
     </message>
     <message id="ev_vin">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="119"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="140"/>
       <source>VIN</source>
       <translation>VIN</translation>
     </message>
     <message id="ev_odometer">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="126"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="156"/>
       <source>Odometer</source>
       <translation>Vägmätare</translation>
     </message>
     <message id="ev_nr_phases">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="155"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="195"/>
       <source>Number of phases</source>
       <translation>Antal faser</translation>
     </message>
@@ -9972,38 +9984,38 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>Batteri #%1</translation>
     </message>
     <message id="lynxionsystem_capacity">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonBatteryInfo.qml" line="84"/>
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="18"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonBatteryInfo.qml" line="96"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonSystem.qml" line="22"/>
       <source>Capacity</source>
       <translation type="unfinished">Kapacitet</translation>
     </message>
     <message id="lynxionbatteryinfo_battery_measurements_section_header">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonBatteryInfo.qml" line="106"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonBatteryInfo.qml" line="127"/>
       <source>Battery measurements</source>
       <translation type="unfinished">Batterimätningar</translation>
     </message>
     <message id="lynxionbatteryinfo_cell_number">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonBatteryInfo.qml" line="157"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonBatteryInfo.qml" line="195"/>
       <source>Cell #%1</source>
       <translation>Cell #%1</translation>
     </message>
     <message id="settings_ess_grid_meter_required">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="71"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="81"/>
       <source>Grid meter required</source>
       <translation>Elmätare krävs</translation>
     </message>
     <message id="settings_ess_grid_meter_required_caption">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="80"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="88"/>
       <source>A grid meter must be present for ESS operation. If not available, the system will switch to pass-through.</source>
       <translation>En elmätare måste finnas för ESS-drift. Om den inte är tillgänglig kommer systemet att växla till genomströmning.</translation>
     </message>
     <message id="settings_ess_grid_meter_optional_caption">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="86"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="94"/>
       <source>The system will use a grid meter when present, but fall back to internal measurements if the connection to the grid meter is lost.</source>
       <translation>Systemet kommer att använda en elmätare om den finns, men återgå till interna mätningar om anslutningen till elmätaren går förlorad.</translation>
     </message>
     <message id="settings_tcpip_ethernet_gateway_enabled">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="131"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="156"/>
       <source>Allow using ethernet for internet access</source>
       <translation>Tillåt användning av Ethernet för internetåtkomst</translation>
     </message>
@@ -10013,7 +10025,7 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>Accesspunkt</translation>
     </message>
     <message id="settings_tcpip_wifi_gateway_enabled">
-      <location filename="../../pages/settings/PageSettingsWifi.qml" line="146"/>
+      <location filename="../../pages/settings/PageSettingsWifi.qml" line="147"/>
       <source>Allow using WiFi for internet access</source>
       <translation>Tillåt användning av WiFi för internetåtkomst</translation>
     </message>
@@ -10088,7 +10100,7 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>Låg temperatur (ATD)</translation>
     </message>
     <message id="devicelist_motordrive_motordirection">
-      <location filename="../../pages/settings/devicelist/DevicePage_motordrive.qml" line="53"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_motordrive.qml" line="49"/>
       <source>Motor direction</source>
       <translation>Motorriktning</translation>
     </message>
@@ -10098,17 +10110,17 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>Motorns vridmoment</translation>
     </message>
     <message id="devicelist_motordrive_motortemperature">
-      <location filename="../../pages/settings/devicelist/DevicePage_motordrive.qml" line="68"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_motordrive.qml" line="72"/>
       <source>Motor temperature</source>
       <translation>Motortemperatur</translation>
     </message>
     <message id="devicelist_motordrive_controllertemperature">
-      <location filename="../../pages/settings/devicelist/DevicePage_motordrive.qml" line="82"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_motordrive.qml" line="96"/>
       <source>Controller temperature</source>
       <translation>Controllertemperatur</translation>
     </message>
     <message id="devicelist_motordrive_motordirectioninverted">
-      <location filename="../../pages/settings/devicelist/DevicePage_motordrive.qml" line="89"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_motordrive.qml" line="111"/>
       <source>Motor direction inverted</source>
       <translation>Motorriktning inverterad</translation>
     </message>
@@ -10118,12 +10130,12 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>E-drift med VRM-instans #%1</translation>
     </message>
     <message id="pagesettingsboatpage_multi_drive_left">
-      <location filename="../../pages/settings/PageSettingsBoatPage.qml" line="92"/>
+      <location filename="../../pages/settings/PageSettingsBoatPage.qml" line="102"/>
       <source>Left E-drive</source>
       <translation>Vänster E-drift</translation>
     </message>
     <message id="pagesettingsboatpage_multi_drive_right">
-      <location filename="../../pages/settings/PageSettingsBoatPage.qml" line="100"/>
+      <location filename="../../pages/settings/PageSettingsBoatPage.qml" line="113"/>
       <source>Right E-drive</source>
       <translation>Höger E-drift</translation>
     </message>
@@ -10143,7 +10155,8 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>Kör inte, inaktiverad</translation>
     </message>
     <message id="pagesettingssystem_opportunity_loads">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="60"/>
+      <location filename="../../components/listitems/ListOpportunityLoadsNavigation.qml" line="16"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="69"/>
       <source>Opportunity Loads</source>
       <translation>Opportunity Loads</translation>
     </message>
@@ -10272,16 +10285,6 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <source>Temperature indicator</source>
       <translation>Temperaturindikator</translation>
     </message>
-    <message id="switchable_output_function_generator_startstop">
-      <location filename="../../src/enums.cpp" line="617"/>
-      <source>Generator start/stop</source>
-      <translation>Generator start/stopp</translation>
-    </message>
-    <message id="switchable_output_function_genset_helper">
-      <location filename="../../src/enums.cpp" line="629"/>
-      <source>Genset Helper</source>
-      <translation>Gensethjälpare</translation>
-    </message>
     <message id="switchable_output_function_opportunity_load">
       <location filename="../../src/enums.cpp" line="632"/>
       <source>Opportunity load</source>
@@ -10298,12 +10301,12 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>VE.Bus inställningslösenord krävs</translation>
     </message>
     <message id="vebus_settings_access_password">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="452"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="455"/>
       <source>VE.Bus settings access password</source>
       <translation>VE.Bus lösenord för inställningsåtkomst</translation>
     </message>
     <message id="vebus_settings_enter_password">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="455"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="458"/>
       <source>Enter VE.Bus password for access level %1</source>
       <translation>Ange VE.Bus lösenord för åtkomstnivå %1</translation>
     </message>
@@ -10313,7 +10316,7 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>Ingångar</translation>
     </message>
     <message id="list-spin-box-range_minimum_maximum_delimiter">
-      <location filename="../../components/listitems/ListSpinBoxRange.qml" line="96"/>
+      <location filename="../../components/listitems/ListSpinBoxRange.qml" line="102"/>
       <source>to</source>
       <extracomment>Used as a delimiter between two values that specify a range (e.g. '-70% to 80%')</extracomment>
       <translation>Till</translation>
@@ -10325,42 +10328,42 @@ GX-enheten kan endast styra en ansluten generator och tar den med det lägsta VR
       <translation>Värde</translation>
     </message>
     <message id="pagecontrollableloads_acload_expected_power_consumption">
-      <location filename="../../pages/settings/PageControllableLoadsS2Rm.qml" line="18"/>
+      <location filename="../../pages/settings/PageControllableLoadsS2Rm.qml" line="22"/>
       <source>Expected power consumption</source>
       <translation>Förväntad strömförbrukning</translation>
     </message>
     <message id="pagecontrollableloads_acload_minimum_run_duration">
-      <location filename="../../pages/settings/PageControllableLoadsS2Rm.qml" line="25"/>
+      <location filename="../../pages/settings/PageControllableLoadsS2Rm.qml" line="34"/>
       <source>Minimum run duration when turned on</source>
       <translation>Minsta körtid när den är påslagen</translation>
     </message>
     <message id="pagecontrollableloads_acload_minimum_rest_duration">
-      <location filename="../../pages/settings/PageControllableLoadsS2Rm.qml" line="32"/>
+      <location filename="../../pages/settings/PageControllableLoadsS2Rm.qml" line="46"/>
       <source>Minimum rest duration when turned off</source>
       <translation>Minsta vilotid när den är avstängd</translation>
     </message>
     <message id="page_controllable_loads_preferences_battery_life_compatibility">
-      <location filename="../../pages/settings/PageControllableLoadsPreferences.qml" line="40"/>
+      <location filename="../../pages/settings/PageControllableLoadsPreferences.qml" line="51"/>
       <source>BatteryLife compatibility</source>
       <translation>BatteryLife-kompatibilitet</translation>
     </message>
     <message id="page_generic_input_invert">
-      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="51"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="64"/>
       <source>Invert</source>
       <translation>Invertera</translation>
     </message>
     <message id="page_microgrid_apply_all_parameters">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="320"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="383"/>
       <source>Apply all parameters</source>
       <translation>Tillämpa alla parametrar</translation>
     </message>
     <message id="page_microgrid_apply">
-      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="322"/>
+      <location filename="../../pages/vebusdevice/PageMicrogrid.qml" line="385"/>
       <source>Apply</source>
       <translation>Tillämpa</translation>
     </message>
     <message id="page_settings_generator_warm_up_cool_down_unavailable_message">
-      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="60"/>
+      <location filename="../../pages/settings/PageSettingsGenerator.qml" line="167"/>
       <source>Warm-up &amp; cool-down is unavailable with the current inverter/charger firmware. 
 Please update to the latest firmware to be able to adjust these settings.</source>
       <translation>Uppvärmning och nedkylning är inte tillgängligt med den nuvarande inverter/laddar-firmwaren.
@@ -10372,12 +10375,12 @@ Uppdatera till den senaste firmwaren för att kunna justera dessa inställningar
       <translation>okänd status</translation>
     </message>
     <message id="main_system_service_settings_offline_warning">
-      <location filename="../../data/Services.qml" line="210"/>
+      <location filename="../../data/Services.qml" line="228"/>
       <source>Warning: detected localsettings service offline; reloading UI when it becomes available again...</source>
       <translation>Varning: lokal inställningstjänst offline upptäckt; laddar om användargränssnittet när det blir tillgängligt igen...</translation>
     </message>
     <message id="main_system_service_platform_offline_warning">
-      <location filename="../../data/Services.qml" line="230"/>
+      <location filename="../../data/Services.qml" line="248"/>
       <source>Warning: detected venus-platform service offline; reloading UI when it becomes available again...</source>
       <translation>Varning: venus-plattformstjänst offline upptäckt; laddar om användargränssnittet när det blir tillgängligt igen...</translation>
     </message>
@@ -10387,12 +10390,12 @@ Uppdatera till den senaste firmwaren för att kunna justera dessa inställningar
       <translation>Kontrollera punkterna nedan</translation>
     </message>
     <message id="pagesettingssupportstate_operating_system_partition_status">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="335"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="353"/>
       <source>Operating system partition status</source>
       <translation>Status för operativsystempartitionen</translation>
     </message>
     <message id="pagesettingssupportstate_items_with_warning_icon_description">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="495"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="518"/>
       <source>Items with a warning icon are supported and provided by Victron Energy, but using them incorrectly can affect system stability. In case of troubleshooting, disable those first.</source>
       <translation>Objekt med en varningsikon stöds och tillhandahålls av Victron Energy, men felaktig användning kan påverka systemets stabilitet. Vid felsökning, inaktivera dessa först.</translation>
     </message>
@@ -10443,7 +10446,7 @@ Uppdatera till den senaste firmwaren för att kunna justera dessa inställningar
       <translation type="unfinished">Betrodd</translation>
     </message>
     <message id="eebus_device_trusted">
-      <location filename="../../pages/settings/PageSettingsEebusDevice.qml" line="18"/>
+      <location filename="../../pages/settings/PageSettingsEebusDevice.qml" line="19"/>
       <source>Trusted</source>
       <translation>Betrodd</translation>
     </message>
@@ -10453,12 +10456,12 @@ Uppdatera till den senaste firmwaren för att kunna justera dessa inställningar
       <translation>Ej betrodd</translation>
     </message>
     <message id="eebus_device_host">
-      <location filename="../../pages/settings/PageSettingsEebusDevice.qml" line="35"/>
+      <location filename="../../pages/settings/PageSettingsEebusDevice.qml" line="42"/>
       <source>Host</source>
       <translation>Värd</translation>
     </message>
     <message id="eebus_device_ski">
-      <location filename="../../pages/settings/PageSettingsEebusDevice.qml" line="41"/>
+      <location filename="../../pages/settings/PageSettingsEebusDevice.qml" line="50"/>
       <source>SKI</source>
       <translation>SKI</translation>
     </message>
@@ -10514,22 +10517,22 @@ Uppdatera till den senaste firmwaren för att kunna justera dessa inställningar
       <translation>Detta kommer att koppla från enheten och den måste paras ihop igen för att återansluta.</translation>
     </message>
     <message id="common_words_frequency">
-      <location filename="../../components/CommonWords.qml" line="247"/>
+      <location filename="../../components/CommonWords.qml" line="253"/>
       <source>Frequency</source>
       <translation>Frekvens</translation>
     </message>
     <message id="pagesettingsintegrations_canopenmotordrive">
-      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="173"/>
+      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="235"/>
       <source>CANopen E-drives</source>
       <translation>CANopen E-drivsteg</translation>
     </message>
     <message id="page_settings_canopenmotordrive_scan_for_motor_drives">
-      <location filename="../../pages/settings/PageSettingsCanOpenMotordrive.qml" line="31"/>
+      <location filename="../../pages/settings/PageSettingsCanOpenMotordrive.qml" line="34"/>
       <source>Scan for E-drives</source>
       <translation>Sök efter E-drivsteg</translation>
     </message>
     <message id="page_settings_canopenmotordrive_discovered_motor_drive_ids">
-      <location filename="../../pages/settings/PageSettingsCanOpenMotordrive.qml" line="39"/>
+      <location filename="../../pages/settings/PageSettingsCanOpenMotordrive.qml" line="43"/>
       <source>Discovered E-drive IDs</source>
       <translation>Hittade E-drivstegs-ID</translation>
     </message>
@@ -10549,12 +10552,12 @@ Uppdatera till den senaste firmwaren för att kunna justera dessa inställningar
       <translation>Håller</translation>
     </message>
     <message id="clear-generator-error">
-      <location filename="../../components/PageGensetModel.qml" line="160"/>
+      <location filename="../../components/PageGensetModel.qml" line="182"/>
       <source>Clear generator error</source>
       <translation>Rensa generatorfel</translation>
     </message>
     <message id="Re-enable_remote_start_mode">
-      <location filename="../../components/PageGensetModel.qml" line="211"/>
+      <location filename="../../components/PageGensetModel.qml" line="234"/>
       <source>Re-enable remote start mode</source>
       <translation>Aktivera läget för fjärrstart igen</translation>
     </message>
@@ -10570,12 +10573,12 @@ Uppdatera till den senaste firmwaren för att kunna justera dessa inställningar
       <translation>Ingen kontroll</translation>
     </message>
     <message id="list-spin-box-range_minimum_value">
-      <location filename="../../components/listitems/ListSpinBoxRange.qml" line="81"/>
+      <location filename="../../components/listitems/ListSpinBoxRange.qml" line="87"/>
       <source>Minimum value</source>
       <translation>Minimivärde</translation>
     </message>
     <message id="list-spin-box-range_maximum_value">
-      <location filename="../../components/listitems/ListSpinBoxRange.qml" line="126"/>
+      <location filename="../../components/listitems/ListSpinBoxRange.qml" line="136"/>
       <source>Maximum value</source>
       <translation>Maximivärde</translation>
     </message>
@@ -10607,47 +10610,47 @@ Uppdatera till den senaste firmwaren för att kunna justera dessa inställningar
       <translation>Mer</translation>
     </message>
     <message id="pagecontrollableloads_evcs_maximum_charging_power">
-      <location filename="../../pages/settings/PageControllableLoadsEVCS.qml" line="18"/>
+      <location filename="../../pages/settings/PageControllableLoadsEVCS.qml" line="22"/>
       <source>Maximum charging power</source>
       <translation>Maximal laddningseffekt</translation>
     </message>
     <message id="pagecontrollableloads_evcs_remember_detected_ev_phases">
-      <location filename="../../pages/settings/PageControllableLoadsEVCS.qml" line="27"/>
+      <location filename="../../pages/settings/PageControllableLoadsEVCS.qml" line="34"/>
       <source>Remember detected EV phases</source>
       <translation>Kom ihåg detekterade elfordonsfaser</translation>
     </message>
     <message id="page_dc_gensets_settings_enabled_dc_gensets">
-      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="61"/>
+      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="65"/>
       <source>Enabled DC Gensets</source>
       <translation>Aktiverade DC-elverk</translation>
     </message>
     <message id="dc_gensets_all_gensets">
-      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="69"/>
+      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="73"/>
       <source>Always control all available gensets</source>
       <translation>Styr alltid alla tillgängliga elverk</translation>
     </message>
     <message id="dc_gensets_rotate">
-      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="71"/>
+      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="75"/>
       <source>Rotate over available gensets</source>
       <translation>Rotera mellan tillgängliga elverk</translation>
     </message>
     <message id="dc_gensets_custom_selection">
-      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="73"/>
+      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="77"/>
       <source>Custom selection</source>
       <translation>Anpassat val</translation>
     </message>
     <message id="dc_gensets_settings_these_settings_cannot_currently_be_changed_because_the_generator_has_been_manually_started">
-      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="93"/>
+      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="97"/>
       <source>These settings cannot currently be changed because the generator has been manually started.</source>
       <translation>Dessa inställningar kan för närvarande inte ändras eftersom generatorn har startats manuellt.</translation>
     </message>
     <message id="dc_gensets_settings_these_settings_cannot_currently_be_changed_because_auto_start_is_enabled">
-      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="95"/>
+      <location filename="../../pages/settings/PageDcGensetsSettings.qml" line="99"/>
       <source>These settings cannot currently be changed because auto-start is enabled.</source>
       <translation>Dessa inställningar kan för närvarande inte ändras eftersom automatisk start är aktiverad.</translation>
     </message>
     <message id="common_words_local">
-      <location filename="../../components/CommonWords.qml" line="327"/>
+      <location filename="../../components/CommonWords.qml" line="333"/>
       <source>Local</source>
       <extracomment>Local, as in: not remote</extracomment>
       <translation>Lokal</translation>
@@ -10658,19 +10661,19 @@ Uppdatera till den senaste firmwaren för att kunna justera dessa inställningar
       <translation>DC-elverk</translation>
     </message>
     <message id="common_words_locale_date">
-      <location filename="../../components/CommonWords.qml" line="315"/>
+      <location filename="../../components/CommonWords.qml" line="321"/>
       <source>Date</source>
       <extracomment>The date setting for the locale</extracomment>
       <translation>Datum</translation>
     </message>
     <message id="common_words_locale_utc">
-      <location filename="../../components/CommonWords.qml" line="323"/>
+      <location filename="../../components/CommonWords.qml" line="329"/>
       <source>UTC</source>
       <extracomment>UTC date/time</extracomment>
       <translation>UTC</translation>
     </message>
     <message id="settings_ess_disable_ol_first">
-      <location filename="../../pages/settings/PageSettingsDynamicEss.qml" line="36"/>
+      <location filename="../../pages/settings/PageSettingsDynamicEss.qml" line="40"/>
       <source>Dynamic ESS cannot be enabled while Opportunity Loads is enabled. Disable Opportunity Loads first.</source>
       <translation>Dynamic ESS kan inte aktiveras så länge Opportunity Loads är aktiverat. Inaktivera Opportunity Loads först.</translation>
     </message>
@@ -10680,12 +10683,12 @@ Uppdatera till den senaste firmwaren för att kunna justera dessa inställningar
       <translation>Gruppen för anpassade aktiverade elverk är tom</translation>
     </message>
     <message id="page_dc_gensets_this_control_is_disabled_while_the_custom_enabled_gensets_group_is_empty">
-      <location filename="../../pages/settings/PageDcGensets.qml" line="30"/>
+      <location filename="../../pages/settings/PageDcGensets.qml" line="31"/>
       <source>This control is disabled while the custom enabled gensets group is empty</source>
       <translation>Denna kontroll är inaktiverad så länge gruppen för anpassade aktiverade elverk är tom</translation>
     </message>
     <message id="page-dc-gensets-gensets">
-      <location filename="../../pages/settings/PageDcGensets.qml" line="70"/>
+      <location filename="../../pages/settings/PageDcGensets.qml" line="86"/>
       <source>Gensets</source>
       <translation>Elverk</translation>
     </message>
@@ -10695,7 +10698,7 @@ Uppdatera till den senaste firmwaren för att kunna justera dessa inställningar
       <translation>Funktionen stöds inte: %1</translation>
     </message>
     <message id="pagesettingsboatpage_show_temperatures">
-      <location filename="../../pages/settings/PageSettingsBoatPage.qml" line="79"/>
+      <location filename="../../pages/settings/PageSettingsBoatPage.qml" line="82"/>
       <source>Show temperatures</source>
       <translation>Visa temperaturer</translation>
     </message>
@@ -10720,49 +10723,49 @@ Uppdatera till den senaste firmwaren för att kunna justera dessa inställningar
       <translation>Motor</translation>
     </message>
     <message id="batterysettingsbattery_sync">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="145"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="192"/>
       <source>Sync</source>
       <extracomment>Trigger a synchronisation of the battery SOC</extracomment>
       <translation>Synkronisera</translation>
     </message>
     <message id="batterysettingsbattery_set_to_0">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="160"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="206"/>
       <source>Set to 0</source>
       <translation>Ställ in på 0</translation>
     </message>
     <message id="settings_canbus_nmea2000in_alerts">
-      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="84"/>
+      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="99"/>
       <source>NMEA2000 inbound alerts</source>
       <translation>Inkommande NMEA2000-larm</translation>
     </message>
     <message id="settings_firmware_boot_to_version">
-      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="63"/>
+      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="65"/>
       <source>Boot</source>
       <extracomment>Boot the system to a particular firmware version</extracomment>
       <translation>Starta</translation>
     </message>
     <message id="settings_tcpip_disable_ethernet_gateway">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="153"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="177"/>
       <source>Disable internet access over ethernet?</source>
       <translation>Inaktivera internetåtkomst via ethernet?</translation>
     </message>
     <message id="settings_tcpip_disable_ethernet_gateway_confirm">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="155"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="179"/>
       <source>This will disconnect the device from VRM, unless it can connect to VRM over WiFi. Are you sure that you want to disable internet access over ethernet?</source>
       <translation>Detta kommer att koppla bort enheten från VRM, såvida den inte kan ansluta till VRM via Wi-Fi. Är du säker på att du vill inaktivera internetåtkomst via ethernet?</translation>
     </message>
     <message id="settings_tcpip_disable_wifi_gateway">
-      <location filename="../../pages/settings/PageSettingsWifi.qml" line="167"/>
+      <location filename="../../pages/settings/PageSettingsWifi.qml" line="168"/>
       <source>Disable internet access over WiFi?</source>
       <translation>Inaktivera internetåtkomst via Wi-Fi?</translation>
     </message>
     <message id="settings_tcpip_disable_wifi_gateway_confirm">
-      <location filename="../../pages/settings/PageSettingsWifi.qml" line="169"/>
+      <location filename="../../pages/settings/PageSettingsWifi.qml" line="170"/>
       <source>This will disconnect the device from VRM, unless it can connect to VRM over ethernet. Are you sure that you want to disable internet access over WiFi?</source>
       <translation>Detta kommer att koppla bort enheten från VRM, såvida den inte kan ansluta till VRM via ethernet. Är du säker på att du vill inaktivera internetåtkomst via Wi-Fi?</translation>
     </message>
     <message id="vebus_device_restart">
-      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="228"/>
+      <location filename="../../pages/vebusdevice/PageVeBusAdvanced.qml" line="181"/>
       <source>Restart</source>
       <translation>Starta om</translation>
     </message>
@@ -10772,37 +10775,36 @@ Uppdatera till den senaste firmwaren för att kunna justera dessa inställningar
       <extracomment>Checks for a particular state</extracomment>
       <translation>Kontrollera nu</translation>
     </message>
-    <message id="common_words_clear_action">
-      <location filename="../../components/CommonWords.qml" line="143"/>
+    <message id="weather_clearday">
+      <location filename="../../src/enums.cpp" line="993"/>
       <source>Clear</source>
-      <extracomment>Trigger an action that clears a value</extracomment>
       <translation>Rensa</translation>
     </message>
     <message id="common_words_redetect">
-      <location filename="../../components/CommonWords.qml" line="486"/>
+      <location filename="../../components/CommonWords.qml" line="492"/>
       <source>Redetect</source>
       <translation>Sök igen</translation>
     </message>
     <message id="common_words_scan_action">
-      <location filename="../../components/CommonWords.qml" line="510"/>
+      <location filename="../../components/CommonWords.qml" line="516"/>
       <source>Scan</source>
       <extracomment>Trigger a scanning-type action</extracomment>
       <translation>Sök</translation>
     </message>
     <message id="common_words_start">
-      <location filename="../../components/CommonWords.qml" line="546"/>
+      <location filename="../../components/CommonWords.qml" line="556"/>
       <source>Start</source>
       <extracomment>Start a particular action</extracomment>
       <translation>Start</translation>
     </message>
     <message id="common_words_stop_action">
-      <location filename="../../components/CommonWords.qml" line="575"/>
+      <location filename="../../components/CommonWords.qml" line="589"/>
       <source>Stop</source>
       <extracomment>Stop a particular action</extracomment>
       <translation>Stopp</translation>
     </message>
     <message id="common_words_update_to_version">
-      <location filename="../../components/CommonWords.qml" line="617"/>
+      <location filename="../../components/CommonWords.qml" line="631"/>
       <source>Update to %1</source>
       <extracomment>Update the firmware to a specific version</extracomment>
       <translation>Uppdatera till %1</translation>
@@ -10813,32 +10815,32 @@ Uppdatera till den senaste firmwaren för att kunna justera dessa inställningar
       <translation>Mata ut</translation>
     </message>
     <message id="vebus_backup_with_name">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="351"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="354"/>
       <source>Backup - %1</source>
       <translation>Säkerhetskopia - %1</translation>
     </message>
     <message id="vebus_backup_restore_name">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="387"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="390"/>
       <source>Restore - %1</source>
       <translation>Återställ - %1</translation>
     </message>
     <message id="vebus_backup_cancel_actions">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="441"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="444"/>
       <source>Cancel actions</source>
       <translation>Avbryt åtgärder</translation>
     </message>
     <message id="vebus_backup_cancel_password_entry">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="464"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="467"/>
       <source>Cancel password entry</source>
       <translation>Avbryt lösenordsinmatning</translation>
     </message>
     <message id="vebus_backup_delete_backup">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="404"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="407"/>
       <source>Delete backup</source>
       <translation>Ta bort säkerhetskopia</translation>
     </message>
     <message id="vebus_backup_delete_named_backup">
-      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="423"/>
+      <location filename="../../pages/vebusdevice/PageVeBusBackupRestore.qml" line="426"/>
       <source>Delete - %1</source>
       <translation>Ta bort - %1</translation>
     </message>
@@ -10848,22 +10850,22 @@ Uppdatera till den senaste firmwaren för att kunna justera dessa inställningar
       <translation>Uppdatera</translation>
     </message>
     <message id="powerguard_consumption_active">
-      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardConsumptionSettings.qml" line="25"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardConsumptionSettingsComponent.qml" line="41"/>
       <source>Consumption limit</source>
       <translation>Förbrukningsgräns</translation>
     </message>
     <message id="powerguard_consumption_power_limit">
-      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardConsumptionSettings.qml" line="35"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardConsumptionSettingsComponent.qml" line="49"/>
       <source>Consumption power limit</source>
       <translation>Effektgräns för förbrukning</translation>
     </message>
     <message id="powerguard_production_active">
-      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardProductionSettings.qml" line="25"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardProductionSettingsComponent.qml" line="41"/>
       <source>Production limit</source>
       <translation>Produktionsgräns</translation>
     </message>
     <message id="powerguard_production_power_limit">
-      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardProductionSettings.qml" line="35"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardProductionSettingsComponent.qml" line="49"/>
       <source>Production power limit</source>
       <translation>Effektgräns för produktion</translation>
     </message>
@@ -10889,12 +10891,12 @@ Uppdatera till den senaste firmwaren för att kunna justera dessa inställningar
       <translation>Kanaler</translation>
     </message>
     <message id="iochannel_input_mode">
-      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="66"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="83"/>
       <source>Input mode</source>
       <translation>Inmatningsläge</translation>
     </message>
     <message id="pagesettingssystem_automate_controllable_devices">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="68"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="75"/>
       <source>Automate controllable devices to maximise solar self-consumption</source>
       <translation>Automatisera styrbara enheter för att maximera egenkonsumtion av solenergi</translation>
     </message>
@@ -10904,77 +10906,77 @@ Uppdatera till den senaste firmwaren för att kunna justera dessa inställningar
       <translation>Enheter kommer att styras i ordning, baserat på tillgängligt solenergiöverskott.</translation>
     </message>
     <message id="pagecontrollableloads_battery_activate_following_loads_when_battery_reaches">
-      <location filename="../../pages/settings/PageControllableLoadsBattery.qml" line="19"/>
+      <location filename="../../pages/settings/PageControllableLoadsBattery.qml" line="23"/>
       <source>Activate following loads when battery reaches</source>
       <translation>Aktivera följande laster när batteriet når</translation>
     </message>
     <message id="pagecontrollableloads_battery_below_this_soc_batt_charging_can_use_all_solar_surplus_power">
-      <location filename="../../pages/settings/PageControllableLoadsBattery.qml" line="29"/>
+      <location filename="../../pages/settings/PageControllableLoadsBattery.qml" line="36"/>
       <source>Below this SOC, battery charging can use all solar surplus power.</source>
       <translation>Under denna laddningsgrad (SOC) kan batteriladdningen använda allt överskott av solenergi.</translation>
     </message>
     <message id="pagecontrollableloads_battery_at_or_above_x_soc">
-      <location filename="../../pages/settings/PageControllableLoadsBattery.qml" line="40"/>
+      <location filename="../../pages/settings/PageControllableLoadsBattery.qml" line="53"/>
       <source>At or above &lt;font color="%1"&gt;%2%&lt;/font&gt; SOC</source>
       <translation>Vid eller över &lt;font color="%1"&gt;%2%&lt;/font&gt; laddningsgrad (SOC)</translation>
     </message>
     <message id="pagecontrollableloads_battery_at_x_soc">
-      <location filename="../../pages/settings/PageControllableLoadsBattery.qml" line="51"/>
+      <location filename="../../pages/settings/PageControllableLoadsBattery.qml" line="68"/>
       <source>At %1% SOC</source>
       <translation>Vid %1% laddningsgrad (SOC)</translation>
     </message>
     <message id="pagecontrollableloads_battery_from_configured_soc_to_100_percent">
-      <location filename="../../pages/settings/PageControllableLoadsBattery.qml" line="59"/>
+      <location filename="../../pages/settings/PageControllableLoadsBattery.qml" line="79"/>
       <source>From the configured SOC to %1%, the power reserved for battery charging is reduced gradually, making more power available for loads.</source>
       <translation>Från den konfigurerade laddningsgraden till %1% minskas effekten som reserverats för batteriladdning gradvis, vilket gör mer effekt tillgänglig för laster.</translation>
     </message>
     <message id="page_controllable_loads_preferences_pause_if_no_ac">
-      <location filename="../../pages/settings/PageControllableLoadsPreferences.qml" line="24"/>
+      <location filename="../../pages/settings/PageControllableLoadsPreferences.qml" line="29"/>
       <source>Pause if no AC input is connected</source>
       <translation>Pausa om ingen AC-ingång är ansluten</translation>
     </message>
     <message id="pagecontrollableloads_preferences_nominal_inverter_utilization_limit">
-      <location filename="../../pages/settings/PageControllableLoadsPreferences.qml" line="30"/>
+      <location filename="../../pages/settings/PageControllableLoadsPreferences.qml" line="40"/>
       <source>Nominal inverter utilisation limit</source>
       <translation>Nominell gräns för växelriktarutnyttjande</translation>
     </message>
     <message id="page_controllable_loads_preferences_pause_after_several_days_without_full_charge">
-      <location filename="../../pages/settings/PageControllableLoadsPreferences.qml" line="47"/>
+      <location filename="../../pages/settings/PageControllableLoadsPreferences.qml" line="62"/>
       <source>Pause after several days without full charge</source>
       <translation>Pausa efter flera dagar utan full laddning</translation>
     </message>
     <message id="page_controllable_loads_preferences_only_applies_when_using_optimized_with_battery_life">
-      <location filename="../../pages/settings/PageControllableLoadsPreferences.qml" line="53"/>
+      <location filename="../../pages/settings/PageControllableLoadsPreferences.qml" line="72"/>
       <source>Only applies when using Optimised with BatteryLife. Opportunity Loads automatically resumes after a full charge.</source>
       <translation>Gäller endast när Optimerad med BatteryLife används. Opportunity Loads återupptas automatiskt efter en full laddning.</translation>
     </message>
     <message id="powerguard_consumption_l1_current_limit">
-      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardConsumptionSettings.qml" line="46"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardConsumptionSettingsComponent.qml" line="58"/>
       <source>Consumption L1 current limit</source>
       <translation>Strömgräns förbrukning L1</translation>
     </message>
     <message id="powerguard_consumption_l2_current_limit">
-      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardConsumptionSettings.qml" line="57"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardConsumptionSettingsComponent.qml" line="67"/>
       <source>Consumption L2 current limit</source>
       <translation>Strömgräns förbrukning L2</translation>
     </message>
     <message id="powerguard_consumption_l3_current_limit">
-      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardConsumptionSettings.qml" line="68"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardConsumptionSettingsComponent.qml" line="76"/>
       <source>Consumption L3 current limit</source>
       <translation>Strömgräns förbrukning L3</translation>
     </message>
     <message id="powerguard_production_l1_current_limit">
-      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardProductionSettings.qml" line="46"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardProductionSettingsComponent.qml" line="58"/>
       <source>Production L1 current limit</source>
       <translation>Strömgräns produktion L1</translation>
     </message>
     <message id="powerguard_production_l2_current_limit">
-      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardProductionSettings.qml" line="57"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardProductionSettingsComponent.qml" line="67"/>
       <source>Production L2 current limit</source>
       <translation>Strömgräns produktion L2</translation>
     </message>
     <message id="powerguard_production_l3_current_limit">
-      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardProductionSettings.qml" line="68"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PowerGuardProductionSettingsComponent.qml" line="76"/>
       <source>Production L3 current limit</source>
       <translation>Strömgräns produktion L3</translation>
     </message>
@@ -10985,23 +10987,23 @@ Uppdatera till den senaste firmwaren för att kunna justera dessa inställningar
       <translation type="unfinished">Varaktighet</translation>
     </message>
     <message id="evcs_auto_mode_source">
-      <location filename="../../pages/settings/devicelist/DevicePage_evcharger.qml" line="135"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_evcharger.qml" line="141"/>
       <source>Auto mode source</source>
       <translation>Källa för autoläge</translation>
     </message>
     <message id="gx_device">
-      <location filename="../../pages/settings/devicelist/DevicePage_evcharger.qml" line="138"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_evcharger.qml" line="144"/>
       <source>GX device</source>
       <translation>GX-enhet</translation>
     </message>
     <message id="evcs_auto_mode_source_external_with_source">
-      <location filename="../../pages/settings/devicelist/DevicePage_evcharger.qml" line="142"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_evcharger.qml" line="148"/>
       <source>External (%1)</source>
       <extracomment>%1 = source string from /GxAutoMode/Source, or "GX device" when not available</extracomment>
       <translation>Extern (%1)</translation>
     </message>
     <message id="evcs_auto_mode_source_evcs_internal">
-      <location filename="../../pages/settings/devicelist/DevicePage_evcharger.qml" line="144"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_evcharger.qml" line="150"/>
       <source>Internal (EV Charging Station)</source>
       <translation>Intern (EV-laddstation)</translation>
     </message>
@@ -11026,37 +11028,37 @@ Uppdatera till den senaste firmwaren för att kunna justera dessa inställningar
       <translation>Krypteringsnyckel</translation>
     </message>
     <message id="batteryalarms_bms_cable">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="169"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="261"/>
       <source>Battery communication lost</source>
       <translation>Batterikommunikation förlorad</translation>
     </message>
     <message id="batteryalarms_cell_measurements_fault">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="183"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryAlarms.qml" line="283"/>
       <source>Cell measurements fault</source>
       <translation>Fel på cellmätningar</translation>
     </message>
     <message id="settings_ble_advanced">
-      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="93"/>
+      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="100"/>
       <source>Advanced</source>
       <translation type="unfinished">Avancerad</translation>
     </message>
     <message id="settings_ble_sensors">
-      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="100"/>
+      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="113"/>
       <source>Sensors</source>
       <translation>Sensorer</translation>
     </message>
     <message id="settings_ble_bridge_access">
-      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="201"/>
+      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="213"/>
       <source>BLE bridge access</source>
       <translation>BLE-brygga åtkomst</translation>
     </message>
     <message id="settings_ble_bridge_access_paired_only">
-      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="210"/>
+      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="222"/>
       <source>Paired devices only</source>
       <translation type="unfinished">Endast parade enheter</translation>
     </message>
     <message id="pairing_ble_paired_bridges">
-      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="230"/>
+      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="242"/>
       <source>Paired BLE bridges</source>
       <translation>Parade BLE-bryggor</translation>
     </message>
@@ -11066,115 +11068,115 @@ Uppdatera till den senaste firmwaren för att kunna justera dessa inställningar
       <translation>Parade enheter</translation>
     </message>
     <message id="settings_ble_sensors_add_encryption_keys_via_victronconnect">
-      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="122"/>
+      <location filename="../../pages/settings/PageSettingsBleSensors.qml" line="134"/>
       <source>Use VictronConnect app over Bluetooth to add encryption keys automatically.</source>
       <translation>Använd VictronConnect-appen via Bluetooth för att lägga till krypteringsnycklar automatiskt.</translation>
     </message>
     <message id="ac-in-modeldefault_ac_totals">
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInModel.qml" line="113"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInModel.qml" line="133"/>
       <source>AC totals</source>
       <translation>AC totalt</translation>
     </message>
     <message id="ac-in-modeldefault_energy_reverse_x">
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInModel.qml" line="166"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInModel.qml" line="191"/>
       <source>Reversed energy L%1</source>
       <extracomment>%1 = phase number (1-3)</extracomment>
       <translation>Omvänd energi L%1</translation>
     </message>
     <message id="ac-in-modeldefault_phase_sequence">
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInModel.qml" line="185"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInModel.qml" line="219"/>
       <source>Phase sequence</source>
       <translation>Fassekvens</translation>
     </message>
     <message id="ac-in-setup-default_phase_setting">
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="159"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="193"/>
       <source>Phase setting</source>
       <translation>Fasinställning</translation>
     </message>
     <message id="batterydiagnostics_main_switch">
-      <location filename="../../pages/settings/devicelist/battery/Page48TlDiagnostics.qml" line="57"/>
+      <location filename="../../pages/settings/devicelist/battery/Page48TlDiagnostics.qml" line="62"/>
       <source>Main switch</source>
       <translation>Huvudbrytare</translation>
     </message>
     <message id="batterydiagnostics_internal_fan">
-      <location filename="../../pages/settings/devicelist/battery/Page48TlDiagnostics.qml" line="71"/>
+      <location filename="../../pages/settings/devicelist/battery/Page48TlDiagnostics.qml" line="80"/>
       <source>Internal fan</source>
       <translation>Invändig fläkt</translation>
     </message>
     <message id="batterydiagnostics_warning_flags">
-      <location filename="../../pages/settings/devicelist/battery/Page48TlDiagnostics.qml" line="78"/>
+      <location filename="../../pages/settings/devicelist/battery/Page48TlDiagnostics.qml" line="89"/>
       <source>Warning flags</source>
       <translation>Varningsflaggor</translation>
     </message>
     <message id="batterydiagnostics_alarm_flags">
-      <location filename="../../pages/settings/devicelist/battery/Page48TlDiagnostics.qml" line="84"/>
+      <location filename="../../pages/settings/devicelist/battery/Page48TlDiagnostics.qml" line="97"/>
       <source>Alarm flags</source>
       <translation>Larmflaggor</translation>
     </message>
     <message id="devicelist_battery_pre_charging">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="65"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="72"/>
       <source>Pre-charging</source>
       <extracomment>Status is 'Pre-Charging'</extracomment>
       <translation>Förladdning</translation>
     </message>
     <message id="devicelist_battery_total_capacity">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="140"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="149"/>
       <source>Total capacity</source>
       <translation>Total kapacitet</translation>
     </message>
     <message id="battery_individual_info">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="273"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="338"/>
       <source>Individual battery info</source>
       <translation>Individuell Batteriinformation</translation>
     </message>
     <message id="battery_settings_system">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="403"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="467"/>
       <source>System</source>
       <translation type="unfinished">System</translation>
     </message>
     <message id="battery_redetect_battery">
-      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="443"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_battery.qml" line="498"/>
       <source>Redetect battery</source>
       <translation>Detektera batteri på nytt</translation>
     </message>
     <message id="batterydetails_installed_available_capacity">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="89"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryDetails.qml" line="114"/>
       <source>Installed / available capacity</source>
       <translation>Installerad/ Tillgänglig kapacitet</translation>
     </message>
     <message id="batteryparameters_low_voltage_disconnect_always_ignored">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryParameters.qml" line="39"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryParameters.qml" line="50"/>
       <source>Low voltage disconnect (always ignored)</source>
       <translation>Avstänging låg spänning (ignoreras alltid)</translation>
     </message>
     <message id="batteryparameters_charge_request">
-      <location filename="../../pages/settings/devicelist/battery/PageBatteryParameters.qml" line="49"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatteryParameters.qml" line="63"/>
       <source>Requests charging</source>
       <extracomment>Shows if the battery requests charging: yes or no</extracomment>
       <translation>Begär laddning</translation>
     </message>
     <message id="batterysettings_bluetooth_enabled">
-      <location filename="../../pages/settings/devicelist/battery/PageBatterySettings.qml" line="101"/>
+      <location filename="../../pages/settings/devicelist/battery/PageBatterySettings.qml" line="98"/>
       <source>Bluetooth enabled</source>
       <translation>Bluetooth aktiv</translation>
     </message>
     <message id="batterysettingsbattery_nominal_voltage">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="21"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="25"/>
       <source>Nominal voltage</source>
       <translation>Nominell spänning</translation>
     </message>
     <message id="batterysettingsbattery_12_volt">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="25"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="29"/>
       <source>12 volt</source>
       <translation>12 Volt</translation>
     </message>
     <message id="batterysettingsbattery_24_volt">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="27"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="31"/>
       <source>24 volt</source>
       <translation>24 volt</translation>
     </message>
     <message id="batterysettingsbattery_48_volt">
-      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="29"/>
+      <location filename="../../pages/settings/devicelist/battery/BatteryBankModel.qml" line="33"/>
       <source>48 volt</source>
       <translation>48 Volt</translation>
     </message>
@@ -11184,47 +11186,47 @@ Uppdatera till den senaste firmwaren för att kunna justera dessa inställningar
       <translation>Ingen information tillgänglig, se tidigare sida för Distributor-status.</translation>
     </message>
     <message id="lynxionio_system_switch">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonIo.qml" line="18"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonIo.qml" line="22"/>
       <source>System switch</source>
       <translation>Systemomkopplare</translation>
     </message>
     <message id="lynxionio_programmable_contact">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonIo.qml" line="46"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonIo.qml" line="62"/>
       <source>Programmable contact</source>
       <translation>Programmerbar kontakt</translation>
     </message>
     <message id="lynxionbatteryinfo_battery_info_section_header">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonBatteryInfo.qml" line="72"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonBatteryInfo.qml" line="75"/>
       <source>Battery info</source>
       <translation>Batteriinformation</translation>
     </message>
     <message id="lynxionbatteryinfo_cell_measurements_section_header">
-      <location filename="../../pages/settings/devicelist/battery/PageLynxIonBatteryInfo.qml" line="131"/>
+      <location filename="../../pages/settings/devicelist/battery/PageLynxIonBatteryInfo.qml" line="167"/>
       <source>Cell measurements</source>
       <translation>Cellmätningar</translation>
     </message>
     <message id="alternator_temperature">
-      <location filename="../../pages/settings/devicelist/dc-in/PageAlternatorModel.qml" line="33"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageAlternatorModel.qml" line="45"/>
       <source>Alternator temperature</source>
       <translation>Växelströmsgeneratortemperatur</translation>
     </message>
     <message id="engine_temperature">
-      <location filename="../../pages/settings/devicelist/dc-in/PageAlternatorModel.qml" line="99"/>
+      <location filename="../../pages/settings/devicelist/dc-in/PageAlternatorModel.qml" line="148"/>
       <source>Engine temperature</source>
       <translation>Motortemperatur</translation>
     </message>
     <message id="devicelist_tanksetup_european_(0_to_180_ohm)">
-      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="49"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="57"/>
       <source>European (0 to 180 ohm)</source>
       <translation>Europeisk (0 till 180 Ohm)</translation>
     </message>
     <message id="devicelist_tanksetup_us_(240_to_30_ohm)">
-      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="51"/>
+      <location filename="../../pages/settings/devicelist/tank/PageTankSetup.qml" line="59"/>
       <source>US (240 to 30 ohm)</source>
       <translation>USA (240 till 30 Ohm)</translation>
     </message>
     <message id="page_generator_ac_load_use_ac_load">
-      <location filename="../../pages/settings/PageGeneratorAcLoad.qml" line="25"/>
+      <location filename="../../pages/settings/PageGeneratorAcLoad.qml" line="23"/>
       <source>Use AC load to start/stop</source>
       <translation>Använd AC-belastning för att starta/stoppa</translation>
     </message>
@@ -11244,47 +11246,47 @@ Uppdatera till den senaste firmwaren för att kunna justera dessa inställningar
       <translation>%1 (Utgång %2)</translation>
     </message>
     <message id="settings_batteries_active_battery_monitor">
-      <location filename="../../pages/settings/PageSettingsBatteryMeasurements.qml" line="88"/>
+      <location filename="../../pages/settings/PageSettingsBatteryMeasurements.qml" line="91"/>
       <source>Active battery monitor</source>
       <translation type="unfinished">Aktiv batteriövervakare</translation>
     </message>
     <message id="settings_batteries_name">
-      <location filename="../../pages/settings/PageSettingsBatteryMeasurements.qml" line="101"/>
+      <location filename="../../pages/settings/PageSettingsBatteryMeasurements.qml" line="111"/>
       <source>Name</source>
       <translation type="unfinished">Namn</translation>
     </message>
     <message id="settings_batteries_enter_name">
-      <location filename="../../pages/settings/PageSettingsBatteryMeasurements.qml" line="103"/>
+      <location filename="../../pages/settings/PageSettingsBatteryMeasurements.qml" line="113"/>
       <source>Enter name</source>
       <translation type="unfinished">Ange namn</translation>
     </message>
     <message id="settings_canbus_unique_id_rvc_description">
-      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="122"/>
+      <location filename="../../pages/settings/PageSettingsCanbus.qml" line="146"/>
       <source>Above selector sets which block of unique identity numbers to use for the serial number in the DGN 60928 ADDRESS_CLAIM field. Change only when using multiple GX Devices in one RV-C network.</source>
       <translation>Väljaren ovan fastställer vilket block av unika identitetsnummer som ska användas för serienumren i fältet DGN 60928 ADDRESS_CLAIM. Ändra endast det när du använder flera GX-enheter i ett RV-C-nät.</translation>
     </message>
     <message id="settings_canbus_unique_id_choose">
-      <location filename="../../components/listitems/ListCanbusIdCheckButton.qml" line="27"/>
+      <location filename="../../components/listitems/ListCanbusIdCheckButton.qml" line="16"/>
       <source>Check unique id numbers</source>
       <translation>Kontrollera unika ID-nummer</translation>
     </message>
     <message id="settings_cgwacs_pv_inverter_l2_position">
-      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="112"/>
+      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="129"/>
       <source>PV inverter on phase 2 position</source>
       <translation>Positin för PV-växelriktare i fas 2</translation>
     </message>
     <message id="settings_ui_animations">
-      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="156"/>
+      <location filename="../../pages/settings/PageSettingsDisplayAndAppearance.qml" line="187"/>
       <source>UI animations</source>
       <translation>UI-animationer</translation>
     </message>
     <message id="settings_units_watts">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="44"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="49"/>
       <source>Power (watts)</source>
       <translation>Effekt (Watt)</translation>
     </message>
     <message id="settings_units_amps">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="47"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="52"/>
       <source>Current (amps)</source>
       <translation>Ström (Amp)</translation>
     </message>
@@ -11294,17 +11296,17 @@ Uppdatera till den senaste firmwaren för att kunna justera dessa inställningar
       <translation>Lägg till en solcellsväxelriktare genom att använda funktionen ”Hitta solcellsväxelriktare” eller genom att ange en IP-adress manuellt på den tidigare sidan.</translation>
     </message>
     <message id="pagesettingssupportstate_modbus_tcp_server">
-      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="451"/>
+      <location filename="../../pages/settings/PageSettingsSupportStatus.qml" line="483"/>
       <source>Modbus TCP server</source>
       <translation>Modbus TCP-server</translation>
     </message>
     <message id="settings_units_mixed">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="53"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="58"/>
       <source>Mixed (AC in watts, DC in amps)</source>
       <translation>Blandat (AC i Watt, DC i Ampere)</translation>
     </message>
     <message id="settings_gps_speed_unit">
-      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="90"/>
+      <location filename="../../pages/settings/PageSettingsDisplayUnits.qml" line="101"/>
       <source>Speed unit</source>
       <extracomment>Speed unit for reported GPS data</extracomment>
       <translation>Hastighetsenhet'</translation>
@@ -11315,12 +11317,12 @@ Uppdatera till den senaste firmwaren för att kunna justera dessa inställningar
       <translation>För Multi-RS- och Hs19-enheter är ESS-inställningar tillgängliga på produktsidan för RS-system.</translation>
     </message>
     <message id="settings_ess_inverter_charger">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="65"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="70"/>
       <source>Inverter/charger</source>
       <translation>Växelriktare/laddare</translation>
     </message>
     <message id="settings_ess_multiphase_split_notif">
-      <location filename="../../pages/settings/PageSettingsHub4.qml" line="121"/>
+      <location filename="../../pages/settings/PageSettingsHub4.qml" line="138"/>
       <source>Each phase is regulated to individually achieve the grid setpoint (system efficiency is decreased).
 
 CAUTION: use only if required by the utility provider.</source>
@@ -11329,220 +11331,203 @@ CAUTION: use only if required by the utility provider.</source>
 VARNING: Använd endast om det krävs av elleverantören.</translation>
     </message>
     <message id="pagesettingsintegrations_device_integrations">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="18"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="52"/>
       <source>Device integrations</source>
       <translation>Enhetsintegrationer</translation>
     </message>
     <message id="pagesettingsintegrations_pv_inverters">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="23"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="59"/>
       <source>PV inverters</source>
       <translation>Solcellsväxelriktare</translation>
     </message>
     <message id="pagesettingsintegrations_modbus_devices">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="35"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="75"/>
       <source>Modbus devices</source>
       <translation>Modbus-enheter</translation>
     </message>
     <message id="pagesettingsintegrations_mqtt_devices">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="41"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="83"/>
       <source>MQTT devices</source>
       <translation>MQTT-enheter</translation>
     </message>
     <message id="pagesettingsintegrations_shelly_devices">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="47"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="91"/>
       <source>Shelly devices</source>
       <translation>Shelly-enheter</translation>
     </message>
     <message id="pagesettingsintegrations_eebus_devices">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="53"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="99"/>
       <source>EEBUS devices</source>
       <translation>EEBus-enheter</translation>
     </message>
     <message id="pagesettingsintegrations_bluetooth_sensors">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="59"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="109"/>
       <source>Bluetooth sensors</source>
       <translation>Bluetooth-sensorer</translation>
     </message>
     <message id="pagesettingsintegrations_tank_and_temperature_sensors">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="81"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="131"/>
       <source>Tank and temperature sensors</source>
       <translation>Tank - och temperatursensorer</translation>
     </message>
     <message id="pagesettingsintegrations_server_applications">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="192"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="215"/>
       <source>Server applications</source>
       <translation>Serverapplikationer</translation>
     </message>
     <message id="pagesettingsintegrations_modbus_tcp_server">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="199"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="226"/>
       <source>Modbus TCP server</source>
       <translation type="unfinished">Modbus TCP-server</translation>
     </message>
     <message id="pagesettingsintegrations_venus_os_large_features">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="215"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="246"/>
       <source>Venus OS Large features</source>
       <translation>Venus OS Large funktioner</translation>
     </message>
     <message id="settings_large_signal_k">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="227"/>
-      <location filename="../../pages/settings/PageSettingsSignalK.qml" line="18"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="263"/>
+      <location filename="../../pages/settings/PageSettingsSignalK.qml" line="22"/>
       <source>Signal K</source>
       <translation type="unfinished">Signal K</translation>
     </message>
     <message id="settings_venusos_large_documentation">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="268"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="301"/>
       <source>Venus OS Large documentation</source>
       <translation>Venus OS Large Dokumentation</translation>
     </message>
     <message id="settings_large_victron_community">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="275"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="311"/>
       <source>Victron Community</source>
       <translation type="unfinished">Victron-Community</translation>
     </message>
     <message id="pagesettingsintegrations_ui_plugins">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="284"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="326"/>
       <source>UI plugins</source>
       <translation>UI-pluginprogram</translation>
     </message>
     <message id="settings_connection_error_realtime_channel">
-      <location filename="../../pages/settings/PageSettingsLogger.qml" line="260"/>
+      <location filename="../../pages/settings/PageSettingsLogger.qml" line="290"/>
       <source>Connection status (MQTT real-time channel)</source>
       <translation>Anslutningsstatus (MQTT realtidskanal)</translation>
     </message>
     <message id="settings_modbus_enable_modbus_tcp">
-      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="30"/>
+      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="34"/>
       <source>Enable Modbus TCP server</source>
       <translation>Aktivera Modbus TCP-server</translation>
     </message>
     <message id="settings_relay_manual_can_now_be_found">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="24"/>
+      <location filename="../../pages/settings/PageSettingsRelay.qml" line="31"/>
       <source>The Relay menu can now be found in the Devices list</source>
       <translation>Relämenyn hittas nu i enhetslistan</translation>
     </message>
     <message id="settings_relay_function_relay1">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="48"/>
+      <location filename="../../pages/settings/PageSettingsRelay.qml" line="56"/>
       <source>Function (relay 1)</source>
       <translation>Funktion (Relä 1)</translation>
     </message>
     <message id="settings_relay_function">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="50"/>
+      <location filename="../../pages/settings/PageSettingsRelay.qml" line="58"/>
       <source>Function</source>
       <translation type="unfinished">Funktion</translation>
     </message>
-    <message id="settings_relay_disabled">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="54"/>
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="98"/>
-      <source>Disabled</source>
-      <translation type="unfinished">Inaktiverad</translation>
-    </message>
-    <message id="settings_relay_tank_pump">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="62"/>
-      <source>Tank pump</source>
-      <translation type="unfinished">Tankpump</translation>
-    </message>
-    <message id="settings_relay_manual">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="64"/>
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="100"/>
-      <source>Manual</source>
-      <translation type="unfinished">Manuell</translation>
-    </message>
     <message id="settings_relay_polarity_relay1">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="76"/>
+      <location filename="../../pages/settings/PageSettingsRelay.qml" line="81"/>
       <source>Polarity (relay 1)</source>
       <translation>Polaritet (Relä 1)</translation>
     </message>
     <message id="settings_relay_polarity">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="78"/>
+      <location filename="../../pages/settings/PageSettingsRelay.qml" line="83"/>
       <source>Polarity</source>
       <translation type="unfinished">Polaritet</translation>
     </message>
     <message id="settings_relay_polarity_relay2">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="111"/>
+      <location filename="../../pages/settings/PageSettingsRelay.qml" line="114"/>
       <source>Polarity (relay 2)</source>
       <translation>Polaritet (Relä 2)</translation>
     </message>
     <message id="settings_relay_genset_can_now_be_found">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="16"/>
+      <location filename="../../pages/settings/PageSettingsRelay.qml" line="23"/>
       <source>The Genset menu can now be found in the Devices list</source>
       <translation>Generatormenyn hittas nu i enhetslistan</translation>
     </message>
     <message id="settings_relay_tank_pump_can_now_be_found">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="20"/>
+      <location filename="../../pages/settings/PageSettingsRelay.qml" line="27"/>
       <source>The Tank Pump menu can now be found in the Devices list</source>
       <translation>Tankpumpsmenyn hittas nu i enhetslistan</translation>
     </message>
     <message id="settings_relay_function_relay2">
-      <location filename="../../pages/settings/PageSettingsRelay.qml" line="93"/>
+      <location filename="../../pages/settings/PageSettingsRelay.qml" line="96"/>
       <source>Function (relay 2)</source>
       <translation>Funktion (Relä 2)</translation>
     </message>
     <message id="settings_firmware_switching_not_possible_indeterminate_profile">
-      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="71"/>
+      <location filename="../../pages/settings/PageSettingsRootfsSelect.qml" line="72"/>
       <source>Switching firmware version is not possible without "Local network security profile" in "Settings / General" being selected.</source>
       <translation>Byte av firmwareversion är inte möjligt om inte "Lokal nätverkssäkerhetsprofil" i "Inställningar / Allmänt" är vald.</translation>
     </message>
     <message id="settings_rvc_source_address">
-      <location filename="../../pages/settings/PageSettingsRvcDevice.qml" line="36"/>
+      <location filename="../../pages/settings/PageSettingsRvcDevice.qml" line="39"/>
       <source>Source address</source>
       <translation>Källadress</translation>
     </message>
     <message id="pagesettingsconnectivity_mobile_network">
-      <location filename="../../pages/settings/PageSettingsConnectivity.qml" line="80"/>
+      <location filename="../../pages/settings/PageSettingsConnectivity.qml" line="81"/>
       <source>Mobile network</source>
       <translation>Mobilt nätverk</translation>
     </message>
     <message id="settings_services_canbus_over_tcpip_debug">
-      <location filename="../../pages/settings/PageSettingsConnectivity.qml" line="131"/>
+      <location filename="../../pages/settings/PageSettingsConnectivity.qml" line="132"/>
       <source>CAN-bus over TCP/IP (debug)</source>
       <translation>CAN-bus över TCP/IP (Felsök)</translation>
     </message>
     <message id="pagesettingssystem_ac_system">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="83"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="86"/>
       <source>AC system</source>
       <translation>AC-system</translation>
     </message>
     <message id="pagesettingssystem_inputs_and_monitoring">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="88"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="91"/>
       <source>Inputs and monitoring</source>
       <translation>Ingångar och övervakning</translation>
     </message>
     <message id="settings_system_charge_control">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="128"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="134"/>
       <source>Charge control</source>
       <translation>Laddningskontroll</translation>
     </message>
     <message id="settings_system_ac_input_only_description">
-      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="66"/>
+      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="75"/>
       <source>The AC output of the inverter/charger is not used.</source>
       <translation>AC-utgången på växelriktare/laddaren används inte.</translation>
     </message>
     <message id="settings_system_ac_output_only_description">
-      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="73"/>
+      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="82"/>
       <source>All AC loads are on the output of the inverter/charger.</source>
       <translation>Alla AC-belastningar finns på växelriktare/laddarens utgång.</translation>
     </message>
     <message id="settings_system_ac_input_and_output_description">
-      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="79"/>
+      <location filename="../../pages/settings/PageSettingsAcSystem.qml" line="88"/>
       <source>The system will automatically display loads on the input of the inverter/charger if a grid meter is present. Loads on the output are always displayed.</source>
       <translation>Systemet visar automatiskt belastningar på växelriktare/laddarens ingång om det finns en nätmätare närvarande. Belastningar på utgången visas alltid.</translation>
     </message>
     <message id="settings_system_has_dc_system">
-      <location filename="../../pages/settings/PageSettingsSystem.qml" line="141"/>
+      <location filename="../../pages/settings/PageSettingsSystem.qml" line="149"/>
       <source>Display DC loads</source>
       <translation>Visa DC-belastningar.</translation>
     </message>
     <message id="settings_tcpip_ethernet_linklocal_enabled">
-      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="210"/>
+      <location filename="../../pages/settings/NetworkSettingsPageModel.qml" line="246"/>
       <source>Enable link-local</source>
       <translation>Aktivera Link-local</translation>
     </message>
     <message id="settings_vecan_device_instance">
-      <location filename="../../pages/settings/PageSettingsVecanDevice.qml" line="41"/>
+      <location filename="../../pages/settings/PageSettingsVecanDevice.qml" line="51"/>
       <source>VE.Can device instance</source>
       <translation>VE.Can-enhetsinstans</translation>
     </message>
     <message id="settings_vecan_nad">
-      <location filename="../../pages/settings/PageSettingsVecanDevice.qml" line="53"/>
+      <location filename="../../pages/settings/PageSettingsVecanDevice.qml" line="67"/>
       <source>Network address</source>
       <translation>Nätverksadress</translation>
     </message>
@@ -11567,28 +11552,28 @@ VARNING: Använd endast om det krävs av elleverantören.</translation>
       <translation>Inaktivera åtkomstpunkt</translation>
     </message>
     <message id="settings_minmax_reset_range_values">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="37"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="64"/>
       <source>Reset range values</source>
       <translation>Återställ intervallvärden</translation>
     </message>
     <message id="settings_minmax_ac_in_header_with_source">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="85"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="106"/>
       <source>%1 (%2)</source>
       <extracomment>%1 = 'AC input 1' or 'AC input 2', %2 = name of connected input (e.g. Grid, Shore)</extracomment>
       <translation type="unfinished">%1 (%2)</translation>
     </message>
     <message id="settings_minmax_gauge_display">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="186"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="244"/>
       <source>Gauge display</source>
       <translation>Mätare</translation>
     </message>
     <message id="settings_minmax_speed">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="192"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="249"/>
       <source>Speed</source>
       <translation type="unfinished">Hastighet</translation>
     </message>
     <message id="settings_minmax_max_speed">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="208"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="277"/>
       <source>Max speed</source>
       <translation>Högsta hastighet</translation>
     </message>
@@ -11635,7 +11620,7 @@ VARNING: Använd endast om det krävs av elleverantören.</translation>
       <translation>Enheter och prioriteringar</translation>
     </message>
     <message id="pagesettingsboatpage_dual_drive_configuration">
-      <location filename="../../pages/settings/PageSettingsBoatPage.qml" line="86"/>
+      <location filename="../../pages/settings/PageSettingsBoatPage.qml" line="93"/>
       <source>Dual-Drive configuration</source>
       <translation>Dubbeldriftkonfiguration</translation>
     </message>
@@ -11645,7 +11630,7 @@ VARNING: Använd endast om det krävs av elleverantören.</translation>
       <translation>QR-kod för parning</translation>
     </message>
     <message id="eebus_device_auto_accept">
-      <location filename="../../pages/settings/PageSettingsEebusDevice.qml" line="52"/>
+      <location filename="../../pages/settings/PageSettingsEebusDevice.qml" line="65"/>
       <source>Auto accept</source>
       <translation>Automatisk acceptans</translation>
     </message>
@@ -11665,27 +11650,27 @@ VARNING: Använd endast om det krävs av elleverantören.</translation>
       <translation>Port/Enhets-ID %1</translation>
     </message>
     <message id="iochannel_digital_input_mode_follow_state">
-      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="74"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="89"/>
       <source>Sensor | Outputs → follow state</source>
       <translation>Givare | Utgångar → Följ status</translation>
     </message>
     <message id="iochannel_digital_input_mode_follow_position">
-      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="76"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="91"/>
       <source>Switch | Outputs → follow position</source>
       <translation>Brytare | Utgångar → Följ position</translation>
     </message>
     <message id="iochannel_digital_input_mode_toggle_on_change">
-      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="78"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="93"/>
       <source>Switch | Outputs → toggle on change</source>
       <translation>Brytare | Utgångar → Växla vid ändring</translation>
     </message>
     <message id="iochannel_digital_input_mode_toggle_on_press">
-      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="80"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="95"/>
       <source>Button | Outputs → toggle on press</source>
       <translation>Knapp | Utgångar → Växla vid tryck</translation>
     </message>
     <message id="iochannel_digital_input_mode_toggle_and_dim">
-      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="82"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageGenericInput.qml" line="97"/>
       <source>Button | Outputs → toggle and dim</source>
       <translation>Knapp | Utgångar → Växla och dimma</translation>
     </message>
@@ -11701,7 +11686,7 @@ VARNING: Använd endast om det krävs av elleverantören.</translation>
       <translation>Uppmätt</translation>
     </message>
     <message id="ev_position">
-      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="138"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_ev.qml" line="169"/>
       <source>Location</source>
       <extracomment>Geographic location of the vehicle, shown as GPS coordinates</extracomment>
       <translation>Plats</translation>
@@ -11712,12 +11697,12 @@ VARNING: Använd endast om det krävs av elleverantören.</translation>
       <translation>Automatisk enhetssökning</translation>
     </message>
     <message id="temperature_air_quality_score">
-      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="51"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="58"/>
       <source>%1/100 (%2)</source>
       <translation>%1/100 (%2)</translation>
     </message>
     <message id="settings_modbus_write_access_warning">
-      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="59"/>
+      <location filename="../../pages/settings/PageSettingsModbusTcp.qml" line="67"/>
       <source>Only allow write access when the GX device is on a trusted network.</source>
       <translation>Tillåt endast skrivåtkomst när GX-enheten är på ett betrott nätverk.</translation>
     </message>
@@ -11758,38 +11743,39 @@ VARNING: Använd endast om det krävs av elleverantören.</translation>
     </message>
     <message id="temperature_air_quality">
       <location filename="../../components/AirQualityGaugePanel.qml" line="228"/>
-      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="46"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_temperature.qml" line="54"/>
       <source>Air quality</source>
       <translation>Luftkvalitet</translation>
     </message>
-    <message id="overview_widget_battery_starter_title">
-      <location filename="../../components/widgets/BatteryWidget.qml" line="402"/>
+    <message id="common_words_starter_battery">
+      <location filename="../../components/CommonWords.qml" line="572"/>
       <source>Starter</source>
+      <extracomment>Refers to a starter battery</extracomment>
       <translation>Startar</translation>
     </message>
     <message id="settings_dvcc_shared_current_sense">
-      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="137"/>
+      <location filename="../../pages/settings/PageSettingsDvcc.qml" line="217"/>
       <source>SCS - Shared current sense</source>
       <translation>SCS - delad spänningssensor</translation>
     </message>
     <message id="settings_demo_mode_consequence">
-      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="308"/>
+      <location filename="../../pages/settings/PageSettingsGeneral.qml" line="331"/>
       <source>Starting demo mode changes some settings and causes the screen to stop responding for a moment.</source>
       <translation>Om demoläget startas ändras vissa inställningar och skärmen slutar svara en kort stund.</translation>
     </message>
     <message id="common_words_watch_app">
-      <location filename="../../components/CommonWords.qml" line="661"/>
+      <location filename="../../components/CommonWords.qml" line="675"/>
       <source>Watch app</source>
       <translation>Klockapp</translation>
     </message>
     <message id="listlink_scan_qr_code_with_phone">
-      <location filename="../../components/listitems/ListLink.qml" line="121"/>
+      <location filename="../../components/listitems/ListLink.qml" line="122"/>
       <source>Scan the QR code with your phone, or go to: %1</source>
       <extracomment>%1 = url text</extracomment>
       <translation>Skanna QR-koden med telefonen eller gå till: %1</translation>
     </message>
     <message id="settings_minmax_autorange_adjust_desc">
-      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="21"/>
+      <location filename="../../pages/settings/PageSettingsDisplayMinMax.qml" line="46"/>
       <source>Adjust the minima and maxima of gauges and graphs automatically, based on past values.</source>
       <translation>Justera mätarnas och grafernas min- och maxvärden automatiskt, baserat på tidigare värden.</translation>
     </message>
@@ -11799,17 +11785,17 @@ VARNING: Använd endast om det krävs av elleverantören.</translation>
       <translation>GX-skärm och lokalt LAN</translation>
     </message>
     <message id="iochannel_showui_custom_vrm_caption">
-      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="98"/>
+      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="101"/>
       <source>VRM Portal</source>
       <translation>VRM Portal</translation>
     </message>
     <message id="iochannel_showui_custom_watch_caption">
-      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="107"/>
+      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="115"/>
       <source>Victron watch app</source>
       <translation>Victron-klockapp</translation>
     </message>
-    <message id="iochannel_showui_note">
-      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="116"/>
+    <message id="iochannel_showui_output_note">
+      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="126"/>
       <source>Choose where this switch can be operated. The switch keeps working when its control is hidden.</source>
       <translation>Välj var brytaren kan styras. Brytaren fortsätter att fungera även om kontrollen döljs.</translation>
     </message>
@@ -11849,27 +11835,32 @@ VARNING: Använd endast om det krävs av elleverantören.</translation>
       <translation>Frånkopplad | AP av</translation>
     </message>
     <message id="settings_ess_dess_vrm_portal_not_full">
-      <location filename="../../pages/settings/PageSettingsDynamicEss.qml" line="38"/>
+      <location filename="../../pages/settings/PageSettingsDynamicEss.qml" line="42"/>
       <source>Dynamic ESS receives its schedule from VRM, which needs VRM Portal access set to Full. Change it in Settings &gt; VRM.</source>
       <translation>Dynamic ESS tar emot sitt schema från VRM, vilket kräver att VRM Portal-åtkomst är satt till Full. Ändra detta i Inställningar &gt; VRM.</translation>
     </message>
     <message id="settings_ess_dess_setup_in_vrm">
-      <location filename="../../pages/settings/PageSettingsDynamicEss.qml" line="40"/>
+      <location filename="../../pages/settings/PageSettingsDynamicEss.qml" line="44"/>
       <source>Dynamic ESS has not been set up yet. Set it up on the VRM Portal first.</source>
       <translation>Dynamic ESS har inte ställts in ännu. Konfigurera det först på VRM Portal.</translation>
     </message>
     <message id="settings_large_node_red">
-      <location filename="../../pages/settings/PageSettingsDynamicEss.qml" line="48"/>
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="242"/>
-      <location filename="../../pages/settings/PageSettingsNodeRed.qml" line="17"/>
+      <location filename="../../pages/settings/PageSettingsDynamicEss.qml" line="52"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="277"/>
+      <location filename="../../pages/settings/PageSettingsNodeRed.qml" line="21"/>
       <source>Node-RED</source>
       <translation type="unfinished">Node-RED</translation>
     </message>
     <message id="settings_ess_dess_schedule_not_updated">
-      <location filename="../../pages/settings/PageSettingsDynamicEss.qml" line="113"/>
+      <location filename="../../pages/settings/PageSettingsDynamicEss.qml" line="120"/>
       <source>The schedule from VRM has not been updated for at least %1. Dynamic ESS keeps following the last schedule it received.</source>
       <extracomment>%1 = how long ago, e.g. "2h 0m"</extracomment>
       <translation>Schemat från VRM har inte uppdaterats på minst %1. Dynamic ESS fortsätter att följa det senast mottagna schemat.</translation>
+    </message>
+    <message id="settings_ess_dess_battery_capacity">
+      <location filename="../../pages/settings/PageSettingsDynamicEss.qml" line="197"/>
+      <source>Battery capacity</source>
+      <translation type="unfinished">Batterikapacitet</translation>
     </message>
     <message id="digitalinputs_type_surge_protection_alarm">
       <location filename="../../src/enums.cpp" line="338"/>
@@ -11877,132 +11868,132 @@ VARNING: Använd endast om det krävs av elleverantören.</translation>
       <translation>Överspänningsskyddslarm</translation>
     </message>
     <message id="dess_strategy_scheduled_charge_allow_grid">
-      <location filename="../../src/enums.cpp" line="993"/>
+      <location filename="../../src/enums.cpp" line="1083"/>
       <source>Charging from grid to target SOC</source>
       <translation>Laddar från elnät till mål-SoC</translation>
     </message>
     <message id="dess_strategy_scheduled_charge_enhanced">
-      <location filename="../../src/enums.cpp" line="996"/>
+      <location filename="../../src/enums.cpp" line="1086"/>
       <source>Charging from solar to target SOC</source>
       <translation>Laddar från solenergi till mål-SoC</translation>
     </message>
     <message id="dess_strategy_selfconsume_accept_charge">
-      <location filename="../../src/enums.cpp" line="999"/>
+      <location filename="../../src/enums.cpp" line="1089"/>
       <source>Self-consumption, storing solar surplus</source>
       <translation>Egenförbrukning, lagrar solöverskott</translation>
     </message>
     <message id="dess_strategy_idle_scheduled_feedin">
-      <location filename="../../src/enums.cpp" line="1002"/>
+      <location filename="../../src/enums.cpp" line="1092"/>
       <source>Idle, feeding solar surplus into the grid</source>
       <translation>Inaktiv, matar in solöverskott på elnätet</translation>
     </message>
     <message id="dess_strategy_scheduled_discharge">
-      <location filename="../../src/enums.cpp" line="1005"/>
+      <location filename="../../src/enums.cpp" line="1095"/>
       <source>Discharging to target SOC</source>
       <translation>Laddar ur till mål-SoC</translation>
     </message>
     <message id="dess_strategy_selfconsume_accept_discharge">
-      <location filename="../../src/enums.cpp" line="1008"/>
+      <location filename="../../src/enums.cpp" line="1098"/>
       <source>Self-consumption, supplying loads</source>
       <translation>Egenförbrukning, försörjer förbrukare</translation>
     </message>
     <message id="dess_strategy_idle_maintain_surplus">
-      <location filename="../../src/enums.cpp" line="1011"/>
+      <location filename="../../src/enums.cpp" line="1101"/>
       <source>Idle, maintaining surplus</source>
       <translation>Inaktiv, bibehåller överskott</translation>
     </message>
     <message id="dess_strategy_idle_maintain_targetsoc">
-      <location filename="../../src/enums.cpp" line="1014"/>
+      <location filename="../../src/enums.cpp" line="1104"/>
       <source>Idle, maintaining target SOC</source>
       <translation>Inaktiv, bibehåller mål-SoC</translation>
     </message>
     <message id="dess_strategy_scheduled_charge_smooth_transition">
-      <location filename="../../src/enums.cpp" line="1017"/>
+      <location filename="../../src/enums.cpp" line="1107"/>
       <source>Charging towards the next target SOC</source>
       <translation>Laddar mot nästa mål-SoC</translation>
     </message>
     <message id="dess_strategy_scheduled_charge_feedin">
-      <location filename="../../src/enums.cpp" line="1020"/>
+      <location filename="../../src/enums.cpp" line="1110"/>
       <source>Charging to target SOC, feeding in the rest</source>
       <translation>Laddar till mål-SoC, matar in resten</translation>
     </message>
     <message id="dess_strategy_scheduled_charge_no_grid">
-      <location filename="../../src/enums.cpp" line="1023"/>
+      <location filename="../../src/enums.cpp" line="1113"/>
       <source>Charging to target SOC without grid</source>
       <translation>Laddar till mål-SoC utan elnät</translation>
     </message>
     <message id="dess_strategy_scheduled_minimum_discharge">
-      <location filename="../../src/enums.cpp" line="1026"/>
+      <location filename="../../src/enums.cpp" line="1116"/>
       <source>Discharging at minimum rate</source>
       <translation>Laddar ur med minsta hastighet</translation>
     </message>
     <message id="dess_strategy_selfconsume_no_grid">
-      <location filename="../../src/enums.cpp" line="1029"/>
+      <location filename="../../src/enums.cpp" line="1119"/>
       <source>Charging from solar only</source>
       <translation>Laddar endast från solenergi</translation>
     </message>
     <message id="dess_strategy_idle_no_opportunity">
-      <location filename="../../src/enums.cpp" line="1032"/>
+      <location filename="../../src/enums.cpp" line="1122"/>
       <source>Idle, no way to reach target SOC</source>
       <translation>Inaktiv, kan inte nå mål-SoC</translation>
     </message>
     <message id="dess_strategy_unscheduled_charge_catchup_targetsoc">
-      <location filename="../../src/enums.cpp" line="1035"/>
+      <location filename="../../src/enums.cpp" line="1125"/>
       <source>Catching up to target SOC</source>
       <translation>Hämtar upp till mål-SoC</translation>
     </message>
     <message id="dess_strategy_selfconsume_increased_discharge">
-      <location filename="../../src/enums.cpp" line="1038"/>
+      <location filename="../../src/enums.cpp" line="1128"/>
       <source>Self-consumption, increased discharge</source>
       <translation>Egenförbrukning, ökad urladdning</translation>
     </message>
     <message id="dess_strategy_keep_battery_charged">
-      <location filename="../../src/enums.cpp" line="1041"/>
+      <location filename="../../src/enums.cpp" line="1131"/>
       <source>Keeping battery charged</source>
       <translation>Håller batteriet laddat</translation>
     </message>
     <message id="dess_strategy_scheduled_discharge_smooth_transition">
-      <location filename="../../src/enums.cpp" line="1044"/>
+      <location filename="../../src/enums.cpp" line="1134"/>
       <source>Discharging towards the next target SOC</source>
       <translation>Laddar ur mot nästa mål-SoC</translation>
     </message>
     <message id="dess_strategy_selfconsume_accept_below_targetsoc">
-      <location filename="../../src/enums.cpp" line="1047"/>
+      <location filename="../../src/enums.cpp" line="1137"/>
       <source>Self-consumption, below target SOC allowed</source>
       <translation>Egenförbrukning, under mål-SoC tillåtet</translation>
     </message>
     <message id="dess_strategy_idle_no_discharge_opportunity">
-      <location filename="../../src/enums.cpp" line="1050"/>
+      <location filename="../../src/enums.cpp" line="1140"/>
       <source>Idle, battery discharge to grid not allowed</source>
       <translation>Inaktiv, batteriurladdning till elnät ej tillåten</translation>
     </message>
     <message id="dess_strategy_controlled_discharge_evcs">
-      <location filename="../../src/enums.cpp" line="1053"/>
+      <location filename="../../src/enums.cpp" line="1143"/>
       <source>Discharging to supply EV charging</source>
       <translation>Laddar ur för att försörja elbilsladdning</translation>
     </message>
     <message id="dess_strategy_charge_to_minsoc">
-      <location filename="../../src/enums.cpp" line="1056"/>
+      <location filename="../../src/enums.cpp" line="1146"/>
       <source>Charging to minimum SOC</source>
       <translation>Laddar till lägsta SoC</translation>
     </message>
     <message id="dess_strategy_error_code">
-      <location filename="../../src/enums.cpp" line="1059"/>
+      <location filename="../../src/enums.cpp" line="1149"/>
       <source>Paused because of an error</source>
       <translation>Pausad på grund av ett fel</translation>
     </message>
     <message id="dess_strategy_selfconsume_invalid_targetsoc">
-      <location filename="../../src/enums.cpp" line="1062"/>
+      <location filename="../../src/enums.cpp" line="1152"/>
       <source>Self-consumption, schedule has no valid target SOC</source>
       <translation>Egenförbrukning, schemat saknar giltig mål-SoC</translation>
     </message>
     <message id="dess_error_dess_disabled">
-      <location filename="../../src/enums.cpp" line="1115"/>
+      <location filename="../../src/enums.cpp" line="1205"/>
       <source>Dynamic ESS disabled</source>
       <translation>Dynamic ESS inaktiverat</translation>
     </message>
     <message id="dess_strategy_selfconsume_unexpected_exception">
-      <location filename="../../src/enums.cpp" line="1068"/>
+      <location filename="../../src/enums.cpp" line="1158"/>
       <source>Self-consumption after an internal error</source>
       <translation>Egenförbrukning efter ett internt fel</translation>
     </message>
@@ -12180,11 +12171,6 @@ VARNING: Använd endast om det krävs av elleverantören.</translation>
       <source>Disabled</source>
       <translation type="unfinished">Inaktiverad</translation>
     </message>
-    <message id="switchable_output_function_alarm">
-      <location filename="../../src/enums.cpp" line="614"/>
-      <source>Alarm</source>
-      <translation type="unfinished">Larm</translation>
-    </message>
     <message id="switchable_output_function_temperature">
       <location filename="../../src/enums.cpp" line="626"/>
       <source>Temperature</source>
@@ -12272,154 +12258,154 @@ VARNING: Använd endast om det krävs av elleverantören.</translation>
       <translation type="unfinished">Inget fel</translation>
     </message>
     <message id="dess_strategy_dess_disabled">
-      <location filename="../../src/enums.cpp" line="1065"/>
+      <location filename="../../src/enums.cpp" line="1155"/>
       <source>Dynamic ESS disabled</source>
       <translation type="unfinished">Dynamic ESS inaktiverat</translation>
     </message>
     <message id="dess_strategy_selfconsume_faulty_chargerate">
-      <location filename="../../src/enums.cpp" line="1071"/>
+      <location filename="../../src/enums.cpp" line="1161"/>
       <source>Self-consumption, no charge rate available</source>
       <translation>Egenförbrukning, laddningshastighet ej tillgänglig</translation>
     </message>
     <message id="dess_strategy_unknown_operating_mode">
-      <location filename="../../src/enums.cpp" line="1074"/>
+      <location filename="../../src/enums.cpp" line="1164"/>
       <source>Unknown operating mode</source>
       <translation>Okänt driftläge</translation>
     </message>
     <message id="dess_strategy_ess_low_soc">
-      <location filename="../../src/enums.cpp" line="1077"/>
+      <location filename="../../src/enums.cpp" line="1167"/>
       <source>Battery below minimum SOC</source>
       <translation>Batteri under lägsta SoC</translation>
     </message>
     <message id="dess_strategy_selfconsume_unexpected_situation">
-      <location filename="../../src/enums.cpp" line="1081"/>
+      <location filename="../../src/enums.cpp" line="1171"/>
       <source>Self-consumption, unexpected situation</source>
       <translation>Egenförbrukning, oväntad situation</translation>
     </message>
     <message id="dess_strategy_no_window">
-      <location filename="../../src/enums.cpp" line="1084"/>
+      <location filename="../../src/enums.cpp" line="1174"/>
       <source>Self-consumption, no schedule for now</source>
       <translation>Egenförbrukning, inget schema för tillfället</translation>
     </message>
     <message id="dess_strategy_unknown">
-      <location filename="../../src/enums.cpp" line="1088"/>
+      <location filename="../../src/enums.cpp" line="1178"/>
       <source>Unknown (%1)</source>
       <extracomment>%1 = the reactive strategy number reported by Dynamic ESS</extracomment>
       <translation>Okänd (%1)</translation>
     </message>
     <message id="dess_error_no_ess">
-      <location filename="../../src/enums.cpp" line="1100"/>
+      <location filename="../../src/enums.cpp" line="1190"/>
       <source>No ESS device found</source>
       <translation>Ingen ESS-enhet hittades</translation>
     </message>
     <message id="dess_error_ess_mode">
-      <location filename="../../src/enums.cpp" line="1103"/>
+      <location filename="../../src/enums.cpp" line="1193"/>
       <source>ESS mode not supported</source>
       <translation>ESS-läge stöds inte</translation>
     </message>
     <message id="dess_error_no_matching_schedule">
-      <location filename="../../src/enums.cpp" line="1106"/>
+      <location filename="../../src/enums.cpp" line="1196"/>
       <source>No schedule for the current time</source>
       <translation>Inget schema för aktuell tid</translation>
     </message>
     <message id="dess_error_soc_low">
-      <location filename="../../src/enums.cpp" line="1109"/>
+      <location filename="../../src/enums.cpp" line="1199"/>
       <source>Battery SOC or minimum SOC not available</source>
       <translation>Batteri-SoC eller lägsta SoC inte tillgänglig</translation>
     </message>
     <message id="dess_error_battery_capacity_unset">
-      <location filename="../../src/enums.cpp" line="1112"/>
+      <location filename="../../src/enums.cpp" line="1202"/>
       <source>Battery capacity not set</source>
       <translation>Batterikapacitet inte inställd</translation>
     </message>
     <message id="dess_error_charge_control_not_acquired">
-      <location filename="../../src/enums.cpp" line="1118"/>
+      <location filename="../../src/enums.cpp" line="1208"/>
       <source>Charge control not available</source>
       <translation>Laddningskontroll inte tillgänglig</translation>
     </message>
     <message id="dess_error_hint_no_ess">
-      <location filename="../../src/enums.cpp" line="1129"/>
+      <location filename="../../src/enums.cpp" line="1219"/>
       <source>Dynamic ESS needs an ESS-capable inverter/charger.</source>
       <translation>Dynamic ESS kräver en ESS-kompatibel växelriktare/laddare.</translation>
     </message>
     <message id="dess_error_hint_ess_mode">
-      <location filename="../../src/enums.cpp" line="1132"/>
+      <location filename="../../src/enums.cpp" line="1222"/>
       <source>Set the ESS mode to Optimised. Keep batteries charged and External control are not supported.</source>
       <translation>Ställ in ESS-läget till Optimerat. Håll batterier laddade och Extern styrning stöds inte.</translation>
     </message>
     <message id="dess_error_hint_no_matching_schedule_node_red">
-      <location filename="../../src/enums.cpp" line="1136"/>
+      <location filename="../../src/enums.cpp" line="1226"/>
       <source>Node-RED has not written a schedule for now. Check the flow that sets the Dynamic ESS schedule.</source>
       <translation>Node-RED har inte skrivit något schema just nu. Kontrollera flödet som ställer in Dynamic ESS-schemat.</translation>
     </message>
     <message id="dess_error_hint_no_matching_schedule">
-      <location filename="../../src/enums.cpp" line="1139"/>
+      <location filename="../../src/enums.cpp" line="1229"/>
       <source>VRM has not sent a schedule for now. Check the internet connection of the GX device.</source>
       <translation>VRM har inte skickat något schema just nu. Kontrollera internetanslutningen på GX-enheten.</translation>
     </message>
     <message id="dess_error_hint_soc_low">
-      <location filename="../../src/enums.cpp" line="1142"/>
+      <location filename="../../src/enums.cpp" line="1232"/>
       <source>The battery SOC or the minimum SOC of the system is not known, for example during a firmware update or when the battery monitor is not reporting.</source>
       <translation>Batteri-SoC eller systemets lägsta SoC är inte känd, till exempel under en firmwareuppdatering eller när batteriövervakaren inte rapporterar.</translation>
     </message>
     <message id="dess_error_hint_battery_capacity_unset">
-      <location filename="../../src/enums.cpp" line="1145"/>
+      <location filename="../../src/enums.cpp" line="1235"/>
       <source>Set the battery capacity in the Dynamic ESS settings on the VRM Portal.</source>
       <translation>Ställ in batterikapaciteten i Dynamic ESS-inställningarna på VRM Portal.</translation>
     </message>
     <message id="dess_error_hint_charge_control_not_acquired">
-      <location filename="../../src/enums.cpp" line="1148"/>
+      <location filename="../../src/enums.cpp" line="1238"/>
       <source>Another function controls battery charging: ESS scheduled charge levels or load shedding.</source>
       <translation>En annan funktion styr batteriladdningen: ESS schemalagda laddningsnivåer eller belastningsfrånkoppling.</translation>
     </message>
     <message id="page_switchable_output_circuit">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="46"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="64"/>
       <source>Circuit</source>
       <translation>Krets</translation>
     </message>
     <message id="page_switchable_output_enable_circuit_description">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="68"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="77"/>
       <source>All outputs in a circuit are controlled by the inputs in that same circuit.</source>
       <translation>Alla utgångar i en krets styrs av ingångarna i samma krets.</translation>
     </message>
     <message id="page_switchable_output_enable_circuit">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="74"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="86"/>
       <source>Enable circuit</source>
       <translation>Aktivera krets</translation>
     </message>
     <message id="page_switchable_output_circuit_number">
-      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="85"/>
+      <location filename="../../pages/settings/devicelist/iochannel/PageSwitchableOutput.qml" line="100"/>
       <source>Circuit number</source>
       <translation>Kretsnummer</translation>
     </message>
     <message id="settings_split_phase">
-      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="93"/>
+      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="102"/>
       <source>Split-phase</source>
       <translation>split-fas</translation>
     </message>
     <message id="settings_three_phase">
-      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="95"/>
+      <location filename="../../pages/settings/PageSettingsCGwacs.qml" line="104"/>
       <source>Three phase</source>
       <translation>trefas</translation>
     </message>
     <message id="settings_firmware_container_update">
-      <location filename="../../pages/settings/PageSettingsFirmware.qml" line="61"/>
+      <location filename="../../pages/settings/PageSettingsFirmware.qml" line="71"/>
       <source>To update, pull a new container image.</source>
       <translation>Hämta en ny containeravbildning för att uppdatera.</translation>
     </message>
     <message id="settings_firmware_container_update_available">
-      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="106"/>
+      <location filename="../../pages/settings/PageSettingsFirmwareOnline.qml" line="119"/>
       <source>%1 is available. To update, pull the new container image.</source>
       <extracomment>%1 = firmware version</extracomment>
       <translation>%1 är tillgänglig. Hämta den nya containeravbildningen för att uppdatera.</translation>
     </message>
     <message id="pagesettingsintegrations_container_enable_large_features">
-      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="218"/>
+      <location filename="../../pages/settings/PageSettingsIntegrations.qml" line="249"/>
       <source>Pull the large container image to use Node-RED or Signal K</source>
       <translation>Hämta den stora containeravbildningen för att använda Node-RED eller Signal K</translation>
     </message>
     <message id="common_words_unavailable_running_in_container">
-      <location filename="../../components/CommonWords.qml" line="627"/>
+      <location filename="../../components/CommonWords.qml" line="641"/>
       <source>Unavailable - running in container</source>
       <translation>Ej tillgänglig – körs i container</translation>
     </message>
@@ -12429,11 +12415,208 @@ VARNING: Använd endast om det krävs av elleverantören.</translation>
       <extracomment>Seconds</extracomment>
       <translation>sek</translation>
     </message>
+    <message id="settings_ess_dess_configured_in_vrm">
+      <location filename="../../pages/settings/PageSettingsDynamicEss.qml" line="187"/>
+      <source>Most of the Dynamic ESS configuration, such as the price formulas, is done on the VRM Portal. This needs a VRM user with Full control or Technician access to the installation.</source>
+      <translation>Större delen av Dynamic ESS-konfigurationen, som prisformlerna, görs på VRM-portalen. Detta kräver en VRM-användare med full kontroll eller teknikeråtkomst till installationen.</translation>
+    </message>
+    <message id="common_words_emergency_charge">
+      <location filename="../../components/CommonWords.qml" line="208"/>
+      <source>Emergency charge</source>
+      <translation>Nödladdning</translation>
+    </message>
     <message id="plugin_card_load_failed">
-      <location filename="../../components/PluginCardLoader.qml" line="26"/>
+      <location filename="../../components/PluginCardLoader.qml" line="27"/>
       <source>Card from plugin %1 failed</source>
       <extracomment>%1 = the name of the plugin whose card could not be created</extracomment>
-      <translation type="unfinished"/>
+      <translation>Kort från insticksprogrammet %1 misslyckades</translation>
+    </message>
+    <message id="emergency_charge_waiting">
+      <location filename="../../components/dialogs/EmergencyChargeSkipDialog.qml" line="14"/>
+      <source>Waiting</source>
+      <translation>Väntar</translation>
+    </message>
+    <message id="emergency_charge_skip_explain_from_main">
+      <location filename="../../components/dialogs/EmergencyChargeSkipDialog.qml" line="35"/>
+      <source>The charger is disabled to reduce load on the starter battery.</source>
+      <translation>Laddaren är inaktiverad för att minska belastningen på startbatteriet.</translation>
+    </message>
+    <message id="emergency_charge_skip_explain_from_starter">
+      <location filename="../../components/dialogs/EmergencyChargeSkipDialog.qml" line="37"/>
+      <source>The charger is disabled to reduce load on the main battery.</source>
+      <translation>Laddaren är inaktiverad för att minska belastningen på huvudbatteriet.</translation>
+    </message>
+    <message id="emergency_charge_skip_warning">
+      <location filename="../../components/dialogs/EmergencyChargeSkipDialog.qml" line="44"/>
+      <source>The vehicle may not start. Skip the countdown and restart the emergency charge if necessary.</source>
+      <translation>Fordonet kanske inte startar. Hoppa över nedräkningen och starta om nödladdningen vid behov.</translation>
+    </message>
+    <message id="emergencychargestartdialog_start">
+      <location filename="../../components/dialogs/EmergencyChargeStartDialog.qml" line="15"/>
+      <source>Start emergency charge</source>
+      <translation>Starta nödladdning</translation>
+    </message>
+    <message id="emergencychargestartdialog_start_explanation_from_main">
+      <location filename="../../components/dialogs/EmergencyChargeStartDialog.qml" line="47"/>
+      <source>The main battery will be used to charge the starter battery. This process takes 15 minutes, followed by a 5-minute waiting period.</source>
+      <translation>Huvudbatteriet används för att ladda startbatteriet. Processen tar 15 minuter, följt av 5 minuters väntetid.</translation>
+    </message>
+    <message id="emergencychargestartdialog_start_explanation_from_starter">
+      <location filename="../../components/dialogs/EmergencyChargeStartDialog.qml" line="49"/>
+      <source>The starter battery will be used to charge the main battery. This process takes 15 minutes, followed by a 5-minute waiting period.</source>
+      <translation>Startbatteriet används för att ladda huvudbatteriet. Processen tar 15 minuter, följt av 5 minuters väntetid.</translation>
+    </message>
+    <message id="emergencychargestartdialog_start_conditions_from_main">
+      <location filename="../../components/dialogs/EmergencyChargeStartDialog.qml" line="57"/>
+      <source>Charging starts at 14.4V, max 2A, if main battery conditions permit.</source>
+      <translation>Laddning startar vid 14,4 V, max 2 A, om huvudbatteriets status tillåter.</translation>
+    </message>
+    <message id="emergencychargestartdialog_start_conditions_from_starter">
+      <location filename="../../components/dialogs/EmergencyChargeStartDialog.qml" line="59"/>
+      <source>Charging starts at 14.4V, max 2A, if starter battery conditions permit.</source>
+      <translation>Laddning startar vid 14,4 V, max 2 A, om startbatteriets status tillåter.</translation>
+    </message>
+    <message id="emergencychargestartdialog_start_understand_check">
+      <location filename="../../components/dialogs/EmergencyChargeStartDialog.qml" line="75"/>
+      <source>I understand the feature.</source>
+      <translation>Jag förstår funktionen.</translation>
+    </message>
+    <message id="emergency_charge_stop_emergency_charge">
+      <location filename="../../components/dialogs/EmergencyChargeStopDialog.qml" line="12"/>
+      <source>Stop emergency charge</source>
+      <translation>Stoppa nödladdning</translation>
+    </message>
+    <message id="emergency_charge_stop_are_you_sure">
+      <location filename="../../components/dialogs/EmergencyChargeStopDialog.qml" line="24"/>
+      <source>The emergency charge is in progress. Do you want to stop it?</source>
+      <translation>Nödladdningen pågår. Vill du stoppa den?</translation>
+    </message>
+    <message id="emergency_charge_battery_ready">
+      <location filename="../../pages/controlcards/EmergencyChargeCard.qml" line="49"/>
+      <source>Battery ready</source>
+      <translation>Batteri redo</translation>
+    </message>
+    <message id="emergency_charge_card_main">
+      <location filename="../../pages/controlcards/EmergencyChargeCard.qml" line="151"/>
+      <source>Main</source>
+      <extracomment>The main battery</extracomment>
+      <translation>Huvud</translation>
+    </message>
+    <message id="emergency_charge_card_battery_voltage_invalid">
+      <location filename="../../pages/controlcards/EmergencyChargeCard.qml" line="204"/>
+      <source>Set the input battery voltage using VictronConnect.</source>
+      <translation>Ställ in ingångens batterispänning med VictronConnect.</translation>
+    </message>
+    <message id="emergency_charge_card_charging_detail_from_main">
+      <location filename="../../pages/controlcards/EmergencyChargeCard.qml" line="222"/>
+      <source>Charging starter battery from main.</source>
+      <translation>Laddar startbatteri från huvudbatteri.</translation>
+    </message>
+    <message id="emergency_charge_card_charging_detail_from_starter">
+      <location filename="../../pages/controlcards/EmergencyChargeCard.qml" line="224"/>
+      <source>Charging main battery from starter.</source>
+      <translation>Laddar huvudbatteri från startbatteri.</translation>
+    </message>
+    <message id="emergency_charge_card_blocked_detail">
+      <location filename="../../pages/controlcards/EmergencyChargeCard.qml" line="226"/>
+      <source>Battery ready to start engine. Device will resume operation soon.</source>
+      <translation>Batteriet är redo för motorstart. Enheten återupptar driften snart.</translation>
+    </message>
+    <message id="emergency_charge_card_remaining">
+      <location filename="../../pages/controlcards/EmergencyChargeCard.qml" line="253"/>
+      <source>remaining</source>
+      <translation>Återstående</translation>
+    </message>
+    <message id="weather_partlycloudy">
+      <location filename="../../src/enums.cpp" line="997"/>
+      <source>Partly cloudy</source>
+      <translation>Halvklart</translation>
+    </message>
+    <message id="weather_cloudy">
+      <location filename="../../src/enums.cpp" line="1001"/>
+      <source>Cloudy</source>
+      <translation>Molnigt</translation>
+    </message>
+    <message id="weather_overcast">
+      <location filename="../../src/enums.cpp" line="1005"/>
+      <source>Overcast</source>
+      <translation>Mulet</translation>
+    </message>
+    <message id="weather_showers">
+      <location filename="../../src/enums.cpp" line="1009"/>
+      <source>Showers</source>
+      <translation>Regnskurar</translation>
+    </message>
+    <message id="weather_rain">
+      <location filename="../../src/enums.cpp" line="1013"/>
+      <source>Rain</source>
+      <translation>Regn</translation>
+    </message>
+    <message id="weather_thunderstorm">
+      <location filename="../../src/enums.cpp" line="1017"/>
+      <source>Thunderstorm</source>
+      <translation>Åska</translation>
+    </message>
+    <message id="weather_snow">
+      <location filename="../../src/enums.cpp" line="1021"/>
+      <source>Snow</source>
+      <translation>Snö</translation>
+    </message>
+    <message id="weather_fog">
+      <location filename="../../src/enums.cpp" line="1025"/>
+      <source>Fog</source>
+      <translation>Dimma</translation>
+    </message>
+    <message id="weather_outside">
+      <location filename="../../components/BriefSidePanelWeather.qml" line="29"/>
+      <source>Outside</source>
+      <translation>Utomhus</translation>
+    </message>
+    <message id="weather_from_vrm">
+      <location filename="../../components/BriefSidePanelWeather.qml" line="63"/>
+      <source>From VRM, %1</source>
+      <extracomment>%1 = date/time when the displayed weather information was received from the server</extracomment>
+      <translation>Från VRM, %1</translation>
+    </message>
+    <message id="settings_briefview_center_hide_temperature">
+      <location filename="../../components/listitems/ListBriefCenterDetails.qml" line="38"/>
+      <source>Hide temperature</source>
+      <translation>Dölj temperatur</translation>
+    </message>
+    <message id="installerdialog_contact">
+      <location filename="../../components/dialogs/InstallerDialog.qml" line="38"/>
+      <source>Contact</source>
+      <translation>Kontakt</translation>
+    </message>
+    <message id="installerdialog_phone">
+      <location filename="../../components/dialogs/InstallerDialog.qml" line="40"/>
+      <source>Phone</source>
+      <translation>Telefon</translation>
+    </message>
+    <message id="installerdialog_email">
+      <location filename="../../components/dialogs/InstallerDialog.qml" line="42"/>
+      <source>Email</source>
+      <translation>E-post</translation>
+    </message>
+    <message id="installerdialog_website">
+      <location filename="../../components/dialogs/InstallerDialog.qml" line="44"/>
+      <source>Website</source>
+      <translation>Webbsidans URL</translation>
+    </message>
+    <message id="installerdialog_title">
+      <location filename="../../components/dialogs/InstallerDialog.qml" line="49"/>
+      <source>Installer info</source>
+      <translation>Installatörsinfo</translation>
+    </message>
+    <message id="installerdialog_scan_for_website">
+      <location filename="../../components/dialogs/InstallerDialog.qml" line="352"/>
+      <source>Scan for website</source>
+      <translation>Skanna för webbplats</translation>
+    </message>
+    <message id="vebus_device_alarm_group_warning">
+      <location filename="../../components/VeBusAlarmQuantityObjectModel.qml" line="44"/>
+      <source>Warning</source>
+      <translation type="unfinished">Varning</translation>
     </message>
     <message id="dc_input">
       <location filename="../../components/listitems/ListDcInputQuantityGroup.qml" line="16"/>
@@ -12458,17 +12641,17 @@ VARNING: Använd endast om det krävs av elleverantören.</translation>
       <translation type="unfinished">Okänd</translation>
     </message>
     <message id="brief_dc_input">
-      <location filename="../../pages/BriefSidePanel.qml" line="209"/>
+      <location filename="../../pages/BriefSidePanel.qml" line="216"/>
       <source>DC input</source>
       <translation type="unfinished">DC-ingång</translation>
     </message>
     <message id="brief_ac_loads">
-      <location filename="../../pages/BriefSidePanel.qml" line="240"/>
+      <location filename="../../pages/BriefSidePanel.qml" line="247"/>
       <source>AC Loads</source>
       <translation type="unfinished">AC-belastningar</translation>
     </message>
     <message id="brief_dc_loads">
-      <location filename="../../pages/BriefSidePanel.qml" line="271"/>
+      <location filename="../../pages/BriefSidePanel.qml" line="278"/>
       <source>DC Loads</source>
       <translation type="unfinished">DC-belastningar</translation>
     </message>
@@ -12478,17 +12661,17 @@ VARNING: Använd endast om det krävs av elleverantören.</translation>
       <translation type="unfinished">Översikt</translation>
     </message>
     <message id="inverter_pv">
-      <location filename="../../pages/settings/devicelist/DevicePage_inverter.qml" line="52"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_inverter.qml" line="78"/>
       <source>PV</source>
       <translation type="unfinished">PV</translation>
     </message>
     <message id="inverter_total_yield">
-      <location filename="../../pages/settings/devicelist/DevicePage_inverter.qml" line="72"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_inverter.qml" line="92"/>
       <source>Total yield</source>
       <translation type="unfinished">Totalt utbyte</translation>
     </message>
     <message id="inverter_system_yield">
-      <location filename="../../pages/settings/devicelist/DevicePage_inverter.qml" line="80"/>
+      <location filename="../../pages/settings/devicelist/DevicePage_inverter.qml" line="104"/>
       <source>System yield</source>
       <translation type="unfinished">Systemutbyte</translation>
     </message>
@@ -12507,11 +12690,6 @@ VARNING: Använd endast om det krävs av elleverantören.</translation>
       <location filename="../../pages/vebusdevice/PageVeBusAlarmSettings.qml" line="20"/>
       <source>Alarms &amp; warnings</source>
       <translation type="unfinished">Larm &amp; varningar</translation>
-    </message>
-    <message id="vebus_device_alarm_group_warning">
-      <location filename="../../pages/vebusdevice/VeBusAlarm.qml" line="24"/>
-      <source>Warning</source>
-      <translation type="unfinished">Varning</translation>
     </message>
     <message id="gauges_battery">
       <location filename="../../components/Gauges.js" line="17"/>
@@ -14034,7 +14212,7 @@ VARNING: Använd endast om det krävs av elleverantören.</translation>
   <context>
     <name>PageAcInSetup</name>
     <message>
-      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="136"/>
+      <location filename="../../pages/settings/devicelist/ac-in/PageAcInSetup.qml" line="163"/>
       <source>Set the switch in an unlocked position to modify the settings.</source>
       <translation>Sätt brytaren i ett olåst läge för att ändra inställningarna.</translation>
     </message>
@@ -14149,39 +14327,39 @@ VARNING: Använd endast om det krävs av elleverantören.</translation>
       <translation>mockConfig</translation>
     </message>
     <message>
-      <location filename="../../src/main.cpp" line="251"/>
+      <location filename="../../src/main.cpp" line="258"/>
       <source>Set to disable mock timers on startup</source>
       <translation>Ange för att inaktivera mock-timers vid start</translation>
     </message>
     <message>
-      <location filename="../../src/main.cpp" line="264"/>
+      <location filename="../../src/main.cpp" line="271"/>
       <source>Node-RED URL</source>
       <translation>Node-RED URL</translation>
     </message>
     <message>
-      <location filename="../../src/main.cpp" line="265"/>
+      <location filename="../../src/main.cpp" line="272"/>
       <source>url</source>
       <comment>Node-RED URL</comment>
       <translation>url</translation>
     </message>
     <message>
-      <location filename="../../src/main.cpp" line="270"/>
+      <location filename="../../src/main.cpp" line="277"/>
       <source>Signal K URL</source>
       <translation>Signal K URL</translation>
     </message>
     <message>
-      <location filename="../../src/main.cpp" line="271"/>
+      <location filename="../../src/main.cpp" line="278"/>
       <source>url</source>
       <comment>Signal K URL</comment>
       <translation>url</translation>
     </message>
     <message>
-      <location filename="../../src/main.cpp" line="276"/>
+      <location filename="../../src/main.cpp" line="283"/>
       <source>Color scheme (dark, light, auto, default)</source>
       <translation>Färgschema (mörkt, ljust, auto, standard)</translation>
     </message>
     <message>
-      <location filename="../../src/main.cpp" line="277"/>
+      <location filename="../../src/main.cpp" line="284"/>
       <source>scheme</source>
       <comment>Color scheme value</comment>
       <translation>scheme</translation>
@@ -14198,12 +14376,12 @@ VARNING: Använd endast om det krävs av elleverantören.</translation>
       <translation>UI-test</translation>
     </message>
     <message>
-      <location filename="../../src/main.cpp" line="288"/>
+      <location filename="../../src/main.cpp" line="295"/>
       <source>Window resolution as WxH, applied before the UI loads.</source>
       <translation>Fönsterupplösning som BxH, tillämpas innan användargränssnittet läses in.</translation>
     </message>
     <message>
-      <location filename="../../src/main.cpp" line="289"/>
+      <location filename="../../src/main.cpp" line="296"/>
       <source>WxH</source>
       <comment>Window width and height</comment>
       <translation>BxH</translation>
@@ -14214,20 +14392,25 @@ VARNING: Använd endast om det krävs av elleverantören.</translation>
       <translation>Spara en bild av sidan angiven av --ui-test så snart den visas</translation>
     </message>
     <message>
-      <location filename="../../src/main.cpp" line="282"/>
+      <location filename="../../src/main.cpp" line="289"/>
       <source>UI animations (true, false). Defaults to true if not supplied.</source>
       <translation>UI-animeringar (true, false). Standard är true om inget anges.</translation>
     </message>
     <message>
-      <location filename="../../src/main.cpp" line="283"/>
+      <location filename="../../src/main.cpp" line="290"/>
       <source>true|false</source>
       <comment>Animation value</comment>
       <translation>true|false</translation>
     </message>
     <message>
-      <location filename="../../src/main.cpp" line="256"/>
+      <location filename="../../src/main.cpp" line="263"/>
       <source>On a normal exit, print the uids that the UI requested but that are not provided by the loaded mock configuration. Note that this needs the application to quit through its event loop, so it prints nothing if the process is killed with a signal</source>
       <translation>Vid normal avslutning, skriv ut de uid som användargränssnittet begärde men som inte tillhandahålls av den laddade mock-konfigurationen. Observera att applikationen måste avslutas via sin händelseslinga, så inget skrivs ut om processen avslutas med en signal</translation>
+    </message>
+    <message>
+      <location filename="../../src/main.cpp" line="251"/>
+      <source>Run the UI test specified by --ui-test without saving or comparing images, and report the result on stdout/stderr. This provides a quick smoke test of the UI.</source>
+      <translation>Kör gränssnittstestet som specificeras av --ui-test utan att spara eller jämföra bilder, och rapportera resultatet på stdout/stderr. Detta ger ett snabbt röcktest av gränssnittet.</translation>
     </message>
   </context>
   <context>
