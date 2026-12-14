@@ -45,17 +45,17 @@ compiler says that it skipped it. It also packs every .svg, .png,
 splash_gauge.gif.
 
 2) Install the plugin. To try it on a GX device, pack it into a partner
-pack and add it, as described in venus-app-manager's Partner packs:
-https://github.com/victronenergy/venus-app-manager/blob/master/tools/README.md#partner-packs
+pack and add it, as described in venus-extension-manager's Partner packs:
+https://github.com/victronenergy/venus-extension-manager/blob/master/tools/README.md#partner-packs
 Build it with gx-app-build, copy it to the GX device and run `vam add <your app ID>.gx-partner-pack`.
-venus-app-manager turns branding on as it is added.
+venus-extension-manager turns branding on as it is added.
 
 3) The colors change straight away. The splash logos and gauge animation show only when the
 GUI starts, so restart it to see them: `svc -d /service/start-gui && svc -u /service/start-gui`
 4) Switch Settings -> General -> Display & Appearance -> GX display appearance
 between Dark and Light, and compare with the expected result below.
 5) To go back to Victron's colors, logos, and gauge animation, remove its app, as described in App
-management, https://github.com/victronenergy/venus-app-manager/blob/master/docs/app-management.md,
+management, https://github.com/victronenergy/venus-extension-manager/blob/master/docs/app-management.md,
 or run `vam remove <your app ID>` on the device.
 
 Expected result:

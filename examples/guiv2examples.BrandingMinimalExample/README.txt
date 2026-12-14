@@ -29,14 +29,14 @@ color. Fix each problem that it reports at file:line:column, and compile
 again.
 
 2) Install the plugin. To try it on a GX device, pack it into a partner
-pack and add it, as described in venus-app-manager's Partner packs:
-https://github.com/victronenergy/venus-app-manager/blob/master/tools/README.md#partner-packs
+pack and add it, as described in venus-extension-manager's Partner packs:
+https://github.com/victronenergy/venus-extension-manager/blob/master/tools/README.md#partner-packs
 Build it with gx-app-build, copy it to the GX device and run `vam add <your app ID>.gx-partner-pack`.
-venus-app-manager turns branding on as it is added.
+venus-extension-manager turns branding on as it is added.
 
 3) The colors change straight away.
 4) Switch Settings -> General -> Display & Appearance -> GX display appearance
 between Dark and Light: the brand color is orange in both.
 5) To go back to Victron's colors, remove its app, as described in App
-management, https://github.com/victronenergy/venus-app-manager/blob/master/docs/app-management.md,
+management, https://github.com/victronenergy/venus-extension-manager/blob/master/docs/app-management.md,
 or run `vam remove <your app ID>` on the device.

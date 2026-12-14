@@ -31,7 +31,7 @@ Custom branding does not change:
 
 - gui-v2's `tools/` directory, from the gui-v2 version the plugin is for. The plugin compiler, `gui-v2-plugin-compiler.py`, checks the plugin against the record beside it, `branding-properties.json`, and uses the other Python files there.
 - Python 3.
-- To try the plugin on a GX device: venus-app-manager's `gx-app-build`, from its [`tools/`](https://github.com/victronenergy/venus-app-manager/tree/master/tools), and a GX device. Or a desktop build of gui-v2.
+- To try the plugin on a GX device: venus-extension-manager's `gx-app-build`, from its [`tools/`](https://github.com/victronenergy/venus-extension-manager/tree/master/tools), and a GX device. Or a desktop build of gui-v2.
 
 ## Quick start
 
@@ -43,11 +43,11 @@ Custom branding does not change:
    python3 <gui-v2>/tools/gui-v2-plugin-compiler.py --appid OemApp --pluginname Branding --plugintitle "Oem Branding" --branding Branding.qml
    ```
 4. Fix every problem the compiler reports, and compile again, until it succeeds. It writes `OemApp.Branding.json`.
-5. Install it on a GX device by packing it into a partner pack and adding it, as described in venus-app-manager's [Partner packs](https://github.com/victronenergy/venus-app-manager/blob/master/tools/README.md#partner-packs): build `OemApp.gx-partner-pack` with `gx-app-build`, copy it to the GX device and run `vam add OemApp.gx-partner-pack`. venus-app-manager turns branding on as it is added. On a desktop build of gui-v2, copy `OemApp.Branding.json` into the `plugins` directory next to the `venus-gui-v2` executable.
+5. Install it on a GX device by packing it into a partner pack and adding it, as described in venus-extension-manager's [Partner packs](https://github.com/victronenergy/venus-extension-manager/blob/master/tools/README.md#partner-packs): build `OemApp.gx-partner-pack` with `gx-app-build`, copy it to the GX device and run `vam add OemApp.gx-partner-pack`. venus-extension-manager turns branding on as it is added. On a desktop build of gui-v2, copy `OemApp.Branding.json` into the `plugins` directory next to the `venus-gui-v2` executable.
 6. Look at the device. The colors change straight away. The start-up logos and gauge animation show only when the GUI starts: restart it with `svc -d /service/start-gui && svc -u /service/start-gui`. Switch Settings -> General -> Display & Appearance -> GX display appearance between Dark and Light, and check both.
 7. To ship the plugin, pack it into a `.gxb` file. See [Packing a branding package](#packing-a-branding-package).
 
-To remove the custom branding, see [App management](https://github.com/victronenergy/venus-app-manager/blob/master/docs/app-management.md), or run `vam remove OemApp` on the GX device.
+To remove the custom branding, see [App management](https://github.com/victronenergy/venus-extension-manager/blob/master/docs/app-management.md), or run `vam remove OemApp` on the GX device.
 
 A custom branding plugin must not have any other integration, such as a settings page. The compiler rejects `--branding` together with another integration option, and the GUI does not enable a plugin that has both. Put other integrations in a separate plugin.
 
@@ -170,11 +170,11 @@ The installer's details are the details of the app's maker, `--company`, `--comp
 
 `--ssh-key` is a file of SSH keys, which the builder packs unchanged. It must be at most 64 KiB.
 
-The `--logo` and `--ssh-key` files are packed under their own names. venus-app-manager refuses a name with a character other than the letters A to Z and a to z, the digits, `.`, `_` and `-`, and the builder refuses it too: rename the file.
+The `--logo` and `--ssh-key` files are packed under their own names. venus-extension-manager refuses a name with a character other than the letters A to Z and a to z, the digits, `.`, `_` and `-`, and the builder refuses it too: rename the file.
 
 The builder needs a custom branding plugin, `--logo` or `--ssh-key`, or more than one of these.
 
-On the GX device, venus-app-manager publishes the installer's details. While the company name and the logo are set, gui-v2 shows the logo in the status bar. In the landscape layout, the logo is shown on every page in the navigation bar, but not on the pages opened from them. In the portrait layout, it is shown only on the Brief page, in place of the page's title. A click on the logo shows the details, but not the company address. In the landscape layout, a QR code for the website is shown beside the details. In the portrait layout, there is no QR code. In the remote console in a web browser, there is no QR code, and the website is a link. The link opens only an `http://` or `https://` address, or a website with no scheme, such as `www.example.com`, which it opens with `https://`. gui-v2 draws the logo in its own colors. Draw it for a dark background: in the Light color scheme, gui-v2 inverts its lightness, so dark becomes light and light becomes dark, and each color keeps its hue.
+On the GX device, venus-extension-manager publishes the installer's details. While the company name and the logo are set, gui-v2 shows the logo in the status bar. In the landscape layout, the logo is shown on every page in the navigation bar, but not on the pages opened from them. In the portrait layout, it is shown only on the Brief page, in place of the page's title. A click on the logo shows the details, but not the company address. In the landscape layout, a QR code for the website is shown beside the details. In the portrait layout, there is no QR code. In the remote console in a web browser, there is no QR code, and the website is a link. The link opens only an `http://` or `https://` address, or a website with no scheme, such as `www.example.com`, which it opens with `https://`. gui-v2 draws the logo in its own colors. Draw it for a dark background: in the Light color scheme, gui-v2 inverts its lightness, so dark becomes light and light becomes dark, and each color keeps its hue.
 
 For example, from the gui-v2 source directory, with the installer's logo in `company-logo.svg`:
 

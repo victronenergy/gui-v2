@@ -54,13 +54,13 @@ This produces a `.json` file containing the compiled QML resources.
 ## Deploying to Device
 
 On a GX device, gui-v2 loads only the plugins of the apps that
-venus-app-manager has turned on. To try a plugin, pack it into an app and add it, as
-described in venus-app-manager's [Building a GX app file](https://github.com/victronenergy/venus-app-manager/blob/master/tools/README.md):
+venus-extension-manager has turned on. To try a plugin, pack it into an app and add it, as
+described in venus-extension-manager's [Building a GX app file](https://github.com/victronenergy/venus-extension-manager/blob/master/tools/README.md):
 build `MyApp.gx-app` with `gx-app-build`, copy it to the GX device and run `vam add MyApp.gx-app`. An app is added turned off. Turn it
-on in the GUI, as described in [App management](https://github.com/victronenergy/venus-app-manager/blob/master/docs/app-management.md), or run
+on in the GUI, as described in [App management](https://github.com/victronenergy/venus-extension-manager/blob/master/docs/app-management.md), or run
 `vam enable MyApp`.
 To remove it, see
-[App management](https://github.com/victronenergy/venus-app-manager/blob/master/docs/app-management.md), or run `vam remove MyApp`.
+[App management](https://github.com/victronenergy/venus-extension-manager/blob/master/docs/app-management.md), or run `vam remove MyApp`.
 
 On a desktop build of gui-v2, copy the `.json` file into the `plugins`
 directory next to the `venus-gui-v2` executable.

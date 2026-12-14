@@ -217,7 +217,7 @@ private:
 	QList<int> m_brandingFontIds;
 	QHash<QString, QHash<QLocale::Language, QTranslator*> > m_pluginTranslators;
 	QHash<QString, QPointer<QTranslator> > m_currentTranslators;
-	// /GxApps and /GxPartnerPack of com.victronenergy.appmanager.
+	// /GxApps and /GxPartnerPack of com.victronenergy.extensionmanager.
 	QList<QPointer<VeQItem>> m_gxRootItems;
 	// The plugin files listed in <root>/<AppId>/GuiV2Plugins of the items whose Enable is 1, sorted.
 	QStringList m_enabledGxAppPlugins;

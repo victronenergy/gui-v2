@@ -26,14 +26,14 @@ python3 ../../tools/gui-v2-plugin-compiler.py \
 To run it on a GX device, compile it with your own app ID in place of guiv2examples, and use that app ID in the names below too: gui-v2 loads the guiv2examples app ID only in a Debug build.
 
 2) To try it on a GX device, pack it into an app and add it, as
-described in venus-app-manager's Building a GX app file:
-https://github.com/victronenergy/venus-app-manager/blob/master/tools/README.md
+described in venus-extension-manager's Building a GX app file:
+https://github.com/victronenergy/venus-extension-manager/blob/master/tools/README.md
 Build it with gx-app-build, copy it to the GX device and run `vam add <your app ID>.gx-app`. An app is
 added turned off. Turn it on in the GUI, as described in App management,
-https://github.com/victronenergy/venus-app-manager/blob/master/docs/app-management.md,
+https://github.com/victronenergy/venus-extension-manager/blob/master/docs/app-management.md,
 or run `vam enable <your app ID>`.
 To remove it, see App
-management, https://github.com/victronenergy/venus-app-manager/blob/master/docs/app-management.md, or run
+management, https://github.com/victronenergy/venus-extension-manager/blob/master/docs/app-management.md, or run
 `vam remove <your app ID>`. On a desktop
 build of gui-v2, copy guiv2examples.DeviceListExample.json into the plugins directory next to
 the venus-gui-v2 executable instead.
