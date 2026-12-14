@@ -178,7 +178,7 @@ namespace {
 		return true;
 	}
 
-	// What venus-app-manager installs: apps, under /GxApps, and the partner pack, under
+	// What venus-extension-manager installs: apps, under /GxApps, and the partner pack, under
 	// /GxPartnerPack. Each item's folder is named after the path, as <root folder>/<AppId>, and
 	// holds its gui-v2 plugins in gui-v2/.
 	const QStringList gxRoots = { QStringLiteral("GxApps"), QStringLiteral("GxPartnerPack") };
@@ -187,10 +187,10 @@ namespace {
 	QString gxRootDir(const QString &root) {
 		return root == QLatin1String("GxPartnerPack")
 				? QStringLiteral("/data/conf/GxPartnerPack")
-				: QStringLiteral("/run/venus-app-manager/") + root;
+				: QStringLiteral("/run/venus-extension-manager/") + root;
 	}
 
-	// An app's ID: a letter, then letters and digits, at most 32 characters, as venus-app-manager
+	// An app's ID: a letter, then letters and digits, at most 32 characters, as venus-extension-manager
 	// requires. It names the app's folder and starts the name of each of its plugins.
 	bool isGxAppId(const QString &appId) {
 		static const QRegularExpression re(QRegularExpression::anchoredPattern(
@@ -198,7 +198,7 @@ namespace {
 		return re.match(appId).hasMatch();
 	}
 
-	// The file of the plugin named pluginName, which venus-app-manager installs for the item appId
+	// The file of the plugin named pluginName, which venus-extension-manager installs for the item appId
 	// under root.
 	QString gxAppPluginFile(const QString &root, const QString &appId, const QString &pluginName) {
 		return gxRootDir(root) + QLatin1Char('/') + appId + QStringLiteral("/gui-v2/")
@@ -297,7 +297,7 @@ GuiPluginLoader::GuiPluginLoader(QQmlEngine *engine, QObject *parent)
 	}
 
 #if defined(VENUS_GX_BUILD)
-	// Load only the plugins of the apps that venus-app-manager has enabled.
+	// Load only the plugins of the apps that venus-extension-manager has enabled.
 	connect(&m_invokeOnceTimer, &QTimer::timeout, this, &GuiPluginLoader::updateEnabledGxApps);
 	watchGxApps();
 	updateEnabledGxApps();
@@ -732,13 +732,13 @@ void GuiPluginMqttFetcher::checkFinished()
 
 void GuiPluginLoader::watchGxApps()
 {
-	// Only com.victronenergy.appmanager's /GxApps/<name>/Enable and /GxPartnerPack/<name>/Enable
-	// are followed, so no plugin is loaded while venus-app-manager isn't running.
+	// Only com.victronenergy.extensionmanager's /GxApps/<name>/Enable and /GxPartnerPack/<name>/Enable
+	// are followed, so no plugin is loaded while venus-extension-manager isn't running.
 	BackendConnection *backend = BackendConnection::create();
 	if (backend->type() == BackendConnection::UnknownSource) {
 		return;
 	}
-	const QString serviceUid = backend->serviceUidForType(QStringLiteral("appmanager"));
+	const QString serviceUid = backend->serviceUidForType(QStringLiteral("extensionmanager"));
 	for (const QString &root : gxRoots) {
 		VeQItem *rootItem = VeQItems::getRoot()->itemGetOrCreate(serviceUid + QLatin1Char('/') + root);
 		m_gxRootItems.append(rootItem);

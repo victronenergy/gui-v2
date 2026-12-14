@@ -1,5 +1,5 @@
 {
-    "com.victronenergy.appmanager": {
+    "com.victronenergy.extensionmanager": {
         "/DeviceInstance": 0,
         "/InstallerInformation/CompanyName": "Example Solar Ltd",
         "/InstallerInformation/ContactName": "Jo Example",
