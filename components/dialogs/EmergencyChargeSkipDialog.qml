@@ -16,6 +16,7 @@ ModalDialog {
 	acceptText: CommonWords.skip_action
 
 	contentItem: ModalDialog.FocusableContentItem {
+		dialog: root
 		implicitHeight: skipContentLayout.implicitHeight
 
 		Column {
