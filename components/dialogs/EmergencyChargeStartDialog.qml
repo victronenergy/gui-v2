@@ -23,6 +23,7 @@ ModalDialog {
 	canAccept: chargingConditionAccepted
 
 	contentItem: ModalDialog.FocusableContentItem {
+		dialog: root
 		implicitHeight: contentLayout.implicitHeight + Theme.geometry_modalDialog_content_spacing
 				+ understandCheck.implicitHeight
 

@@ -11,6 +11,7 @@ ModalDialog {
 	//% "Stop emergency charge"
 	title: qsTrId("emergency_charge_stop_emergency_charge")
 	contentItem: ModalDialog.FocusableContentItem {
+		dialog: root
 		implicitHeight: stopConfirmationLabel.implicitHeight
 
 		Label {
