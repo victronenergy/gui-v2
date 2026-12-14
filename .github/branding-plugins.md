@@ -45,7 +45,9 @@ Custom branding does not change:
 4. Fix every problem the compiler reports, and compile again, until it succeeds. It writes `OemApp.Branding.json`.
 5. Install it on a GX device by packing it into a partner pack and adding it, as described in venus-extension-manager's [Partner packs](https://github.com/victronenergy/venus-extension-manager/blob/master/tools/README.md#partner-packs): build `OemApp.gx-partner-pack` with `gx-app-build`, copy it to the GX device and run `vam add OemApp.gx-partner-pack`. venus-extension-manager turns branding on as it is added. On a desktop build of gui-v2, copy `OemApp.Branding.json` into the `plugins` directory next to the `venus-gui-v2` executable.
 6. Look at the device. The colors change straight away. The start-up logos and gauge animation show only when the GUI starts: restart it with `svc -d /service/start-gui && svc -u /service/start-gui`. Switch Settings -> General -> Display & Appearance -> GX display appearance between Dark and Light, and check both.
-7. To ship the plugin, pack it into a `.gxb` file. See [Packing a branding package](#packing-a-branding-package).
+7. To ship the plugin, pack it into a partner pack. See [Shipping a custom branding plugin](#shipping-a-custom-branding-plugin).
+
+For a plugin that sets the brand color and no fonts, you can skip steps 2 to 4: [the brand plugin builder](#the-brand-plugin-builder) builds the compiled plugin from command-line options.
 
 To remove the custom branding, see [App management](https://github.com/victronenergy/venus-extension-manager/blob/master/docs/app-management.md), or run `vam remove OemApp` on the GX device.
 
@@ -153,59 +155,40 @@ This is the loop to follow, by hand or as an agent:
 5. Check the GUI's log for warnings that name your plugin.
 6. To compare your plugin with the Victron colors on a desktop build, capture the same pages with and without it, as described in [Capturing with a custom branding plugin](visual-regression-tests.md#capturing-with-a-custom-branding-plugin).
 
-## Packing a branding package
+## The brand plugin builder
 
-A `.gxb` file is a branding package for a GX device. It holds a custom branding plugin, an installer's logo, a file of SSH keys, or any of these. Build it with `tools/gui-v2-gxb-builder.py`. It needs only Python 3, and these files next to it, which are installed with it: `gui-v2-gxa-builder.py`, `gui-v2-branding-plugin-compiler.py`, `gui-v2-plugin-compiler.py` and `branding-properties.json`. It writes only the `.gxb` file.
+`tools/gui-v2-brand-plugin-builder.py` builds a custom branding plugin from command-line options, so that you do not have to write a `Branding.qml`. The builder makes the `Branding.qml` itself, packs it with the given images in memory, and writes only the compiled plugin. It needs only Python 3, and these files next to it: `gui-v2-branding-plugin-compiler.py`, `gui-v2-plugin-compiler.py` and `branding-properties.json`. It cannot set the fonts: for those, write a `Branding.qml` and compile it, as in the [quick start](#quick-start).
 
-`--appid`, `--appname`, `--description`, `--min-venus-os`, `--company`, `--company-address`, `--contact`, `--email`, `--website`, `--phone` and `--license` are as for a `.gxa` file: see [Packing an app](gui-plugins.md#packing-an-app). The version, `--version`, defaults to `1.0`, and is also the version of a plugin that the builder writes. The builder writes `<AppId>.gxb`, or the file given with `--output`. A file given with `--output` must end in `.gxb`. If its name has no extension, the builder adds `.gxb`.
+- `--appid` and `--pluginname` name the plugin `<AppId>.<PluginName>`, following the rules in [GUI plugins](gui-plugins.md#quick-start). `--appid` is required, and `--pluginname` defaults to `Branding`. `--plugintitle`, the name that users see, also defaults to `Branding`. `--version` defaults to `1.0`.
+- `--brand-color` is required, and sets `color_brand`. `--info-color` sets `color_info`, which is the brand color if `--info-color` is not given.
+- `--success-color`, `--warning-color` and `--critical-color` set `color_success`, `color_warning` and `color_critical`.
+- `--background-primary-color`, `--background-secondary-color` and `--background-page-color` set `color_background_primary`, `color_background_secondary` and `color_background_page`. `--light-mode-background-factor` sets `light_mode_background_factor`, which must be more than 0 and at most 2. It needs `--background-primary-color`, as described in [Colors](#colors).
+- `--font-primary-color` and `--font-secondary-color` set `color_font_primary` and `color_font_secondary`.
+- `--brand-icon` and `--brand-wordmark`, `.svg` or `.png` files, set `splash_logo_icon` and `splash_logo_text`, as described in [Logos](#logos). Give both, or neither. `--preserve-icon-colors` and `--preserve-wordmark-colors` set `splash_logo_icon_preserve_colors` and `splash_logo_text_preserve_colors` to `true`.
+- `--gauge-animation` and `--gauge-animation-light`, `.gif` files, set `splash_gauge_animation` and `splash_gauge_animation_light`, as described in [Gauge animation](#gauge-animation).
 
-The custom branding plugin is either:
+Colors are `#RRGGBB`. The builder packs each image under a fixed name, such as `brand_icon.svg`, so the name of the given file does not matter. The same options and files give the same plugin file. The builder writes `<AppId>.<PluginName>.json`, or the file given with `--output`. A file given with `--output` must end in `.json`. If its name has no extension, the builder adds `.json`. If an option is wrong, the builder says why, and writes nothing.
 
-- a compiled custom branding plugin, given with `-b FILE` (`--branding-plugin`). Its name must start with the app ID and a dot. It must have a Branding integration, and no other integration; or
-- a plugin that the builder writes, named `<AppId>.Branding`, so you do not write a `Branding.qml`. `--brand-color` (`#RRGGBB`) sets `color_brand` and `color_info`. `--brand-icon` and `--brand-wordmark` (`.svg` or `.png`) set `splash_logo_icon` and `splash_logo_text`, as described in [Logos](#logos). Give both, or neither: if only one is given, the builder warns and leaves it out.
-
-`-b` cannot be combined with `--brand-color`, `--brand-icon` or `--brand-wordmark`.
-
-The installer's details are the details of the app's maker, `--company`, `--company-address`, `--contact`, `--email`, `--website` and `--phone`, with the company's logo, `--logo`, an `.svg` or `.png` file. gui-v2 shows the installer's details only while the company name and the logo are both set. If `--logo` is given without `--company`, the builder warns, and still packs the logo.
-
-`--ssh-key` is a file of SSH keys, which the builder packs unchanged. It must be at most 64 KiB.
-
-The `--logo` and `--ssh-key` files are packed under their own names. venus-extension-manager refuses a name with a character other than the letters A to Z and a to z, the digits, `.`, `_` and `-`, and the builder refuses it too: rename the file.
-
-The builder needs a custom branding plugin, `--logo` or `--ssh-key`, or more than one of these.
-
-On the GX device, venus-extension-manager publishes the installer's details. While the company name and the logo are set, gui-v2 shows the logo in the status bar. In the landscape layout, the logo is shown on every page in the navigation bar, but not on the pages opened from them. In the portrait layout, it is shown only on the Brief page, in place of the page's title. A click on the logo shows the details, but not the company address. In the landscape layout, a QR code for the website is shown beside the details. In the portrait layout, there is no QR code. In the remote console in a web browser, there is no QR code, and the website is a link. The link opens only an `http://` or `https://` address, or a website with no scheme, such as `www.example.com`, which it opens with `https://`. gui-v2 draws the logo in its own colors. Draw it for a dark background: in the Light color scheme, gui-v2 inverts its lightness, so dark becomes light and light becomes dark, and each color keeps its hue.
-
-For example, from the gui-v2 source directory, with the installer's logo in `company-logo.svg`:
+For example, from the gui-v2 source directory:
 
 ```
-python3 tools/gui-v2-gxb-builder.py \
+python3 tools/gui-v2-brand-plugin-builder.py \
     --appid ExampleSolar \
-    --appname "Example Solar" \
+    --plugintitle "Example Solar" \
     --brand-color "#5A189A" \
     --brand-icon examples/guiv2examples.BrandingExample/logo.svg \
-    --brand-wordmark examples/guiv2examples.BrandingExample/wordmark.svg \
-    --company "Example Solar Ltd" \
-    --phone "+31 10 123 4567" \
-    --contact "Jo Example" \
-    --email "support@example.com" \
-    --website "https://www.example.com" \
-    --logo company-logo.svg \
-    --license LICENSE.txt
+    --brand-wordmark examples/guiv2examples.BrandingExample/wordmark.svg
 ```
 
-This writes `ExampleSolar.gxb`. It is a zip file with the same files as a `.gxa` file, in the same order: `gxapp.json`, `LICENSE`, `ExampleSolar.zip` and `SHA256SUMS`. In `gxapp.json`, `Components` holds:
+This writes `ExampleSolar.Branding.json`. Install it, and look at the device, as in steps 5 and 6 of the [quick start](#quick-start).
 
-- `Gui`, a list that holds the name of the custom branding plugin, if there is one;
-- `Logo`, the file name of the logo, if it is given;
-- `Sshkey`, the file name of the file of SSH keys, if it is given.
+## Shipping a custom branding plugin
 
-`ExampleSolar.zip` holds:
+A custom branding plugin can be shipped only in a partner pack, a `.gx-partner-pack` file. venus-extension-manager's packaging tools do not pack one into an app, a `.gx-app` file, and venus-extension-manager does not install an app that has one. gui-v2 does not provide a tool to make a partner pack: venus-extension-manager provides the packaging tools. At most one partner pack can be installed. To install it, add its file under Settings -> Integrations -> Manage apps.
 
-- `gui-v2/ExampleSolar.Branding.json`: the custom branding plugin;
-- `logos/company-logo.svg`: the logo.
+## The installer's details
 
-With `--ssh-key`, it also holds `ssh/<file name>`, the file of SSH keys.
+On the GX device, venus-extension-manager publishes the installer's details. While the company name and the logo are set, gui-v2 shows the logo in the status bar. In the landscape layout, the logo is shown on every page in the navigation bar, but not on the pages opened from them. In the portrait layout, it is shown only on the Brief page, in place of the page's title. A click on the logo shows the details, but not the company address. In the landscape layout, a QR code for the website is shown beside the details. In the portrait layout, there is no QR code. In the remote console in a web browser, there is no QR code, and the website is a link. The link opens only an `http://` or `https://` address, or a website with no scheme, such as `www.example.com`, which it opens with `https://`. gui-v2 draws the logo in its own colors. Draw it for a dark background: in the Light color scheme, gui-v2 inverts its lightness, so dark becomes light and light becomes dark, and each color keeps its hue.
 
 ## Versioning
 

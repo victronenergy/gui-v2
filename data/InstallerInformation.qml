@@ -6,7 +6,7 @@
 import QtQuick
 import Victron.VenusOS
 
-// The installer's details, which venus-extension-manager publishes from a branding package (.gxb).
+// The installer's details, which venus-extension-manager publishes under /InstallerInformation.
 QtObject {
 	id: root
 
