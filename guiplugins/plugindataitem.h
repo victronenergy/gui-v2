@@ -12,9 +12,12 @@
 #include <qqmlintegration.h>
 
 namespace Victron {
-namespace GuiPlugins {
 
+namespace VenusOS {
 class DeviceWatcher;
+}
+
+namespace GuiPlugins {
 
 /*
 	A value on the Venus OS backend, for plugins. It holds a VeQuickItem and exposes only the
@@ -96,7 +99,7 @@ private:
 
 	class BackendItem;
 	BackendItem *m_item = nullptr;
-	DeviceWatcher *m_watcher = nullptr;
+	VenusOS::DeviceWatcher *m_watcher = nullptr;
 	QString m_serviceType;
 	QString m_path;
 	int m_deviceInstance = -1;
