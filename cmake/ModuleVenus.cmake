@@ -63,11 +63,14 @@ install(
         pages
     DESTINATION ${VENUS_QML_INSTALL_DIR}/Victron/VenusOS)
 install(
-    FILES
+    PROGRAMS
         ${PROJECT_SOURCE_DIR}/tools/gui-v2-plugin-compiler.py
         ${PROJECT_SOURCE_DIR}/tools/gui-v2-branding-plugin-compiler.py
         ${PROJECT_SOURCE_DIR}/tools/gui-v2-gxa-builder.py
         ${PROJECT_SOURCE_DIR}/tools/gui-v2-gxb-builder.py
+    DESTINATION ${VENUS_QML_INSTALL_DIR})
+install(
+    FILES
         ${PROJECT_SOURCE_DIR}/tools/guiplugins-api.json
         ${PROJECT_SOURCE_DIR}/tools/branding-properties.json
     DESTINATION ${VENUS_QML_INSTALL_DIR})
