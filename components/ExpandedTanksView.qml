@@ -12,7 +12,7 @@ BaseListView {
 
 	required property bool animationEnabled
 
-	signal tankClicked(tank : Tank)
+	signal tankClicked(serviceUid : string)
 
 	orientation: Theme.screenSize === Theme.Portrait ? ListView.Vertical : ListView.Horizontal
 	spacing: Theme.screenSize === Theme.Portrait ? Theme.geometry_levelsPage_gauge_spacing_tiny : Gauges.spacing(count)
@@ -39,12 +39,12 @@ BaseListView {
 		KeyNavigationHighlight.leftMargin: leftInset
 		KeyNavigationHighlight.rightMargin: rightInset
 		Keys.enabled: Global.keyNavigationEnabled
-		Keys.onSpacePressed: root.tankClicked(tankDelegate.device)
+		Keys.onSpacePressed: root.tankClicked(tankDelegate.device.serviceUid)
 
 		PressArea {
 			anchors.fill: parent
 			radius: Theme.geometry_levelsPage_panel_radius
-			onClicked: root.tankClicked(tankDelegate.device)
+			onClicked: root.tankClicked(tankDelegate.device.serviceUid)
 		}
 	}
 }
