@@ -137,9 +137,9 @@ LevelsTab {
 					animationEnabled: Global.animationEnabled
 					focus: Global.keyNavigationEnabled
 
-					onTankClicked: (tank) => {
+					onTankClicked: (tankServiceUid) => {
 						expandedDialog.accept()
-						Global.openDevicePage(tank.serviceUid)
+						Global.openDevicePage(tankServiceUid)
 					}
 				}
 			}
