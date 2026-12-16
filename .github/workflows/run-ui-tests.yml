@@ -23,7 +23,7 @@
 #   if: contains(github.event.pull_request.labels.*.name, 'ui-comparison')
 # and add "labeled" to the pull_request types below, so that adding the label starts it.
 #
-# See ".github/visual-regression-tests.md" and "tests/ui/README.md" for more about the UI tests.
+# See "docs/visual-regression-tests.md" and "tests/ui/README.md" for more about the UI tests.
 
 name: run UI tests on the desktop build
 

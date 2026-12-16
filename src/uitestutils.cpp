@@ -671,7 +671,7 @@ bool isPortraitLayout()
 }
 
 // Layout loaders pick one of a *_Portrait / *_Landscape pair from
-// Theme.screenSize (see .github/layout-modes.md). The inactive file is not
+// Theme.screenSize (see docs/layout-modes.md). The inactive file is not
 // instantiated, so it must not get a shown-type route.
 bool isActiveOrientationType(const QString &typeName, bool portraitLayout)
 {

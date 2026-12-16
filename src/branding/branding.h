@@ -7,7 +7,7 @@
 #define VICTRON_BRANDING_BRANDING_H
 
 // Victron.Branding depends only on Qt. It must not include, import or link
-// any other Victron module (see .github/architecture.md).
+// any other Victron module (see docs/architecture.md).
 
 #include <QObject>
 #include <QColor>

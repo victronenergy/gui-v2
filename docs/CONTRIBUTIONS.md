@@ -39,17 +39,17 @@ For a large design change, get that approval on the issue before you open a pull
 
 ## Code quality
 
-The change must meet the code-quality standard used for this repository. Reviewers use [.github/code-review.md](.github/code-review.md). Read that guide before you open a pull request. Do not expect a reviewer to clean the change up for you.
+The change must meet the code-quality standard used for this repository. Reviewers use [docs/code-review.md](code-review.md). Read that guide before you open a pull request. Do not expect a reviewer to clean the change up for you.
 
 In particular:
 
-- Follow the existing structure. See [.github/architecture.md](.github/architecture.md).
-- User-facing UI must work in landscape and portrait. See [.github/layout-modes.md](.github/layout-modes.md).
-- Interactive UI must be usable with the buttons and keyboard. See [.github/key-navigation.md](.github/key-navigation.md).
+- Follow the existing structure. See [docs/architecture.md](architecture.md).
+- User-facing UI must work in landscape and portrait. See [docs/layout-modes.md](layout-modes.md).
+- Interactive UI must be usable with the buttons and keyboard. See [docs/key-navigation.md](key-navigation.md).
 - Use `Theme` colours, sizes, and fonts. Do not hardcode them.
-- User-visible text uses `qsTrId()` and engineering English only. Do not add translations for other languages. See [.github/i18n-l10n.md](.github/i18n-l10n.md).
+- User-visible text uses `qsTrId()` and engineering English only. Do not add translations for other languages. See [docs/i18n-l10n.md](i18n-l10n.md).
 - Use UK spelling in all text. Keep the original spelling only where it cannot be changed, such as a Qt API name.
-- Non-trivial logic needs tests. See [.github/unit-tests.md](.github/unit-tests.md). For a visible UI change, check the result. See [.github/visual-regression-tests.md](.github/visual-regression-tests.md).
+- Non-trivial logic needs tests. See [docs/unit-tests.md](unit-tests.md). For a visible UI change, check the result. See [docs/visual-regression-tests.md](visual-regression-tests.md).
 - Check the change on each platform where its behaviour can differ from the other platforms: the desktop build, a GX device, and the WebAssembly build.
 - In QML, always use braces around an `if` body.
 - Format C++ with `victron.astyle` (1TBS, tabs, 120 character lines).

@@ -6,7 +6,7 @@
 # Writes tools/guiplugins-api.json: the checked-in record of the Victron.GuiPlugins API. It lists
 # every type that plugins can use, and each type's properties, signals, methods, role names and enums,
 # with the module version that added each one. It also writes those versions into the type reference in
-# .github/gui-plugins.md, between the BEGIN and END lines below. The script reads them from the
+# docs/gui-plugins.md, between the BEGIN and END lines below. The script reads them from the
 # module's source files (the
 # files in the VictronGuiPlugins_... variables in cmake/), and the module version from
 # cmake/ModuleGuiPlugins.cmake:
@@ -54,7 +54,7 @@ from moduledependencies import module_files
 TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
 SOURCE_DIR = os.path.dirname(TOOLS_DIR)
 DEFAULT_OUTPUT = os.path.join(TOOLS_DIR, 'guiplugins-api.json')
-DEFAULT_DOCS = os.path.join(SOURCE_DIR, '.github', 'gui-plugins.md')
+DEFAULT_DOCS = os.path.join(SOURCE_DIR, 'docs', 'gui-plugins.md')
 MODULE_CMAKE_FILE = 'cmake/ModuleGuiPlugins.cmake'
 MODULE_TARGET = 'VictronGuiPlugins'
 MODULE_URI = 'Victron.GuiPlugins'
@@ -64,7 +64,7 @@ MODULE_URI = 'Victron.GuiPlugins'
 # without increasing VICTRON_GUIPLUGINS_VERSION_MINOR. Leave this as None.
 UNRELEASED_VERSION = None
 
-# The list of versions in the type reference in .github/gui-plugins.md is between these two lines.
+# The list of versions in the type reference in docs/gui-plugins.md is between these two lines.
 DOCS_BEGIN = ('<!-- BEGIN versions. tools/guipluginsapi.py writes this part from tools/guiplugins-api.json: '
               'do not edit it. -->')
 DOCS_END = '<!-- END versions -->'

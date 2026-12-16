@@ -11,7 +11,7 @@ green, its own splash logos, and an orange gauge animation. It has no pages
 of its own.
 
 The rules that a Branding file must follow, and the list of Branding
-properties, are in .github/branding-plugins.md in the gui-v2 source.
+properties, are in docs/branding-plugins.md in the gui-v2 source.
 examples/guiv2examples.BrandingMinimalExample shows the smallest custom branding plugin: one color.
 
 Files:
@@ -37,7 +37,7 @@ python3 ../../tools/gui-v2-plugin-compiler.py --appid guiv2examples --pluginname
 To run it on a GX device, compile it with your own app ID in place of guiv2examples, and use that app ID in the names below too: gui-v2 loads the guiv2examples app ID only in a Debug build.
 
 The compiler first checks Branding.qml: the imports, and a few names that
-must not appear (see .github/branding-plugins.md). It does not check the
+must not appear (see docs/branding-plugins.md). It does not check the
 values. Fix each problem that it reports at file:line:column, and compile
 again. Then it runs qmllint, if qmllint is installed. If it is not, the
 compiler says that it skipped it. It also packs every .svg, .png,

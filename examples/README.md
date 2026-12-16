@@ -102,9 +102,9 @@ Uses every type in `Victron.GuiPlugins`. See its README.txt.
 
 ### guiv2examples.BrandingExample
 
-A custom branding plugin. The rules are in `.github/branding-plugins.md`.
+A custom branding plugin. The rules are in `docs/branding-plugins.md`.
 
 ### guiv2examples.BrandingMinimalExample
 
 The smallest custom branding plugin. The rules are in
-`.github/branding-plugins.md`.
+`docs/branding-plugins.md`.

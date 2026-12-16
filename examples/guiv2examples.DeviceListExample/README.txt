@@ -6,7 +6,7 @@ test, because its app ID, guiv2examples, is only for examples. See
 
 Each page's base type is a PluginDevicePage, from Victron.GuiPlugins. The app sets
 its serviceUid, productId and deviceName properties when it opens the page.
-The rules that plugin pages must follow are in .github/gui-plugins.md in the
+The rules that plugin pages must follow are in docs/gui-plugins.md in the
 gui-v2 source. DeviceListExample_ComponentError.qml does not compile, on
 purpose, to show that a broken plugin page does not break the GUI.
 

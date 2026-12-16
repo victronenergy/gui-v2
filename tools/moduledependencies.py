@@ -4,7 +4,7 @@
 # See LICENSE.txt for license information.
 #
 # Checks the rules on which Victron modules may use which (see "Module dependencies" in
-# .github/architecture.md):
+# docs/architecture.md):
 #  - Victron.VenusOS does not use Victron.GuiPlugins: none of its QML files imports it, its
 #    qt_add_qml_module() does not list it in IMPORTS or DEPENDENCIES, none of its C++ files includes
 #    a GuiPlugins header, and its library does not link the GuiPlugins library. (GuiPlugins uses
