@@ -49,6 +49,7 @@ ListSetting {
 	//% "Unknown"
 	property string defaultSecondaryText: qsTrId("settings_radio_button_group_unknown")
 
+	property bool showOptionCaptionSeparator
 	property Component optionHeader
 	property Component optionFooter
 
@@ -122,6 +123,7 @@ ListSetting {
 			showAccessLevel: root.showAccessLevel
 			writeAccessLevel: root.writeAccessLevel
 			validatePassword: root.validatePassword
+			showCaptionSeparator: root.showOptionCaptionSeparator
 
 			onOptionClicked: (index, value) => {
 				if (root.updateDataOnClick && dataItem?.uid) {

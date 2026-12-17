@@ -96,6 +96,7 @@ set (VictronVenusOS_QML_MODULE_SOURCES
     components/PluginCardLoader.qml
     components/VeQuickItemsQuotient.qml
     components/ProgressArc.qml
+    components/QrCode.qml
     components/QuantityGroupListHeader.qml
     components/QuantityLabel.qml
     components/QuantityRow.qml
@@ -207,6 +208,7 @@ set (VictronVenusOS_QML_MODULE_SOURCES
     components/dialogs/ModalDialog.qml
     components/dialogs/ModalRebootingDialog.qml
     components/dialogs/ModalWarningDialog.qml
+    components/dialogs/MoreInfoDialog.qml
     components/dialogs/NavBarMoreDialog.qml
     components/dialogs/NumberSelectorDialog.qml
     components/dialogs/SecurityProfilePasswordDialog.qml

@@ -480,7 +480,6 @@ TestCase {
 			verify(!findNamed(dialog.contentItem, name)?.visible, name + " is shown")
 		}
 		verify(findNamed(dialog.contentItem, "websiteQr") === null)
-		compare(dialog.websiteQrSource, "")
 		tryCompare(findNamed(dialog.contentItem, "installerLogo"), "status", Image.Ready)
 	}
 
@@ -570,7 +569,7 @@ TestCase {
 			qr = findNamed(dialog.contentItem, "websiteQr")
 			return detailsColumn !== null && qr !== null && qr.visible
 		}, 5000, "The QR code was not shown")
-		compare(dialog.websiteQrSource, "image://QZXing/encode/https://example.com/path?q=1?correctionLevel=M&format=qrcode")
+		compare(findItem(qr, child => child instanceof QrCode).text, details.CompanySite)
 		const detailsPos = detailsColumn.mapToItem(dialog.contentItem, 0, 0)
 		const qrPos = qr.mapToItem(dialog.contentItem, 0, 0)
 		verify(qrPos.x >= detailsPos.x + detailsColumn.width - 1)
