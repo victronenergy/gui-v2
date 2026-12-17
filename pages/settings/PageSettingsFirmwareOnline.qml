@@ -73,10 +73,8 @@ Page {
 					writeAccessLevel: VenusOS.User_AccessType_User
 					optionModel: [
 						{ display: CommonWords.disabled, value: VenusOS.Firmware_AutoUpdate_Disabled },
-						//% "Check only"
-						{ display: qsTrId("settings_firmware_check_only"), value: VenusOS.Firmware_AutoUpdate_CheckOnly },
-						//% "Check and update"
-						{ display: qsTrId("settings_firmware_check_and_update"), value: VenusOS.Firmware_AutoUpdate_CheckAndUpdate, readOnly: Services.platform.isContainer }
+						{ display: CommonWords.firmware_check_only, value: VenusOS.Firmware_AutoUpdate_CheckOnly },
+						{ display: CommonWords.firmware_check_and_update, value: VenusOS.Firmware_AutoUpdate_CheckAndUpdate, readOnly: Services.platform.isContainer }
 					]
 				}
 			}
@@ -87,16 +85,10 @@ Page {
 					text: qsTrId("settings_update_feed")
 					dataItem: releaseTypeItem
 					optionModel: [
-						//% "Official release"
-						{ display: qsTrId("settings_firmware_official_release"), value: FirmwareUpdater.FirmwareRelease },
-						//% "Beta release"
-						{ display: qsTrId("settings_firmware_beta_release"), value: FirmwareUpdater.FirmwareCandidate },
-						//: Select the 'Testing' update feed
-						//% "Testing (Victron internal)"
-						{ display: qsTrId("settings_firmware_testing_internal"), value: FirmwareUpdater.FirmwareTesting, readOnly: !Services.settings.canAccess(VenusOS.User_AccessType_Service) },
-						//: Select the 'Develop' update feed
-						//% "Develop (Victron internal)"
-						{ display: qsTrId("settings_firmware_develop_internal"), value: FirmwareUpdater.FirmwareDevelop, readOnly: true },
+						{ display: CommonWords.firmware_official_release, value: FirmwareUpdater.FirmwareRelease },
+						{ display: CommonWords.firmware_beta_release, value: FirmwareUpdater.FirmwareCandidate },
+						{ display: CommonWords.firmware_testing_internal, value: FirmwareUpdater.FirmwareTesting, readOnly: !Services.settings.canAccess(VenusOS.User_AccessType_Service) },
+						{ display: CommonWords.firmware_develop_internal, value: FirmwareUpdater.FirmwareDevelop, readOnly: true },
 					]
 
 					onOptionClicked: function(index) {

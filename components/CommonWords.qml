@@ -242,6 +242,26 @@ QtObject {
 	//% "ESS"
 	readonly property string ess: qsTrId("common_words_ess")
 
+	//% "Beta release"
+	readonly property string firmware_beta_release: qsTrId("settings_firmware_beta_release")
+
+	//% "Check and update"
+	readonly property string firmware_check_and_update: qsTrId("settings_firmware_check_and_update")
+
+	//% "Check only"
+	readonly property string firmware_check_only: qsTrId("settings_firmware_check_only")
+
+	//: The 'Develop' update feed
+	//% "Develop (Victron internal)"
+	readonly property string firmware_develop_internal: qsTrId("settings_firmware_develop_internal")
+
+	//% "Official release"
+	readonly property string firmware_official_release: qsTrId("settings_firmware_official_release")
+
+	//: The 'Testing' update feed
+	//% "Testing (Victron internal)"
+	readonly property string firmware_testing_internal: qsTrId("settings_firmware_testing_internal")
+
 	//: The firmware type for normal images
 	//% "Normal"
 	readonly property string firmware_type_normal: qsTrId("common_words_firmware_type_normal")
