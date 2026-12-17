@@ -145,8 +145,7 @@ Page {
 			onAboutToShow: {
 				dialogDoneOptions = VenusOS.ModalDialog_DoneOptions_SetAndCancel
 				acceptText = CommonWords.reboot
-				//% "Close"
-				rejectText = qsTrId("settings_vrm_device_instances_close")
+				rejectText = CommonWords.close_action
 			}
 
 			tryAccept: function() {

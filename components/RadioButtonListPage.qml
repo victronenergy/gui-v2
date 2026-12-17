@@ -19,6 +19,7 @@ Page {
 	property bool updateCurrentIndexOnClick: true
 	property var popDestination: null
 	property var validatePassword
+	property bool showCaptionSeparator
 
 	property alias header: optionsListView.header
 	property alias footer: optionsListView.footer
@@ -69,6 +70,8 @@ Page {
 			text: modelObject.display || ""
 			secondaryText: modelObject.secondaryText || ""
 			caption: modelObject.caption ?? ""
+			captionButton: modelObject.url ? moreInfoButtonComponent : null
+			showCaptionSeparator: root.showCaptionSeparator
 			interactive: !modelObject.readOnly
 						 // Prevent selection of already selected index
 						 && root.currentIndex !== model.index
@@ -144,6 +147,40 @@ Page {
 				}
 			}
 
+			function openMoreInfo() {
+				if (Qt.platform.os === "wasm") {
+					BackendConnection.openUrl(modelObject.url)
+				} else {
+					Global.dialogLayer.open(moreInfoDialogComponent, {
+						secondaryTitle: modelObject.secondaryText ?? "",
+						name: modelObject.display,
+						description: modelObject.caption ?? "",
+						url: modelObject.url
+					})
+				}
+			}
+
+			Keys.onRightPressed: (event) => {
+				if (modelObject.url) {
+					openMoreInfo()
+				} else {
+					event.accepted = false
+				}
+			}
+
+			// The button takes no focus, so that Up and Down keep moving through the options; Right does
+			// the same as the button instead. The button is enabled even on an option that cannot be
+			// clicked, such as the selected option, because it only shows information.
+			Component {
+				id: moreInfoButtonComponent
+
+				ListItemButton {
+					text: CommonWords.more_info
+					focusPolicy: Qt.NoFocus
+					onClicked: radioButton.openMoreInfo()
+				}
+			}
+
 			onClicked: {
 				if (root.updateCurrentIndexOnClick) {
 					optionsListView.selectedIndex = model.index
@@ -161,6 +198,12 @@ Page {
 		ButtonGroup {
 			id: radioButtonGroup
 		}
+	}
+
+	Component {
+		id: moreInfoDialogComponent
+
+		MoreInfoDialog {}
 	}
 
 	Timer {

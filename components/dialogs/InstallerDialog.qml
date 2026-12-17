@@ -17,13 +17,9 @@ ModalDialog {
 	readonly property bool hasEmail: information.contactEmail.length > 0
 	readonly property bool hasWebsite: information.companySite.length > 0
 	readonly property bool portrait: Theme.screenSize === Theme.Portrait
-	readonly property string websiteQrSource: hasWebsite
-			? "image://QZXing/encode/" + information.companySite + "?correctionLevel=M&format=qrcode"
-			: ""
 	// BackendConnection.openUrl() opens a new browser tab or window on wasm, and does nothing elsewhere.
 	property bool websiteIsLink: Qt.platform.os === "wasm"
 	readonly property bool showsQrCode: hasWebsite && !websiteIsLink && !portrait
-	readonly property real qrCodeWidth: Theme.geometry_icon_size_medium * 4 + Theme.geometry_modalDialog_content_spacing
 	// BackendConnection.openUrl() puts this address in a script, so a quote, a backslash or a space is not opened.
 	readonly property string websiteUrl: {
 		const site = information.companySite
@@ -48,8 +44,7 @@ ModalDialog {
 	//% "Installer info"
 	title: qsTrId("installerdialog_title")
 	dialogDoneOptions: portrait ? VenusOS.ModalDialog_DoneOptions_CancelOnly : VenusOS.ModalDialog_DoneOptions_OkOnly
-	//% "Close"
-	acceptText: qsTrId("installerdialog_close")
+	acceptText: CommonWords.close_action
 	// In landscape, the company name stands in for a title, so there is no header.
 	header.visible: portrait
 	topPadding: topInset + (portrait ? Theme.geometry_modalDialog_topPadding
@@ -326,20 +321,8 @@ ModalDialog {
 			objectName: "websiteQr"
 			spacing: Theme.geometry_modalDialog_content_spacing
 
-			// A QR code must be dark on light to be scanned reliably, so it has a white background.
-			Rectangle {
-				color: Theme.color_white
-				width: root.qrCodeWidth
-				height: width
-
-				Image {
-					readonly property int qrCodeSize: Theme.geometry_icon_size_medium * 4
-					anchors.fill: parent
-					anchors.margins: Theme.geometry_modalDialog_content_spacing / 2
-					source: root.websiteQrSource
-					sourceSize: Qt.size(qrCodeSize, qrCodeSize)
-					fillMode: Image.PreserveAspectFit
-				}
+			QrCode {
+				text: root.information.companySite
 			}
 
 			Label {

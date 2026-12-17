@@ -13,6 +13,11 @@ ListSetting {
 	property bool checked
 	property string secondaryText
 	property string caption
+	property Component captionButton
+	property bool showCaptionSeparator
+
+	// Set by the contentItem, so that the background does not refer to items inside it.
+	property real _pressAreaHeight: background?.height ?? 0
 
 	signal clicked()
 
@@ -48,12 +53,40 @@ ListSetting {
 			onClicked: root.click()
 		}
 
-		CaptionLabel {
-			visible: text.length > 0
-			text: root.caption
+		SeparatorBar {
+			visible: root.showCaptionSeparator && (root.caption.length > 0 || !!root.captionButton)
 
 			Layout.columnSpan: 2
 			Layout.fillWidth: true
+			Layout.topMargin: Theme.geometry_listItem_content_verticalSpacing
+			Layout.bottomMargin: 2 * Theme.geometry_listItem_content_verticalSpacing
+
+			// Only presses above the separator should select the option,
+			// to prevent stray taps on the caption, intended for the
+			// More info button, from causing selection.
+			Component.onCompleted: root._pressAreaHeight = Qt.binding(
+					() => visible ? root.contentItem.y + y : root.background?.height ?? 0)
+		}
+
+		RowLayout {
+			visible: root.caption.length > 0 || !!root.captionButton
+			spacing: root.spacing
+
+			Layout.columnSpan: 2
+			// With a separator, the caption row is at least as tall as a button, so that a short
+			// caption takes the same height with or without a captionButton.
+			Layout.minimumHeight: root.showCaptionSeparator ? Theme.geometry_button_height : 0
+
+			CaptionLabel {
+				text: root.caption
+
+				Layout.fillWidth: true
+			}
+
+			Loader {
+				visible: !!root.captionButton
+				sourceComponent: root.captionButton
+			}
 		}
 	}
 
@@ -62,7 +95,8 @@ ListSetting {
 		indicatorColor: root.backgroundIndicatorColor
 
 		ListPressArea {
-			anchors.fill: parent
+			width: parent.width
+			height: root._pressAreaHeight
 			enabled: root.interactive
 			onClicked: root.click()
 		}
