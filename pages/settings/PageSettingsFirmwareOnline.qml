@@ -10,10 +10,56 @@ Page {
 	id: root
 
 	readonly property bool _updateAvailable: !!Global.firmwareUpdate.onlineAvailableVersion && !Global.firmwareUpdate.checkingForUpdate
+	// The chosen beta feed is an option even when the beta feed list does not include it, so that its
+	// id is shown instead of "Unknown".
+	readonly property var _betaFeedOptions: !betaFeedItem.valid || Global.firmwareUpdate.betaFeedOptions.some(option => option.value === betaFeedItem.value)
+		? Global.firmwareUpdate.betaFeedOptions
+		: Global.firmwareUpdate.betaFeedOptions.concat({ display: betaFeedItem.value, value: betaFeedItem.value })
+
+	// After the user picks a feed, check for updates, because the available version is still from the
+	// old feed, and on Beta release the check also lists the beta feeds. Wait until the setting has
+	// the picked value, because the check reads the setting, and until any running check has ended,
+	// because a second check does not run at the same time.
+	property VeQuickItem _pickedItem
+	property var _pickedValue
+
+	function _checkWhenSet(item, value) {
+		_pickedItem = item
+		_pickedValue = value
+		_startPendingCheck()
+	}
+
+	function _startPendingCheck() {
+		if (_pickedItem && _pickedItem.value === _pickedValue && !Global.firmwareUpdate.busy) {
+			_pickedItem = null
+			Global.firmwareUpdate.checkForUpdate(VenusOS.Firmware_UpdateType_Online)
+		}
+	}
+
+	Connections {
+		target: Global.firmwareUpdate
+
+		// Let FirmwareUpdate handle the end of the previous check first.
+		function onBusyChanged() {
+			Qt.callLater(root._startPendingCheck)
+		}
+	}
 
 	VeQuickItem {
 		id: largeImageSupport
 		uid: Services.platform.serviceUid + "/Firmware/LargeImageSupport"
+	}
+
+	VeQuickItem {
+		id: releaseTypeItem
+		uid: Services.settings.serviceUid + "/Settings/System/ReleaseType"
+		onValueChanged: root._startPendingCheck()
+	}
+
+	VeQuickItem {
+		id: betaFeedItem
+		uid: Services.settings.serviceUid + "/Settings/System/BetaFeed"
+		onValueChanged: root._startPendingCheck()
 	}
 
 	GradientListView {
@@ -39,7 +85,7 @@ Page {
 				ListRadioButtonGroup {
 					//% "Update feed"
 					text: qsTrId("settings_update_feed")
-					dataItem.uid: Services.settings.serviceUid + "/Settings/System/ReleaseType"
+					dataItem: releaseTypeItem
 					optionModel: [
 						//% "Official release"
 						{ display: qsTrId("settings_firmware_official_release"), value: FirmwareUpdater.FirmwareRelease },
@@ -52,6 +98,41 @@ Page {
 						//% "Develop (Victron internal)"
 						{ display: qsTrId("settings_firmware_develop_internal"), value: FirmwareUpdater.FirmwareDevelop, readOnly: true },
 					]
+
+					onOptionClicked: function(index) {
+						root._checkWhenSet(dataItem, optionModel[index].value)
+					}
+				}
+			}
+
+			ListItemComponent {
+				// Only a GX that has the BetaFeed setting supports beta feeds other than the regular beta.
+				preferredVisible: releaseTypeItem.value === FirmwareUpdater.FirmwareCandidate && betaFeedItem.valid
+
+				ListRadioButtonGroup {
+					//% "Beta release feed"
+					text: qsTrId("settings_firmware_beta_feed")
+					dataItem: betaFeedItem
+					optionModel: root._betaFeedOptions
+					showOptionCaptionSeparator: true
+					optionFooter: PrimaryListLabel {
+						preferredVisible: text.length > 0
+						text: {
+							if (Global.firmwareUpdate.state === FirmwareUpdater.Checking) {
+								//% "Checking for beta feeds..."
+								return qsTrId("settings_firmware_checking_for_beta_feeds")
+							}
+							if (Global.firmwareUpdate.betaFeedsUnavailable) {
+								//% "Could not get the beta feeds. Check the internet connection, then try again."
+								return qsTrId("settings_firmware_beta_feeds_unavailable")
+							}
+							return ""
+						}
+					}
+
+					onOptionClicked: function(index) {
+						root._checkWhenSet(dataItem, optionModel[index].value)
+					}
 				}
 			}
 

@@ -15,6 +15,31 @@ QtObject {
 	readonly property var state: _stateItem.value
 	readonly property bool checkingForUpdate: root.updateCheckTimer.running || root.asyncValueTimer.running
 
+	//: The default beta release feed, as opposed to the other beta release feeds
+	//% "Regular beta"
+	readonly property string _defaultBetaFeedText: qsTrId("settings_firmware_beta_feed_default")
+
+	// The options come from the beta feed list that check-updates.sh writes. The default feed,
+	// candidate, is an option even before the first check, and keeps its translated name.
+	readonly property var betaFeedOptions: {
+		const options = [{ display: root._defaultBetaFeedText, value: "", secondaryText: "" }]
+		for (const line of (_betaFeedList.value || "").split("\n")) {
+			const [id, version, name, description, link] = line.split("\t")
+			// In a web browser, BackendConnection.openUrl() puts the link in a script, so only an http
+			// or https link without whitespace, quotes or backslashes is kept.
+			const url = /^https?:\/\/[^\s"'\\]+$/.test(link) ? link : undefined
+			if (id === "candidate") {
+				Object.assign(options[0], { secondaryText: version, caption: description, url })
+			} else if (id) {
+				options.push({ display: name || id, value: id, secondaryText: version, caption: description, url })
+			}
+		}
+		return options
+	}
+
+	// The list is empty only when check-updates.sh cannot read the candidate feed from the update server.
+	readonly property bool betaFeedsUnavailable: _betaFeedList.valid && !_betaFeedList.value
+
 	// If the user performs a check using one feed, and gets a result,
 	// and then changes their feed and performs a check again,
 	// the result can be that the onlineAvailableVersion becomes invalid,
@@ -154,6 +179,10 @@ QtObject {
 	}
 	property VeQuickItem _onlineInstallUpdate: VeQuickItem {
 		uid: Services.platform.serviceUid + "/Firmware/Online/Install"
+	}
+
+	property VeQuickItem _betaFeedList: VeQuickItem {
+		uid: Services.platform.serviceUid + "/Firmware/BetaFeeds/List"
 	}
 
 	// offline updates
