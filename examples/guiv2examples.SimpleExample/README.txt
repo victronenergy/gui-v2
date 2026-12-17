@@ -7,7 +7,7 @@ test, because its app ID, guiv2examples, is only for examples. See
 The page has one switch. It is written with the Victron.GuiPlugins types
 (PluginPage, PluginItemListView and PluginListSwitch); a plugin page
 must not import Victron.VenusOS. The rules that plugin pages must follow are
-in .github/gui-plugins.md in the gui-v2 source.
+in docs/gui-plugins.md in the gui-v2 source.
 
 1) Compile this plugin for gui-v2 using the gui-v2-plugin-compiler
 

@@ -10,7 +10,7 @@
 # Victron.VeUtil, when those targets exist, must not link another Victron
 # library. A library Qt generates for that same target, such as
 # VictronBranding_resources_1, is not another module. The app and the tests may
-# link Victron.GuiPlugins. See "Module dependencies" in .github/architecture.md.
+# link Victron.GuiPlugins. See "Module dependencies" in docs/architecture.md.
 
 # The library name in one link entry. $<LINK_ONLY:VictronGuiPlugins> is the name
 # inside the generator expression. A path is the file that was linked, so a

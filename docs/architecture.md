@@ -235,7 +235,7 @@ The `__is_venus_gui_page__` readonly property allows child components to detect 
 
 ### List items
 
-Settings pages are built using list item components from `components/listitems/`. See [Device and System Settings](.github/device-settings.md) for full details on the component hierarchy, access level system, and data binding patterns.
+Settings pages are built using list item components from `components/listitems/`. See [Device and System Settings](device-settings.md) for full details on the component hierarchy, access level system, and data binding patterns.
 
 Core types (in `components/listitems/core/`):
 - `ListItem` — base list row with left label and right content area
@@ -360,19 +360,19 @@ Any other QML module provided in the future, for a specific kind of plugin, must
 
 ## Translations
 
-See [Internationalisation and Localisation](.github/i18n-l10n.md) for full details.
+See [Internationalisation and Localisation](i18n-l10n.md) for full details.
 
 In brief: all user-visible strings use `qsTrId("id")` with `//% "Source text"` comments. `CommonWords.qml` centralizes reused strings. Dynamic language changes at runtime must continue to work — always use `qsTrId()` in binding expressions, never in imperative code.
 
 ## Unit tests
 
-See [Unit Tests](.github/unit-tests.md) for full details on creating, running, and writing effective unit tests.
+See [Unit Tests](unit-tests.md) for full details on creating, running, and writing effective unit tests.
 
 Tests use Qt's `QuickTest` framework with QML `TestCase` types. Each test has a C++ runner (`tst_<name>.cpp`) and QML test file (`tst_<name>.qml`). Tests that need data use the mock backend via `MockManager`.
 
 ## Visual regression tests
 
-See [Visual Regression Tests](.github/visual-regression-tests.md) for the image-capture testing system.
+See [Visual Regression Tests](visual-regression-tests.md) for the image-capture testing system.
 
 The application runs in automated test mode (`--mock --ui-test <config>`), navigates through the UI, captures screenshots, and compares them to a known-good baseline using the `tools/uicompare` comparison tool. This ensures UI changes don't introduce unintended visual regressions.
 
@@ -417,7 +417,7 @@ Page {
 }
 ```
 
-Access-level hiding of a ListItemComponent row is `ListItemComponent.showAccessLevel` (the model filters `ListItemComponent.effectiveVisible`). Set it on the `ListItemComponent`, not only on the list item. Non-ListItemComponent `ListSetting` rows (`listItemComponent` unset) still use their own `showAccessLevel`; see [Device Settings](.github/device-settings.md).
+Access-level hiding of a ListItemComponent row is `ListItemComponent.showAccessLevel` (the model filters `ListItemComponent.effectiveVisible`). Set it on the `ListItemComponent`, not only on the list item. Non-ListItemComponent `ListSetting` rows (`listItemComponent` unset) still use their own `showAccessLevel`; see [Device Settings](device-settings.md).
 
 ### Conditional UI based on backend data
 

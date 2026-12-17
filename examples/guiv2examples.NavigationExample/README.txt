@@ -6,7 +6,7 @@ test, because its app ID, guiv2examples, is only for examples. See
 
 Adds a page to the main navigation bar, with a brick icon. The page is
 a PluginPage. It imports only Victron.GuiPlugins. The rules are in
-.github/gui-plugins.md.
+docs/gui-plugins.md.
 
 The page draws four tiles of its own: battery state of charge (with a
 bar, and whether the battery is charging), battery power, DC PV power,
@@ -39,7 +39,7 @@ the status bar in portrait layout.
 This writes guiv2examples.NavigationExample.json. BeforeNotifications means the page
 is inserted in the navigation bar in the gap immediately before
 Notifications. Omitting the location does the same: that is the default.
-The other rules are in .github/gui-plugins.md.
+The other rules are in docs/gui-plugins.md.
 
 Other examples use v1.4.1 because that is the Victron.GuiPlugins
 minimum they need. This page also needs a gui-v2 that loads navigation

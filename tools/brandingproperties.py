@@ -12,7 +12,7 @@
 #    from it, or change one's type or version, unless the major version goes up (see
 #    --allow-breaking-changes). Once a gui-v2 release tag (vX.Y.Z) contains the list, a property
 #    that tag does not have must belong to a newer module version than the one that was released.
-#  - the property reference in .github/branding-plugins.md, between the BEGIN and END lines below.
+#  - the property reference in docs/branding-plugins.md, between the BEGIN and END lines below.
 #    Each entry is the matching entry in branding.cpp, plus Victron's value of each Branding color,
 #    read from VictronBranding.qml.
 #
@@ -37,7 +37,7 @@ DEFAULT_IMPLEMENTATION = os.path.join(SOURCE_DIR, 'src', 'branding', 'branding.c
 DEFAULT_CMAKE_FILE = os.path.join(SOURCE_DIR, 'cmake', 'ModuleBranding.cmake')
 DEFAULT_VICTRON_BRANDING = os.path.join(SOURCE_DIR, 'VictronBranding.qml')
 DEFAULT_OUTPUT = os.path.join(TOOLS_DIR, 'branding-properties.json')
-DEFAULT_DOCS = os.path.join(SOURCE_DIR, '.github', 'branding-plugins.md')
+DEFAULT_DOCS = os.path.join(SOURCE_DIR, 'docs', 'branding-plugins.md')
 
 DOCS_BEGIN = ('<!-- BEGIN property reference. tools/brandingproperties.py writes this part from '
               'src/branding/branding.cpp: edit the property reference there, not this text. -->')

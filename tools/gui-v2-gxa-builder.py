@@ -11,7 +11,7 @@
 #   LICENSE         the license
 #   <AppId>.zip     the components: gui-v2/<plugin name>.json for each compiled plugin, unchanged
 #   SHA256SUMS      the SHA-256 of gxapp.json, LICENSE and <AppId>.zip
-# See .github/gui-plugins.md.
+# See docs/gui-plugins.md.
 
 import argparse
 import base64

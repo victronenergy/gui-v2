@@ -15,7 +15,7 @@
 #   logos/<logo file>           the installer's logo, if any
 #   ssh/<SSH key file>          the SSH keys, if any
 # gxapp.json names them under Components: Gui, a list of the one plugin, Logo and Sshkey.
-# See .github/branding-plugins.md.
+# See docs/branding-plugins.md.
 
 import argparse
 import base64

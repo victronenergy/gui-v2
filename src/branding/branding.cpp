@@ -7,7 +7,7 @@
 
 /*
 BEGIN property reference
-The property reference in .github/branding-plugins.md. tools/brandingproperties.py copies
+The property reference in docs/branding-plugins.md. tools/brandingproperties.py copies
 each entry below. An entry starts with the property name, then what it sets, then "If not set:".
 
 color_brand

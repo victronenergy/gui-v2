@@ -1,6 +1,6 @@
 # Visual regression tests
 
-This document covers the image-capture-based visual regression testing system. It does **not** cover unit tests (see [Unit Tests](.github/unit-tests.md) for those).
+This document covers the image-capture-based visual regression testing system. It does **not** cover unit tests (see [Unit Tests](unit-tests.md) for those).
 
 **Future changes must not cause visual regressions.** Use the visual test system to verify that UI modifications produce the expected output.
 

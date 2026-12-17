@@ -130,7 +130,7 @@ class MarkdownSummaryTest(unittest.TestCase):
 @unittest.skipIf(summary.Image is None, 'Pillow is not installed')
 class CompositeTest(unittest.TestCase):
     # Images are built and decoded in memory: unit tests do not write files
-    # (.github/unit-tests.md, "Filesystem access").
+    # (docs/unit-tests.md, "Filesystem access").
     MISSING = (None, None)
 
     def image(self, size=(20, 10), color=(30, 30, 30)):

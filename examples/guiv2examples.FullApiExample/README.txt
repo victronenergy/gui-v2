@@ -37,7 +37,7 @@ on one of them. Apart from the
 common words in PluginWords, the text is not translated, to keep the pages
 short: guiv2examples.SimpleTrExample shows how to translate a plugin. The rules that
 plugin pages must follow, and a reference for each type, are in
-.github/gui-plugins.md in the gui-v2 source.
+docs/gui-plugins.md in the gui-v2 source.
 
 1) Compile this plugin for gui-v2 using the gui-v2-plugin-compiler
 

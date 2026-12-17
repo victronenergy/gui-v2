@@ -4,7 +4,7 @@
 #
 # Tests for tools/guipluginsapi.py: reading the Victron.GuiPlugins API from its sources, the
 # checks that keep the checked-in API record from losing or changing a member, and the list of
-# versions that it writes into .github/gui-plugins.md.
+# versions that it writes into docs/gui-plugins.md.
 
 import json
 import os
@@ -489,7 +489,7 @@ Item {
         types = api(qml=QML_TYPE.replace('\tsignal clicked\n', '\tsignal clicked\n\tproperty string caption\n'))
         record = guipluginsapi.make_record(OLD_RECORD, (1, 0), types)
         message = guipluginsapi.unbumped_additions_message(
-            OLD_RECORD, (1, 0), record, 'tools/guiplugins-api.json', '.github/gui-plugins.md')
+            OLD_RECORD, (1, 0), record, 'tools/guiplugins-api.json', 'docs/gui-plugins.md')
         self.assertIn('Refusing to write tools/guiplugins-api.json.', message)
         self.assertIn('  Example.caption', message)
         self.assertIn('ExampleModel role name extra', guipluginsapi.unbumped_additions(
@@ -499,21 +499,21 @@ Item {
         self.assertIn('so the module version is newer than 1.0', message)
         self.assertIn('2. Run this script again.', message)
         self.assertIn('Do not edit tools/guiplugins-api.json by hand.', message)
-        self.assertIn('did not change tools/guiplugins-api.json or .github/gui-plugins.md', message)
+        self.assertIn('did not change tools/guiplugins-api.json or docs/gui-plugins.md', message)
         self.assertNotIn('restore', message)
         shown = guipluginsapi.unbumped_additions_message(
             OLD_RECORD, (1, 0), record, guipluginsapi.DEFAULT_OUTPUT, guipluginsapi.DEFAULT_DOCS)
         self.assertIn('Refusing to write tools/guiplugins-api.json.', shown)
-        self.assertIn('.github/gui-plugins.md', shown)
+        self.assertIn('docs/gui-plugins.md', shown)
         self.assertNotIn(guipluginsapi.DEFAULT_OUTPUT, shown)
         self.assertEqual(guipluginsapi.unbumped_additions(OLD_RECORD, (1, 1), record), [])
         self.assertEqual(guipluginsapi.unbumped_additions_message(
-            OLD_RECORD, (1, 1), record, 'tools/guiplugins-api.json', '.github/gui-plugins.md'), '')
+            OLD_RECORD, (1, 1), record, 'tools/guiplugins-api.json', 'docs/gui-plugins.md'), '')
         self.assertEqual(guipluginsapi.unbumped_additions(None, (1, 0), record), [])
 
         lowered = dict(OLD_RECORD, version='1.1')
         older = guipluginsapi.unbumped_additions_message(
-            lowered, (1, 0), record, 'tools/guiplugins-api.json', '.github/gui-plugins.md')
+            lowered, (1, 0), record, 'tools/guiplugins-api.json', 'docs/gui-plugins.md')
         self.assertIn('is 1.0, which is older than 1.1 in tools/guiplugins-api.json', older)
         self.assertIn('newer than 1.1', older)
 
@@ -524,7 +524,7 @@ Item {
         self.assertEqual(versions(record)['Example.caption'], '1.0')
         self.assertEqual(guipluginsapi.unbumped_additions(OLD_RECORD, (1, 0), record), [])
         self.assertEqual(guipluginsapi.unbumped_additions_message(
-            OLD_RECORD, (1, 0), record, 'tools/guiplugins-api.json', '.github/gui-plugins.md'), '')
+            OLD_RECORD, (1, 0), record, 'tools/guiplugins-api.json', 'docs/gui-plugins.md'), '')
 
     @mock.patch.object(guipluginsapi, 'UNRELEASED_VERSION', None)
     def test_script_does_not_write_an_unbumped_addition(self):

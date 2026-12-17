@@ -239,7 +239,7 @@ For every function or property setter:
 
 ### 2.m. Translation and i18n correctness
 
-See [i18n/l10n](.github/i18n-l10n.md) for the full translation workflow. These items focus on what reviewers should catch.
+See [i18n/l10n](i18n-l10n.md) for the full translation workflow. These items focus on what reviewers should catch.
 
 2.m.i. **Translation markers on all user-visible strings**: Every string displayed to the user must use `qsTrId("id")` with a `//% "Source text"` comment. Bare string literals in `text:` properties, dialog titles, toast messages, and button labels are bugs. Exception: single characters like `"/"` or `":"` used as formatting separators.
 
@@ -253,7 +253,7 @@ See [i18n/l10n](.github/i18n-l10n.md) for the full translation workflow. These i
 
 ### 2.n. Key navigation completeness
 
-See [Key Navigation](.github/key-navigation.md) for the full navigation system. These items focus on what reviewers should catch.
+See [Key Navigation](key-navigation.md) for the full navigation system. These items focus on what reviewers should catch.
 
 2.n.i. **Focus policy on interactive elements**: Every clickable, tappable, or otherwise interactive item must set `focusPolicy: Qt.TabFocus`. Without this, keyboard/button users cannot reach the element. Check new buttons, switches, list items, and custom controls.
 
@@ -267,7 +267,7 @@ See [Key Navigation](.github/key-navigation.md) for the full navigation system. 
 
 ### 2.o. Portrait and landscape coverage
 
-See [Layout Modes](.github/layout-modes.md) for the full layout system. These items focus on what reviewers should catch.
+See [Layout Modes](layout-modes.md) for the full layout system. These items focus on what reviewers should catch.
 
 2.o.i. **Both orientations implemented**: Every page and major component must work in both landscape and portrait mode. For pages using the Loader pattern, verify both `_Landscape` and `_Portrait` component variants exist. A missing variant causes a blank page in that orientation.
 
@@ -279,7 +279,7 @@ See [Layout Modes](.github/layout-modes.md) for the full layout system. These it
 
 ### 2.p. Access level gating consistency
 
-See [Device Settings](.github/device-settings.md) for the access level system.
+See [Device Settings](device-settings.md) for the access level system.
 
 2.p.i. **Consistent gating across UI paths**: If a setting requires a specific access level, verify ALL UI paths that reach it apply the same check. A setting gated by `writeAccessLevel: VenusOS.User_AccessType_SuperUser` on one page but ungated on a different page is a bug.
 
@@ -440,9 +440,9 @@ These apply when a change introduces a performance optimisation that trades off 
 
 4.c.ii. **Non-obvious logic**: Complex algorithms, workarounds for Qt bugs, and platform-specific code should have a comment explaining WHY the code is that way; but almost never any comments describing WHAT the code does.
 
-4.c.iii. **Architecture decisions**: If a design choice isn't obvious (e.g., "why is this on a worker thread?"), document the reasoning near the code or in the relevant topic guide under `.github/`.
+4.c.iii. **Architecture decisions**: If a design choice isn't obvious (e.g., "why is this on a worker thread?"), document the reasoning near the code or in the relevant topic guide under `docs/`.
 
-4.c.iv. **Code comments and documentation**: Ensure that all code comments and documentation adhere to the rules specified in [Code Comments and Documentation](../CONTRIBUTIONS.md#code-comments-and-documentation); re-read it now.
+4.c.iv. **Code comments and documentation**: Ensure that all code comments and documentation adhere to the rules specified in [Code Comments and Documentation](CONTRIBUTIONS.md#code-comments-and-documentation); re-read it now.
 
 ### 4.d. Test coverage
 

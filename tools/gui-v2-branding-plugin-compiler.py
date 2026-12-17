@@ -29,7 +29,7 @@ BRANDING_IMPORTS = ('Victron.Branding', 'QtQml', 'QtQuick')
 BRANDING_INTEGRATION_TYPE = 6
 # Image, animation and font files packed from the plugin directory. Paths in Branding.qml are not read.
 BRANDING_ASSET_EXTENSIONS = ('.svg', '.png', '.gif', '.ttf', '.otf')
-# A text search, not a complete ban. See .github/branding-plugins.md.
+# A text search, not a complete ban. See docs/branding-plugins.md.
 BRANDING_FORBIDDEN_WORDS = (
     'XMLHttpRequest',
     'createQmlObject',

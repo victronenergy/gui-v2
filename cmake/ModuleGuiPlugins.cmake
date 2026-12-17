@@ -1,6 +1,6 @@
 # Victron.GuiPlugins: the types that plugin pages use (PluginDataItem, the
 # access levels, and the Plugin* UI types). See "Module dependencies" in
-# .github/architecture.md.
+# docs/architecture.md.
 #
 # This module uses Victron.VenusOS: the Plugin* UI types are thin wrappers over
 # the internal VenusOS types. So Victron.VenusOS must never use this module.
@@ -11,7 +11,7 @@
 # and records in tools/guiplugins-api.json the version that added each type and
 # member. Increase the minor version before adding to the API. If you add to
 # the API without increasing it, the script refuses to write the record. See
-# .github/gui-plugins.md.
+# docs/gui-plugins.md.
 set(VICTRON_GUIPLUGINS_VERSION_MAJOR 1)
 set(VICTRON_GUIPLUGINS_VERSION_MINOR 0)
 

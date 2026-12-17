@@ -35,24 +35,13 @@ An AI agent pushes only a branch to the developer's own fork, and only when aske
 
 ## Code review
 
-When asked to review code, you **must** immediately re-read the **entire** [Code Review](.github/code-review.md) document without skipping any sections, and **then** follow the process step-by-step to perform the review. Do not substitute your own ad-hoc review heuristics or skip sections you judge to be irrelevant — apply every section of the checklist systematically.
+When asked to review code, you **must** immediately re-read the **entire** [Code Review](docs/code-review.md) document without skipping any sections, and **then** follow the process step-by-step to perform the review. Do not substitute your own ad-hoc review heuristics or skip sections you judge to be irrelevant — apply every section of the checklist systematically.
 
 ## Topic guides
 
-> **Keep documentation current.** When making changes that affect any of the topics below, update the relevant documentation file(s) as part of the same change.
+The topic guides are in `docs/`. [docs/README.md](docs/README.md) lists each guide and what it covers. Read that list before you start a change, and read each guide that applies to the change.
 
-- [Architecture](.github/architecture.md) — backend data layer, singletons, navigation hierarchy, component organization
-- [Code Review](.github/code-review.md) — structured correctness, performance, and maintainability checklist for reviews
-- [Key Navigation](.github/key-navigation.md) — keyboard/button navigation system (must be supported by all features)
-- [Layout Modes](.github/layout-modes.md) — landscape and portrait mode implementation (must be supported by all features)
-- [Design system](.github/design-system.md) — how custom branding changes the Theme colors, which colors to use, when a palette color is allowed, how to add a color key, how to color images (must work with custom branding)
-- [Internationalisation](.github/i18n-l10n.md) — translations, dynamic language changes, POEditor workflow
-- [Device Settings](.github/device-settings.md) — settings data binding, access levels, ListSetting component hierarchy
-- [GUI Plugins](.github/gui-plugins.md) — plugin pages: Victron.GuiPlugins types, page and list item rules, data items, how plugin pages are hosted
-- [Custom branding plugins](.github/branding-plugins.md) — custom branding plugins: Branding.qml rules, colors, logos, fonts, versioning, generated property reference
-- [Unit Tests](.github/unit-tests.md) — test framework, creating tests, running tests, best practices
-- [Visual Regression Tests](.github/visual-regression-tests.md) — image-capture testing, comparison tool, verifying UI changes
-- [Benchmarking](.github/benchmarking.md) — animation performance measurement, QSG_RENDER_TIMING workflow
+> **Keep documentation current.** When making changes that affect any of the topics in those guides, update the relevant documentation file(s) as part of the same change.
 
 ## Build & test
 
@@ -86,12 +75,12 @@ This tells Qt to write to stderr even without a detected console, making output 
 ## Key conventions
 
 - **QML imports**: Every QML file imports `Victron.VenusOS` (provides `Theme`, `Global`, `VenusOS` enums, `CommonWords`).
-- **Theme values**: Use `Theme.color_*`, `Theme.geometry_*`, `Theme.font_*` — never hardcode colors or sizes. Use role colors (`color_brand`, `color_info`, `color_success`, `color_warning`, `color_critical`, ...) rather than palette colors (`color_blue`, `color_red`, ...), except in the cases listed in [Design system](.github/design-system.md).
+- **Theme values**: Use `Theme.color_*`, `Theme.geometry_*`, `Theme.font_*` — never hardcode colors or sizes. Use role colors (`color_brand`, `color_info`, `color_success`, `color_warning`, `color_critical`, ...) rather than palette colors (`color_blue`, `color_red`, ...), except in the cases listed in [Design system](docs/design-system.md).
 - **Pages**: Extend `components/Page.qml`. Navigate with `Global.pageManager.pushPage()`/`popPage()`.
 - **List items**: Build settings UIs with types from `components/listitems/core/` (e.g. `ListSwitch`, `ListNavigation`, `ListSpinBox`).
 - **Data binding**: Use `VeQuickItem { uid: ... }` to bind to Venus OS data paths. Access aggregated data via `Global.system`, `Global.tanks`, etc.
-- **Translations**: Use `qsTrId("id")` with `//% "Source text"` in binding expressions (not imperative code). Reuse strings from `CommonWords.qml`. Dynamic language changes must work — see [i18n/l10n](.github/i18n-l10n.md).
+- **Translations**: Use `qsTrId("id")` with `//% "Source text"` in binding expressions (not imperative code). Reuse strings from `CommonWords.qml`. Dynamic language changes must work — see [i18n/l10n](docs/i18n-l10n.md).
 - **C++ style**: C++20, formatted per `victron.astyle` (1TBS, tabs, 120 char lines). Expose types to QML with `QML_ELEMENT`/`QML_SINGLETON`.
 - **Enums**: All enums defined in C++ (`src/enums.h`) and accessed in QML as `VenusOS.EnumName_Value`.
-- **Key navigation**: All interactive elements must be keyboard-navigable. Set `focusPolicy: Qt.TabFocus` and `KeyNavigationHighlight.active: activeFocus`. See [Key Navigation](.github/key-navigation.md).
-- **Portrait + Landscape**: All features must work in both orientations. Use `Theme.screenSize === Theme.Portrait` for layout branching and `Theme.geometry_*` for dimensions. See [Layout Modes](.github/layout-modes.md).
+- **Key navigation**: All interactive elements must be keyboard-navigable. Set `focusPolicy: Qt.TabFocus` and `KeyNavigationHighlight.active: activeFocus`. See [Key Navigation](docs/key-navigation.md).
+- **Portrait + Landscape**: All features must work in both orientations. Use `Theme.screenSize === Theme.Portrait` for layout branching and `Theme.geometry_*` for dimensions. See [Layout Modes](docs/layout-modes.md).
