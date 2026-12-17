@@ -203,7 +203,6 @@ ObjectModel {
 				// Without one, the title is the plugin's title.
 				title: qsTrId(sourceTitle !== "" ? sourceTitle : pluginTitle)
 				view: root.view
-				topLeftButton: VenusOS.StatusBar_LeftButton_ControlsInactive
 				iconSource: pluginPage.SwipeView.isCurrentItem && String(iconActive).length > 0
 						? iconActive
 						: icon
