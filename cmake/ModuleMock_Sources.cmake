@@ -2,6 +2,7 @@ set(VictronMock_QML_MODULE_SOURCES
     data/mock/BatteriesImpl.qml
     data/mock/DevicesImpl.qml
     data/mock/EvChargersImpl.qml
+    data/mock/FirmwareImpl.qml
     data/mock/GeneratorsImpl.qml
     data/mock/InverterChargersImpl.qml
     data/mock/MiscServicesImpl.qml

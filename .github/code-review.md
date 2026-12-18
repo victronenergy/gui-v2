@@ -229,6 +229,8 @@ For every function or property setter:
 
 2.k.vii. **Assigning a new `dataItem` object**: The core list item types such as `ListText` and `ListSwitch` create a `dataItem` instance by default,  so that callers only need to set `dataItem.uid`. Some types may set properties on that default object: for example, `ListIOChannelGroupField` sets `dataItem.invalidate: false`. When a caller assigns a different object to `dataItem` (for example `dataItem: listItemComponent.dataItem`), those other settings are not applied to the new object, as the `dataItem` property is overwritten, and no warning is shown. Thus, for every assignment of a `dataItem` object, check whether the list item type, or any type it is based on, sets `dataItem` properties other than `uid`. If it does, set the same properties on the assigned object, or use a `VeQuickItem` type that already sets them (for example `TemperatureDataItem`).
 
+2.k.viii. **Ids and `Binding` objects inside a `contentItem` or `background`**: A type based on a control can replace the control's `contentItem` or `background`. If an `id` is assigned anywhere in the original `background` or `contentItem` (to the item itself, or to any item or object inside it), Qt still creates the whole original item, but does not show it. This costs construction time and memory for every instance of the type that replaces the item. Also, an `alias` or `id` reference from outside the original item to an item inside it reads values that do not match what is shown, with no warning, and a `Binding` inside the original item still (probably erroneously) applies. Verify that no `id` is assigned, and no `Binding` is used, anywhere in a `contentItem` or `background`; items inside can still refer to the control by the control's `id`. An `id` or a `Binding` is acceptable only if every alternative is much more complicated or harder to maintain. In that case, also verify that nothing outside the `contentItem` or `background` refers to an item inside it, and that each `Binding` inside it applies only while the item it reads is visible.
+
 ### 2.l. State machine and enum correctness
 
 2.l.i. **Switch exhaustiveness**: When switching on an enum, verify all values are handled. Missing cases can silently fall through to default/no-op, hiding bugs.
@@ -451,6 +453,8 @@ These apply when a change introduces a performance optimisation that trades off 
 4.d.ii. **Regression test adequacy**: When modifying behaviour that is covered by existing visual regression or integration tests, verify those tests still exercise the modified code path. A test that passes vacuously (because it no longer hits the changed path) is false confidence.
 
 4.d.iii. **Testability of new components**: New C++ classes and QML components should be structured so they can be tested in isolation (dependency injection, mockable interfaces). If a component can only be exercised by running the full application, note the gap.
+
+4.d.iv. **Tests run the changed QML**: When running tests to check a change, verify that they ran the changed QML, not an older version of it. A test has been seen to run an old version of a changed QML file after a rebuild and install; the cause is not known. Setting the environment variable `QML_DISABLE_DISK_CACHE=1` makes Qt compile all QML and JavaScript files from source, which fixed it.
 
 ### 4.e. Observability and debuggability
 
