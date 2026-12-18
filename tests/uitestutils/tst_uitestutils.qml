@@ -4,7 +4,7 @@
 */
 
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
 import Victron.VenusOS
 import QtTest
 
@@ -519,7 +519,7 @@ TestCase {
 	function test_findObject_groupedIconSourceProperty() {
 		const source = Qt.createQmlObject(
 			'import QtQuick\n'
-			+ 'import QtQuick.Controls\n'
+			+ 'import QtQuick.Controls.Basic\n'
 			+ 'Item {\n'
 			+ '    Button {\n'
 			+ '        id: targetButton\n'
