@@ -118,8 +118,11 @@ QtObject {
 		const config = Services.settings.startPageConfiguration.startPageInfo
 		const prevMainPageUrl = navBar.getCurrentPageUrl()
 
-		// Load the main page and its properties.
-		if (!Global.mainView || !config?.main || !navBar.setCurrentPage(config.main.page)) {
+		// Load the main page and its properties. The RV page takes the Boat page's place when it
+		// is selected, so a Boat start page opens it.
+		const mainPageName = config?.main?.page === "BoatPage.qml" && !navBar.hasPage("BoatPage.qml")
+				&& navBar.hasPage("CamperPage.qml") ? "CamperPage.qml" : config?.main?.page
+		if (!Global.mainView || !config?.main || !navBar.setCurrentPage(mainPageName)) {
 			return
 		}
 		const mainPage = Global.mainView.swipeView.getCurrentPage()

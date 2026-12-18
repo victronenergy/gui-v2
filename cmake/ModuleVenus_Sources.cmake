@@ -395,6 +395,7 @@ set (VictronVenusOS_QML_MODULE_SOURCES
     pages/BriefPage_Landscape.qml
     pages/BriefPage_Portrait.qml
     pages/BriefPage.qml
+    pages/CamperPage.qml
     pages/ControlCardsPage.qml
     pages/DialogLayer.qml
     pages/EnvironmentTab.qml
@@ -840,6 +841,7 @@ set(VictronVenusOS_RESOURCES
     images/battery_outline.svg
     images/breadcrumb_lhs.svg
     images/breadcrumb_rhs.svg
+    images/camper/rv.svg
     images/check.svg
     images/icon_alert_24.svg
     images/icon_arrow.svg
