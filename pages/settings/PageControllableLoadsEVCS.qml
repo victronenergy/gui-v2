@@ -14,7 +14,7 @@ Page {
 	GradientListView {
 		model: ListItemComponentModel {
 			ListItemComponent {
-				dataItem: VeQuickItem { uid: root.device ? root.device.serviceUid + "/S2/0/RmSettings/MaxChargePower" : "" }
+				dataItem: VeQuickItem { uid: root.device.serviceUid ? root.device.serviceUid + "/S2/0/RmSettings/MaxChargePower" : "" }
 				preferredVisible: dataItem.valid
 
 				ListSpinBox {
@@ -26,7 +26,7 @@ Page {
 			}
 
 			ListItemComponent {
-				dataItem: VeQuickItem { uid: root.device ? root.device.serviceUid + "/S2/0/RmSettings/RememberEvPhases" : "" }
+				dataItem: VeQuickItem { uid: root.device.serviceUid ? root.device.serviceUid + "/S2/0/RmSettings/RememberEvPhases" : "" }
 				preferredVisible: dataItem.valid
 
 				ListSwitch {
