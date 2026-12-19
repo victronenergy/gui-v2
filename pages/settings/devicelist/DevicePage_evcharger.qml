@@ -192,14 +192,6 @@ DevicePage {
 			}
 		}
 
-		PowerGuardConsumptionSettingsComponent {
-			bindPrefix: root.serviceUid
-		}
-
-		PowerGuardProductionSettingsComponent {
-			bindPrefix: root.serviceUid
-		}
-
 		ListItemComponent {
 			dataItem: VeQuickItem { uid: evCharger.serviceUid + "/AllowedRoles" }
 			preferredVisible: !root.energyMeterMode || dataItem.valid

@@ -97,6 +97,10 @@ Page {
 				}
 			}
 
+			PowerGuardLimits {
+				serviceUid: root.serviceUid
+			}
+
 			ListNavigation {
 				text: CommonWords.device_info_title
 				onClicked: {

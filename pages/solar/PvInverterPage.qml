@@ -97,21 +97,16 @@ Page {
 			}
 
 			ListItemComponent {
-				dataItem: VeQuickItem { uid: pvInverter.serviceUid + "/Ac/PowerLimit" }
-				preferredVisible: dataItem.valid
-
-				ListQuantity {
-					text: CommonWords.dynamic_power_limit
-					unit: VenusOS.Units_Watt
-					dataItem: listItemComponent.dataItem
-				}
-			}
-
-			ListItemComponent {
 				ListAcInError {
 					text: CommonWords.error
 					bindPrefix: pvInverter.serviceUid
 					secondaryTextColor: pvInverter.errorCode > 0 ? Theme.color_critical : Theme.color_font_secondary
+				}
+			}
+
+			ListItemComponent {
+				PowerGuardLimits {
+					serviceUid: root.serviceUid
 				}
 			}
 

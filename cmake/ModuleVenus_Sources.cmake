@@ -561,6 +561,8 @@ set (VictronVenusOS_QML_MODULE_SOURCES
     pages/settings/devicelist/DevicePage_vebus.qml
     pages/settings/devicelist/PageGenset.qml
     pages/settings/devicelist/PageMeteoSettings.qml
+    pages/settings/devicelist/PowerGuardLimits.qml
+    pages/settings/devicelist/PowerGuardSettingsNavigation.qml
     pages/settings/devicelist/battery/BatteryBankModel.qml
     pages/settings/devicelist/battery/BatteryDetails.qml
     pages/settings/devicelist/battery/BatteryHistory.qml
@@ -637,8 +639,6 @@ set (VictronVenusOS_QML_MODULE_SOURCES
     pages/settings/devicelist/ac-in/PageSmappeeCTList.qml
     pages/settings/devicelist/ac-in/PageSmappeeCTSetup.qml
     pages/settings/devicelist/ac-in/PageSmappeeDeviceList.qml
-    pages/settings/devicelist/ac-in/PowerGuardConsumptionSettingsComponent.qml
-    pages/settings/devicelist/ac-in/PowerGuardProductionSettingsComponent.qml
     pages/settings/devicelist/pulsemeter/PagePulseCounterSetup.qml
     pages/settings/devicelist/iochannel/GenericInputListDelegate.qml
     pages/settings/devicelist/iochannel/PageGenericInput.qml

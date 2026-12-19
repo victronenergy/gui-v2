@@ -200,17 +200,6 @@ ListItemComponentModel {
 	}
 
 	ListItemComponent {
-		dataItem: VeQuickItem { uid: root.bindPrefix + "/Ac/PowerLimit" }
-		preferredVisible: dataItem.valid
-
-		ListQuantity {
-			dataItem: listItemComponent.dataItem
-			text: CommonWords.dynamic_power_limit
-			unit: VenusOS.Units_Watt
-		}
-	}
-
-	ListItemComponent {
 		dataItem: VeQuickItem { uid: root.bindPrefix + "/PhaseSequence" }
 		preferredVisible: dataItem.valid
 
@@ -238,13 +227,5 @@ ListItemComponentModel {
 						{ "title": text, "bindPrefix": root.bindPrefix, "deviceSettingsPage": root.deviceSettingsPage })
 			}
 		}
-	}
-
-	PowerGuardConsumptionSettingsComponent {
-		bindPrefix: root.bindPrefix
-	}
-
-	PowerGuardProductionSettingsComponent {
-		bindPrefix: root.bindPrefix
 	}
 }
