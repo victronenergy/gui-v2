@@ -272,6 +272,21 @@ void BackendConnection::openUrl(const QString &url)
 	emscripten_run_script(ba.constData());
 }
 
+bool BackendConnection::copyToClipboard(const QString &text)
+{
+	return EM_ASM_INT({
+		const text = UTF8ToString($0);
+		const onCopy = (event) => {
+			event.clipboardData.setData("text/plain", text);
+			event.preventDefault();
+		};
+		document.addEventListener("copy", onCopy, true);
+		const copied = document.execCommand("copy");
+		document.removeEventListener("copy", onCopy, true);
+		return copied;
+	}, text.toUtf8().constData());
+}
+
 void BackendConnection::hitWatchdog()
 {
 	// 'watchdogHit' and 'guiv2initialized' are defined in index.html.
@@ -290,6 +305,7 @@ void BackendConnection::onReloadPageTimerExpired() {}
 void BackendConnection::securityProtocolChanged() {}
 void BackendConnection::reloadPage() {}
 void BackendConnection::openUrl(const QString &) {}
+bool BackendConnection::copyToClipboard(const QString &) { return false; }
 
 #endif
 
