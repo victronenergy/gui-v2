@@ -17,7 +17,6 @@ StatusBarButton {
 		InstallerLogo {
 			id: installerLogo
 
-			objectName: "installerLogo"
 			anchors.centerIn: parent
 			source: Services.installerInformation?.logo ?? ""
 			maximumWidth: Theme.geometry_statusBar_installerLogo_maximumWidth

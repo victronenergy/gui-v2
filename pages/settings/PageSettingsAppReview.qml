@@ -57,7 +57,6 @@ Page {
 				preferredVisible: root.appTitle.length > 0
 
 				ListAppDetail {
-					objectName: "appTitle"
 					text: root.appTitle
 					caption: root.review.description
 				}
@@ -117,7 +116,6 @@ Page {
 				preferredVisible: root.website.length > 0
 
 				ListAppDetail {
-					objectName: "website"
 					text: CommonWords.website
 					secondaryText: root.website
 				}
@@ -183,7 +181,6 @@ Page {
 				ListButton {
 					id: confirmButton
 
-					objectName: "confirmButton"
 					text: root.isUpdate
 							? CommonWords.update_app
 							//% "Add to this GX"
@@ -222,7 +219,6 @@ Page {
 				preferredVisible: root.license.length > 0
 
 				PrimaryListLabel {
-					objectName: "license"
 					text: root.license
 					textFormat: Text.PlainText
 					font.pixelSize: Theme.font_size_caption

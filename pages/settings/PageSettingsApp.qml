@@ -211,7 +211,6 @@ Page {
 
 				AppUploadButton {
 					id: updateButton
-					objectName: "updateButton"
 
 					readonly property string unavailableText: root.appsPage.unavailableText(true)
 
@@ -303,7 +302,6 @@ Page {
 			ListItemComponent {
 				ListButton {
 					id: removeButton
-					objectName: "removeButton"
 
 					// Apps can also be removed in safe mode.
 					readonly property bool removable: root.extensionManager.running

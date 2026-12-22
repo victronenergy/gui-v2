@@ -6,6 +6,7 @@
 import QtQuick
 import QtTest
 import Victron.VenusOS
+import Victron.UiTest
 
 // Tests the installer's status-bar button and the dialog it opens.
 //
@@ -20,6 +21,8 @@ TestCase {
 	property int initialScreenSize
 	property int initialColorScheme
 	property DialogLayer dialogLayer
+	// Only used to find objects by their QML id, so it needs no window.
+	readonly property UiTestCase uiTestCase: UiTestCase { window: null }
 
 	readonly property string installerServiceUid: BackendConnection.serviceUidForType("extensionmanager")
 	// White logos: a 40 x 10 PNG image, a 400 x 100 PNG image, and a 300 x 30 SVG image.
@@ -208,8 +211,23 @@ TestCase {
 		return null
 	}
 
-	function findNamed(item, objectName) {
-		return findItem(item, child => child.objectName === objectName)
+	function findLogo(item) {
+		return findItem(item, child => child instanceof InstallerLogo)
+	}
+
+	// The company name is below the logo, in the same column.
+	function findCompanyName(item) {
+		return findLogo(item).parent.children[1]
+	}
+
+	// In landscape, the column with the logo, the company name and the other details.
+	function findDetailsColumn(item) {
+		return findLogo(item).parent.parent
+	}
+
+	// The column with the QR code and its caption.
+	function findWebsiteQr(item) {
+		return findItem(item, child => child instanceof QrCode)?.parent ?? null
 	}
 
 	// Returns the page stack, the installer's button, the Controls button and, in portrait, the page's title.
@@ -272,7 +290,7 @@ TestCase {
 
 		setValidInstallerInformation({})
 		tryVerify(function() { return installer.visible })
-		compare(String(findNamed(installer, "installerLogo").source), root.smallPngLogo)
+		compare(String(findLogo(installer).source), root.smallPngLogo)
 		verify(waitForPolish(controls.parent))
 		compare(installer.x, 0)
 		compare(installer.leftInset, Theme.geometry_statusBar_horizontalMargin)
@@ -341,7 +359,7 @@ TestCase {
 
 		mouseClick(bar.installer)
 		tryVerify(function() { return dialogLayer.currentDialog !== null }, 5000, "The dialog did not open")
-		compare(findNamed(dialogLayer.currentDialog.contentItem, "companyName").text, "Installer Co")
+		compare(findCompanyName(dialogLayer.currentDialog.contentItem).text, "Installer Co")
 	}
 
 	// In landscape, Left and Right move between the buttons, Space opens and closes the dialog, and Up stays on Close.
@@ -392,7 +410,7 @@ TestCase {
 			bottomInset: Theme.geometry_statusBar_spacing,
 		})
 		verify(installer !== null)
-		const logo = findNamed(installer, "installerLogo")
+		const logo = findLogo(installer)
 		tryCompare(logo, "status", Image.Ready)
 
 		const scale = Math.min(Theme.geometry_statusBar_installerLogo_maximumWidth / data.imageWidth,
@@ -423,7 +441,7 @@ TestCase {
 		setInstallerInformation({ CompanyName: "Installer Co", Logo: root.smallPngLogo })
 		const installer = createTemporaryObject(installerButtonComponent, root)
 		verify(installer !== null)
-		const logo = findNamed(installer, "installerLogo")
+		const logo = findLogo(installer)
 		tryCompare(logo, "status", Image.Ready)
 		compare(logo.layer.enabled, data.inverted)
 	}
@@ -438,9 +456,9 @@ TestCase {
 			setInstallerInformation({ Logo: root.svgLogo })
 			const installer = createTemporaryObject(installerButtonComponent, root)
 			verify(installer !== null)
-			const logo = findNamed(installer, "installerLogo")
+			const logo = findLogo(installer)
 			tryCompare(logo, "status", Image.Ready)
-			const image = findNamed(logo, "installerLogoImage")
+			const image = uiTestCase.objectForName(logo, "image")
 			const ratioAtOne = logo.screenPixelRatio
 			const heightAtOne = logo.height
 			compare(image.sourceSize.height, Math.round(logo.maximumHeight * ratioAtOne))
@@ -475,12 +493,12 @@ TestCase {
 		Theme.screenSize = data.screen
 		setValidInstallerInformation({ CompanyName: "Minimal Co" })
 		const dialog = dialogLayer.open(installerDialogComponent)
-		compare(findNamed(dialog.contentItem, "companyName").text, "Minimal Co")
+		compare(findCompanyName(dialog.contentItem).text, "Minimal Co")
 		for (const name of [ "contactValue", "telephoneValue", "emailValue", "websiteValue", "detailsList" ]) {
-			verify(!findNamed(dialog.contentItem, name)?.visible, name + " is shown")
+			verify(!uiTestCase.objectForName(dialog.contentItem, name)?.visible, name + " is shown")
 		}
-		verify(findNamed(dialog.contentItem, "websiteQr") === null)
-		tryCompare(findNamed(dialog.contentItem, "installerLogo"), "status", Image.Ready)
+		verify(findWebsiteQr(dialog.contentItem) === null)
+		tryCompare(findLogo(dialog.contentItem), "status", Image.Ready)
 	}
 
 	function test_installerDialogDetails_data() {
@@ -509,10 +527,10 @@ TestCase {
 		tryCompare(Services.installerInformation, "companySite", details.CompanySite)
 		const dialog = dialogLayer.open(installerDialogComponent)
 
-		const companyName = findNamed(dialog.contentItem, "companyName")
+		const companyName = findCompanyName(dialog.contentItem)
 		compare(companyName.text, details.CompanyName)
 		verify(companyName.visible)
-		const logo = findNamed(dialog.contentItem, "installerLogo")
+		const logo = findLogo(dialog.contentItem)
 		tryCompare(logo, "status", Image.Ready)
 		verify(logo.width <= Theme.geometry_installerDialog_logo_maximumWidth)
 		verify(logo.height <= Theme.geometry_installerDialog_logo_maximumHeight)
@@ -530,10 +548,10 @@ TestCase {
 			websiteTextItem: details.CompanySite,
 		}
 		if (data.portrait) {
-			verify(findNamed(dialog.contentItem, "detailsList").visible, "The list of details is not shown")
+			verify(uiTestCase.objectForName(dialog.contentItem, "detailsList").visible, "The list of details is not shown")
 			const companyNameX = companyName.mapToItem(dialog.contentItem, 0, 0).x
 			for (const name in rows) {
-				const row = findNamed(dialog.contentItem, name)
+				const row = uiTestCase.objectForName(dialog.contentItem, name)
 				compare(row.secondaryText, rows[name])
 				verify(row.visible, name + " is not shown")
 				verify(row.background.visible, name + " has no background")
@@ -542,11 +560,11 @@ TestCase {
 				verify(!Qt.colorEqual(row.background.color, dialog.background.color),
 						name + " has the dialog's background color")
 			}
-			verify(!findNamed(dialog.contentItem, "websiteLinkItem").visible, "The website is a link")
+			verify(!uiTestCase.objectForName(dialog.contentItem, "websiteLinkItem").visible, "The website is a link")
 			for (const name in labels) {
-				verify(!findNamed(dialog.contentItem, name)?.visible, name + " is shown")
+				verify(!uiTestCase.objectForName(dialog.contentItem, name)?.visible, name + " is shown")
 			}
-			verify(findNamed(dialog.contentItem, "websiteQr") === null, "The QR code is shown")
+			verify(findWebsiteQr(dialog.contentItem) === null, "The QR code is shown")
 			return
 		}
 
@@ -554,19 +572,19 @@ TestCase {
 		const spaceBesideLogo = logoPos.x
 		const spaceAboveLogo = logoPos.y
 		compare(spaceAboveLogo, spaceBesideLogo / 2)
-		verify(!findNamed(dialog.contentItem, "detailsList")?.visible, "The list of details is shown")
+		verify(!uiTestCase.objectForName(dialog.contentItem, "detailsList")?.visible, "The list of details is shown")
 		for (const name in labels) {
-			const label = findNamed(dialog.contentItem, name)
+			const label = uiTestCase.objectForName(dialog.contentItem, name)
 			compare(label.text, labels[name])
 			verify(label.visible, name + " is not shown")
 		}
-		verify(!findNamed(dialog.contentItem, "websiteLink").enabled, "The website is a link")
+		verify(!uiTestCase.objectForName(dialog.contentItem, "websiteLink").enabled, "The website is a link")
 
 		let detailsColumn = null
 		let qr = null
 		tryVerify(function() {
-			detailsColumn = findNamed(dialog.contentItem, "details")
-			qr = findNamed(dialog.contentItem, "websiteQr")
+			detailsColumn = findDetailsColumn(dialog.contentItem)
+			qr = findWebsiteQr(dialog.contentItem)
 			return detailsColumn !== null && qr !== null && qr.visible
 		}, 5000, "The QR code was not shown")
 		compare(findItem(qr, child => child instanceof QrCode).text, details.CompanySite)
@@ -606,14 +624,14 @@ TestCase {
 		const dialog = dialogLayer.open(installerDialogComponent, { websiteIsLink: data.websiteIsLink })
 		if (showsQrCode) {
 			tryVerify(function() {
-				const qr = findNamed(dialog.contentItem, "websiteQr")
+				const qr = findWebsiteQr(dialog.contentItem)
 				return qr !== null && qr.visible
 			}, 5000, "The QR code was not shown")
 		} else {
-			verify(findNamed(dialog.contentItem, "websiteQr") === null, "The QR code is shown")
+			verify(findWebsiteQr(dialog.contentItem) === null, "The QR code is shown")
 		}
 		tryCompare(dialog, "width", data.width)
-		tryCompare(findNamed(dialog.contentItem, "details"), "width", data.detailsWidth)
+		tryCompare(findDetailsColumn(dialog.contentItem), "width", data.detailsWidth)
 	}
 
 	function test_installerDialogDetailsList_data() {
@@ -643,17 +661,18 @@ TestCase {
 		const site = data.details.CompanySite ?? ""
 		tryCompare(Services.installerInformation, "companySite", site)
 		const dialog = dialogLayer.open(installerDialogComponent, { websiteIsLink: data.websiteIsLink })
-		const column = findNamed(dialog.contentItem, "contactItem").parent
+		const column = uiTestCase.objectForName(dialog.contentItem, "contactItem").parent
+		const names = [ "contactItem", "telephoneItem", "emailItem", "websiteLinkItem", "websiteTextItem" ]
 		const rows = []
 		for (let i = 0; i < column.children.length; ++i) {
 			const child = column.children[i]
 			if (child.visible) {
-				rows.push(child.objectName)
+				rows.push(names.find(name => uiTestCase.objectForName(dialog.contentItem, name) === child))
 			}
 		}
 		compare(rows, data.rows)
 
-		const linkItem = findNamed(dialog.contentItem, "websiteLinkItem")
+		const linkItem = uiTestCase.objectForName(dialog.contentItem, "websiteLinkItem")
 		if (linkItem.visible) {
 			compare(linkItem.url, dialog.websiteUrl)
 			compare(linkItem.mode, VenusOS.ListLink_Mode_LinkButton)
@@ -661,7 +680,7 @@ TestCase {
 					"The link does not show the website")
 			compare(linkItem.caption, "")
 		} else if (site.length > 0) {
-			compare(findNamed(dialog.contentItem, "websiteTextItem").secondaryText, site)
+			compare(uiTestCase.objectForName(dialog.contentItem, "websiteTextItem").secondaryText, site)
 		}
 	}
 
@@ -703,17 +722,17 @@ TestCase {
 		setValidInstallerInformation({ CompanySite: "https://example.com" })
 		tryCompare(Services.installerInformation, "companySite", "https://example.com")
 		const dialog = dialogLayer.open(installerDialogComponent, { websiteIsLink: true })
-		verify(findNamed(dialog.contentItem, "websiteQr") === null, "The QR code is shown")
+		verify(findWebsiteQr(dialog.contentItem) === null, "The QR code is shown")
 
 		if (data.portrait) {
-			const linkItem = findNamed(dialog.contentItem, "websiteLinkItem")
+			const linkItem = uiTestCase.objectForName(dialog.contentItem, "websiteLinkItem")
 			verify(linkItem.visible, "The website is not a link")
 			verify(linkItem.clickable, "The link cannot be clicked")
 			compare(linkItem.url, "https://example.com")
 			compare(linkItem.mode, VenusOS.ListLink_Mode_LinkButton)
 			verify(findItem(linkItem.contentItem, child => child.text === "https://example.com" && child.visible) !== null,
 					"The link does not show the website")
-			verify(!findNamed(dialog.contentItem, "websiteTextItem").visible, "The website is also shown as text")
+			verify(!uiTestCase.objectForName(dialog.contentItem, "websiteTextItem").visible, "The website is also shown as text")
 
 			tryVerify(function() { return linkItem.activeFocus }, 5000, "The link did not take focus")
 			// ListLink has no clicked signal, and outside wasm, opening the link does nothing.
@@ -724,9 +743,9 @@ TestCase {
 		}
 
 		tryVerify(function() { return dialog.acceptButton.activeFocus }, 5000, "Close did not take focus")
-		const link = findNamed(dialog.contentItem, "websiteLink")
+		const link = uiTestCase.objectForName(dialog.contentItem, "websiteLink")
 		verify(link.enabled, "The website is not a link")
-		compare(findNamed(dialog.contentItem, "websiteValue").text, "https://example.com")
+		compare(uiTestCase.objectForName(dialog.contentItem, "websiteValue").text, "https://example.com")
 
 		keyClick(Qt.Key_Up)
 		verify(link.activeFocus, "Up did not move the focus to the link")
@@ -757,8 +776,8 @@ TestCase {
 		tryCompare(Services.installerInformation, "companySite", data.site)
 		const dialog = dialogLayer.open(installerDialogComponent, { websiteIsLink: true })
 		compare(dialog.websiteUrl, data.url)
-		compare(findNamed(dialog.contentItem, "websiteLink").enabled, data.url.length > 0)
-		const label = findNamed(dialog.contentItem, "websiteValue")
+		compare(uiTestCase.objectForName(dialog.contentItem, "websiteLink").enabled, data.url.length > 0)
+		const label = uiTestCase.objectForName(dialog.contentItem, "websiteValue")
 		compare(label.text, data.site)
 		verify(label.visible)
 	}
@@ -771,9 +790,9 @@ TestCase {
 				CompanySite: "https://example.com" })
 		tryCompare(Services.installerInformation, "companySite", "https://example.com")
 		const dialog = dialogLayer.open(installerDialogComponent, { websiteIsLink: true })
-		const contactItem = findNamed(dialog.contentItem, "contactItem")
-		const telephoneItem = findNamed(dialog.contentItem, "telephoneItem")
-		const linkItem = findNamed(dialog.contentItem, "websiteLinkItem")
+		const contactItem = uiTestCase.objectForName(dialog.contentItem, "contactItem")
+		const telephoneItem = uiTestCase.objectForName(dialog.contentItem, "telephoneItem")
+		const linkItem = uiTestCase.objectForName(dialog.contentItem, "websiteLinkItem")
 		tryVerify(function() { return contactItem.activeFocus }, 5000, "The first row did not take focus")
 
 		keyClick(Qt.Key_Up)

@@ -10,10 +10,12 @@
 #include <QMouseEvent>
 #include <QQuickWindow>
 #include <QRegularExpression>
+#include <QSet>
 #include <QTimer>
 #include <QUrl>
 
 #include <QQmlComponent>
+#include <QQmlContext>
 #include <QQmlEngine>
 #include <QQmlProperty>
 
@@ -107,6 +109,59 @@ bool isClickableItem(QQuickItem *item)
 	// As a fallback, looked for a clicked() signal
 	// TODO should this look for meta object clicked() signal as a fallback?
 	return false;
+}
+
+// Returns true if object is source, or is inside it.
+bool isInObjectTree(QObject *object, QObject *source)
+{
+	QSet<QObject *> visited;
+	QList<QObject *> ancestors{object};
+	while (!ancestors.isEmpty()) {
+		QObject *ancestor = ancestors.takeLast();
+		if (!ancestor || visited.contains(ancestor)) {
+			continue;
+ 		}
+ 		if (ancestor == source) {
+			return true;
+		}
+ 		visited.insert(ancestor);
+ 		ancestors.append(ancestor->parent());
+ 		if (QQuickItem *item = qobject_cast<QQuickItem *>(ancestor)) {
+ 			ancestors.append(item->parentItem());
+		}
+	}
+	return false;
+}
+
+QObject *findObjectForName(QObject *object, QObject *source, const QString &name, QSet<QQmlContext *> *searchedContexts)
+{
+	QQmlContext *context = QQmlEngine::contextForObject(object);
+	if (context && !searchedContexts->contains(context)) {
+		searchedContexts->insert(context);
+		// The context also knows the ids of objects outside the source object. Ignore those.
+		QObject *result = context->objectForName(name);
+		if (result && isInObjectTree(result, source)) {
+			return result;
+		}
+	}
+
+	for (QObject *child : object->children()) {
+		if (QObject *result = findObjectForName(child, source, name, searchedContexts)) {
+			return result;
+		}
+	}
+	if (QQuickItem *item = qobject_cast<QQuickItem *>(object)) {
+		const QList<QQuickItem *> visualChildren = item->childItems();
+		for (QQuickItem *visualChild : visualChildren) {
+			if (visualChild->parent() == object) {
+				continue; // already searched via QObject::children()
+			}
+			if (QObject *result = findObjectForName(visualChild, source, name, searchedContexts)) {
+				return result;
+			}
+		}
+	}
+	return nullptr;
 }
 }
 
@@ -410,6 +465,15 @@ QObject *UiTestCase::findObject(QObject *sourceObject, const QVariantMap &params
 QQuickItem *UiTestCase::findItem(QQuickItem *sourceItem, const QVariantMap &params, const QString &typeName) const
 {
 	return qobject_cast<QQuickItem *>(findObject(sourceItem, params, typeName));
+}
+
+QObject *UiTestCase::objectForName(QObject *sourceObject, const QString &name) const
+{
+	if (!sourceObject) {
+		return nullptr;
+	}
+	QSet<QQmlContext *> searchedContexts;
+	return findObjectForName(sourceObject, sourceObject, name, &searchedContexts);
 }
 
 QQuickItem *UiTestCase::findClickableChild(QQuickItem *sourceItem) const

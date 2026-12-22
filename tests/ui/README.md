@@ -79,7 +79,7 @@ pages) cannot be statically resolved and will produce an error at startup.
 Device-list delegate pages (loaded dynamically by `DeviceListPage` via `ListItemLoader` with
 computed URLs and data-dependent labels) are also not statically resolvable.
 Pages whose destination URL is static but whose clickable label/identifier is fully dynamic
-(for example values loaded from runtime data with no static fallback text/icon/objectName)
+(for example values loaded from runtime data with no static fallback text/icon)
 are currently not resolvable in target-page mode.
 In target-page mode, runtime QML errors (including binding/runtime JavaScript errors such as
 `ReferenceError`) are counted as test failures. Success means the target type was constructed

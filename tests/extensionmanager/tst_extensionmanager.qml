@@ -6,6 +6,7 @@
 import QtQuick
 import QtTest
 import Victron.VenusOS
+import Victron.UiTest
 
 // Tests ExtensionManager: the values that it reads from venus-extension-manager, and the requests that it
 // writes. Also tests when the review page lets the user confirm. The tests set the values on the
@@ -18,6 +19,8 @@ TestCase {
 	property ExtensionManager extensionManager
 	property var addedApps: []
 	property var addedPartnerPacks: []
+	// Only used to find objects by their QML id, so it needs no window.
+	readonly property UiTestCase uiTestCase: UiTestCase { window: null }
 
 	name: "ExtensionManagerTest"
 	when: windowShown
@@ -662,7 +665,7 @@ TestCase {
 		const appsPage = appsPageComponent.createObject(root)
 		const reviewPage = reviewPageComponent.createObject(root, { "appsPage": appsPage })
 		try {
-			const confirmButton = findChild(reviewPage, "confirmButton")
+			const confirmButton = uiTestCase.objectForName(reviewPage, "confirmButton")
 			verify(confirmButton)
 			compare(confirmButton.interactive, false)
 
@@ -685,9 +688,11 @@ TestCase {
 		const appsPage = appsPageComponent.createObject(root)
 		const reviewPage = reviewPageComponent.createObject(root, { "appsPage": appsPage })
 		try {
-			tryVerify(function() { return !!findChild(reviewPage, "website") })
-			const website = findChild(reviewPage, "website")
-			compare(website.text, CommonWords.website)
+			let website = null
+			tryVerify(function() {
+				website = findItem(reviewPage, item => item.text === CommonWords.website)
+				return website !== null
+			})
 			compare(website.secondaryText, "https://acme.example/help")
 		} finally {
 			// The review page goes first, as it uses the Apps page.
@@ -706,7 +711,7 @@ TestCase {
 		const appPage = appPageComponent.createObject(root, { "appsPage": appsPage, "appId": "NewerApp" })
 		try {
 			compare(appPage.compatible, false)
-			tryVerify(function() { return !!findChild(appPage, "updateButton") })
+			tryVerify(function() { return !!uiTestCase.objectForName(appPage, "updateButton") })
 		} finally {
 			// The app page goes first, as it uses the Apps page. Both are destroyed before
 			// cleanup() removes the app, as the app page uses the app's values.
@@ -728,8 +733,8 @@ TestCase {
 		const appsPage = appsPageComponent.createObject(root)
 		const appPage = appPageComponent.createObject(root, { "appsPage": appsPage, "appId": "CorruptApp" })
 		try {
-			tryVerify(function() { return !!findChild(appPage, "removeButton") })
-			const removeButton = findChild(appPage, "removeButton")
+			tryVerify(function() { return !!uiTestCase.objectForName(appPage, "removeButton") })
+			const removeButton = uiTestCase.objectForName(appPage, "removeButton")
 			compare(removeButton.interactive, true)
 			compare(removeButton.contentItem.caption, qsTrId("pagesettingsapp_corrupt"))
 			compare(enabledSwitch(appPage), null)
@@ -778,8 +783,8 @@ TestCase {
 		const appPage = appPageComponent.createObject(root, { "appsPage": appsPage, "appId": "RemoveApp" })
 		const dialog = removeDialogComponent.createObject(root, { "extensionManager": extensionManager })
 		try {
-			tryVerify(function() { return !!findChild(appPage, "removeButton") })
-			const removeButton = findChild(appPage, "removeButton")
+			tryVerify(function() { return !!uiTestCase.objectForName(appPage, "removeButton") })
+			const removeButton = uiTestCase.objectForName(appPage, "removeButton")
 			compare(removeButton.interactive, true)
 			tryCompare(dialog, "canAccept", true)
 
@@ -829,8 +834,8 @@ TestCase {
 		const appPage = appPageComponent.createObject(root, { "appsPage": appsPage, "appId": "RemoveApp" })
 		const dialog = removeDialogComponent.createObject(root, { "extensionManager": extensionManager })
 		try {
-			tryVerify(function() { return !!findChild(appPage, "removeButton") })
-			const removeButton = findChild(appPage, "removeButton")
+			tryVerify(function() { return !!uiTestCase.objectForName(appPage, "removeButton") })
+			const removeButton = uiTestCase.objectForName(appPage, "removeButton")
 			tryCompare(dialog, "canAccept", true)
 
 			setExtensionManagerValue("/Mode", VenusOS.ExtensionManager_Mode_SafeMode)
@@ -1059,7 +1064,7 @@ TestCase {
 		const appsPage = appsPageComponent.createObject(root)
 		const reviewPage = reviewPageComponent.createObject(root, { "appsPage": appsPage })
 		try {
-			const confirmButton = findChild(reviewPage, "confirmButton")
+			const confirmButton = uiTestCase.objectForName(reviewPage, "confirmButton")
 			verify(confirmButton)
 			compare(confirmButton.interactive, false)
 			compare(confirmButton.contentItem.caption, extensionManager.errorText(VenusOS.ExtensionManager_Error_NoSpace))

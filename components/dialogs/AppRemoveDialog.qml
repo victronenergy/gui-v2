@@ -61,7 +61,6 @@ ModalDialog {
 			}
 
 			Label {
-				objectName: "appTitle"
 				width: parent.width
 				text: root.appTitle
 				textFormat: Text.PlainText

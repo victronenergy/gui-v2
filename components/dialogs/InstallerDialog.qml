@@ -82,14 +82,12 @@ ModalDialog {
 		spacing: Theme.geometry_modalDialog_content_spacing
 
 		InstallerLogo {
-			objectName: "installerLogo"
 			source: heading.information.logo
 			maximumWidth: Theme.geometry_installerDialog_logo_maximumWidth
 			maximumHeight: Theme.geometry_installerDialog_logo_maximumHeight
 		}
 
 		Label {
-			objectName: "companyName"
 			text: heading.information.companyName
 			color: Theme.color_font_primary
 			font.pixelSize: Theme.font_size_body3
@@ -129,7 +127,6 @@ ModalDialog {
 				spacing: Theme.geometry_modalDialog_content_spacing
 
 				ColumnLayout {
-					objectName: "details"
 					Layout.fillWidth: true
 					Layout.alignment: Qt.AlignTop
 					spacing: Theme.geometry_modalDialog_content_spacing
@@ -151,7 +148,6 @@ ModalDialog {
 						}
 						DetailValue {
 							id: contactValue
-							objectName: "contactValue"
 							text: root.information.contactName
 							visible: text.length > 0
 							Layout.fillWidth: true
@@ -163,7 +159,6 @@ ModalDialog {
 						}
 						DetailValue {
 							id: telephoneValue
-							objectName: "telephoneValue"
 							text: root.information.telephone
 							visible: text.length > 0
 							Layout.fillWidth: true
@@ -175,7 +170,6 @@ ModalDialog {
 						}
 						DetailValue {
 							id: emailValue
-							objectName: "emailValue"
 							text: root.information.contactEmail
 							visible: text.length > 0
 							Layout.fillWidth: true
@@ -189,7 +183,6 @@ ModalDialog {
 						Button {
 							id: websiteLink
 
-							objectName: "websiteLink"
 							visible: websiteValue.text.length > 0
 							enabled: root.websiteIsLink && root.websiteUrl.length > 0
 							focusPolicy: enabled ? Qt.TabFocus : Qt.NoFocus
@@ -207,7 +200,6 @@ ModalDialog {
 
 							contentItem: DetailValue {
 								id: websiteValue
-								objectName: "websiteValue"
 								text: root.information.companySite
 								rightPadding: linkIcon.visible
 										? linkIcon.width + Theme.geometry_modalDialog_content_spacing / 2
@@ -253,7 +245,6 @@ ModalDialog {
 			SettingsColumn {
 				id: detailsList
 
-				objectName: "detailsList"
 				visible: root.showsDetailsList
 				// The space beside the list lines up the background of each row with the company
 				// name.
@@ -267,7 +258,6 @@ ModalDialog {
 				ListText {
 					id: contactItem
 
-					objectName: "contactItem"
 					text: root.contactTitle
 					secondaryText: root.information.contactName
 					preferredVisible: root.hasContact
@@ -276,7 +266,6 @@ ModalDialog {
 				ListText {
 					id: telephoneItem
 
-					objectName: "telephoneItem"
 					text: root.telephoneTitle
 					secondaryText: root.information.telephone
 					preferredVisible: root.hasTelephone
@@ -285,7 +274,6 @@ ModalDialog {
 				ListText {
 					id: emailItem
 
-					objectName: "emailItem"
 					text: root.emailTitle
 					secondaryText: root.information.contactEmail
 					preferredVisible: root.hasEmail
@@ -294,7 +282,6 @@ ModalDialog {
 				ListLink {
 					id: websiteLinkItem
 
-					objectName: "websiteLinkItem"
 					text: root.websiteTitle
 					url: root.websiteUrl
 					linkText: root.information.companySite
@@ -305,7 +292,6 @@ ModalDialog {
 				ListText {
 					id: websiteTextItem
 
-					objectName: "websiteTextItem"
 					text: root.websiteTitle
 					secondaryText: root.information.companySite
 					preferredVisible: root.hasWebsite && !websiteLinkItem.preferredVisible
@@ -318,7 +304,6 @@ ModalDialog {
 		id: qrColumn
 
 		Column {
-			objectName: "websiteQr"
 			spacing: Theme.geometry_modalDialog_content_spacing
 
 			QrCode {

@@ -27,7 +27,6 @@ VeQuickItemsQuotient {
 		uid: Services.settings.serviceUid  + "/Settings/Gps/SpeedUnit"
 	}
 
-	objectName: "Boat.Gps"
 	numeratorUid: Services.system.serviceUid + "/GpsSpeed" // metres per second
 	denominatorUid: Services.settings.serviceUid  + "/Settings/Gui/Gauges/Speed/Max"
 	sourceUnit: VenusOS.Units_Speed_MetresPerSecond

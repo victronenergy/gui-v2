@@ -15,7 +15,6 @@ Loader {
 	readonly property var _shoreInput: isShoreConnected ? Services.acInputs.highlightedInput : null
 	readonly property int _leftGaugeCount: 1
 
-	objectName: "ShoreArc"
 	width: Theme.geometry_briefPage_edgeGauge_width
 	height: Gauges.gaugeHeight(root._leftGaugeCount)
 	sourceComponent: SideGauge {

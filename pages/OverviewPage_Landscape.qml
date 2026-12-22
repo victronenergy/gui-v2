@@ -589,9 +589,8 @@ FocusScope {
 	}
 
 	FrameAnimation {
+		// tests/ui/benchmark/overview/tst_benchmark_overview.qml finds this animation by its id.
 		id: overviewPageRootAnimation
-
-		objectName: "overviewConnectorAnimation" // required by tests/ui/benchmark/overview/tst_benchmark_overview.qml
 		paused: cpuInfo.overLimit
 		running: root.animationEnabled
 		property real previousElapsed

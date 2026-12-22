@@ -187,8 +187,6 @@ Item {
 		return config.name
 	}
 
-	objectName: "BoatPageConfig"
-
 	FilteredServiceModel {
 		id: gpsServices
 		serviceTypes: ["gps"]

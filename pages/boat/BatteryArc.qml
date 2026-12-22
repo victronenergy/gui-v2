@@ -14,7 +14,6 @@ Loader {
 	readonly property var _battery: Services.system && Services.system.battery ? Services.system.battery : null
 	readonly property int _leftGaugeCount: _battery ? 1 : 0
 
-	objectName: "BatteryArc"
 	width: Theme.geometry_briefPage_edgeGauge_width
 	height: active ? Gauges.gaugeHeight(root._leftGaugeCount) : 0
 	active: _battery
@@ -34,7 +33,7 @@ Loader {
 		valueType: VenusOS.Gauges_ValueType_NeutralPercentage
 		value: _battery ? _battery.stateOfCharge : 0
 	}
-	onStatusChanged: if (status === Loader.Error) console.warn("Unable to load", objectName)
+	onStatusChanged: if (status === Loader.Error) console.warn("Unable to load BatteryArc")
 	on_LeftGaugeCountChanged: pauseLeftGaugeAnimations.restart()
 
 	Timer {

@@ -113,7 +113,6 @@ void UiTestConfiguration::loadTargetPageNavigation(const QString &targetPage, bo
 		case UiTestUtils::ClickIdentifier::Text: typeName = QStringLiteral("text"); break;
 		case UiTestUtils::ClickIdentifier::Title: typeName = QStringLiteral("title"); break;
 		case UiTestUtils::ClickIdentifier::IconSource: typeName = QStringLiteral("iconSource"); break;
-		case UiTestUtils::ClickIdentifier::ObjectName: typeName = QStringLiteral("objectName"); break;
 		}
 		routeSteps.append(QVariantMap{
 			{ QStringLiteral("type"), typeName },

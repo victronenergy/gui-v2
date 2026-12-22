@@ -62,7 +62,6 @@ FocusScope {
 	ControlCard {
 		id: errorCard
 
-		objectName: "pluginCardLoadError"
 		anchors.fill: parent
 		visible: root.failed
 		focus: root.failed
