@@ -7,8 +7,9 @@ import QtQuick
 import Victron.VenusOS
 
 // Simulates the firmware update checks and the installation of an update. A check on Beta release
-// lists the beta feeds and finds the version of the chosen feed. On the other update feeds there is
-// no newer version, and no firmware is found on SD/USB.
+// lists the beta feeds and finds the version of the chosen feed, or goes back to the regular beta if
+// that feed does not exist. On the other update feeds there is no newer version, and no firmware is
+// found on SD/USB.
 Item {
 	id: root
 
@@ -17,6 +18,11 @@ Item {
 		["candidate", "v3.80~12", "Candidate", "The beta of the next Venus OS release.", "https://example.com/candidate"],
 		["beta-preview", "v3.81~3", "Feature preview", "New features to try out before they are in the regular beta.", "https://example.com/preview"],
 		["beta-hotfix", "v3.71~1", "Hotfix", "A fix for a problem on some systems, before the next release.", ""],
+	]
+
+	// The beta feeds that a check on Beta release lists only when the BetaFeed setting is their id.
+	readonly property var hiddenBetaFeeds: [
+		["beta-hidden", "v3.82~1", "Hidden feed", "A feed for the people who know its name.", ""],
 	]
 
 	function setPlatformValue(path, value) {
@@ -90,14 +96,17 @@ Item {
 		onTriggered: {
 			const releaseType = MockManager.value(Services.settings.serviceUid + "/Settings/System/ReleaseType")
 			if (online && releaseType === FirmwareUpdater.FirmwareCandidate) {
-				root.setPlatformValue("/Firmware/BetaFeeds/List", root.betaFeeds.map(feed => feed.join("\t")).join("\n"))
 				// The BetaFeed setting is empty for the regular beta, which is the candidate feed.
 				const betaFeed = MockManager.value(Services.settings.serviceUid + "/Settings/System/BetaFeed") || "candidate"
-				const feed = root.betaFeeds.find(feed => feed[0] === betaFeed)
-				if (feed) {
-					root.setPlatformValue("/Firmware/Online/AvailableBuild", Qt.formatDateTime(new Date(), "yyyyMMddhhmmss"))
-					root.setPlatformValue("/Firmware/Online/AvailableVersion", feed[1])
+				const feeds = root.betaFeeds.concat(root.hiddenBetaFeeds.filter(feed => feed[0] === betaFeed))
+				root.setPlatformValue("/Firmware/BetaFeeds/List", feeds.map(feed => feed.join("\t")).join("\n"))
+				let feed = feeds.find(feed => feed[0] === betaFeed)
+				if (!feed) {
+					MockManager.setValue(Services.settings.serviceUid + "/Settings/System/BetaFeed", "")
+					feed = root.betaFeeds[0]
 				}
+				root.setPlatformValue("/Firmware/Online/AvailableBuild", Qt.formatDateTime(new Date(), "yyyyMMddhhmmss"))
+				root.setPlatformValue("/Firmware/Online/AvailableVersion", feed[1])
 			}
 			root.setPlatformValue("/Firmware/State", FirmwareUpdater.Idle)
 		}

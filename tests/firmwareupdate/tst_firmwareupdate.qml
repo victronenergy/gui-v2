@@ -107,4 +107,21 @@ TestCase {
 		tryVerify(function() { return firmwareUpdate.betaFeedOptions.length === 2 })
 		compare(firmwareUpdate.betaFeedOptions[1].url, data.url)
 	}
+
+	// The user can type in the name of a beta feed with or without "beta-", in upper or lower case.
+	function test_betaFeedId_data() {
+		return [
+			{ tag: "without prefix", typedName: "xmas-2026", id: "beta-xmas-2026" },
+			{ tag: "with prefix", typedName: "beta-xmas", id: "beta-xmas" },
+			{ tag: "upper case and spaces", typedName: " Beta-XMAS ", id: "beta-xmas" },
+			{ tag: "empty", typedName: "", id: "" },
+			{ tag: "only the prefix", typedName: "beta-", id: "" },
+			{ tag: "space inside", typedName: "x mas", id: "" },
+			{ tag: "other character", typedName: "x/mas", id: "" },
+		]
+	}
+
+	function test_betaFeedId(data) {
+		compare(createFirmwareUpdate().betaFeedId(data.typedName), data.id)
+	}
 }
