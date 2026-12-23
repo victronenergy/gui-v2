@@ -43,17 +43,16 @@ Item {
 
 		spacing: Theme.geometry_quantityLabel_spacing
 
-		Label {
+		ThemedText {
 			id: valueLabel
 
-			color: Theme.color_font_primary
 			text: quantityInfo.number
 			font.pixelSize: root.font.pixelSize
 			font.weight: root.font.weight
 			font.family: Global.quantityFontFamily
 		}
 
-		Label {
+		ThemedText {
 			id: unitLabel
 
 			// At smaller font sizes, allow the unit to be vertically aligned at a sub-pixel value,
