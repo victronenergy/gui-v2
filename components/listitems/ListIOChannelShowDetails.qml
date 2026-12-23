@@ -11,25 +11,28 @@ ListNavigation {
 	required property string capabilitiesUid
 	required property string showUiUid
 
+	// The platform bits that the service accepts. Services without the Watch capability reject any
+	// value that contains the Watch bit.
+	readonly property int supportedPlatforms: VenusOS.IOChannel_ShowUI_Local
+			| VenusOS.IOChannel_ShowUI_Remote
+			| ((capabilities.value & VenusOS.IOChannel_Capability_Watch) ? VenusOS.IOChannel_ShowUI_Watch : 0)
+
 	function calculatedShowUiControlValue(platformBit, switchCurrentlyOn) {
 		let value = VenusOS.IOChannel_ShowUI_Off
 		if (switchCurrentlyOn) {
 			// the switch is currently on, and the user is toggling it to off.
 			if (showUiControl.value & VenusOS.IOChannel_ShowUI_Always) {
-				value = VenusOS.IOChannel_ShowUI_AllPlatforms
+				value = supportedPlatforms
 			} else {
-				value = showUiControl.value
+				value = showUiControl.value & supportedPlatforms
 			}
 			value &= ~platformBit
 		} else {
 			// the switch is currently off, and the user is toggling it to on.
-			value = showUiControl.value | platformBit;
+			value = (showUiControl.value | platformBit) & supportedPlatforms
 
-			// if all specific bits are set; set Always bit and unset platform bits.
-			let localBit = value & VenusOS.IOChannel_ShowUI_Local
-			let remoteBit = value & VenusOS.IOChannel_ShowUI_Remote
-			let watchBit = value & VenusOS.IOChannel_ShowUI_Watch
-			if (localBit && remoteBit && watchBit) {
+			// if all supported platform bits are set; set Always bit and unset platform bits.
+			if (value === supportedPlatforms) {
 				value = VenusOS.IOChannel_ShowUI_Always
 			}
 		}
