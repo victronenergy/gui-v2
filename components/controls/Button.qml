@@ -11,19 +11,29 @@ import Victron.VenusOS
 T.Button {
 	id: root
 
-	property color color: enabled
-		? (down ? Theme.color_button_down_text : Theme.color_font_primary)
-		: (down ? Theme.color_button_on_text_disabled : Theme.color_button_off_text_disabled)
-	property color backgroundColor: enabled
-		? (down ? Theme.color_brand : Theme.color_darkBrand)
-		: (down ? Theme.color_button_on_background_disabled : Theme.color_background_disabled)
-	property color borderColor: enabled ? Theme.color_brand : Theme.color_font_disabled
+	// Custom colors for the text/icon, background and border. If a color is not set, or is set to an
+	// invalid color, then the default color for the current button state is used instead.
+	property color color
+	property color backgroundColor
+	property color borderColor
+
 	property real borderWidth: Theme.geometry_button_border_width
 	property real radius: Theme.geometry_button_radius
 	property real topLeftRadius: NaN
 	property real bottomLeftRadius: NaN
 	property real topRightRadius: NaN
 	property real bottomRightRadius: NaN
+
+	// The colors that are actually shown.
+	readonly property color _color: color.valid ? color
+		: enabled ? (down ? Theme.color_button_down_text : Theme.color_font_primary)
+		: (down ? Theme.color_button_on_text_disabled : Theme.color_button_off_text_disabled)
+	readonly property color _backgroundColor: backgroundColor.valid ? backgroundColor
+		: enabled ? (down ? Theme.color_brand : Theme.color_darkBrand)
+		: (down ? Theme.color_button_on_background_disabled : Theme.color_background_disabled)
+	readonly property color _borderColor: borderColor.valid ? borderColor
+		: enabled ? Theme.color_brand
+		: Theme.color_font_disabled
 
 	// The default implicit width/height of the background.
 	property real defaultBackgroundWidth
@@ -47,7 +57,7 @@ T.Button {
 		implicitBackgroundHeight + topInset + bottomInset,
 		implicitContentHeight + topPadding + bottomPadding)
 
-	icon.color: root.color
+	icon.color: root._color
 	font.family: Global.fontFamily
 	font.pixelSize: Theme.font_button_size
 	display: text.length && icon.source.toString().length ? T.AbstractButton.TextBesideIcon
@@ -60,9 +70,9 @@ T.Button {
 	background: Rectangle {
 		implicitWidth: root.defaultBackgroundWidth
 		implicitHeight: root.defaultBackgroundHeight
-		color: root.backgroundColor
+		color: root._backgroundColor
 		border.width: root.borderWidth
-		border.color: root.borderColor
+		border.color: root._borderColor
 		visible: !root.flat
 
 		// Only set the radius if none of the corner radii are set, otherwise each corner will be
@@ -99,7 +109,7 @@ T.Button {
 			leftPadding: root.display === T.AbstractButton.TextBesideIcon ? contentIcon.width + root.spacing : 0
 			horizontalAlignment: root.display === T.AbstractButton.TextBesideIcon ? Text.AlignLeft : Text.AlignHCenter
 			text: root.text
-			color: root.color
+			color: root._color
 			font: root.font
 			visible: root.display !== T.AbstractButton.IconOnly
 			elide: Text.ElideRight
