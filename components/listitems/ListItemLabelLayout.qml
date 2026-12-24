@@ -45,7 +45,7 @@ GridLayout {
 	columnSpacing: Theme.geometry_listItem_content_spacing
 	rowSpacing: Theme.geometry_listItem_content_verticalSpacing
 
-	Label {
+	ThemedText {
 		id: primaryLabel
 
 		text: root.primaryText
@@ -53,7 +53,7 @@ GridLayout {
 		Layout.fillWidth: true
 	}
 
-	SecondaryListLabel {
+	SecondaryThemedText {
 		id: secondaryLabel
 
 		text: root.secondaryText

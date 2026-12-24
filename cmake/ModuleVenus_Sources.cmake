@@ -174,6 +174,7 @@ set (VictronVenusOS_QML_MODULE_SOURCES
     components/controls/RemoveButton.qml
     components/controls/RoundCloseButton.qml
     components/controls/ScrollBar.qml
+    components/controls/SecondaryThemedText.qml
     components/controls/SilenceAlarmButton.qml
     components/controls/Slider.qml
     components/controls/SliderIndicator.qml
@@ -184,6 +185,7 @@ set (VictronVenusOS_QML_MODULE_SOURCES
     components/controls/Switch.qml
     components/controls/TemperatureSlider.qml
     components/controls/TextField.qml
+    components/controls/ThemedText.qml
     components/controls/ToggleButtonRow.qml
     components/controls/TextValidationField.qml
 
