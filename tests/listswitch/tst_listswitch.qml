@@ -7,12 +7,15 @@ import QtQuick
 import QtTest
 import Victron.VenusOS
 import Victron.GuiPlugins
+import Victron.UiTest
 
 TestCase {
 	id: root
 
 	readonly property string sliderUid: "mock/com.victronenergy.test.listslider/Speed"
 	property real sliderHostValue
+	// Only used to find objects by their QML id, so it needs no window.
+	readonly property UiTestCase uiTestCase: UiTestCase { window: null }
 
 	name: "ListSwitchTest"
 	when: windowShown
@@ -40,22 +43,6 @@ TestCase {
 		Global.keyNavigationEnabled = false
 	}
 
-	function childByName(item, objectName) {
-		if (!item) {
-			return null
-		}
-		if (item.objectName === objectName) {
-			return item
-		}
-		for (let i = 0; i < item.children.length; ++i) {
-			const found = childByName(item.children[i], objectName)
-			if (found) {
-				return found
-			}
-		}
-		return null
-	}
-
 	function test_checkableClickTogglesOnce_data() {
 		return [
 			{ tag: "ListSwitch", component: listSwitchComponent },
@@ -65,7 +52,7 @@ TestCase {
 
 	function test_checkableClickTogglesOnce(data) {
 		const row = createTemporaryObject(data.component, root, { checkable: true, text: "Switch" })
-		const switchItem = childByName(row, "switchItem")
+		const switchItem = uiTestCase.objectForName(row, "switchItem")
 		verify(switchItem !== null)
 		verify(switchItem.enabled)
 		compare(switchItem.checkable, false)

@@ -40,7 +40,6 @@ Item {
 	Image {
 		id: image
 
-		objectName: "installerLogoImage"
 		// The aspect ratio of the image as loaded, not of the size set below.
 		readonly property real aspectRatio: implicitHeight > 0 ? implicitWidth / implicitHeight : 1
 

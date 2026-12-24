@@ -6,6 +6,7 @@
 import QtQuick
 import QtTest
 import Victron.VenusOS
+import Victron.UiTest
 
 // Tests the cards in the Controls and Switches panes, with the guiv2tests.TestCards plugin that
 // tests/plugins compiles. The plugin adds a card that is taller than the screen, then a short card,
@@ -16,6 +17,8 @@ TestCase {
 	property int initialScreenSize
 	property string initialPluginsJson
 	property var mockServiceUids: []
+	// Only used to find objects by their QML id, so it needs no window.
+	readonly property UiTestCase uiTestCase: UiTestCase { window: null }
 
 	name: "QuickAccessPaneCardsTest"
 	when: windowShown
@@ -350,7 +353,7 @@ TestCase {
 					|| !failed.item.failed || failed.item.errorText !== failedText) {
 				return false
 			}
-			const errorCard = findChild(failed.item, "pluginCardLoadError")
+			const errorCard = uiTestCase.objectForName(failed.item, "errorCard")
 			if (!errorCard || !errorCard.visible || errorCard.status.text !== failedText) {
 				return false
 			}
@@ -405,7 +408,7 @@ TestCase {
 		tryCompare(page.flickableView, "count", 1)
 		tryVerify(function() {
 			const delegate = page.flickableView.itemAtIndex(0)
-			const errorCard = delegate && delegate.item ? findChild(delegate.item, "pluginCardLoadError") : null
+			const errorCard = delegate && delegate.item ? uiTestCase.objectForName(delegate.item, "errorCard") : null
 			return !!delegate && !!delegate.item && delegate.item.failed
 					&& delegate.item.errorText === failedText
 					&& !!errorCard && errorCard.visible && errorCard.status.text === failedText

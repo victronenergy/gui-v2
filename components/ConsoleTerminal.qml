@@ -13,7 +13,6 @@ Item {
 
 	Terminal {
 		id: term
-		objectName: "terminal"
 		focus: true
 		anchors.fill: parent
 		onFinished: ret => root.finished(ret)

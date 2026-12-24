@@ -120,8 +120,6 @@ ListSetting {
 			checkable: false
 			focusPolicy: Qt.NoFocus
 			enabled: root.clickable
-			// tst_listswitch.qml finds the switch by this name.
-			objectName: "switchItem"
 
 			onClicked: root.click()
 		}

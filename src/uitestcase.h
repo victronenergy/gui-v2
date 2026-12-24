@@ -88,6 +88,11 @@ public:
 			const QVariantMap &params,
 			const QString &typeName = QString()) const;
 
+	// Looks in the object tree of the given sourceObject, and returns the object (or the given
+	// object, if it matches) with the specified QML id. An id is only known in the QML context
+	// that declares it, so this calls QQmlContext::objectForName() for each context in the tree.
+	Q_INVOKABLE QObject *objectForName(QObject *sourceObject, const QString &name) const;
+
 	// Looks in the object tree of the given sourceItem, and returns the first child item (or
 	// the given item, if it matches) that appears to be clickable - for example, if it inherits
 	// from the QML MouseArea or Button types.

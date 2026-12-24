@@ -331,7 +331,7 @@ void AggregateDeviceModel::sourceModelRowsAboutToBeRemoved(const QModelIndex &, 
 		BaseDevice *device = sourceModel->deviceAt(i);
 		if (!device) {
 			qmlInfo(this) << "cannot find device to remove at index " << i << " from model "
-						  << sourceModel->objectName() << " with count:" << sourceModel->count();
+						  << sourceModel->modelId() << " with count:" << sourceModel->count();
 			continue;
 		}
 		device->disconnect(this);
@@ -375,7 +375,7 @@ void AggregateDeviceModel::sourceModelRowsInserted(const QModelIndex &, int firs
 		BaseDevice *device = sourceModel->deviceAt(i);
 		if (!device) {
 			qmlInfo(this) << "cannot find device to add at index " << i << " from model "
-					<< sourceModel->objectName() << " with count:" << sourceModel->count();
+					<< sourceModel->modelId() << " with count:" << sourceModel->count();
 			continue;
 		}
 

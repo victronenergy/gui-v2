@@ -29,7 +29,7 @@ UiTestCase {
 				return false
 			}
 			// FrameAnimation is not an Item, so findItem() cannot see it.
-			const anim = findObject(Global.mainView, { objectName: "overviewConnectorAnimation" })
+			const anim = objectForName(Global.mainView, "overviewPageRootAnimation")
 			if (Theme.screenSize !== Theme.Portrait) {
 				if (!anim || !anim.running) {
 					console.warn("Overview benchmark: connector FrameAnimation is not running")
@@ -44,7 +44,7 @@ UiTestCase {
 			if (Theme.screenSize === Theme.Portrait) {
 				return true
 			}
-			const anim = findObject(Global.mainView, { objectName: "overviewConnectorAnimation" })
+			const anim = objectForName(Global.mainView, "overviewPageRootAnimation")
 			return !!(anim && anim.elapsedTime > root._animationElapsedAtCheck)
 		} })
 		runSteps()

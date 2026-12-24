@@ -129,7 +129,6 @@ ModalDialog {
 
 			// A QR code must be dark on light to be scanned reliably, so it has a white background.
 			Rectangle {
-				objectName: "qrCode"
 				color: Theme.color_white
 				visible: root.showsQrCode
 				Layout.preferredWidth: root.qrCodeWidth
@@ -154,7 +153,6 @@ ModalDialog {
 				Layout.alignment: Qt.AlignTop
 
 				Label {
-					objectName: "title"
 					text: root.title
 					font.pixelSize: Theme.font_dialog_header_largeSize
 					wrapMode: Text.Wrap
@@ -163,7 +161,6 @@ ModalDialog {
 				}
 
 				Label {
-					objectName: "body"
 					text: root.bodyText
 					textFormat: Text.PlainText
 					color: Theme.color_font_secondary
@@ -175,7 +172,6 @@ ModalDialog {
 				}
 
 				Label {
-					objectName: "uploadUrl"
 					text: root.extensionManager.uploadUrl
 					textFormat: Text.PlainText
 					color: Theme.color_font_primary
@@ -186,7 +182,6 @@ ModalDialog {
 				}
 
 				ProgressBar {
-					objectName: "progress"
 					from: 0
 					to: Math.max(1, root.extensionManager.fileSize)
 					value: root.extensionManager.bytesTransferred
@@ -196,7 +191,6 @@ ModalDialog {
 				}
 
 				Label {
-					objectName: "progressText"
 					//: %1 = the size of the part of the file that has been received, %2 = the size of the file
 					//% "%1 of %2"
 					text: qsTrId("appsessiondialog_progress")

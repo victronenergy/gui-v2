@@ -23,7 +23,6 @@ struct ClickIdentifier
 		Text,       // match by text property value
 		Title,      // match by title property value
 		IconSource, // match by icon.source grouped property value
-		ObjectName, // match by objectName
 	};
 	Type type = Text;
 	QStringList values; // ordered candidate values to try for this identifier type

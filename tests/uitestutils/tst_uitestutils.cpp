@@ -68,7 +68,6 @@ public:
 			case Victron::VenusOS::UiTestUtils::ClickIdentifier::Text: typeName = QStringLiteral("text"); break;
 			case Victron::VenusOS::UiTestUtils::ClickIdentifier::Title: typeName = QStringLiteral("title"); break;
 			case Victron::VenusOS::UiTestUtils::ClickIdentifier::IconSource: typeName = QStringLiteral("iconSource"); break;
-			case Victron::VenusOS::UiTestUtils::ClickIdentifier::ObjectName: typeName = QStringLiteral("objectName"); break;
 			}
 			result.insert(QStringLiteral("exists"), true);
 			result.insert(QStringLiteral("type"), typeName);
@@ -99,7 +98,6 @@ public:
 			case Victron::VenusOS::UiTestUtils::ClickIdentifier::Text: typeName = QStringLiteral("text"); break;
 			case Victron::VenusOS::UiTestUtils::ClickIdentifier::Title: typeName = QStringLiteral("title"); break;
 			case Victron::VenusOS::UiTestUtils::ClickIdentifier::IconSource: typeName = QStringLiteral("iconSource"); break;
-			case Victron::VenusOS::UiTestUtils::ClickIdentifier::ObjectName: typeName = QStringLiteral("objectName"); break;
 			}
 			steps.append(QVariantMap{
 				{ QStringLiteral("type"), typeName },

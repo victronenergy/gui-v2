@@ -160,18 +160,16 @@ QStringList resolveLabelExpressionCandidates(const QString &expr, const QString 
 	return candidates;
 }
 
-// Extract the best click identifier from a block: tries text/title first, then icon.source, then objectName.
+// Extract the best click identifier from a block: tries text/title first, then icon.source.
 ClickIdentifier parseIdentifierFromBlock(const QStringList &blockLines, const QHash<QString, QString> &commonWordsLabels = {})
 {
 	static const QRegularExpression sourceTextRe(R"REGEX(^\s*//%\s*"([^"]+)")REGEX");
 	static const QRegularExpression textAssignRe(R"REGEX(^\s*text\s*:\s*(.+)$)REGEX");
 	static const QRegularExpression titleAssignRe(R"REGEX(^\s*title\s*:\s*(.+)$)REGEX");
 	static const QRegularExpression iconSourceRe(R"REGEX(^\s*icon\.source\s*:\s*"([^"]+)")REGEX");
-	static const QRegularExpression objectNameRe(R"REGEX(^\s*objectName\s*:\s*"([^"]+)")REGEX");
 
 	QString pendingSourceText;
 	QString iconSource;
-	QString objectName;
 
 	for (const QString &line : blockLines) {
 		if (const QRegularExpressionMatch sourceMatch = sourceTextRe.match(line); sourceMatch.hasMatch()) {
@@ -199,20 +197,11 @@ ClickIdentifier parseIdentifierFromBlock(const QStringList &blockLines, const QH
 				iconSource = iconMatch.captured(1).trimmed();
 			}
 		}
-
-		if (objectName.isEmpty()) {
-			if (const QRegularExpressionMatch nameMatch = objectNameRe.match(line); nameMatch.hasMatch()) {
-				objectName = nameMatch.captured(1).trimmed();
-			}
-		}
 	}
 
-	// Fall back to icon.source, then objectName
+	// Fall back to icon.source
 	if (!iconSource.isEmpty()) {
 		return ClickIdentifier{ ClickIdentifier::IconSource, QStringList{ iconSource } };
-	}
-	if (!objectName.isEmpty()) {
-		return ClickIdentifier{ ClickIdentifier::ObjectName, QStringList{ objectName } };
 	}
 
 	return ClickIdentifier{};

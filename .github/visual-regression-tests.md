@@ -47,7 +47,7 @@ Conditional children that are constructed but hidden are unresolvable rather tha
 zero-click route that times out, except LevelsPage tabs: `--ui-test /pages/EnvironmentTab.qml`
 (and TanksTab) clicks the TabBar label after opening Levels.
 This target-page mode only supports routes where each click step has at least one statically
-resolvable identifier (label/icon/objectName); purely data-driven labels without static fallback
+resolvable identifier (label/icon); purely data-driven labels without static fallback
 are not currently resolvable.
 `findItem()` also searches `QQuickItem` visual children so in-view `ListItemComponentModel`
 rows can be clicked. Off-screen rows are created by scrolling the current page's `BaseListView`
@@ -235,6 +235,7 @@ Provided by `UiTestCase`:
 | `goToNextTestFunction()` | Proceed to next test function (use when no steps are queued) |
 | `findItem(root, properties, typeName?)` | Find a visual item by property values |
 | `findObject(root, properties, typeName?)` | Find any QObject by property values |
+| `objectForName(root, id)` | Find any QObject by its QML `id` |
 | `findClickableChild(item)` | Find the clickable area within an item |
 | `mouseClick(item)` | Simulate a mouse click |
 
