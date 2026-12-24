@@ -104,6 +104,7 @@ Page {
 					//% "VRM Portal ID"
 					text: qsTrId("settings_vrm_portal_id")
 					dataItem: listItemComponent.dataItem
+					copyable: true
 				}
 			}
 

@@ -897,6 +897,7 @@ set(VictronVenusOS_RESOURCES
     images/icon_hydraulic_oil_32.svg
     images/icon_lng_32.svg
     images/icon_lpg_32.svg
+    images/icon_copy_32.svg
     images/icon_open_link_32.svg
     images/icon_to_grid.svg
     images/gauge_intro_5_matte_black.gif
