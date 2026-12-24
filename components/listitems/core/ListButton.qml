@@ -66,22 +66,10 @@ ListSetting {
 				focusPolicy: Qt.NoFocus
 				onClicked: root.click()
 
-				// TODO ideally Button.qml makes its color/backgroundColor/borderColor customisable in a
-				// way that doesn't require the normal binding to be duplicated. Once that is reworked,
-				// these Binding objects can be dropped in favour of just setting something like
-				// 'borderColor: root.borderColor'.
-				Binding on borderColor {
-					when: root.buttonBorderColor.valid && root._useCustomButtonColors
-					value: root.buttonBorderColor
-				}
-				Binding on backgroundColor {
-					when: root.buttonBackgroundColor.valid && root._useCustomButtonColors
-					value: root.buttonBackgroundColor
-				}
-				Binding on color {
-					when: root.buttonColor.valid && root._useCustomButtonColors
-					value: root.buttonColor
-				}
+				// An invalid color makes the button use its default color.
+				borderColor: root._useCustomButtonColors ? root.buttonBorderColor : FastUtils.invalidColor()
+				backgroundColor: root._useCustomButtonColors ? root.buttonBackgroundColor : FastUtils.invalidColor()
+				color: root._useCustomButtonColors ? root.buttonColor : FastUtils.invalidColor()
 			}
 		}
 	}
