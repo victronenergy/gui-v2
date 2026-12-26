@@ -63,6 +63,10 @@ TestCase {
 		ClockTime.clockTime = clock
 	}
 
+	function cleanup() {
+		MockManager.setValue(supportUid + "IpAndPort", undefined)
+	}
+
 	function setState(support, until) {
 		MockManager.setValue(untilUid, until)
 		MockManager.setValue(supportUid, support)
@@ -88,6 +92,25 @@ TestCase {
 		setState(data.support, data.until)
 		compare(remoteSupport.currentIndex, data.index)
 		compare(remoteSupport.secondaryText, data.text)
+	}
+
+	function test_caption_data() {
+		return [
+			{ tag: "off", support: 0, ipAndPort: "203.0.113.10;12345", caption: "" },
+			{ tag: "no address yet", support: 1, ipAndPort: undefined, caption: qsTrId("settings_remote_support_tunnel_offline") },
+			{ tag: "tunnel offline", support: 1, ipAndPort: "0", caption: qsTrId("settings_remote_support_tunnel_offline") },
+			{ tag: "tunnel online", support: 1, ipAndPort: "203.0.113.10;12345", caption: qsTrId("settings_remote_support_tunnel_online") },
+		]
+	}
+
+	function test_caption(data) {
+		if (data.tag === "tunnel online") {
+			// As in test_state(), only this warning has the address.
+			ignoreWarning("QString::arg: Argument missing: settings_remote_support_tunnel_online, " + data.ipAndPort)
+		}
+		MockManager.setValue(supportUid + "IpAndPort", data.ipAndPort)
+		setState(data.support, -1)
+		compare(remoteSupport.caption, data.caption)
 	}
 
 	function test_duration_data() {

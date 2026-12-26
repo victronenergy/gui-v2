@@ -324,32 +324,9 @@ Page {
 			}
 
 			ListItemComponent {
-				id: remoteSupportOnOff
 				dataItem: VeQuickItem { uid: Services.settings.serviceUid + "/Settings/System/RemoteSupport" }
 
 				ListRemoteSupportRadioButtonGroup {
-					dataItem: listItemComponent.dataItem
-				}
-			}
-
-			ListItemComponent {
-				preferredVisible: remoteSupportOnOff.dataItem.value === 1
-
-				ListText {
-					//% "Remote support tunnel"
-					text: qsTrId("settings_remote_support_tunnel")
-					secondaryText: remotePort.dataItem.valid && remotePort.dataItem.value.length > 0 ? CommonWords.online : CommonWords.offline
-				}
-			}
-
-			ListItemComponent {
-				id: remotePort
-				dataItem: VeQuickItem { uid: Services.settings.serviceUid + "/Settings/System/RemoteSupportIpAndPort" }
-				preferredVisible: remoteSupportOnOff.dataItem.value === 1
-
-				ListText {
-					//% "Remote support IP and port"
-					text: qsTrId("settings_remote_ip_and_support")
 					dataItem: listItemComponent.dataItem
 				}
 			}

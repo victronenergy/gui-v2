@@ -44,6 +44,13 @@ ListRadioButtonGroup {
 			//% "On until %1"
 			? qsTrId("settings_remote_support_on_until").arg(ClockTime.formatDeltaDate(endTime.value - ClockTime.clockTime, "yyyy-MM-dd"))
 			: CommonWords.on
+	caption: dataItem.value !== 1 ? ""
+			: ipAndPort.value && ipAndPort.value !== "0" // It is "0" when the tunnel is closed.
+				//: %1 = the IP address and port that Victron uses to reach this GX device, such as 203.0.113.10;12345
+				//% "Tunnel online: %1"
+				? qsTrId("settings_remote_support_tunnel_online").arg(ipAndPort.value)
+				//% "Tunnel offline"
+				: qsTrId("settings_remote_support_tunnel_offline")
 
 	optionFooter: ListLink {
 		//: Link to a web page that explains remote support
@@ -64,6 +71,11 @@ ListRadioButtonGroup {
 	VeQuickItem {
 		id: endTime
 		uid: Services.settings.serviceUid + "/Settings/System/RemoteSupportUntil"
+	}
+
+	VeQuickItem {
+		id: ipAndPort
+		uid: Services.settings.serviceUid + "/Settings/System/RemoteSupportIpAndPort"
 	}
 
 	Component {
