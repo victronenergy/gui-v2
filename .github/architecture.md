@@ -202,7 +202,7 @@ When adding a page for a new service type, name it `DevicePage_<service-type>.qm
 
 Each main page extends `SwipeViewPage.qml` which provides:
 - `title`, `iconSource`, `url` — for NavBar display
-- `topLeftButton` / `topRightButton` — StatusBar button configuration
+- `topRightButton` — StatusBar button configuration
 - `fullScreenWhenIdle` — whether page expands when inactive
 
 ## UI component organization
@@ -228,7 +228,7 @@ All pages must extend `components/Page.qml` (a FocusScope):
 - `title: string` — displayed as plain text in StatusBar breadcrumbs
 - `isCurrentPage: bool` — true when this page is visible
 - `animationEnabled: bool` — tracks whether animations should run
-- `topLeftButton` / `topRightButton` — configure StatusBar buttons
+- `topRightButton` — configure StatusBar buttons
 - `tryPop: function` — optional guard called before page is popped
 
 The `__is_venus_gui_page__` readonly property allows child components to detect they are inside a Page.
@@ -341,7 +341,7 @@ Animator timers and derived-value calculation run in C++ on the GUI thread. The 
 `GuiPluginLoader` supports third-party UI extensions:
 - Plugins are JSON-defined with QML components
 - A plugin's name is `<AppId>.<PluginName>`. The compiler and the loader reject any other name (`GuiPluginLoader::checkPluginName()`). The app IDs `guiv2examples` and `guiv2tests` belong to gui-v2's example and test plugins. The loader accepts them only in a Debug build, or after a call to `GuiPluginLoader::setAcceptExampleAndTestAppIds(true)`, which gui-v2 makes when it runs a UI test (`--ui-test`), and which a unit test program makes before it loads them.
-- Integration types: plugin settings pages (type 1), device sub-pages (type 2), navigation pages (type 3), quick access panes (type 4, not in the plugin API yet), a card in the Controls or Switches pane (type 5), and custom branding (type 6)
+- Integration types: plugin settings pages (type 1), device sub-pages (type 2), navigation pages (type 3), quick access panes (type 4), a card in the Controls or Switches pane (type 5), and custom branding (type 6)
 - A navigation page is inserted at a named gap (`BeforeBoat` through `AfterSettings`). A missing location defaults to `BeforeNotifications`. In the plugin JSON, a present location must be the integer 1-7 for one of those gaps (the `NavigationPageLocation` values); a name or any other value is rejected. The compiler accepts only the name, and only as the last `--navigation` argument, and writes the integer. The gap is not a visible button. Boat and Levels are not always shown. `BeforeBoat` stays first when Boat is hidden. `BeforeLevels` sits after Overview when Levels is hidden.
 - The compiler and the loader reject a navigation page named `BoatPage.qml`, `BriefPage.qml`, `OverviewPage.qml`, `LevelsPage.qml`, `NotificationsPage.qml` or `SettingsPage.qml`. gui-v2 remembers a plugin navigation page by its full URL, so two plugins may use the same file name. A caller that passes only the file name selects the first page with that name. Two navigation pages in one plugin must use different file names, because they would have the same URL.
 - Where plugins are loaded from depends on the build. On a GX device, the loader loads only the plugins of the apps and the partner pack that venus-extension-manager has enabled: for each `/GxApps/<AppId>` and `/GxPartnerPack/<AppId>` of `com.victronenergy.extensionmanager` whose `Enable` is 1, the plugins listed in its `GuiV2Plugins`, from `/run/venus-extension-manager/GxApps/<AppId>/gui-v2/<plugin name>.json` or `/data/conf/GxPartnerPack/<AppId>/gui-v2/<plugin name>.json`. A WebAssembly build loads them from MQTT, as dbus-flashmq publishes them. A desktop build loads them from the `plugins` directory next to the executable, or from MQTT with `--mqtt`.

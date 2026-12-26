@@ -13,20 +13,10 @@ Item { // Doesn't need to be a FocusScope, as we don't need key navigation in po
 
 	required property PageStack pageStack
 
-	signal controlCardsActivated()
-	signal auxCardsActivated()
-	signal cardsDeactivated()
 	signal sidePanelToggled()
 
 	implicitWidth: Theme.geometry_screen_width
 	implicitHeight: Theme.geometry_statusBar_height
-
-	// Plugin cards for the Switches pane. The pane can be opened when it shows only these.
-	GuiPluginIntegrationModel {
-		id: pluginSwitchCards
-		type: GuiPluginLoader.QuickAccessPaneCard
-		cardType: GuiPluginLoader.SwitchesCard
-	}
 
 	RowLayout {
 		anchors {
@@ -48,7 +38,7 @@ Item { // Doesn't need to be a FocusScope, as we don't need key navigation in po
 			opacity: breadcrumbs.opacity
 
 			Layout.alignment: Qt.AlignTop
-			KeyNavigation.right: controlCardsButton
+			KeyNavigation.right: quickAccessView
 			onClicked: Global.pageManager.popPage()
 		}
 
@@ -99,6 +89,8 @@ Item { // Doesn't need to be a FocusScope, as we don't need key navigation in po
 		}
 
 		StatusBarWeather {
+			id: weather
+
 			visible: active && !breadcrumbs.visible
 			Layout.alignment: Qt.AlignTop
 			Layout.preferredHeight: Theme.geometry_statusBar_button_height
@@ -116,70 +108,32 @@ Item { // Doesn't need to be a FocusScope, as we don't need key navigation in po
 			icon.source: Services.notifications.statusBarNotificationIconSource
 
 			Layout.alignment: Qt.AlignTop
-			KeyNavigation.right: controlCardsButton
+			KeyNavigation.right: quickAccessView.firstFocusableButton
 
 			onClicked: Global.mainView.goToNotificationsPage()
 		}
 
-		StatusBarButton {
-			id: controlCardsButton
+		QuickAccessView {
+			id: quickAccessView
 
-			readonly property int buttonType: Global.mainView.currentPage?.topLeftButton ?? VenusOS.StatusBar_LeftButton_None
+			model: Global.mainView?.cardsLoader.quickAccessModel ?? null
 
-			leftInset: Theme.geometry_statusBar_spacing / 2
-			rightInset: Theme.geometry_statusBar_spacing / 2
-			bottomInset: Theme.geometry_statusBar_spacing
-			icon.source: buttonType === VenusOS.StatusBar_LeftButton_ControlsInactive ? "qrc:/images/icon_controls_off_32.svg"
-				: buttonType === VenusOS.StatusBar_LeftButton_ControlsActive ? "qrc:/images/icon_controls_on_32.svg"
-				: ""
-			enabled: !breadcrumbs.enabled && buttonType !== VenusOS.StatusBar_LeftButton_None
-			visible: enabled
+			// The installer button, the weather and the notification button keep their widths; the
+			// title and the spacer shrink to make room for the buttons.
+			visibleButtonCount: Math.min(3, quickAccessView.buttonCountForWidth(root.width
+					- (installerButton.visible ? installerButton.implicitWidth : 0)
+					- (weather.visible ? weather.implicitWidth : 0)
+					- (notificationButton.visible ? notificationButton.implicitWidth : 0)))
+			collapseHiddenButtons: true
+			popupLayoutDirection: Qt.RightToLeft
 
-			Layout.alignment: Qt.AlignTop
-			KeyNavigation.right: auxButton
-
-			onClicked: {
-				switch (buttonType) {
-				case VenusOS.StatusBar_LeftButton_ControlsInactive:
-					root.controlCardsActivated()
-					break
-				case VenusOS.StatusBar_LeftButton_ControlsActive:
-					root.cardsDeactivated()
-					break;
-				default:
-					break
-				}
-			}
-		}
-
-		StatusBarButton {
-			id: auxButton
-
-			readonly property bool auxCardsOpened: Global.mainView.cardsActive
-					&& controlCardsButton.buttonType !== VenusOS.StatusBar_LeftButton_ControlsActive
-
-			// Expand clickable area on right and bottom edges, and on left if leftButton is hidden.
-			leftInset: Theme.geometry_statusBar_spacing / 2
-			rightInset: Theme.geometry_statusBar_horizontalMargin
-			bottomInset: Theme.geometry_statusBar_spacing
-
-			visible: ((!root.pageStack.opened
-					&& (Services.ioChannels.groups.count > 0 || pluginSwitchCards.count > 0))
-					|| auxCardsOpened) // allow cards to be closed if all switches are disconnected while opened
-			icon.source: controlCardsButton.buttonType === VenusOS.StatusBar_LeftButton_ControlsActive ? ""
-					: auxCardsOpened ? "qrc:/images/icon_smartswitch_on_32.svg"
-					: "qrc:/images/icon_smartswitch_off_32.svg"
-			enabled: !breadcrumbs.enabled && controlCardsButton.buttonType !== VenusOS.StatusBar_LeftButton_ControlsActive
+			// Expand clickable area on all edges except the top.
+			firstLeftInset: Theme.geometry_statusBar_spacing / 2
+			lastRightInset: Theme.geometry_statusBar_horizontalMargin
+			buttonInset: Theme.geometry_statusBar_spacing / 2
+			visible: !breadcrumbs.visible
 
 			Layout.alignment: Qt.AlignTop
-
-			onClicked: {
-				if (auxCardsOpened) {
-					root.cardsDeactivated()
-				} else {
-					root.auxCardsActivated()
-				}
-			}
 		}
 	}
 }

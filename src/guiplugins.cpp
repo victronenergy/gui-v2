@@ -1084,8 +1084,8 @@ QVector<GuiPluginIntegration> GuiPluginLoader::parseIntegrations(const QJsonObje
 				hasIcon ? QUrl(integrationIcon) : QUrl(),
 				isCard ? static_cast<GuiPluginLoader::QuickAccessPaneCardType>(integrationCardType)
 						: GuiPluginLoader::InvalidCardType);
-		if (hasIcon && !integrationIconActive.isEmpty()) {
-			parsed.m_iconActive = QUrl(integrationIconActive);
+		if (hasIcon) {
+			parsed.m_iconActive = QUrl(integrationIconActive.isEmpty() ? integrationIcon : integrationIconActive);
 		}
 		if (isNavigationPage) {
 			parsed.m_location = integrationLocation;
