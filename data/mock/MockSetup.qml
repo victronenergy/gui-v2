@@ -24,6 +24,7 @@ Item {
 	MotorDrivesImpl {}
 	NotificationsImpl {}
 	PlatformImpl {}
+	ShellyImpl {}
 	SolarInputsImpl {}
 	SystemAcImpl {}
 	SystemDcImpl {}
