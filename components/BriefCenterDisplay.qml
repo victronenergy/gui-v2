@@ -13,7 +13,8 @@ Column {
 
 	property bool showFullDetails
 
-	readonly property bool _useTemperature: BackendConnection.portableIdInfo(centerService.value).type === "temperature"
+	readonly property var _centerServiceInfo: BackendConnection.portableIdInfo(centerService.value)
+	readonly property bool _useTemperature: _centerServiceInfo.type === "temperature"
 	readonly property bool _showTemperature: temperature.valid && temperature.value !== null
 
 	VeQuickItem {
@@ -21,22 +22,15 @@ Column {
 		uid: Services.settings.serviceUid + "/Settings/Gui2/BriefView/CenterService"
 	}
 
+	DeviceWatcher {
+		id: temperatureDevice
+		serviceType: root._useTemperature ? "temperature" : ""
+		deviceInstance: root._useTemperature ? parseInt(root._centerServiceInfo.instance) : -1
+	}
+
 	VeQuickItem {
 		id: temperature
-		uid: {
-			if (root._useTemperature) {
-				const idInfo = BackendConnection.portableIdInfo(centerService.value)
-				const model = Services.environment.model
-				// deviceForDeviceInstance() is not bindable, so depend on count to re-evaluate
-				// when the device is added to (or removed from) the model. TODO fix with #3380.
-				model.count
-				const device = model.deviceForDeviceInstance(idInfo.instance)
-				if (device) {
-					return device.serviceUid + "/Temperature"
-				}
-			}
-			return ""
-		}
+		uid: temperatureDevice.serviceUid ? temperatureDevice.serviceUid + "/Temperature" : ""
 		sourceUnit: Units.unitToVeUnit(VenusOS.Units_Temperature_Celsius)
 		displayUnit: Units.unitToVeUnit(Services.settings.temperatureUnit)
 	}

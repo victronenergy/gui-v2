@@ -117,8 +117,8 @@ void PluginDataItem::updateResolvedUid()
 
 	if (m_deviceInstance >= 0 && !m_serviceType.isEmpty()) {
 		if (!m_watcher) {
-			m_watcher = new DeviceWatcher(this);
-			connect(m_watcher, &DeviceWatcher::serviceUidChanged, this, &PluginDataItem::applyResolvedUid);
+			m_watcher = new VenusOS::DeviceWatcher(this);
+			connect(m_watcher, &VenusOS::DeviceWatcher::serviceUidChanged, this, &PluginDataItem::applyResolvedUid);
 		}
 		m_watcher->watch(m_serviceType, m_deviceInstance);
 	} else if (m_watcher) {

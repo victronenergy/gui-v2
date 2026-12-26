@@ -8,7 +8,7 @@
 #include "alldevicesmodel.h"
 
 namespace Victron {
-namespace GuiPlugins {
+namespace VenusOS {
 
 /*
 	AllDevicesModel is the existing lookup. It is not reimplemented here. A device is not in that
@@ -30,6 +30,39 @@ DeviceWatcher::~DeviceWatcher()
 	setActive(false);
 }
 
+
+QString DeviceWatcher::serviceType() const
+{
+        return m_serviceType;
+}
+
+void DeviceWatcher::setServiceType(const QString &serviceType)
+{
+    if (m_serviceType != serviceType) {
+        m_serviceType = serviceType;
+        emit serviceTypeChanged();
+        if (m_deviceInstance >= 0 && !m_serviceType.isEmpty()) {
+            watch(m_serviceType, m_deviceInstance);
+        }
+    }
+}
+
+int DeviceWatcher::deviceInstance() const
+{
+        return m_deviceInstance;
+}
+
+void DeviceWatcher::setDeviceInstance(int deviceInstance)
+{
+    if (m_deviceInstance != deviceInstance) {
+        m_deviceInstance = deviceInstance;
+        emit deviceInstanceChanged();
+        if (m_deviceInstance >= 0 && !m_serviceType.isEmpty()) {
+            watch(m_serviceType, m_deviceInstance);
+        }
+    }
+}
+
 void DeviceWatcher::watch(const QString &serviceType, int deviceInstance)
 {
 	m_serviceType = serviceType;
@@ -45,7 +78,7 @@ void DeviceWatcher::stop()
 
 QString DeviceWatcher::serviceUid() const
 {
-	return m_serviceUid;
+    return m_serviceUid;
 }
 
 void DeviceWatcher::setActive(bool active)
@@ -63,16 +96,16 @@ void DeviceWatcher::setActive(bool active)
 		return;
 	}
 
-	m_model = VenusOS::AllDevicesModel::create();
-	VenusOS::AllDevicesModel *model = m_model;
-	connect(model, &VenusOS::AllDevicesModel::deviceAdded, this, [this](VenusOS::Device *device) {
+	m_model = AllDevicesModel::create();
+	AllDevicesModel *model = m_model;
+	connect(model, &AllDevicesModel::deviceAdded, this, [this](Device *device) {
 		watchDevice(device);
 		refresh();
 	});
 	// The device is still in the model during deviceAboutToBeRemoved, and it is deleted just after
 	// rowsRemoved. Drop its signals now, but keep the pointer until refresh() can see that it is
 	// gone.
-	connect(model, &VenusOS::AllDevicesModel::deviceAboutToBeRemoved, this, &DeviceWatcher::unwatchDevice);
+	connect(model, &AllDevicesModel::deviceAboutToBeRemoved, this, &DeviceWatcher::unwatchDevice);
 	connect(model, &QAbstractItemModel::rowsRemoved, this, &DeviceWatcher::refresh);
 	connect(model, &QAbstractItemModel::modelAboutToBeReset, this, [this] {
 		const bool hadDevice = !m_device.isNull();
@@ -98,7 +131,7 @@ void DeviceWatcher::setActive(bool active)
 
 void DeviceWatcher::refresh()
 {
-	VenusOS::Device *device = nullptr;
+	Device *device = nullptr;
 	if (m_active && m_model) {
 		device = m_model->findDeviceWithTypeAndInstance(m_serviceType, m_deviceInstance);
 	}
@@ -113,9 +146,9 @@ void DeviceWatcher::refresh()
 	}
 }
 
-bool DeviceWatcher::isWatched(VenusOS::Device *device) const
+bool DeviceWatcher::isWatched(Device *device) const
 {
-	for (const QPointer<VenusOS::Device> &watched : m_watched) {
+	for (const QPointer<Device> &watched : m_watched) {
 		if (watched == device) {
 			return true;
 		}
@@ -123,18 +156,18 @@ bool DeviceWatcher::isWatched(VenusOS::Device *device) const
 	return false;
 }
 
-void DeviceWatcher::watchDevice(VenusOS::Device *device)
+void DeviceWatcher::watchDevice(Device *device)
 {
 	if (!device || isWatched(device)) {
 		return;
 	}
 	m_watched.append(device);
-	connect(device, &VenusOS::BaseDevice::serviceUidChanged, this, &DeviceWatcher::refresh);
-	connect(device, &VenusOS::BaseDevice::serviceTypeChanged, this, &DeviceWatcher::refresh);
-	connect(device, &VenusOS::BaseDevice::deviceInstanceChanged, this, &DeviceWatcher::refresh);
+	connect(device, &BaseDevice::serviceUidChanged, this, &DeviceWatcher::refresh);
+	connect(device, &BaseDevice::serviceTypeChanged, this, &DeviceWatcher::refresh);
+	connect(device, &BaseDevice::deviceInstanceChanged, this, &DeviceWatcher::refresh);
 }
 
-void DeviceWatcher::unwatchDevice(VenusOS::Device *device)
+void DeviceWatcher::unwatchDevice(Device *device)
 {
 	if (!device) {
 		return;
@@ -149,8 +182,8 @@ void DeviceWatcher::unwatchDevice(VenusOS::Device *device)
 
 void DeviceWatcher::unwatchAll()
 {
-	const QList<QPointer<VenusOS::Device>> watched = m_watched;
-	for (const QPointer<VenusOS::Device> &device : watched) {
+	const QList<QPointer<Device>> watched = m_watched;
+	for (const QPointer<Device> &device : watched) {
 		if (device) {
 			disconnect(device, nullptr, this, nullptr);
 		}
@@ -160,5 +193,5 @@ void DeviceWatcher::unwatchAll()
 	m_serviceUid.clear();
 }
 
-} // namespace GuiPlugins
+} // namespace VenusOS
 } // namespace Victron
