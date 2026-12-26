@@ -34,6 +34,7 @@ bool includeServiceItem(VeQItem *serviceItem)
 		QStringLiteral("system"),
 		QStringLiteral("tailscale"),
 		QStringLiteral("temprelay"),
+		QStringLiteral("vrm"),
 	};
 	return serviceItem
 			&& !knownSystemServices.contains(BaseDevice::serviceTypeFromUid(serviceItem->uniqueId()));
