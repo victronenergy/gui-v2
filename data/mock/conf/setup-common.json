@@ -63,6 +63,8 @@
         "/Settings/System/BetaFeed": "",
         "/Settings/System/ImageType": 0,
         "/Settings/System/ReleaseType": 0,
+        "/Settings/System/RemoteSupport": 0,
+        "/Settings/System/RemoteSupportUntil": 0,
         "/Settings/System/SecurityProfile": 0,
         "/Settings/System/TimeZone": "Europe/Berlin",
         "/Settings/System/Units/Altitude": "meter",

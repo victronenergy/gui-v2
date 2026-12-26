@@ -327,9 +327,7 @@ Page {
 				id: remoteSupportOnOff
 				dataItem: VeQuickItem { uid: Services.settings.serviceUid + "/Settings/System/RemoteSupport" }
 
-				ListSwitch {
-					//% "Remote support"
-					text: qsTrId("settings_remote_support")
+				ListRemoteSupportRadioButtonGroup {
 					dataItem: listItemComponent.dataItem
 				}
 			}
