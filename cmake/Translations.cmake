@@ -3,6 +3,11 @@ list(APPEND TRANSLATION_SOURCES ${VictronVenusOS_CPP_SOURCES})
 list(APPEND TRANSLATION_SOURCES ${VictronMock_QML_MODULE_SOURCES})
 list(APPEND TRANSLATION_SOURCES ${VictronGauges_QML_MODULE_SOURCES})
 list(APPEND TRANSLATION_SOURCES ${VictronBoat_QML_MODULE_SOURCES})
+list(APPEND TRANSLATION_SOURCES ${VictronCamper_QML_MODULE_SOURCES})
+# Scans the standalone RV app's own text too. That app has no .ts files of its own: its build cuts
+# its catalogues from gui-v2's i18n/*.ts (see tools/camperview/CMakeLists.txt), so text that is not
+# scanned here is never translated.
+list(APPEND TRANSLATION_SOURCES tools/camperview/qml/Main.qml)
 list(APPEND TRANSLATION_SOURCES ${GUIV2_CPP_SOURCES})
 list(APPEND TRANSLATION_SOURCES ${GUIV2_QML_SOURCES})
 
