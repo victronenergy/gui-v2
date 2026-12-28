@@ -132,6 +132,8 @@ Page {
 							text: qsTrId("settings_firmware_other_beta_feed")
 							//% "Enter name"
 							placeholderText: qsTrId("settings_firmware_enter_beta_feed_name")
+							//% "For testers: enter the name of the beta feed you were given."
+							caption: qsTrId("settings_firmware_other_beta_feed_caption")
 							inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText
 							// Only Enter chooses the typed feed. The field loses focus after the user selects a feed in
 							// the list, and a half-typed name must not replace that feed.
