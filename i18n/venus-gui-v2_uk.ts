@@ -252,17 +252,17 @@
       <translation>Підключення</translation>
     </message>
     <message id="settings_deviceinfo_product">
-      <location filename="../../pages/settings/PageDeviceInfo.qml" line="34"/>
+      <location filename="../../pages/settings/PageDeviceInfo.qml" line="48"/>
       <source>Product</source>
       <translation>Продукт</translation>
     </message>
     <message id="settings_deviceinfo_name">
-      <location filename="../../pages/settings/PageDeviceInfo.qml" line="49"/>
+      <location filename="../../pages/settings/PageDeviceInfo.qml" line="63"/>
       <source>Name</source>
       <translation type="unfinished">Імʼя</translation>
     </message>
     <message id="settings_deviceinfo_device_name">
-      <location filename="../../pages/settings/PageDeviceInfo.qml" line="124"/>
+      <location filename="../../pages/settings/PageDeviceInfo.qml" line="143"/>
       <source>Device name</source>
       <translation type="unfinished">Назва пристрою</translation>
     </message>
@@ -272,12 +272,12 @@
       <translation>Імʼя</translation>
     </message>
     <message id="settings_deviceinfo_product_id">
-      <location filename="../../pages/settings/PageDeviceInfo.qml" line="60"/>
+      <location filename="../../pages/settings/PageDeviceInfo.qml" line="80"/>
       <source>Product ID</source>
       <translation>ID продукту</translation>
     </message>
     <message id="settings_deviceinfo_hardware_version">
-      <location filename="../../pages/settings/PageDeviceInfo.qml" line="89"/>
+      <location filename="../../pages/settings/PageDeviceInfo.qml" line="108"/>
       <source>Hardware version</source>
       <translation>Апаратна версія</translation>
     </message>
@@ -7841,7 +7841,7 @@ If the generator is currently running due to a autostart condition, disabling au
       <translation>Використовуйте число з %1 цифр або менше.</translation>
     </message>
     <message id="ip_address_input_not_valid">
-      <location filename="../../components/listitems/core/ListIpAddressField.qml" line="34"/>
+      <location filename="../../components/listitems/core/ListIpAddressField.qml" line="19"/>
       <source>'%1' is not a valid IP address.</source>
       <translation>'%1' є недійсною IP-адресою.</translation>
     </message>
@@ -8862,7 +8862,7 @@ The GX device can only control one connected genset and takes the one with the l
       <translation>Заряджання іншої батареї від основної батареї</translation>
     </message>
     <message id="iochannel_showui_controls">
-      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="41"/>
+      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="44"/>
       <source>Show controls</source>
       <extracomment>Whether UI controls should be shown for this input/output</extracomment>
       <translation>Показати елементи керування</translation>
@@ -10897,7 +10897,7 @@ Please update to the latest firmware to be able to adjust these settings.</sourc
       <translation>Канал %1</translation>
     </message>
     <message id="settings_shelly_channels">
-      <location filename="../../pages/settings/PageSettingsShellyDevice.qml" line="108"/>
+      <location filename="../../pages/settings/PageSettingsShellyDevice.qml" line="107"/>
       <source>Channels</source>
       <translation>Канали</translation>
     </message>
@@ -11791,22 +11791,22 @@ CAUTION: use only if required by the utility provider.</source>
       <translation>Автоматично налаштовувати мінімум і максимум для приладів та графіків на основі попередніх значень.</translation>
     </message>
     <message id="iochannel_showui_custom_local_caption">
-      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="89"/>
+      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="92"/>
       <source>GX screen and local LAN</source>
       <translation>Екран GX та локальна мережа LAN</translation>
     </message>
     <message id="iochannel_showui_custom_vrm_caption">
-      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="101"/>
+      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="104"/>
       <source>VRM Portal</source>
       <translation>Портал VRM</translation>
     </message>
     <message id="iochannel_showui_custom_watch_caption">
-      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="115"/>
+      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="118"/>
       <source>Victron watch app</source>
       <translation>Додаток Victron для годинника</translation>
     </message>
     <message id="iochannel_showui_output_note">
-      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="126"/>
+      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="129"/>
       <source>Choose where this switch can be operated. The switch keeps working when its control is hidden.</source>
       <translation>Виберіть, де можна керувати цим перемикачем. Він продовжуватиме працювати, навіть якщо елемент керування приховано.</translation>
     </message>

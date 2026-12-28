@@ -252,17 +252,17 @@
       <translation>Forbindelse</translation>
     </message>
     <message id="settings_deviceinfo_product">
-      <location filename="../../pages/settings/PageDeviceInfo.qml" line="34"/>
+      <location filename="../../pages/settings/PageDeviceInfo.qml" line="48"/>
       <source>Product</source>
       <translation>Produkt</translation>
     </message>
     <message id="settings_deviceinfo_name">
-      <location filename="../../pages/settings/PageDeviceInfo.qml" line="49"/>
+      <location filename="../../pages/settings/PageDeviceInfo.qml" line="63"/>
       <source>Name</source>
       <translation type="unfinished">Navn</translation>
     </message>
     <message id="settings_deviceinfo_device_name">
-      <location filename="../../pages/settings/PageDeviceInfo.qml" line="124"/>
+      <location filename="../../pages/settings/PageDeviceInfo.qml" line="143"/>
       <source>Device name</source>
       <translation type="unfinished">Enheds navn</translation>
     </message>
@@ -272,12 +272,12 @@
       <translation>Navn</translation>
     </message>
     <message id="settings_deviceinfo_product_id">
-      <location filename="../../pages/settings/PageDeviceInfo.qml" line="60"/>
+      <location filename="../../pages/settings/PageDeviceInfo.qml" line="80"/>
       <source>Product ID</source>
       <translation>Produkt-ID</translation>
     </message>
     <message id="settings_deviceinfo_hardware_version">
-      <location filename="../../pages/settings/PageDeviceInfo.qml" line="89"/>
+      <location filename="../../pages/settings/PageDeviceInfo.qml" line="108"/>
       <source>Hardware version</source>
       <translation>Hardware version</translation>
     </message>
@@ -7840,7 +7840,7 @@ Hvis generatoren i øjeblikket kører på grund af en autostart-tilstand, vil de
       <translation>Brug et tal med %1 cifre eller mindre.</translation>
     </message>
     <message id="ip_address_input_not_valid">
-      <location filename="../../components/listitems/core/ListIpAddressField.qml" line="34"/>
+      <location filename="../../components/listitems/core/ListIpAddressField.qml" line="19"/>
       <source>'%1' is not a valid IP address.</source>
       <translation>'%1' er ikke en gyldig IP-adresse.</translation>
     </message>
@@ -8860,7 +8860,7 @@ GX-enheden kan kun styre én tilsluttet generator og tager den med det laveste V
       <translation>Opladning af et andet batteri fra hovedbatteriet</translation>
     </message>
     <message id="iochannel_showui_controls">
-      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="41"/>
+      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="44"/>
       <source>Show controls</source>
       <extracomment>Whether UI controls should be shown for this input/output</extracomment>
       <translation>Vis kontrolelementer</translation>
@@ -10895,7 +10895,7 @@ Opdater til den nyeste firmware for at kunne justere disse indstillinger.</trans
       <translation>Kanal %1</translation>
     </message>
     <message id="settings_shelly_channels">
-      <location filename="../../pages/settings/PageSettingsShellyDevice.qml" line="108"/>
+      <location filename="../../pages/settings/PageSettingsShellyDevice.qml" line="107"/>
       <source>Channels</source>
       <translation>Kanaler</translation>
     </message>
@@ -11789,22 +11789,22 @@ FORSIGTIG: Må kun bruges, hvis det kræves af forsyningsleverandøren.</transla
       <translation>Juster automatisk minimum- og maksimumværdier på målere og grafer baseret på tidligere værdier.</translation>
     </message>
     <message id="iochannel_showui_custom_local_caption">
-      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="89"/>
+      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="92"/>
       <source>GX screen and local LAN</source>
       <translation>GX-skærm og lokalt LAN</translation>
     </message>
     <message id="iochannel_showui_custom_vrm_caption">
-      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="101"/>
+      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="104"/>
       <source>VRM Portal</source>
       <translation>VRM-portal</translation>
     </message>
     <message id="iochannel_showui_custom_watch_caption">
-      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="115"/>
+      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="118"/>
       <source>Victron watch app</source>
       <translation>Victron ur-app</translation>
     </message>
     <message id="iochannel_showui_output_note">
-      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="126"/>
+      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="129"/>
       <source>Choose where this switch can be operated. The switch keeps working when its control is hidden.</source>
       <translation>Vælg, hvor denne kontakt kan betjenes. Kontakten fungerer fortsat, selvom dens betjening er skjult.</translation>
     </message>

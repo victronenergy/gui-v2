@@ -252,17 +252,17 @@
       <translation>การเชื่อมต่อ</translation>
     </message>
     <message id="settings_deviceinfo_product">
-      <location filename="../../pages/settings/PageDeviceInfo.qml" line="34"/>
+      <location filename="../../pages/settings/PageDeviceInfo.qml" line="48"/>
       <source>Product</source>
       <translation>ผลิตภัณฑ์</translation>
     </message>
     <message id="settings_deviceinfo_name">
-      <location filename="../../pages/settings/PageDeviceInfo.qml" line="49"/>
+      <location filename="../../pages/settings/PageDeviceInfo.qml" line="63"/>
       <source>Name</source>
       <translation type="unfinished">ชื่อ</translation>
     </message>
     <message id="settings_deviceinfo_device_name">
-      <location filename="../../pages/settings/PageDeviceInfo.qml" line="124"/>
+      <location filename="../../pages/settings/PageDeviceInfo.qml" line="143"/>
       <source>Device name</source>
       <translation type="unfinished">ชื่ออุปกรณ์</translation>
     </message>
@@ -272,12 +272,12 @@
       <translation>ชื่อ</translation>
     </message>
     <message id="settings_deviceinfo_product_id">
-      <location filename="../../pages/settings/PageDeviceInfo.qml" line="60"/>
+      <location filename="../../pages/settings/PageDeviceInfo.qml" line="80"/>
       <source>Product ID</source>
       <translation>รหัสสินค้า</translation>
     </message>
     <message id="settings_deviceinfo_hardware_version">
-      <location filename="../../pages/settings/PageDeviceInfo.qml" line="89"/>
+      <location filename="../../pages/settings/PageDeviceInfo.qml" line="108"/>
       <source>Hardware version</source>
       <translation>เวอร์ชั่นฮาร์ดแวร์</translation>
     </message>
@@ -7839,7 +7839,7 @@ If the generator is currently running due to a autostart condition, disabling au
       <translation>ใช้ตัวเลขที่มี %1 หลักหรือน้อยกว่า</translation>
     </message>
     <message id="ip_address_input_not_valid">
-      <location filename="../../components/listitems/core/ListIpAddressField.qml" line="34"/>
+      <location filename="../../components/listitems/core/ListIpAddressField.qml" line="19"/>
       <source>'%1' is not a valid IP address.</source>
       <translation>'%1' ไม่ใช่ที่อยู่ IP ที่ถูกต้อง</translation>
     </message>
@@ -8858,7 +8858,7 @@ The GX device can only control one connected genset and takes the one with the l
       <translation>กำลังชาร์จแบตเตอรี่อื่นจากแบตเตอรี่หลัก</translation>
     </message>
     <message id="iochannel_showui_controls">
-      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="41"/>
+      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="44"/>
       <source>Show controls</source>
       <extracomment>Whether UI controls should be shown for this input/output</extracomment>
       <translation>แสดงส่วนควบคุม</translation>
@@ -10893,7 +10893,7 @@ Please update to the latest firmware to be able to adjust these settings.</sourc
       <translation>ช่อง %1</translation>
     </message>
     <message id="settings_shelly_channels">
-      <location filename="../../pages/settings/PageSettingsShellyDevice.qml" line="108"/>
+      <location filename="../../pages/settings/PageSettingsShellyDevice.qml" line="107"/>
       <source>Channels</source>
       <translation>ช่อง</translation>
     </message>
@@ -11787,22 +11787,22 @@ CAUTION: use only if required by the utility provider.</source>
       <translation>ปรับค่าต่ำสุดและสูงสุดของเกจและกราฟโดยอัตโนมัติ ตามค่าในอดีต</translation>
     </message>
     <message id="iochannel_showui_custom_local_caption">
-      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="89"/>
+      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="92"/>
       <source>GX screen and local LAN</source>
       <translation>หน้าจอ GX และ LAN ภายใน</translation>
     </message>
     <message id="iochannel_showui_custom_vrm_caption">
-      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="101"/>
+      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="104"/>
       <source>VRM Portal</source>
       <translation>พอร์ทัล VRM</translation>
     </message>
     <message id="iochannel_showui_custom_watch_caption">
-      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="115"/>
+      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="118"/>
       <source>Victron watch app</source>
       <translation>แอป Victron สำหรับนาฬิกา</translation>
     </message>
     <message id="iochannel_showui_output_note">
-      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="126"/>
+      <location filename="../../components/listitems/ListIOChannelShowDetails.qml" line="129"/>
       <source>Choose where this switch can be operated. The switch keeps working when its control is hidden.</source>
       <translation>เลือกตำแหน่งที่สามารถใช้งานสวิตช์นี้ได้ สวิตช์จะยังคงทำงานต่อไปแม้ว่าจะซ่อนตัวควบคุมไว้</translation>
     </message>
