@@ -107,18 +107,51 @@ Page {
 					dataItem: betaFeedItem
 					optionModel: root._betaFeedOptions
 					showOptionCaptionSeparator: true
-					optionFooter: PrimaryListLabel {
-						preferredVisible: text.length > 0
-						text: {
-							if (Global.firmwareUpdate.state === FirmwareUpdater.Checking) {
-								//% "Checking for beta feeds..."
-								return qsTrId("settings_firmware_checking_for_beta_feeds")
+					optionFooter: SettingsColumn {
+						width: parent.width
+
+						PrimaryListLabel {
+							preferredVisible: text.length > 0
+							text: {
+								if (Global.firmwareUpdate.state === FirmwareUpdater.Checking) {
+									//% "Checking for beta feeds..."
+									return qsTrId("settings_firmware_checking_for_beta_feeds")
+								}
+								if (Global.firmwareUpdate.betaFeedsUnavailable) {
+									//% "Could not get the beta feeds. Check the internet connection, then try again."
+									return qsTrId("settings_firmware_beta_feeds_unavailable")
+								}
+								return ""
 							}
-							if (Global.firmwareUpdate.betaFeedsUnavailable) {
-								//% "Could not get the beta feeds. Check the internet connection, then try again."
-								return qsTrId("settings_firmware_beta_feeds_unavailable")
+						}
+
+						// A hidden beta feed is not in the beta feed list until the user chooses it by its name.
+						ListTextField {
+							//: Label of a field in which the user enters the name of a beta feed that is not in the list
+							//% "Other beta feed"
+							text: qsTrId("settings_firmware_other_beta_feed")
+							//% "Enter name"
+							placeholderText: qsTrId("settings_firmware_enter_beta_feed_name")
+							//% "For testers: enter the name of the beta feed you were given."
+							caption: qsTrId("settings_firmware_other_beta_feed_caption")
+							inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText
+							// Only Enter chooses the typed feed. The field loses focus after the user selects a feed in
+							// the list, and a half-typed name must not replace that feed.
+							validateOnFocusLost: false
+							validateInput: function() {
+								if (!Global.firmwareUpdate.betaFeedId(secondaryText)) {
+									//: "feed" is a beta feed, a source of firmware updates
+									//% "A feed name can only contain the letters a-z, digits and hyphens."
+									return Utils.validationResult(VenusOS.InputValidation_Result_Error, qsTrId("settings_firmware_feed_name_invalid"))
+								}
+								return Utils.validationResult(VenusOS.InputValidation_Result_OK)
 							}
-							return ""
+							saveInput: function() {
+								const feedId = Global.firmwareUpdate.betaFeedId(secondaryText)
+								secondaryText = ""
+								betaFeedItem.setValue(feedId)
+								root._checkWhenSet(betaFeedItem, feedId)
+							}
 						}
 					}
 

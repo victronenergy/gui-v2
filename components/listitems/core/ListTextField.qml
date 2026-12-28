@@ -14,6 +14,7 @@ ListSetting {
 	property int inputMethodHints: Qt.ImhNone
 	property string secondaryText: dataItem?.value ?? "" // Note: this changes when text is edited
 	property string placeholderText
+	property string caption
 	property int echoMode: TextInput.Normal
 	property int maximumLength: 32767 // as per TextInput default
 	property string suffix
@@ -54,7 +55,7 @@ ListSetting {
 
 	interactive: !dataItem || dataItem.uid === "" || dataItem.valid
 
-	contentItem: RowLayout {
+	contentItem: GridLayout {
 		function runValidation(mode) {
 			return textField.runValidation(mode)
 		}
@@ -63,7 +64,9 @@ ListSetting {
 			textField.forceInputFocus()
 		}
 
-		spacing: root.spacing
+		columns: 2
+		columnSpacing: root.spacing
+		rowSpacing: 0
 
 		Label {
 			topPadding: Theme.geometry_listItem_content_verticalMargin
@@ -120,6 +123,15 @@ ListSetting {
 			visible: !textField.visible
 			opacity: textField.echoMode === TextInput.Password ? 0 : 1
 
+			Layout.fillWidth: true
+		}
+
+		CaptionLabel {
+			bottomPadding: Theme.geometry_listItem_content_verticalMargin
+			visible: text.length > 0
+			text: root.caption
+
+			Layout.columnSpan: 2
 			Layout.fillWidth: true
 		}
 	}

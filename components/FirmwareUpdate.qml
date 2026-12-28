@@ -223,6 +223,13 @@ QtObject {
 		}
 	}
 
+	// Returns the id of the beta feed with the name that the user typed in, or an empty string if
+	// check-updates.sh does not accept that id. The user can leave out the "beta-" of the id.
+	function betaFeedId(typedName) {
+		const id = "beta-" + typedName.trim().toLowerCase().replace(/^beta-/, "")
+		return /^beta-[a-z0-9-]+$/.test(id) ? id : ""
+	}
+
 	function maybeFinishUpdateCheck(updateType, valid) {
 		if (_updateType === updateType && root.updateCheckTimer.running) {
 			if (valid) {
