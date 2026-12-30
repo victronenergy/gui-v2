@@ -66,6 +66,7 @@ Page {
 					text: CommonWords.battery
 					dataItem.uid: batteryRequestId.uid
 					optionModel: batteryOptions
+					preferredVisible: nrOfBatteries.value > 1
 				}
 			}
 
