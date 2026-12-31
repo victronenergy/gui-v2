@@ -29,6 +29,7 @@ SET(VictronMock_QML_MODULE_RESOURCES
     data/mock/conf/dc-only.json
     data/mock/conf/maximal.json
     data/mock/conf/multi-rs.json
+    data/mock/conf/sma-pvinverter.json
     data/mock/conf/split-phase.json
     data/mock/conf/switch-pane.json
     data/mock/conf/services/alternator.json
@@ -82,6 +83,8 @@ SET(VictronMock_QML_MODULE_RESOURCES
     data/mock/conf/services/phoenix-smart-charger.json
     data/mock/conf/services/pulsemeter.json
     data/mock/conf/services/pvinverter.json
+    data/mock/conf/services/pvinverter-sma-2trackers.json
+    data/mock/conf/services/pvinverter-sma-6trackers.json
     data/mock/conf/services/pylontech.json
     data/mock/conf/services/quattro-3phase-grid-genset.json
     data/mock/conf/services/relays-generator.json

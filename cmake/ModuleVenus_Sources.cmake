@@ -96,6 +96,7 @@ set (VictronVenusOS_QML_MODULE_SOURCES
     components/PluginCardLoader.qml
     components/VeQuickItemsQuotient.qml
     components/ProgressArc.qml
+    components/PvInverterTrackerTable.qml
     components/QrCode.qml
     components/QuantityGroupListHeader.qml
     components/QuantityLabel.qml
@@ -379,6 +380,8 @@ set (VictronVenusOS_QML_MODULE_SOURCES
     data/common/GensetErrorModel.qml
     data/common/Inverter.qml
     data/common/PvInverter.qml
+    data/common/PvInverterTracker.qml
+    data/common/PvInverterTrackerList.qml
     data/common/PvMonitor.qml
     data/common/SolarDailyHistory.qml
     data/common/SolarDevice.qml

@@ -1,0 +1,7 @@
+{
+    "files": [
+        ":/data/mock/conf/setup-common.json",
+        ":/data/mock/conf/services/pvinverter-sma-2trackers.json",
+        ":/data/mock/conf/services/pvinverter-sma-6trackers.json"
+    ]
+}
