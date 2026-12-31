@@ -82,6 +82,11 @@ Note also that a page may ask for paths that no real device publishes either - f
     - Relay function: tank pump, with the tank pump service
     - Outdoor water tank with temperature
 
+- sma-pvinverter (two SMA PV inverters, with per-tracker values for the MPPT trackers)
+    - SMA PV inverter with 2 trackers, which publishes the current of each tracker
+    - SMA PV inverter with 6 trackers
+    - Use it to check the MPPT tracker table of SMA PV inverters
+
 - split-phase (MultiPlus II with split-phase setup)
     - Inverter/chargers: MultiPlus II with two phases, with /Ac/State/SplitPhaseL2Passthru=1
     - Pylontech battery

@@ -66,6 +66,11 @@ ListItemComponentModel {
 		uid: root.bindPrefix + "/Role"
 	}
 
+	readonly property PvInverterTrackerList pvTrackers: PvInverterTrackerList {
+		serviceUid: root.bindPrefix
+		productId: root.productId
+	}
+
 	ListItemComponent {
 		preferredVisible: dataItem.valid && !(role.value === "pvinverter" && dataItem.value === 99)  // hide status code when not supported (pvinverters only)
 		dataItem: VeQuickItem { uid: root.bindPrefix + "/StatusCode" }
@@ -151,6 +156,23 @@ ListItemComponentModel {
 			VeQuickItem {
 				id: totalEnergyReverse
 				uid: root.bindPrefix + "/Ac/Energy/Reverse"
+			}
+		}
+	}
+
+	ListItemComponent {
+		preferredVisible: root.pvTrackers.trackerIds.length > 0
+
+		ListItem {
+			topPadding: 0
+			bottomPadding: bottomInset
+			leftPadding: leftInset
+			rightPadding: rightInset
+			contentItem: PvInverterTrackerTable {
+				trackers: root.pvTrackers
+				// Wide enough columns for longer translations of the column headers.
+				metricsFontSize: Theme.font_quantityTableSummary_body_size
+				equalWidthColumns: Theme.screenSize === Theme.Portrait
 			}
 		}
 	}

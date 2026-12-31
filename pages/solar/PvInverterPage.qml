@@ -18,6 +18,12 @@ Page {
 		serviceUid: root.serviceUid
 	}
 
+	PvInverterTrackerList {
+		id: trackerList
+		serviceUid: root.serviceUid
+		productId: pvInverter.productId
+	}
+
 	GradientListView {
 		header: ListItem {
 			id: tableListItem
@@ -27,7 +33,7 @@ Page {
 			leftPadding: leftInset
 			rightPadding: rightInset
 			contentItem: HorizontalFlickable {
-				implicitHeight: phaseTable.y + phaseTable.height
+				implicitHeight: trackerTable.y + trackerTable.height
 				contentWidth: Math.max(Theme.geometry_quantityTable_maximumWidth_small, tableListItem.availableWidth)
 
 				QuantityTableSummary {
@@ -75,6 +81,17 @@ Page {
 							QuantityObject { object: tableRow; key: "power"; unit: VenusOS.Units_Watt }
 						}
 					}
+				}
+
+				// Only shown for SMA PV inverters that publish per-tracker values.
+				PvInverterTrackerTable {
+					id: trackerTable
+
+					anchors.top: phaseTable.bottom
+					width: parent.width
+					metricsFontSize: phaseSummary.metricsFontSize
+					columnSpacing: phaseSummary.columnSpacing
+					trackers: trackerList
 				}
 			}
 		}
