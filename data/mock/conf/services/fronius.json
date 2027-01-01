@@ -20,7 +20,6 @@
         "/Ac/MaxPower": 25000,
         "/Ac/NumberOfPhases": 3,
         "/Ac/Power": 4743,
-        "/Ac/PowerLimit": 25000,
         "/Connected": 1,
         "/CustomName": "",
         "/DataManagerVersion": "1.2.3.4.5.6",
@@ -33,6 +32,8 @@
         "/Mgmt/ProcessName": "/opt/victronenergy/dbus-fronius/dbus-fronius",
         "/Mgmt/ProcessVersion": "1.7.3",
         "/Position": 1,
+        "/PowerGuard/Production/Active": 1,
+        "/PowerGuard/Production/Ac/Power": 25000,
         "/ProductId": 41282,
         "/ProductName": "Fronius FRONIUS Eco 25.0-3-S",
         "/StatusCode": 12

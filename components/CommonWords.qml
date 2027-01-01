@@ -471,6 +471,9 @@ QtObject {
 	//% "Not connected"
 	readonly property string not_connected: qsTrId("common_words_not_connected")
 
+	//% "Not limited"
+	readonly property string not_limited: qsTrId("common_words_not_limited")
+
 	//: The 'Notifications' page
 	//% "Notifications"
 	readonly property string notifications: qsTrId("common_words_notifications")
@@ -768,9 +771,6 @@ QtObject {
 	//: Solar charger yield for today, in kWh (kilowatt hours)
 	//% "Yield Today"
 	readonly property string yield_today: qsTrId("common_words_yield_today")
-
-	//% "Dynamic power limit"
-	readonly property string dynamic_power_limit: qsTrId("common_words_dynamic_power_limit")
 
 	function acInputFromIndex(index) {
 		return acInputFromNumber(index + 1)
